@@ -46,6 +46,7 @@
     "38.4": 6490,
     "39": 6590,
     "40": 6790,
+    "41": 6890,
     "42": 7090,
     "43": 7290,
     "45": 7590,
@@ -69,6 +70,7 @@
     "100": 16790,
     "104.99": 17690,
     "110": 18490,
+    "113": 18990,
     "120": 20190,
     "125": 20990,
     "129": 21690,
@@ -85,12 +87,18 @@
     "249.99": 41990,
     "259": 43490,
     "279": 46790,
+    "284": 47690,
     "299": 50190,
     "300": 50290,
     "325": 54490,
     "990": 165990
   },
   "rules": [
+    {"id":"magnific-ai-pro","pattern":"^magnific ai pro\\b","fixed_bdt":15390,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. Magnific lists EUR 83/month on monthly billing (read 2026-11-28). VAT inclusion is not stated. Cost = EUR 83 x 137 (Bangladesh Bank EUR rate 136.86 on 2026-11-26) x 1.15 VAT planning; profit_rule on the USD equivalent; rounded up = 15390. Recheck per checkout_rule."},
+    {"id":"magnific-ai-plus","pattern":"^magnific ai plus\\b","fixed_bdt":6390,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. Magnific lists EUR 34/month on monthly billing (read 2026-11-28). VAT inclusion is not stated. Cost = EUR 34 x 137 (Bangladesh Bank EUR rate 136.86 on 2026-11-26) x 1.15 VAT planning; profit_rule on the USD equivalent; rounded up = 6390. Recheck per checkout_rule."},
+    {"id":"magnific-ai-premium","pattern":"^magnific ai premium\\b","fixed_bdt":2890,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. Magnific lists EUR 15/month on monthly billing (read 2026-11-28). VAT inclusion is not stated. Cost = EUR 15 x 137 (Bangladesh Bank EUR rate 136.86 on 2026-11-26) x 1.15 VAT planning; profit_rule on the USD equivalent; rounded up = 2890. Recheck per checkout_rule."},
+    {"id":"aiva-pro","pattern":"^aiva pro\\b","fixed_bdt":9090,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. AIVA lists EUR 49/month on monthly billing (read 2026-11-28). AIVA adds VAT on top. Cost = EUR 49 x 137 (Bangladesh Bank EUR rate 136.86 on 2026-11-26) x 1.15 VAT planning; profit_rule on the USD equivalent; rounded up = 9090. Recheck per checkout_rule."},
+    {"id":"aiva-standard","pattern":"^aiva standard\\b","fixed_bdt":2890,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. AIVA lists EUR 15/month on monthly billing (read 2026-11-28). AIVA adds VAT on top. Cost = EUR 15 x 137 (Bangladesh Bank EUR rate 136.86 on 2026-11-26) x 1.15 VAT planning; profit_rule on the USD equivalent; rounded up = 2890. Recheck per checkout_rule."},
     {"id":"linkedin-premium-business","pattern":"^linkedin premium business\\b","fixed_bdt":7690,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. LinkedIn lists BDT 5863.85/month for Bangladesh on monthly billing (read in Chrome 2026-11-28). The page states the price includes tax based on billing country, so VAT is not added again. Price = BDT 5863.85 + profit_rule max(500, 69.99 x 25), rounded up = 7690. Recheck per checkout_rule."},
     {"id":"linkedin-premium-career","pattern":"^linkedin premium career\\b","fixed_bdt":3990,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. LinkedIn lists BDT 2931.35/month for Bangladesh on monthly billing (read in Chrome 2026-11-28). The page states the price includes tax based on billing country, so VAT is not added again. Price = BDT 2931.35 + profit_rule max(500, 39.99 x 25), rounded up = 3990. Recheck per checkout_rule."},
     {"id":"slidesai-premium","pattern":"^slidesai premium\\b","fixed_bdt":4390,"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official price plus AIPS charge. SlidesAI lists BDT 3246.36/month for Bangladesh on monthly billing (read in Chrome 2026-11-28). VAT inclusion is not stated. Price = BDT 3246.36 x 1.15 VAT planning + profit_rule max(500, 25 x 25), rounded up = 4390. Recheck per checkout_rule."},
@@ -203,9 +211,11 @@
     {"id":"tl-dv","pattern":"^tl;dv(?![a-z0-9])","allowed_usd":[29,39],"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official provider price plus AIPS charge under profit_rule for all unpriced products. Provider price read on the provider pricing page 2026-11-28."},
     {"id":"read-ai","pattern":"^read ai(?![a-z0-9])","allowed_usd":[19.75,29.75],"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official provider price plus AIPS charge under profit_rule for all unpriced products. Provider price read on the provider pricing page 2026-11-28."},
     {"id":"adobe-creative-cloud","pattern":"^adobe creative cloud(?![a-z0-9])","allowed_usd":[104.99],"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official provider price plus AIPS charge under profit_rule for all unpriced products. Provider price read on the provider pricing page 2026-11-28."},
-    {"id":"adobe-express-premium","pattern":"^adobe express premium(?![a-z0-9])","allowed_usd":[9.99],"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official provider price plus AIPS charge under profit_rule for all unpriced products. Provider price read on the provider pricing page 2026-11-28."}
+    {"id":"adobe-express-premium","pattern":"^adobe express premium(?![a-z0-9])","allowed_usd":[9.99],"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official provider price plus AIPS charge under profit_rule for all unpriced products. Provider price read on the provider pricing page 2026-11-28."},
+    {"id":"mistral-le-chat-pro","pattern":"^mistral le chat pro(?![a-z0-9])","allowed_usd":[14.99],"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official provider price plus AIPS charge under profit_rule for all unpriced products. Provider price read on the provider pricing page 2026-11-28."},
+    {"id":"ocoya","pattern":"^ocoya(?![a-z0-9])","allowed_usd":[41,113,284],"approval_note":"Owner instruction 2026-11-28 (Emon Hossain): official provider price plus AIPS charge under profit_rule for all unpriced products. Provider price read on the provider pricing page 2026-11-28."}
   ],
-  "verify_before_fixed_price": ["canva","n8n","kling","pika","gamma","mistral","elicit","scite","zapier","x premium"],
+  "verify_before_fixed_price": ["canva","n8n","kling","pika","gamma","elicit","scite","zapier","x premium"],
   "public_positioning": {
     "official_personal": "Prefer the customer's own personal account where the provider supports it.",
     "team": "Use legitimate provider team/workspace seats when that is the supported structure.",
