@@ -14773,17 +14773,16 @@
       "priceBasis": "pricing-v2 formula on provider USD monthly price"
     },
     {
-      "id": "slidesai-request",
-      "name": "SlidesAI",
+      "id": "slidesai-pro-personal",
+      "name": "SlidesAI Pro",
       "slug": "slidesai-bangladesh",
       "brand": "SlidesAI",
       "brandSlug": "slidesai-bangladesh",
       "provider": "SlidesAI",
       "brandColor": "#22c55e",
       "category": "ai-design",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 2390,
+      "tier": "Pro",
       "accessType": "personal",
       "description": "AI add-on for Google Slides — paste your text and it structures it into a designed presentation automatically. A fast, low-cost way to turn notes into decks.",
       "descriptionBN": "Google Slides-এর AI অ্যাড-অন — টেক্সট পেস্ট করলেই ডিজাইন করা প্রেজেন্টেশনে সাজিয়ে দেয়।",
@@ -14793,30 +14792,61 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want SlidesAI from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want SlidesAI Pro (৳2390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
       "sourceUrl": "https://www.slidesai.io/pricing",
-      "lastVerifiedDate": "2026-08-02",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 12,
       "faq": [
-        {
-          "q": "How much does SlidesAI cost in Bangladesh?",
-          "a": "Plan pricing for SlidesAI is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for SlidesAI?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is SlidesAI delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "provider BDT price 1558.25 + pricing-v2 profit rule"
+    },
+    {
+      "id": "slidesai-premium-personal",
+      "name": "SlidesAI Premium",
+      "slug": "slidesai-bangladesh",
+      "brand": "SlidesAI",
+      "brandSlug": "slidesai-bangladesh",
+      "provider": "SlidesAI",
+      "brandColor": "#22c55e",
+      "category": "ai-design",
+      "price": 4390,
+      "tier": "Premium",
+      "accessType": "personal",
+      "description": "AI add-on for Google Slides — paste your text and it structures it into a designed presentation automatically. A fast, low-cost way to turn notes into decks.",
+      "descriptionBN": "Google Slides-এর AI অ্যাড-অন — টেক্সট পেস্ট করলেই ডিজাইন করা প্রেজেন্টেশনে সাজিয়ে দেয়।",
+      "capabilities": [
+        "presentations",
+        "slides"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want SlidesAI Premium (৳4390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.slidesai.io/pricing",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 25,
+      "faq": [
+        {
+          "q": "How do I pay for SlidesAI?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "provider BDT price 3246.36 + pricing-v2 profit rule"
     },
     {
       "id": "napkin-ai-plus-personal",
@@ -15178,7 +15208,7 @@
       "priceBasis": "pricing-v2 formula on provider USD monthly price"
     },
     {
-      "id": "linkedin-premium-career-request",
+      "id": "linkedin-premium-career-career-personal",
       "name": "LinkedIn Premium Career",
       "slug": "linkedin-premium-career-bangladesh",
       "brand": "LinkedIn Premium",
@@ -15186,9 +15216,8 @@
       "provider": "LinkedIn",
       "brandColor": "#0a66c2",
       "category": "ai-workspace",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 3990,
+      "tier": "Career",
       "accessType": "personal",
       "description": "LinkedIn's job-seeker plan — see who viewed your profile, InMail credits, salary insights, AI-powered profile and message writing, plus full LinkedIn Learning access.",
       "descriptionBN": "LinkedIn-এর জব-সিকার প্ল্যান — প্রোফাইল ভিউয়ার, InMail, স্যালারি ইনসাইট, AI রাইটিং ও LinkedIn Learning অ্যাক্সেস।",
@@ -15199,33 +15228,26 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want LinkedIn Premium Career from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want LinkedIn Premium Career (৳3990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
-      "sourceUrl": "https://premium.linkedin.com",
-      "lastVerifiedDate": "2026-08-02",
+      "sourceUrl": "https://www.linkedin.com/premium/products/",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 39.99,
       "faq": [
-        {
-          "q": "How much does LinkedIn Premium Career cost in Bangladesh?",
-          "a": "Plan pricing for LinkedIn Premium Career is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for LinkedIn Premium Career?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is LinkedIn Premium Career delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "provider BDT price 2931.35 + pricing-v2 profit rule"
     },
     {
-      "id": "linkedin-premium-business-request",
+      "id": "linkedin-premium-business-business-personal",
       "name": "LinkedIn Premium Business",
       "slug": "linkedin-premium-business-bangladesh",
       "brand": "LinkedIn Business",
@@ -15233,9 +15255,8 @@
       "provider": "LinkedIn",
       "brandColor": "#0a66c2",
       "category": "ai-workspace",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 7690,
+      "tier": "Business",
       "accessType": "personal",
       "description": "LinkedIn's business networking plan — unlimited profile browsing, more InMail, company growth insights and AI-assisted outreach for sales and business development.",
       "descriptionBN": "LinkedIn-এর বিজনেস প্ল্যান — আনলিমিটেড প্রোফাইল ব্রাউজিং, বেশি InMail, কোম্পানি ইনসাইট ও AI আউটরিচ।",
@@ -15246,30 +15267,23 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want LinkedIn Premium Business from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want LinkedIn Premium Business (৳7690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
-      "sourceUrl": "https://premium.linkedin.com",
-      "lastVerifiedDate": "2026-08-02",
+      "sourceUrl": "https://www.linkedin.com/premium/products/",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 69.99,
       "faq": [
-        {
-          "q": "How much does LinkedIn Premium Business cost in Bangladesh?",
-          "a": "Plan pricing for LinkedIn Premium Business is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for LinkedIn Premium Business?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is LinkedIn Premium Business delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "provider BDT price 5863.85 + pricing-v2 profit rule"
     },
     {
       "id": "linkedin-learning-request",
