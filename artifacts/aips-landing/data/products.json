@@ -10146,17 +10146,16 @@
       "priceBasis": "pricing-v2 formula on provider USD monthly price"
     },
     {
-      "id": "fliki-request",
-      "name": "Fliki",
+      "id": "fliki-basic-personal",
+      "name": "Fliki Basic",
       "slug": "fliki-bangladesh",
       "brand": "Fliki",
       "brandSlug": "fliki-bangladesh",
       "provider": "Fliki",
       "brandColor": "#8b5cf6",
       "category": "ai-video",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 1690,
+      "tier": "Basic",
       "accessType": "personal",
       "description": "Text-to-video and text-to-speech tool — turn scripts, blog posts or ideas into narrated videos using AI voices, with stock media and subtitles. Often used for social and faceless video content.",
       "descriptionBN": "টেক্সট-টু-ভিডিও ও টেক্সট-টু-স্পিচ টুল — স্ক্রিপ্ট বা ব্লগ থেকে AI ভয়েসে ন্যারেটেড ভিডিও তৈরি করে, স্টক মিডিয়া ও সাবটাইটেলসহ।",
@@ -10167,30 +10166,98 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want Fliki from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want Fliki Basic (৳1690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
       "sourceUrl": "https://fliki.ai/pricing",
-      "lastVerifiedDate": "2026-08-02",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
       "faq": [
-        {
-          "q": "How much does Fliki cost in Bangladesh?",
-          "a": "Plan pricing for Fliki is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for Fliki?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is Fliki delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "provider BDT price 990 + pricing-v2 profit rule"
+    },
+    {
+      "id": "fliki-standard-personal",
+      "name": "Fliki Standard",
+      "slug": "fliki-bangladesh",
+      "brand": "Fliki",
+      "brandSlug": "fliki-bangladesh",
+      "provider": "Fliki",
+      "brandColor": "#8b5cf6",
+      "category": "ai-video",
+      "price": 4690,
+      "tier": "Standard",
+      "accessType": "personal",
+      "description": "Text-to-video and text-to-speech tool — turn scripts, blog posts or ideas into narrated videos using AI voices, with stock media and subtitles. Often used for social and faceless video content.",
+      "descriptionBN": "টেক্সট-টু-ভিডিও ও টেক্সট-টু-স্পিচ টুল — স্ক্রিপ্ট বা ব্লগ থেকে AI ভয়েসে ন্যারেটেড ভিডিও তৈরি করে, স্টক মিডিয়া ও সাবটাইটেলসহ।",
+      "capabilities": [
+        "video-gen",
+        "tts",
+        "subtitles"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Fliki Standard (৳4690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://fliki.ai/pricing",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "faq": [
+        {
+          "q": "How do I pay for Fliki?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "provider BDT price 3439 + pricing-v2 profit rule"
+    },
+    {
+      "id": "fliki-premium-personal",
+      "name": "Fliki Premium",
+      "slug": "fliki-bangladesh",
+      "brand": "Fliki",
+      "brandSlug": "fliki-bangladesh",
+      "provider": "Fliki",
+      "brandColor": "#8b5cf6",
+      "category": "ai-video",
+      "price": 14690,
+      "tier": "Premium",
+      "accessType": "personal",
+      "description": "Text-to-video and text-to-speech tool — turn scripts, blog posts or ideas into narrated videos using AI voices, with stock media and subtitles. Often used for social and faceless video content.",
+      "descriptionBN": "টেক্সট-টু-ভিডিও ও টেক্সট-টু-স্পিচ টুল — স্ক্রিপ্ট বা ব্লগ থেকে AI ভয়েসে ন্যারেটেড ভিডিও তৈরি করে, স্টক মিডিয়া ও সাবটাইটেলসহ।",
+      "capabilities": [
+        "video-gen",
+        "tts",
+        "subtitles"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Fliki Premium (৳14690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://fliki.ai/pricing",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "faq": [
+        {
+          "q": "How do I pay for Fliki?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "provider BDT price 10799 + pricing-v2 profit rule"
     },
     {
       "id": "notebooklm-request",
