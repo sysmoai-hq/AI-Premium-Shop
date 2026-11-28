@@ -547,6 +547,304 @@
           }
         ]
       }
+    },
+    "google-ai-ultra-bangladesh": {
+      "provider": "Google AI Ultra",
+      "providerSite": "https://gemini.google",
+      "categoryLabel": "AI Assistant",
+      "sourceCheckedOn": "2026-11-28",
+      "relatedGuides": [
+        {
+          "title": "How to buy Google AI Pro in Bangladesh",
+          "href": "/blog/buy-google-ai-pro-bangladesh"
+        },
+        {
+          "title": "Paying for AI tools with bKash from Bangladesh",
+          "href": "/blog/pay-ai-tools-bkash-bangladesh"
+        },
+        {
+          "title": "How to avoid AI subscription scams in Bangladesh",
+          "href": "/blog/avoid-ai-subscription-scams-bangladesh"
+        }
+      ],
+      "seoTitle": "Google AI Ultra Price in Bangladesh: 5x and 20x Plans in BDT",
+      "seoDescription": "Google AI Ultra from BDT 11,890/month in Bangladesh. Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. 5x vs 20x, what you get, and FAQ.",
+      "summary": "Google AI Ultra is Google's highest AI subscription. It raises your Gemini usage limits to 5 or 20 times those of Google AI Pro and adds Google Flow credits, the highest Gemini Notebook limits, Project Genie and cloud storage that starts at 20 TB. AI Premium Shop arranges the plan on your own Google account and takes payment in Taka.",
+      "summaryBN": "Google AI Ultra হলো Google-এর সর্বোচ্চ AI সাবস্ক্রিপশন। এতে Google AI Pro-এর তুলনায় ৫ গুণ বা ২০ গুণ বেশি Gemini ব্যবহারের সীমা, Google Flow ক্রেডিট, Gemini Notebook-এর সর্বোচ্চ সীমা, Project Genie এবং ২০ টিবি থেকে শুরু হওয়া ক্লাউড স্টোরেজ পাওয়া যায়। AI Premium Shop আপনার নিজের Google অ্যাকাউন্টে প্ল্যানটি চালু করার ব্যবস্থা করে, আর আপনি টাকায় bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফার দিয়ে পেমেন্ট করেন।",
+      "plans": [
+        {
+          "tier": "5x",
+          "providerUSD": 99.99,
+          "points": [
+            "Usage limits 5 times those of Google AI Pro",
+            "Highest access to Google's top Gemini models in the Gemini app",
+            "10,000 or 25,000 Google Flow credits depending on the Ultra tier, as listed by Google",
+            "More access to agent models in Google Antigravity",
+            "Cloud storage starting at 20 TB across Gmail, Drive and Photos"
+          ],
+          "fit": "Creators, developers and researchers who keep hitting Google AI Pro limits and want much more room without paying for the top tier."
+        },
+        {
+          "tier": "20x",
+          "providerUSD": 199.99,
+          "points": [
+            "Usage limits 20 times those of Google AI Pro",
+            "Highest access to agent models in Google Antigravity",
+            "The larger Google Flow credit allowance listed by Google for Ultra",
+            "Everything in the 5x tier"
+          ],
+          "fit": "Studios, agencies and heavy daily users who run long video, research or coding sessions and need the largest limits Google sells to individuals."
+        }
+      ],
+      "planNote": "Plan contents are set by Google and were read from gemini.google/bd/subscriptions on 28 Nov 2026. Google can change them at any time, so we reconfirm the plan with you before you pay. Google also has a free plan, Google AI Plus and Google AI Pro, which suit lighter use.",
+      "comparison": {
+        "heading": "Google AI plans compared",
+        "intro": "Figures from Google's subscription page for Bangladesh, read on 28 Nov 2026. Pro is shown so you can see what Ultra adds.",
+        "columns": [
+          "Google AI Pro",
+          "Ultra 5x",
+          "Ultra 20x"
+        ],
+        "rows": [
+          {
+            "label": "AI Premium Shop price per month",
+            "values": [
+              "See the Google AI Pro page",
+              "BDT 11,890",
+              "BDT 33,790"
+            ]
+          },
+          {
+            "label": "Google list price per month (US)",
+            "values": [
+              "$19.99",
+              "$99.99",
+              "$199.99"
+            ]
+          },
+          {
+            "label": "Gemini usage limits",
+            "values": [
+              "4 times the free plan",
+              "5 times Google AI Pro",
+              "20 times Google AI Pro"
+            ]
+          },
+          {
+            "label": "Google Flow credits",
+            "values": [
+              "1,000",
+              "10,000 or 25,000 by tier",
+              "10,000 or 25,000 by tier"
+            ]
+          },
+          {
+            "label": "Google Antigravity agent models",
+            "values": [
+              "Basic rate limits",
+              "More access",
+              "Highest access"
+            ]
+          },
+          {
+            "label": "Cloud storage",
+            "values": [
+              "5 TB",
+              "From 20 TB",
+              "From 20 TB"
+            ]
+          },
+          {
+            "label": "Project Genie",
+            "values": [
+              "Not included",
+              "Included",
+              "Included"
+            ]
+          },
+          {
+            "label": "YouTube benefit listed by Google",
+            "values": [
+              "Premium Lite individual plan, selected countries",
+              "Premium family plan, selected countries",
+              "Premium family plan, selected countries"
+            ]
+          }
+        ],
+        "note": "Google states that usage limits depend on prompt complexity, features used and chat length, and refresh every 5 hours until a weekly limit is reached. Some benefits are available only in the countries Google lists."
+      },
+      "sections": [
+        {
+          "heading": "What Google AI Ultra includes",
+          "paragraphs": [
+            "Ultra sits above Google AI Plus and Google AI Pro. It includes everything in Pro and raises almost every limit. This is what Google lists for the plan."
+          ],
+          "bullets": [
+            "Gemini app: the highest level of access to Google's top Gemini models, plus early access to advanced features such as Tasks in selected countries.",
+            "Google Flow: 10,000 or 25,000 credits for Google's AI creative studio for cinematic scenes and stories, with Gemini Omni Flash and custom tool creation.",
+            "Google Search: the highest access to Google's top model, Nano Banana and agentic features in Search, where Google offers them.",
+            "Google Antigravity: more access to agent models on Ultra 5x and the highest access on Ultra 20x.",
+            "Gemini Notebook: the highest limits and best model performance for research and writing.",
+            "Gemini in Gmail, Docs, Vids and other Google apps, with the highest limits.",
+            "Project Genie: build and explore interactive worlds in real time with Google's Genie 3 world model. Google lists it for Ultra only.",
+            "Storage: cloud storage starting at 20 TB across Gmail, Drive and Photos."
+          ]
+        },
+        {
+          "heading": "Ultra 5x or Ultra 20x: which one to choose",
+          "paragraphs": [
+            "Both tiers unlock the same features. The difference is how much you can use them before you reach a limit."
+          ],
+          "bullets": [
+            "Choose 5x if you are moving up from Google AI Pro because you reach its limits a few times a week.",
+            "Choose 20x if Gemini, Flow or Antigravity is your main daily work tool and a limit would stop paid client work.",
+            "If you are unsure, start with 5x. Tell us on WhatsApp how you use Gemini today and we help you pick.",
+            "If you rarely reach the Pro limits, Google AI Pro is the sensible choice and costs far less."
+          ]
+        },
+        {
+          "heading": "Who Google AI Ultra suits in Bangladesh",
+          "bullets": [
+            "Video creators and agencies producing ads, reels and short films with Google Flow.",
+            "Developers using Google Antigravity agents for daily coding work.",
+            "Researchers, analysts and students working on a thesis who rely on Deep Research and Gemini Notebook.",
+            "Freelancers who serve foreign clients and need Gemini available all day without reaching a limit.",
+            "Teams and families that need a very large Google storage allowance for Drive and Photos."
+          ]
+        },
+        {
+          "heading": "How ordering works with AI Premium Shop",
+          "paragraphs": [
+            "You pay in Bangladeshi Taka and the plan is arranged on your own Google account, so your Gmail, Drive files, chats and storage stay with you."
+          ],
+          "steps": [
+            "Choose Ultra 5x or Ultra 20x. If you are unsure, tell us what you make and how often you reach the Pro limits.",
+            "Message us on WhatsApp. We confirm the current plan contents, the BDT price, availability and the delivery ETA for your order.",
+            "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer after those details are confirmed.",
+            "We arrange the paid plan on your own Google account and confirm when it is active. The exact steps for your account are explained on WhatsApp first.",
+            "Open the Gemini app with your own Google account and check that the Ultra plan is shown. Ask us on WhatsApp if you need help getting started."
+          ]
+        },
+        {
+          "heading": "Things to know before you pay",
+          "bullets": [
+            "The BDT price is a monthly price. It covers the plan cost, currency conversion, payment handling and our setup and usage support.",
+            "Google also sells these plans directly on its own site and shows its own price for Bangladesh there. If you can pay Google yourself, you are free to subscribe directly. Our service is for people who prefer to pay in Taka through local methods and want local support.",
+            "Google's terms say there are no refunds for partial billing periods except where the law requires it. Any order-specific resolution is agreed with us on WhatsApp before payment.",
+            "Google AI plans are for people aged 18 or over, and some benefits are offered only in the countries Google lists. We check the ones that matter to you before you pay.",
+            "Google sets and can change plan contents, prices, limits and rules. If something has changed since this page was checked, we tell you before you pay.",
+            "AI Premium Shop is an independent service. We are not affiliated with or endorsed by Google, and we are not an official partner or reseller of Google.",
+            "We never ask for your Google password or verification codes, and we never ask for your bKash, Nagad, Rocket, Upay or bank transfer PIN or OTP."
+          ]
+        },
+        {
+          "heading": "After activation: your first 15 minutes",
+          "steps": [
+            "Open the Gemini app or gemini.google.com with your own Google account and confirm the plan shows as Ultra.",
+            "Try one task you could not finish on your old plan, such as a long Deep Research report or a video in Google Flow.",
+            "Open Google One storage and check that the new storage allowance appears.",
+            "Check which benefits Google shows for your account in Bangladesh, because some are limited to certain countries.",
+            "Message us on WhatsApp if anything on the account does not match the plan you ordered."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the price of Google AI Ultra in Bangladesh?",
+          "a": "At AI Premium Shop the published monthly prices are BDT 11,890 for Google AI Ultra 5x and BDT 33,790 for Google AI Ultra 20x. We reconfirm the price and plan contents on WhatsApp before you pay."
+        },
+        {
+          "q": "How can I pay for Google AI Ultra from Bangladesh?",
+          "a": "You pay us in Taka with bKash, Nagad, Rocket, Upay or bank transfer. The exact payment instruction is given on WhatsApp once your order is confirmed."
+        },
+        {
+          "q": "What is the difference between Ultra 5x and Ultra 20x?",
+          "a": "Both include the same features. Google gives Ultra 5x usage limits 5 times those of Google AI Pro, and Ultra 20x limits 20 times those of Pro, with the highest access to agent models in Google Antigravity."
+        },
+        {
+          "q": "Is Google AI Ultra worth it over Google AI Pro?",
+          "a": "Only if you regularly reach the Pro limits or need Ultra-only features such as Project Genie. For everyday writing, study and light image or video work, Google AI Pro is usually enough and costs far less."
+        },
+        {
+          "q": "Is the subscription on my own Google account?",
+          "a": "Yes. The plan is arranged on your own Google account, so your Gmail, Drive, Photos and Gemini chats stay under your control. We never ask for your Google password or verification codes."
+        },
+        {
+          "q": "Can I buy Google AI Ultra directly from Google?",
+          "a": "Yes. Google sells its AI plans on its own site and shows its own price for Bangladesh. If you can pay Google yourself, you can subscribe there. We serve people who prefer to pay in Taka through local methods and want local support."
+        },
+        {
+          "q": "How much storage does Google AI Ultra include?",
+          "a": "Google lists cloud storage starting at 20 TB across Gmail, Drive and Photos for Ultra. Google AI Pro is listed with 5 TB."
+        },
+        {
+          "q": "How many Google Flow credits do I get?",
+          "a": "Google lists 10,000 or 25,000 Google Flow credits for Ultra, depending on the tier. Google AI Pro is listed with 1,000 credits. We confirm the figure for your tier before you pay."
+        },
+        {
+          "q": "Does Google AI Ultra include YouTube Premium in Bangladesh?",
+          "a": "Google lists a YouTube Premium family plan with Ultra in more than 100 countries, not in every country. We check whether it applies to an account in Bangladesh before you pay, so please do not assume it is included."
+        },
+        {
+          "q": "What is Project Genie?",
+          "a": "Project Genie lets you create and explore interactive worlds in real time with Google's Genie 3 world model. Google lists it for Ultra only and says it is available in more than 140 countries."
+        },
+        {
+          "q": "Are there still usage limits on Ultra?",
+          "a": "Yes. Google says limits depend on how complex your prompts are, which features you use and how long your chats run. Limits refresh every 5 hours until a weekly limit is reached, and Google sells extra AI credits if you need more."
+        },
+        {
+          "q": "How long does activation take?",
+          "a": "We confirm the delivery ETA for your exact order on WhatsApp before you pay, because it depends on your account and on provider checkout at that time."
+        },
+        {
+          "q": "How do I renew next month?",
+          "a": "Message us before your renewal date and pay the monthly BDT price again. If you do not want to continue, tell us and the plan is not renewed."
+        },
+        {
+          "q": "Is there a refund?",
+          "a": "Google's terms say there are no refunds for partial billing periods except where the law requires it. That is why we confirm the plan, price and your account with you before payment. If something goes wrong with an order, contact us on WhatsApp and we work out a resolution for that order."
+        },
+        {
+          "q": "Is AI Premium Shop an official Google partner?",
+          "a": "No. We are an independent service based in Bangladesh and are not an official partner or reseller of Google. We help customers here pay in Taka for a plan on their own Google account."
+        },
+        {
+          "q": "Google AI Ultra এর দাম কত?",
+          "a": "AI Premium Shop-এ Google AI Ultra 5x-এর মাসিক মূল্য ১১,৮৯০ টাকা এবং Ultra 20x-এর মাসিক মূল্য ৩৩,৭৯০ টাকা। পেমেন্টের আগে WhatsApp-এ বর্তমান মূল্য ও প্ল্যানের বিবরণ নিশ্চিত করা হয়।"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Google AI plans for Bangladesh",
+          "url": "https://gemini.google/bd/subscriptions/"
+        },
+        {
+          "label": "Google AI plans (United States list prices)",
+          "url": "https://gemini.google/us/subscriptions/"
+        }
+      ],
+      "alternatives": {
+        "heading": "Google AI Ultra alternatives in our catalog",
+        "intro": "If Ultra is more than you need, or you prefer another assistant, these are also listed. Each has its own plans, limits and price.",
+        "items": [
+          {
+            "name": "ChatGPT Plus",
+            "href": "/chatgpt-plus-bangladesh",
+            "note": "OpenAI's assistant for writing, coding, images and research."
+          },
+          {
+            "name": "Claude Pro",
+            "href": "/claude-pro-bangladesh",
+            "note": "Anthropic's assistant, popular for long documents and coding."
+          },
+          {
+            "name": "Google AI Pro",
+            "href": "/gemini-advanced-bangladesh",
+            "note": "The same Google AI features with lower limits, for everyday use."
+          }
+        ]
+      }
     }
   }
 }
