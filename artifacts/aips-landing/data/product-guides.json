@@ -830,17 +830,17 @@
         "items": [
           {
             "name": "ChatGPT Plus",
-            "href": "/product/chatgpt-plus-bangladesh",
+            "href": "/chatgpt-plus-bangladesh",
             "note": "OpenAI's assistant for writing, coding, images and research."
           },
           {
             "name": "Claude Pro",
-            "href": "/product/claude-pro-bangladesh",
+            "href": "/claude-pro-bangladesh",
             "note": "Anthropic's assistant, popular for long documents and coding."
           },
           {
             "name": "Google AI Pro",
-            "href": "/product/gemini-advanced-bangladesh",
+            "href": "/gemini-advanced-bangladesh",
             "note": "The same Google AI features with lower limits, for everyday use."
           }
         ]
