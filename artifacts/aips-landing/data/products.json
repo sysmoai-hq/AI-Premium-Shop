@@ -11421,8 +11421,8 @@
       "requestPrice": true,
       "tier": "All Plans",
       "accessType": "personal",
-      "description": "AI code completion assistant that works across major IDEs, with an emphasis on privacy and the option to run models without sending code to shared services.",
-      "descriptionBN": "প্রধান IDE-গুলোতে কাজ করা AI কোড কমপ্লিশন অ্যাসিস্ট্যান্ট — প্রাইভেসির উপর জোর, কোড শেয়ার না করেও ব্যবহারের অপশন আছে।",
+      "description": "Tabnine no longer shows individual plans: its pricing page now redirects to Tricentis. We are not taking Tabnine orders at the moment. If you need an AI coding assistant, message us on WhatsApp and we will suggest one that is currently available.",
+      "descriptionBN": "Tabnine-এর pricing পেজ এখন Tricentis-এ চলে যায় এবং আলাদা ব্যক্তিগত প্ল্যান দেখায় না। আপাতত Tabnine-এর অর্ডার নেওয়া হচ্ছে না। AI কোডিং অ্যাসিস্ট্যান্টের বর্তমানে চালু বিকল্প জানতে WhatsApp করুন।",
       "capabilities": [
         "code",
         "autocomplete",
@@ -11430,30 +11430,15 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want Tabnine from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I was looking for Tabnine on AI Premium Shop. Please suggest a currently available alternative.",
       "status": "Active",
       "sourceUrl": "https://www.tabnine.com/pricing",
-      "lastVerifiedDate": "2026-08-02",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
-        "Real human support, not a bot"
+        "Human support on WhatsApp"
       ],
-      "faq": [
-        {
-          "q": "How much does Tabnine cost in Bangladesh?",
-          "a": "Plan pricing for Tabnine is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
-        {
-          "q": "How do I pay for Tabnine?",
-          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is Tabnine delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
-        }
-      ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "providerStatus": "unavailable-2026-11-28"
     },
     {
       "id": "jetbrains-ai-assistant-ai-pro-personal",
@@ -12122,38 +12107,23 @@
       "requestPrice": true,
       "tier": "All Plans",
       "accessType": "personal",
-      "description": "AI voice generator with a large library of realistic voices in many languages — turn scripts into narration for videos, podcasts and IVR, with voice cloning on higher plans.",
-      "descriptionBN": "AI ভয়েস জেনারেটর — বহু ভাষায় বাস্তবসম্মত ভয়েস, স্ক্রিপ্ট থেকে ন্যারেশন ও ভয়েস ক্লোনিং।",
+      "description": "The PlayHT website (play.ht) could not be reached when we checked on 28 Nov 2026, so we are not taking PlayHT orders at the moment. If you need AI voice generation, message us on WhatsApp and we will suggest a tool that is currently available.",
+      "descriptionBN": "২৮ নভেম্বর ২০২৬-এ যাচাইয়ের সময় PlayHT-এর ওয়েবসাইট (play.ht) খোলা যায়নি, তাই আপাতত PlayHT-এর অর্ডার নেওয়া হচ্ছে না। AI ভয়েস তৈরির বর্তমানে চালু বিকল্প জানতে WhatsApp করুন।",
       "capabilities": [
         "tts",
         "voice-clone"
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want PlayHT from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I was looking for PlayHT on AI Premium Shop. Please suggest a currently available alternative.",
       "status": "Active",
       "sourceUrl": "https://play.ht/pricing",
-      "lastVerifiedDate": "2026-08-02",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
-        "Real human support, not a bot"
+        "Human support on WhatsApp"
       ],
-      "faq": [
-        {
-          "q": "How much does PlayHT cost in Bangladesh?",
-          "a": "Plan pricing for PlayHT is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
-        {
-          "q": "How do I pay for PlayHT?",
-          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is PlayHT delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
-        }
-      ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "providerStatus": "unavailable-2026-11-28"
     },
     {
       "id": "speechify-premium-premium-personal",
@@ -13128,8 +13098,8 @@
       "requestPrice": true,
       "tier": "All Plans",
       "accessType": "personal",
-      "description": "AI content strategy platform — audits your whole site, scores topical authority and prioritizes which content to create or update for the biggest SEO impact.",
-      "descriptionBN": "AI কনটেন্ট স্ট্র্যাটেজি প্ল্যাটফর্ম — পুরো সাইট অডিট করে কোন কনটেন্ট আগে বানানো বা আপডেট করা উচিত তা নির্ধারণ করে।",
+      "description": "MarketMuse is now part of Siteimprove and no longer sells its own plans on marketmuse.com. If you need content research and optimization, message us on WhatsApp and we will suggest a tool that is currently available.",
+      "descriptionBN": "MarketMuse এখন Siteimprove-এর অংশ এবং marketmuse.com-এ আলাদা প্ল্যান আর বিক্রি হয় না। কনটেন্ট রিসার্চ ও অপ্টিমাইজেশনের জন্য বর্তমানে চালু বিকল্প জানতে WhatsApp করুন।",
       "capabilities": [
         "seo",
         "content-strategy",
@@ -13137,30 +13107,15 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want MarketMuse from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I was looking for MarketMuse on AI Premium Shop. Please suggest a currently available alternative.",
       "status": "Active",
-      "sourceUrl": "https://www.marketmuse.com/pricing",
-      "lastVerifiedDate": "2026-08-02",
+      "sourceUrl": "https://www.siteimprove.com/marketmuse/",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
-        "Real human support, not a bot"
+        "Human support on WhatsApp"
       ],
-      "faq": [
-        {
-          "q": "How much does MarketMuse cost in Bangladesh?",
-          "a": "Plan pricing for MarketMuse is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
-        {
-          "q": "How do I pay for MarketMuse?",
-          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is MarketMuse delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
-        }
-      ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "providerStatus": "unavailable-2026-11-28"
     },
     {
       "id": "adcreative-starter-personal",
@@ -13997,8 +13952,8 @@
       "requestPrice": true,
       "tier": "All Plans",
       "accessType": "personal",
-      "description": "AI-assisted workflow automation with human-in-the-loop steps — automate multi-app processes while keeping approval checkpoints where judgment is needed.",
-      "descriptionBN": "হিউম্যান-ইন-দ্য-লুপ ধাপসহ AI ওয়ার্কফ্লো অটোমেশন — অনুমোদন চেকপয়েন্ট রেখে মাল্টি-অ্যাপ প্রসেস স্বয়ংক্রিয় করা যায়।",
+      "description": "Relay.app shut down in September 2026, according to its own website, so it can no longer be purchased. If you need workflow automation, message us on WhatsApp and we will suggest a tool that is currently available.",
+      "descriptionBN": "Relay.app নিজের ওয়েবসাইটের ঘোষণা অনুযায়ী সেপ্টেম্বর ২০২৬-এ বন্ধ হয়ে গেছে, তাই এটি আর কেনা যায় না। ওয়ার্কফ্লো অটোমেশনের জন্য বর্তমানে চালু বিকল্প জানতে WhatsApp করুন।",
       "capabilities": [
         "automation",
         "agents",
@@ -14006,30 +13961,15 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want Relay.app from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I was looking for Relay.app on AI Premium Shop. Please suggest a currently available alternative.",
       "status": "Active",
-      "sourceUrl": "https://www.relay.app/pricing",
-      "lastVerifiedDate": "2026-08-02",
+      "sourceUrl": "https://relay.app/",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
-        "Real human support, not a bot"
+        "Human support on WhatsApp"
       ],
-      "faq": [
-        {
-          "q": "How much does Relay.app cost in Bangladesh?",
-          "a": "Plan pricing for Relay.app is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
-        {
-          "q": "How do I pay for Relay.app?",
-          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is Relay.app delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
-        }
-      ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "providerStatus": "unavailable-2026-11-28"
     },
     {
       "id": "haiper-ai-request",
