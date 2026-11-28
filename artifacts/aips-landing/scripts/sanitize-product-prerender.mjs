@@ -121,7 +121,8 @@ for (const entry of fs.readdirSync(PRODUCT_DIR, { withFileTypes: true })) {
   const records = products.filter((record) => record.slug === slug && !RETIRED.has(record.slug));
   if (!records.length) continue;
   const main = records[0];
-  const name = cleanName(main.name);
+  // A multi-plan product is headed by its family name, not by its first plan.
+  const name = cleanName(main.familyName ?? main.name);
   const fixed = records
     .filter((record) => !record.requestPrice && typeof record.price === "number" && Number.isFinite(record.price) && record.price > 0)
     .sort((a, b) => a.price - b.price || String(a.tier ?? a.name).localeCompare(String(b.tier ?? b.name)));

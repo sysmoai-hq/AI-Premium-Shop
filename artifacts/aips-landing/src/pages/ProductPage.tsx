@@ -50,6 +50,8 @@ interface Plan {
 interface ProductDetail {
   id: string;
   name: string;
+  /** Product family heading for a multi-plan product; falls back to name. */
+  familyName?: string;
   slug: string;
   requestPrice?: boolean;
   brand: string;
@@ -256,16 +258,17 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
   const priceText = product.requestPrice || fromPrice <= 0 ? "Current price on request" : `From ${formatBDT(fromPrice)}/month`;
   const planPrices = new Map(product.requestPrice ? [] : plans.map((plan) => [plan.planName, plan.priceBDT] as [string, number]));
   const guide = productGuideFor(product.slug, planPrices);
-  const seoTitle = guide?.seoTitle ?? fitTitle(`${product.name} Price in Bangladesh | AI Premium Shop`);
-  const seoDescription = guide?.seoDescription ?? fitDescription(`${priceText}. Compare current AIPS access options for ${product.name} and confirm availability, provider limits, delivery ETA and terms before payment.`);
+  const familyName = product.familyName ?? product.name;
+  const seoTitle = guide?.seoTitle ?? fitTitle(`${familyName} Price in Bangladesh | AI Premium Shop`);
+  const seoDescription = guide?.seoDescription ?? fitDescription(`${priceText}. Compare current AIPS access options for ${familyName} and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const canonical = `${SITE}${productPath(product.slug)}`;
   const breadcrumbs = [
     { name: "Home", href: "/" },
     { name: product.category, href: `/${product.category}` },
-    { name: guide?.provider ?? product.name },
+    { name: guide?.provider ?? familyName },
   ];
   // A guided page covers every plan, so it is headed by the product family, not the first tier.
-  const displayName = guide?.provider ?? product.name;
+  const displayName = guide?.provider ?? familyName;
   // Only products with an approved logo link in the media registry reserve the logo slot.
   const hasRegisteredLogo = REGISTERED_LOGO_SLUGS.has(product.slug);
 
