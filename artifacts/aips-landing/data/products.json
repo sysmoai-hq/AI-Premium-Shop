@@ -8468,7 +8468,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Manus Pro"
     },
     {
       "id": "manus-team-team-personal",
@@ -8568,7 +8569,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "provider BDT price 8100 + pricing-v2 profit rule"
+      "priceBasis": "provider BDT price 8100 + pricing-v2 profit rule",
+      "familyName": "Google AI Ultra"
     },
     {
       "id": "google-ai-ultra-ultra-20x-personal",
@@ -8618,23 +8620,23 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "provider BDT price 25000 + pricing-v2 profit rule"
+      "priceBasis": "provider BDT price 25000 + pricing-v2 profit rule",
+      "familyName": "Google AI Ultra"
     },
     {
-      "id": "m365-copilot-request",
-      "name": "Microsoft 365 Copilot",
+      "id": "m365-copilot-personal-personal",
+      "name": "Microsoft 365 Personal",
       "slug": "microsoft-365-copilot-bangladesh",
       "brand": "Microsoft",
       "brandSlug": "microsoft-copilot-pro-bangladesh",
       "provider": "Microsoft",
       "brandColor": "#0078d4",
       "category": "ai-workspace",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 1990,
+      "tier": "Personal",
       "accessType": "personal",
-      "description": "Microsoft 365 Copilot — the business tier of Copilot inside Word, Excel, PowerPoint, Outlook and Teams, grounded in your organization's data, on named business seats under your own Microsoft 365 tenant. Per-seat pricing via Microsoft — current price on WhatsApp.",
-      "descriptionBN": "Microsoft 365 Copilot — Word, Excel, PowerPoint, Outlook ও Teams-এ বিজনেস Copilot, আপনার নিজস্ব Microsoft 365 টেন্যান্টে নামভিত্তিক সিটে। বর্তমান মূল্য জানতে WhatsApp করুন।",
+      "description": "Microsoft 365 Copilot — the business tier of Copilot inside Word, Excel, PowerPoint, Outlook and Teams, grounded in your organization's data, on named business seats under your own Microsoft 365 tenant.",
+      "descriptionBN": "Microsoft 365 Copilot — Word, Excel, PowerPoint, Outlook ও Teams-এ বিজনেস Copilot, আপনার নিজস্ব Microsoft 365 টেন্যান্টে নামভিত্তিক সিটে।",
       "capabilities": [
         "Copilot in Word, Excel, PowerPoint, Outlook, Teams",
         "Grounded in your organization's data (Microsoft Graph)",
@@ -8648,15 +8650,17 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want Microsoft 365 Copilot (business seats) from AI Premium Shop. Please share the current per-seat price and next steps.",
+      "whatsappMsg": "Hi, I want Microsoft 365 Personal (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
-      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot",
-      "lastVerifiedDate": "2026-07-30",
+      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9.99,
       "faq": [
-        {
-          "q": "Is Microsoft 365 Copilot safe to buy through AI Premium Shop?",
-          "a": "Yes. AIPS provides working access with a 30-day replacement guarantee. We have served 10,000+ customers since 2022."
-        },
         {
           "q": "How long does delivery take for Microsoft 365 Copilot?",
           "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
@@ -8664,18 +8668,60 @@
         {
           "q": "What payment methods can I use for Microsoft 365 Copilot?",
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "Is Microsoft 365 Copilot a personal, dedicated account?",
-          "a": "Yes, this is a personal account exclusively yours — full privacy, your own login, no shared limits."
         }
       ],
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Microsoft 365 Copilot"
+    },
+    {
+      "id": "m365-copilot-premium-personal",
+      "name": "Microsoft 365 Premium",
+      "slug": "microsoft-365-copilot-bangladesh",
+      "brand": "Microsoft",
+      "brandSlug": "microsoft-copilot-pro-bangladesh",
+      "provider": "Microsoft",
+      "brandColor": "#0078d4",
+      "category": "ai-workspace",
+      "price": 3390,
+      "tier": "Premium",
+      "accessType": "personal",
+      "description": "Microsoft 365 Copilot — the business tier of Copilot inside Word, Excel, PowerPoint, Outlook and Teams, grounded in your organization's data, on named business seats under your own Microsoft 365 tenant.",
+      "descriptionBN": "Microsoft 365 Copilot — Word, Excel, PowerPoint, Outlook ও Teams-এ বিজনেস Copilot, আপনার নিজস্ব Microsoft 365 টেন্যান্টে নামভিত্তিক সিটে।",
+      "capabilities": [
+        "Copilot in Word, Excel, PowerPoint, Outlook, Teams",
+        "Grounded in your organization's data (Microsoft Graph)",
+        "Named business seats on your own tenant",
+        "Admin and security controls"
+      ],
+      "useCases": [
+        "SMEs automating documents and email",
+        "Agencies producing client decks faster",
+        "Teams summarizing meetings in Teams"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Microsoft 365 Premium (৳3390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
         "Delivery timing confirmed on WhatsApp before you pay",
-        "30-day replacement guarantee",
         "Real human WhatsApp support, not a bot"
-      ]
+      ],
+      "officialUSD": 19.99,
+      "faq": [
+        {
+          "q": "How long does delivery take for Microsoft 365 Copilot?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What payment methods can I use for Microsoft 365 Copilot?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        }
+      ],
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Microsoft 365 Copilot"
     },
     {
       "id": "deepseek-api-setup-request",
@@ -8833,7 +8879,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Luma Dream Machine"
     },
     {
       "id": "luma-dream-machine-pro-personal",
@@ -8882,7 +8929,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Luma Dream Machine"
     },
     {
       "id": "luma-dream-machine-ultra-personal",
@@ -8931,7 +8979,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Luma Dream Machine"
     },
     {
       "id": "recraft-pro-basic-personal",
@@ -8981,7 +9030,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Recraft"
     },
     {
       "id": "recraft-pro-pro-personal",
@@ -9031,7 +9081,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Recraft"
     },
     {
       "id": "photoroom-pro-pro-personal",
@@ -9131,7 +9182,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Photoroom Pro"
     },
     {
       "id": "photoroom-pro-ultra-personal",
@@ -9181,7 +9233,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Photoroom Pro"
     },
     {
       "id": "krea-pro-basic-personal",
@@ -9231,7 +9284,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Krea AI"
     },
     {
       "id": "krea-pro-pro-personal",
@@ -9281,7 +9335,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Krea AI"
     },
     {
       "id": "krea-pro-max-personal",
@@ -9331,7 +9386,8 @@
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Krea AI"
     },
     {
       "id": "you-request",
@@ -9418,7 +9474,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Monica"
     },
     {
       "id": "monica-max-personal",
@@ -9458,7 +9515,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Monica"
     },
     {
       "id": "monica-ultra-personal",
@@ -9498,7 +9556,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Monica"
     },
     {
       "id": "fireflies-pro-personal",
@@ -9538,7 +9597,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Fireflies.ai"
     },
     {
       "id": "fireflies-business-personal",
@@ -9578,7 +9638,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Fireflies.ai"
     },
     {
       "id": "meetgeek-pro-personal",
@@ -9617,7 +9678,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "MeetGeek"
     },
     {
       "id": "meetgeek-business-personal",
@@ -9656,7 +9718,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "MeetGeek"
     },
     {
       "id": "lindy-ai-team-personal",
@@ -9695,7 +9758,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Lindy AI"
     },
     {
       "id": "relevance-ai-request",
@@ -9781,7 +9845,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Gumloop"
     },
     {
       "id": "stack-ai-request",
@@ -9867,7 +9932,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Lovable.dev"
     },
     {
       "id": "lovable-pro-personal",
@@ -9906,7 +9972,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Lovable.dev"
     },
     {
       "id": "lovable-business-personal",
@@ -9945,7 +10012,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Lovable.dev"
     },
     {
       "id": "bolt-pro-personal",
@@ -9984,7 +10052,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Bolt.new"
     },
     {
       "id": "bolt-teams-personal",
@@ -10023,7 +10092,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Bolt.new"
     },
     {
       "id": "dify-ai-professional-personal",
@@ -10063,7 +10133,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Dify AI"
     },
     {
       "id": "flowise-ai-starter-personal",
@@ -10103,7 +10174,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Flowise AI"
     },
     {
       "id": "flowise-ai-pro-personal",
@@ -10143,7 +10215,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Flowise AI"
     },
     {
       "id": "fliki-basic-personal",
@@ -10181,7 +10254,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "provider BDT price 990 + pricing-v2 profit rule"
+      "priceBasis": "provider BDT price 990 + pricing-v2 profit rule",
+      "familyName": "Fliki"
     },
     {
       "id": "fliki-standard-personal",
@@ -10219,7 +10293,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "provider BDT price 3439 + pricing-v2 profit rule"
+      "priceBasis": "provider BDT price 3439 + pricing-v2 profit rule",
+      "familyName": "Fliki"
     },
     {
       "id": "fliki-premium-personal",
@@ -10257,7 +10332,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "provider BDT price 10799 + pricing-v2 profit rule"
+      "priceBasis": "provider BDT price 10799 + pricing-v2 profit rule",
+      "familyName": "Fliki"
     },
     {
       "id": "notebooklm-request",
@@ -10344,7 +10420,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Poe"
     },
     {
       "id": "poe-660k-points-month-personal",
@@ -10383,7 +10460,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Poe"
     },
     {
       "id": "poe-1-65m-points-month-personal",
@@ -10422,7 +10500,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Poe"
     },
     {
       "id": "genspark-plus-personal",
@@ -10461,7 +10540,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Genspark"
     },
     {
       "id": "genspark-pro-personal",
@@ -10500,7 +10580,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Genspark"
     },
     {
       "id": "consensus-pro-personal",
@@ -10539,7 +10620,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Consensus"
     },
     {
       "id": "consensus-deep-personal",
@@ -10578,7 +10660,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Consensus"
     },
     {
       "id": "hailuo-ai-minimax-standard-personal",
@@ -10616,7 +10699,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Hailuo AI (MiniMax)"
     },
     {
       "id": "hailuo-ai-minimax-pro-personal",
@@ -10654,7 +10738,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Hailuo AI (MiniMax)"
     },
     {
       "id": "hailuo-ai-minimax-master-personal",
@@ -10692,7 +10777,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Hailuo AI (MiniMax)"
     },
     {
       "id": "pixverse-standard-personal",
@@ -10730,7 +10816,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "PixVerse"
     },
     {
       "id": "pixverse-pro-personal",
@@ -10768,7 +10855,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "PixVerse"
     },
     {
       "id": "pixverse-premium-personal",
@@ -10806,7 +10894,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "PixVerse"
     },
     {
       "id": "vidu-standard-personal",
@@ -10844,7 +10933,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Vidu"
     },
     {
       "id": "vidu-premium-personal",
@@ -10882,7 +10972,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Vidu"
     },
     {
       "id": "d-id-lite-personal",
@@ -10921,7 +11012,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "D-ID"
     },
     {
       "id": "d-id-pro-personal",
@@ -10960,7 +11052,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "D-ID"
     },
     {
       "id": "d-id-advanced-personal",
@@ -10999,7 +11092,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "D-ID"
     },
     {
       "id": "captions-max-personal",
@@ -11038,7 +11132,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Captions"
     },
     {
       "id": "captions-frontier-personal",
@@ -11077,7 +11172,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Captions"
     },
     {
       "id": "tavus-starter-personal",
@@ -11116,7 +11212,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Tavus"
     },
     {
       "id": "soundraw-creator-personal",
@@ -11154,7 +11251,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Soundraw"
     },
     {
       "id": "soundraw-artist-starter-personal",
@@ -11192,7 +11290,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Soundraw"
     },
     {
       "id": "soundraw-artist-pro-personal",
@@ -11230,20 +11329,20 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Soundraw"
     },
     {
-      "id": "aiva-request",
-      "name": "AIVA",
+      "id": "aiva-standard-personal",
+      "name": "AIVA Standard",
       "slug": "aiva-bangladesh",
       "brand": "AIVA",
       "brandSlug": "aiva-bangladesh",
       "provider": "AIVA Technologies",
       "brandColor": "#6366f1",
       "category": "ai-voice-music",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 2890,
+      "tier": "Standard",
       "accessType": "personal",
       "description": "AI music composition tool focused on soundtrack and score generation — create original instrumental pieces in a chosen style and edit the composition, with licensing tiers for commercial use.",
       "descriptionBN": "সাউন্ডট্র্যাক ও স্কোর তৈরির জন্য AI মিউজিক কম্পোজিশন টুল — নির্দিষ্ট স্টাইলে অরিজিনাল ইনস্ট্রুমেন্টাল তৈরি ও এডিট করা যায়।",
@@ -11253,30 +11352,61 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want AIVA from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want AIVA Standard (৳2890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
-      "sourceUrl": "https://www.aiva.ai",
-      "lastVerifiedDate": "2026-08-02",
+      "sourceUrl": "https://www.aiva.ai/",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
       "faq": [
-        {
-          "q": "How much does AIVA cost in Bangladesh?",
-          "a": "Plan pricing for AIVA is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for AIVA?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is AIVA delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "provider BDT price 2055 + pricing-v2 profit rule",
+      "familyName": "AIVA"
+    },
+    {
+      "id": "aiva-pro-personal",
+      "name": "AIVA Pro",
+      "slug": "aiva-bangladesh",
+      "brand": "AIVA",
+      "brandSlug": "aiva-bangladesh",
+      "provider": "AIVA Technologies",
+      "brandColor": "#6366f1",
+      "category": "ai-voice-music",
+      "price": 9090,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "AI music composition tool focused on soundtrack and score generation — create original instrumental pieces in a chosen style and edit the composition, with licensing tiers for commercial use.",
+      "descriptionBN": "সাউন্ডট্র্যাক ও স্কোর তৈরির জন্য AI মিউজিক কম্পোজিশন টুল — নির্দিষ্ট স্টাইলে অরিজিনাল ইনস্ট্রুমেন্টাল তৈরি ও এডিট করা যায়।",
+      "capabilities": [
+        "music-gen",
+        "composition"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want AIVA Pro (৳9090/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.aiva.ai/",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "faq": [
+        {
+          "q": "How do I pay for AIVA?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "provider BDT price 6713 + pricing-v2 profit rule",
+      "familyName": "AIVA"
     },
     {
       "id": "tabnine-request",
@@ -11362,7 +11492,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "JetBrains AI Assistant"
     },
     {
       "id": "jetbrains-ai-assistant-ai-ultimate-personal",
@@ -11401,7 +11532,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "JetBrains AI Assistant"
     },
     {
       "id": "sourcegraph-cody-request",
@@ -11487,7 +11619,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Devin (Cognition)"
     },
     {
       "id": "devin-cognition-max-personal",
@@ -11526,7 +11659,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Devin (Cognition)"
     },
     {
       "id": "beautiful-pro-personal",
@@ -11565,7 +11699,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Beautiful.ai"
     },
     {
       "id": "x-premium-request",
@@ -11615,7 +11750,7 @@
       "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
     },
     {
-      "id": "mistral-le-chat-pro-request",
+      "id": "mistral-le-chat-pro-pro-personal",
       "name": "Mistral Le Chat Pro",
       "slug": "mistral-le-chat-pro-bangladesh",
       "brand": "Le Chat",
@@ -11623,9 +11758,8 @@
       "provider": "Mistral AI",
       "brandColor": "#f97316",
       "category": "ai-assistant",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 2690,
+      "tier": "Pro",
       "accessType": "personal",
       "description": "Mistral AI's paid chat assistant — fast responses from Mistral's frontier models, web search, image generation and document analysis.",
       "descriptionBN": "Mistral AI-এর পেইড চ্যাট অ্যাসিস্ট্যান্ট — দ্রুত উত্তর, ওয়েব সার্চ, ইমেজ জেনারেশন ও ডকুমেন্ট বিশ্লেষণ।",
@@ -11637,43 +11771,35 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want Mistral Le Chat Pro from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want Mistral Le Chat Pro (৳2690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
-      "sourceUrl": "https://mistral.ai/products/le-chat",
-      "lastVerifiedDate": "2026-08-02",
+      "sourceUrl": "https://mistral.ai/pricing",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 14.99,
       "faq": [
-        {
-          "q": "How much does Mistral Le Chat Pro cost in Bangladesh?",
-          "a": "Plan pricing for Mistral Le Chat Pro is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for Mistral Le Chat Pro?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is Mistral Le Chat Pro delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price"
     },
     {
-      "id": "magnific-ai-request",
-      "name": "Magnific AI",
+      "id": "magnific-ai-premium-personal",
+      "name": "Magnific AI Premium",
       "slug": "magnific-ai-bangladesh",
       "brand": "Magnific",
       "brandSlug": "magnific-ai-bangladesh",
       "provider": "Magnific",
       "brandColor": "#7c3aed",
       "category": "ai-image",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 2890,
+      "tier": "Premium",
       "accessType": "personal",
       "description": "AI image upscaler and enhancer known for adding realistic detail while enlarging — widely used to sharpen AI-generated art, product photos and portraits for print and web.",
       "descriptionBN": "AI ইমেজ আপস্কেলার ও এনহ্যান্সার — ছবি বড় করার সময় বাস্তবসম্মত ডিটেইল যোগ করে।",
@@ -11683,30 +11809,99 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want Magnific AI from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want Magnific AI Premium (৳2890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
-      "sourceUrl": "https://magnific.ai",
-      "lastVerifiedDate": "2026-08-02",
+      "sourceUrl": "https://www.magnific.com/pricing",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
       "faq": [
-        {
-          "q": "How much does Magnific AI cost in Bangladesh?",
-          "a": "Plan pricing for Magnific AI is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for Magnific AI?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is Magnific AI delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "provider BDT price 2055 + pricing-v2 profit rule",
+      "familyName": "Magnific AI"
+    },
+    {
+      "id": "magnific-ai-plus-personal",
+      "name": "Magnific AI Plus",
+      "slug": "magnific-ai-bangladesh",
+      "brand": "Magnific",
+      "brandSlug": "magnific-ai-bangladesh",
+      "provider": "Magnific",
+      "brandColor": "#7c3aed",
+      "category": "ai-image",
+      "price": 6390,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "AI image upscaler and enhancer known for adding realistic detail while enlarging — widely used to sharpen AI-generated art, product photos and portraits for print and web.",
+      "descriptionBN": "AI ইমেজ আপস্কেলার ও এনহ্যান্সার — ছবি বড় করার সময় বাস্তবসম্মত ডিটেইল যোগ করে।",
+      "capabilities": [
+        "upscale",
+        "image-edit"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Magnific AI Plus (৳6390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.magnific.com/pricing",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "faq": [
+        {
+          "q": "How do I pay for Magnific AI?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "provider BDT price 4658 + pricing-v2 profit rule",
+      "familyName": "Magnific AI"
+    },
+    {
+      "id": "magnific-ai-pro-personal",
+      "name": "Magnific AI Pro",
+      "slug": "magnific-ai-bangladesh",
+      "brand": "Magnific",
+      "brandSlug": "magnific-ai-bangladesh",
+      "provider": "Magnific",
+      "brandColor": "#7c3aed",
+      "category": "ai-image",
+      "price": 15390,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "AI image upscaler and enhancer known for adding realistic detail while enlarging — widely used to sharpen AI-generated art, product photos and portraits for print and web.",
+      "descriptionBN": "AI ইমেজ আপস্কেলার ও এনহ্যান্সার — ছবি বড় করার সময় বাস্তবসম্মত ডিটেইল যোগ করে।",
+      "capabilities": [
+        "upscale",
+        "image-edit"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Magnific AI Pro (৳15390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.magnific.com/pricing",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "faq": [
+        {
+          "q": "How do I pay for Magnific AI?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "provider BDT price 11371 + pricing-v2 profit rule",
+      "familyName": "Magnific AI"
     },
     {
       "id": "playground-ai-request",
@@ -11831,7 +12026,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Civitai"
     },
     {
       "id": "civitai-silver-personal",
@@ -11870,7 +12066,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Civitai"
     },
     {
       "id": "civitai-gold-personal",
@@ -11909,7 +12106,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Civitai"
     },
     {
       "id": "playht-request",
@@ -12033,7 +12231,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Krisp"
     },
     {
       "id": "krisp-advanced-personal",
@@ -12072,7 +12271,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Krisp"
     },
     {
       "id": "lalal-request",
@@ -12508,7 +12708,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Ahrefs"
     },
     {
       "id": "ahrefs-lite-personal",
@@ -12548,7 +12749,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Ahrefs"
     },
     {
       "id": "ahrefs-standard-personal",
@@ -12588,7 +12790,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Ahrefs"
     },
     {
       "id": "se-ranking-core-personal",
@@ -12628,7 +12831,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "SE Ranking"
     },
     {
       "id": "se-ranking-growth-personal",
@@ -12668,7 +12872,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "SE Ranking"
     },
     {
       "id": "moz-pro-standard-personal",
@@ -12707,7 +12912,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Moz Pro"
     },
     {
       "id": "moz-pro-medium-personal",
@@ -12746,7 +12952,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Moz Pro"
     },
     {
       "id": "moz-pro-large-personal",
@@ -12785,7 +12992,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Moz Pro"
     },
     {
       "id": "frase-starter-personal",
@@ -12824,7 +13032,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Frase"
     },
     {
       "id": "frase-professional-personal",
@@ -12863,7 +13072,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Frase"
     },
     {
       "id": "frase-scale-personal",
@@ -12902,7 +13112,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Frase"
     },
     {
       "id": "marketmuse-request",
@@ -12988,7 +13199,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "AdCreative.ai"
     },
     {
       "id": "adcreative-professional-personal",
@@ -13027,7 +13239,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "AdCreative.ai"
     },
     {
       "id": "predis-core-personal",
@@ -13066,7 +13279,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Predis.ai"
     },
     {
       "id": "predis-rise-personal",
@@ -13105,7 +13319,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Predis.ai"
     },
     {
       "id": "simplified-pro-personal",
@@ -13145,7 +13360,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Simplified"
     },
     {
       "id": "simplified-business-personal",
@@ -13185,7 +13401,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Simplified"
     },
     {
       "id": "simplified-growth-personal",
@@ -13225,20 +13442,20 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Simplified"
     },
     {
-      "id": "ocoya-request",
-      "name": "Ocoya",
+      "id": "ocoya-starter-personal",
+      "name": "Ocoya Starter",
       "slug": "ocoya-bangladesh",
       "brand": "Ocoya",
       "brandSlug": "ocoya-bangladesh",
       "provider": "Ocoya",
       "brandColor": "#10b981",
       "category": "ai-workspace",
-      "price": null,
-      "requestPrice": true,
-      "tier": "All Plans",
+      "price": 6890,
+      "tier": "Starter",
       "accessType": "personal",
       "description": "AI social media management platform — generate captions and graphics, schedule across all major networks and track performance from one dashboard.",
       "descriptionBN": "AI সোশ্যাল মিডিয়া ম্যানেজমেন্ট — ক্যাপশন ও গ্রাফিক্স তৈরি, সব নেটওয়ার্কে শিডিউল ও পারফরম্যান্স ট্র্যাকিং।",
@@ -13249,30 +13466,104 @@
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
-      "whatsappMsg": "Hi, I want Ocoya from AI Premium Shop. Please share the current price, plans and next steps.",
+      "whatsappMsg": "Hi, I want Ocoya Starter (৳6890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
       "status": "Active",
       "sourceUrl": "https://www.ocoya.com/pricing",
-      "lastVerifiedDate": "2026-08-02",
+      "lastVerifiedDate": "2026-11-28",
       "uniqueSellingPoints": [
         "Pay with bKash or Nagad — no international card needed",
-        "Current price and plan options confirmed on WhatsApp",
         "Real human support, not a bot"
       ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 41,
       "faq": [
-        {
-          "q": "How much does Ocoya cost in Bangladesh?",
-          "a": "Plan pricing for Ocoya is set by the provider and changes periodically, so we confirm the current price on WhatsApp before you order rather than publishing a figure that may be out of date."
-        },
         {
           "q": "How do I pay for Ocoya?",
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
-        },
-        {
-          "q": "How is Ocoya delivered?",
-          "a": "Delivery method and timeline are confirmed on WhatsApp when we quote the current price, since it depends on the plan and access model."
         }
       ],
-      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Ocoya"
+    },
+    {
+      "id": "ocoya-team-personal",
+      "name": "Ocoya Team",
+      "slug": "ocoya-bangladesh",
+      "brand": "Ocoya",
+      "brandSlug": "ocoya-bangladesh",
+      "provider": "Ocoya",
+      "brandColor": "#10b981",
+      "category": "ai-workspace",
+      "price": 18990,
+      "tier": "Team",
+      "accessType": "personal",
+      "description": "AI social media management platform — generate captions and graphics, schedule across all major networks and track performance from one dashboard.",
+      "descriptionBN": "AI সোশ্যাল মিডিয়া ম্যানেজমেন্ট — ক্যাপশন ও গ্রাফিক্স তৈরি, সব নেটওয়ার্কে শিডিউল ও পারফরম্যান্স ট্র্যাকিং।",
+      "capabilities": [
+        "social",
+        "scheduling",
+        "writing"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Ocoya Team (৳18990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.ocoya.com/pricing",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 113,
+      "faq": [
+        {
+          "q": "How do I pay for Ocoya?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Ocoya"
+    },
+    {
+      "id": "ocoya-agency-personal",
+      "name": "Ocoya Agency",
+      "slug": "ocoya-bangladesh",
+      "brand": "Ocoya",
+      "brandSlug": "ocoya-bangladesh",
+      "provider": "Ocoya",
+      "brandColor": "#10b981",
+      "category": "ai-workspace",
+      "price": 47690,
+      "tier": "Agency",
+      "accessType": "personal",
+      "description": "AI social media management platform — generate captions and graphics, schedule across all major networks and track performance from one dashboard.",
+      "descriptionBN": "AI সোশ্যাল মিডিয়া ম্যানেজমেন্ট — ক্যাপশন ও গ্রাফিক্স তৈরি, সব নেটওয়ার্কে শিডিউল ও পারফরম্যান্স ট্র্যাকিং।",
+      "capabilities": [
+        "social",
+        "scheduling",
+        "writing"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Ocoya Agency (৳47690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.ocoya.com/pricing",
+      "lastVerifiedDate": "2026-11-28",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Real human support, not a bot"
+      ],
+      "atlas_source": "ATLAS canonical gap list, CEO-approved option B (2026-08-02)",
+      "officialUSD": 284,
+      "faq": [
+        {
+          "q": "How do I pay for Ocoya?",
+          "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
+        }
+      ],
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Ocoya"
     },
     {
       "id": "scite-request",
@@ -13357,7 +13648,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "SciSpace"
     },
     {
       "id": "scispace-advanced-personal",
@@ -13396,7 +13688,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "SciSpace"
     },
     {
       "id": "scispace-max-personal",
@@ -13435,7 +13728,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "SciSpace"
     },
     {
       "id": "wolframalpha-pro-pro-personal",
@@ -13513,7 +13807,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "WolframAlpha Pro"
     },
     {
       "id": "paperpal-request",
@@ -13599,7 +13894,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Jenni AI"
     },
     {
       "id": "jenni-ai-pro-personal",
@@ -13638,7 +13934,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Jenni AI"
     },
     {
       "id": "voiceflow-request",
@@ -13817,7 +14114,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "LTX Studio"
     },
     {
       "id": "ltx-studio-standard-personal",
@@ -13856,7 +14154,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "LTX Studio"
     },
     {
       "id": "ltx-studio-pro-personal",
@@ -13895,7 +14194,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "LTX Studio"
     },
     {
       "id": "argil-pro-personal",
@@ -13933,7 +14233,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Argil"
     },
     {
       "id": "vizard-creator-personal",
@@ -13972,7 +14273,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Vizard"
     },
     {
       "id": "vizard-business-personal",
@@ -14011,7 +14313,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Vizard"
     },
     {
       "id": "colossyan-professional-personal",
@@ -14050,7 +14353,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Colossyan"
     },
     {
       "id": "akool-starter-personal",
@@ -14089,7 +14393,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Akool"
     },
     {
       "id": "akool-pro-personal",
@@ -14128,7 +14433,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Akool"
     },
     {
       "id": "akool-pro-max-personal",
@@ -14167,7 +14473,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Akool"
     },
     {
       "id": "wondershare-filmora-request",
@@ -14253,7 +14560,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Figma"
     },
     {
       "id": "figma-dev-seat-personal",
@@ -14292,7 +14600,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Figma"
     },
     {
       "id": "figma-full-seat-personal",
@@ -14331,7 +14640,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Figma"
     },
     {
       "id": "framer-basic-personal",
@@ -14370,7 +14680,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Framer"
     },
     {
       "id": "framer-pro-personal",
@@ -14409,7 +14720,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Framer"
     },
     {
       "id": "plus-ai-basic-personal",
@@ -14448,7 +14760,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Plus AI"
     },
     {
       "id": "plus-ai-pro-personal",
@@ -14487,7 +14800,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Plus AI"
     },
     {
       "id": "plus-ai-max-personal",
@@ -14526,7 +14840,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Plus AI"
     },
     {
       "id": "decktopus-pro-personal",
@@ -14564,7 +14879,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Decktopus"
     },
     {
       "id": "looka-request",
@@ -14651,7 +14967,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Designs.ai"
     },
     {
       "id": "designs-plus-personal",
@@ -14691,7 +15008,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Designs.ai"
     },
     {
       "id": "designs-pro-personal",
@@ -14731,7 +15049,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Designs.ai"
     },
     {
       "id": "pitch-plus-personal",
@@ -14770,7 +15089,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Pitch"
     },
     {
       "id": "slidesai-pro-personal",
@@ -14808,7 +15128,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "provider BDT price 1558.25 + pricing-v2 profit rule"
+      "priceBasis": "provider BDT price 1558.25 + pricing-v2 profit rule",
+      "familyName": "SlidesAI"
     },
     {
       "id": "slidesai-premium-personal",
@@ -14846,7 +15167,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "provider BDT price 3246.36 + pricing-v2 profit rule"
+      "priceBasis": "provider BDT price 3246.36 + pricing-v2 profit rule",
+      "familyName": "SlidesAI"
     },
     {
       "id": "napkin-ai-plus-personal",
@@ -14885,7 +15207,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Napkin AI"
     },
     {
       "id": "napkin-ai-pro-personal",
@@ -14924,7 +15247,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Napkin AI"
     },
     {
       "id": "envato-elements-core-personal",
@@ -14963,7 +15287,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Envato Elements"
     },
     {
       "id": "envato-elements-plus-personal",
@@ -15002,7 +15327,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Envato Elements"
     },
     {
       "id": "envato-elements-ultimate-personal",
@@ -15041,7 +15367,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Envato Elements"
     },
     {
       "id": "storyblocks-request",
@@ -15127,7 +15454,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Motion Array"
     },
     {
       "id": "motion-array-video-templates-personal",
@@ -15166,7 +15494,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Motion Array"
     },
     {
       "id": "motion-array-everything-personal",
@@ -15205,7 +15534,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Motion Array"
     },
     {
       "id": "linkedin-premium-career-career-personal",
@@ -15368,7 +15698,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Coursera Plus"
     },
     {
       "id": "skillshare-request",
@@ -15453,7 +15784,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "DataCamp"
     },
     {
       "id": "qodo-request",
@@ -15539,7 +15871,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Augment Code"
     },
     {
       "id": "amazon-q-developer-pro-personal",
@@ -15578,7 +15911,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Amazon Q Developer"
     },
     {
       "id": "rytr-lite-personal",
@@ -15617,7 +15951,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Rytr"
     },
     {
       "id": "rytr-personal-personal",
@@ -15656,7 +15991,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Rytr"
     },
     {
       "id": "rytr-pro-personal",
@@ -15695,7 +16031,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Rytr"
     },
     {
       "id": "sudowrite-hobby-and-student-personal",
@@ -15734,7 +16071,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Sudowrite"
     },
     {
       "id": "sudowrite-professional-personal",
@@ -15773,7 +16111,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Sudowrite"
     },
     {
       "id": "sudowrite-max-personal",
@@ -15812,7 +16151,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Sudowrite"
     },
     {
       "id": "hyperwrite-premium-personal",
@@ -15851,7 +16191,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "HyperWrite"
     },
     {
       "id": "hyperwrite-ultra-personal",
@@ -15890,7 +16231,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "HyperWrite"
     },
     {
       "id": "fathom-premium-personal",
@@ -15929,7 +16271,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Fathom"
     },
     {
       "id": "tldv-pro-personal",
@@ -15968,7 +16311,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "tl;dv"
     },
     {
       "id": "tldv-business-personal",
@@ -16007,7 +16351,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "tl;dv"
     },
     {
       "id": "read-ai-pro-personal",
@@ -16046,7 +16391,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Read AI"
     },
     {
       "id": "read-ai-enterprise-personal",
@@ -16085,7 +16431,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Read AI"
     },
     {
       "id": "adobe-creative-cloud-pro-personal",
@@ -16125,7 +16472,8 @@
           "a": "bKash, Nagad, Rocket or bank transfer. No international credit card is required."
         }
       ],
-      "priceBasis": "pricing-v2 formula on provider USD monthly price"
+      "priceBasis": "pricing-v2 formula on provider USD monthly price",
+      "familyName": "Adobe Creative Cloud"
     },
     {
       "id": "adobe-express-premium-premium-personal",
