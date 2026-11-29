@@ -77,6 +77,7 @@ function GoPage({ products }: { products: Product[] }) {
   const listing = currentPrice(products.filter((product) => product.slug === "chatgpt-go-bangladesh"));
   const go = evidence.provider_facts.go;
   const route = evidence.routes["chatgpt-go-bangladesh"];
+  const priceText = listing?.price ? `${formatBDT(listing.price)}/month` : "confirmed on WhatsApp";
   const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want ChatGPT Go Personal. Please confirm the current AI Premium Shop price, personal access model, availability, delivery ETA and applicable order terms before payment.")}`;
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
@@ -91,6 +92,18 @@ function GoPage({ products }: { products: Product[] }) {
       </section>
       <SafetyPanel />
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><div className="flex items-start gap-3"><Info className="mt-0.5 h-5 w-5 shrink-0 text-[#f4b942]" /><div><h2 className="text-xl font-bold text-white">Go or Plus?</h2><p className="mt-2 text-sm leading-6 text-slate-300">Go is positioned as a lower-cost individual plan with expanded access over Free. If you need broader advanced-plan capabilities, compare the exact current provider limits and the current AI Premium Shop listings before choosing.</p><div className="mt-4 flex flex-wrap gap-4"><Link href="/chatgpt-plus-bangladesh" className="inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Open the ChatGPT Plus guide <ArrowRight className="h-4 w-4" /></Link><Link href="/chatgpt-plans-bangladesh" className="inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Compare all ChatGPT plans <ArrowRight className="h-4 w-4" /></Link></div></div></div></section>
+      <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-go-ordering">
+        <h2 id="chatgpt-go-ordering" className="text-xl font-bold text-white">How ordering works with AI Premium Shop</h2>
+        <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
+          {route.ordering_steps.map((step, index) => <li key={step} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f4b942]/15 text-xs font-bold text-[#f4b942]">{index + 1}</span><span>{step}</span></li>)}
+        </ol>
+      </section>
+      <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-go-faq">
+        <h2 id="chatgpt-go-faq" className="text-xl font-bold text-white">ChatGPT Go in Bangladesh: questions and answers</h2>
+        <div className="mt-4 space-y-5">
+          {route.faq.map((item) => <div key={item.q}><h3 className="text-sm font-bold text-white">{item.q}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{item.a.replace("{price}", priceText)}</p></div>)}
+        </div>
+      </section>
       <SourceLinks ids={[...route.source_ids]} />
     </div>
   );

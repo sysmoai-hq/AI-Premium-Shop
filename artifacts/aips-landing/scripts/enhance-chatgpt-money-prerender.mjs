@@ -41,6 +41,7 @@ function goBody(records) {
   const route = evidence.routes["chatgpt-go-bangladesh"];
   const go = evidence.provider_facts.go;
   const listing = currentRecord(records, "chatgpt-go-bangladesh");
+  const priceText = listing ? `${money(listing.price)}/month` : "confirmed on WhatsApp";
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat & Assistants</a> › ChatGPT Go</nav>
 <h1>${esc(route.h1)}</h1>
@@ -53,7 +54,9 @@ function goBody(records) {
 <section><h2>What OpenAI currently says ChatGPT Go includes</h2><p>${esc(go.positioning)}</p><ul>${go.features.map((feature) => `<li>${esc(feature)}</li>`).join("")}</ul><h3>Important provider limits</h3><ul>${go.caveats.map((caveat) => `<li>${esc(caveat)}</li>`).join("")}</ul></section>
 ${safetySection()}
 <section><h2>Before ordering ChatGPT Go</h2><ul><li>Confirm Personal access for the exact order.</li><li>Reconfirm the current AI Premium Shop price before payment.</li><li>Check OpenAI's current Go availability and plan limits for the account.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
+<section><h2>How ordering works with AI Premium Shop</h2><ol>${route.ordering_steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>
 <section><h2>Go or Plus?</h2><p>Go is positioned as a lower-cost individual plan with expanded access over Free. Compare the exact current provider limits before choosing.</p><p><a href="/chatgpt-plus-bangladesh">Open the ChatGPT Plus guide</a> · <a href="/chatgpt-plans-bangladesh">Compare all ChatGPT plans</a></p></section>
+<section><h2>ChatGPT Go in Bangladesh: questions and answers</h2>${route.faq.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a.replace("{price}", priceText))}</p>`).join("")}</section>
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;

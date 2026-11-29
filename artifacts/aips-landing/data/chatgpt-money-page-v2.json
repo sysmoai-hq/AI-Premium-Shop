@@ -32,12 +32,17 @@
         "Extended file uploads",
         "Extended advanced data analysis",
         "Longer memory",
-        "Projects, tasks, custom GPTs and Library subject to current availability and limits"
+        "Projects, tasks, custom GPTs and Library subject to current availability and limits",
+        "Sign in with ChatGPT in supported apps and sites, subject to plan limits and partner eligibility",
+        "A reasoning mode through the Think option, and voice mode with the same usage limits as Free"
       ],
       "caveats": [
         "Some advanced products and higher-tier features may require Plus or another eligible plan",
         "API usage is not included and is billed independently",
-        "Usage remains subject to plan limits, abuse guardrails and temporary restrictions during high demand"
+        "Usage remains subject to plan limits, abuse guardrails and temporary restrictions during high demand",
+        "OpenAI says ads are being tested with eligible ChatGPT Go users in select regions",
+        "Legacy models and OpenAI's top reasoning model are not included with Go",
+        "OpenAI does not offer annual billing or paying several months in advance for Go"
       ],
       "source_id": "openai-go"
     },
@@ -97,7 +102,7 @@
       "id": "openai-go",
       "title": "OpenAI Help Center — What is ChatGPT Go?",
       "url": "https://help.openai.com/en/articles/11989085",
-      "checked_at": "2026-09-07"
+      "checked_at": "2026-11-28"
     },
     {
       "id": "openai-pro",
@@ -136,6 +141,63 @@
         "openai-go",
         "openai-account-sharing",
         "openai-pricing"
+      ],
+      "ordering_steps": [
+        "Decide whether Go is enough. If you need OpenAI's top reasoning model or higher-tier features, look at ChatGPT Plus instead.",
+        "Message us on WhatsApp. We confirm the current BDT price, the Personal access model, availability and the delivery ETA for your order.",
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer after those details are confirmed.",
+        "We arrange the plan as confirmed with you and tell you when it is active.",
+        "Open ChatGPT and check that the plan shows as Go. Message us on WhatsApp if anything does not match your order."
+      ],
+      "faq": [
+        {
+          "q": "What is the price of ChatGPT Go in Bangladesh?",
+          "a": "The current AI Premium Shop listing is {price} for Personal access. We reconfirm the exact price on WhatsApp before you pay. OpenAI sets its own provider price separately, and it can differ by country and currency."
+        },
+        {
+          "q": "What does ChatGPT Go add over the Free plan?",
+          "a": "OpenAI lists higher usage limits than Free for eligible features: more image generation, more file uploads, more advanced data analysis and a longer memory, plus access to projects, tasks, custom GPTs and Library subject to current availability."
+        },
+        {
+          "q": "ChatGPT Go or ChatGPT Plus: which should I choose?",
+          "a": "Go suits everyday study, writing and image work at a lower cost. OpenAI says some advanced products and higher-tier features need Plus or another eligible plan, and Go does not include its top reasoning model or legacy models. If you rely on those, choose Plus."
+        },
+        {
+          "q": "Does ChatGPT Go include reasoning models?",
+          "a": "Yes. OpenAI says Go users can choose Think in the message box to use a reasoning model. Its top reasoning model is not included with Go."
+        },
+        {
+          "q": "Does ChatGPT Go show ads?",
+          "a": "OpenAI says ads are being tested with eligible ChatGPT Go users in select regions. Whether an account sees them is decided by OpenAI."
+        },
+        {
+          "q": "Is voice mode included with ChatGPT Go?",
+          "a": "Yes. OpenAI says voice mode is included with the same usage limits as the Free tier."
+        },
+        {
+          "q": "Is the OpenAI API included?",
+          "a": "No. The OpenAI API is a separate product with its own billing, and a ChatGPT Go subscription does not cover it."
+        },
+        {
+          "q": "Can I pay for a full year of ChatGPT Go?",
+          "a": "OpenAI says it does not support annual billing or paying for multiple months in advance for Go. The plan is billed monthly, so with us you renew month by month."
+        },
+        {
+          "q": "How can I pay for ChatGPT Go from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka with bKash, Nagad, Rocket, Upay or bank transfer. These are our payment methods. They do not describe payment methods accepted directly by OpenAI."
+        },
+        {
+          "q": "Will the plan be on my own ChatGPT account?",
+          "a": "The listing is Personal access. OpenAI says an account is meant for the individual who created it. We confirm on WhatsApp exactly how the plan is activated for your account before you pay, and we never ask for your payment PIN or OTP."
+        },
+        {
+          "q": "Can I cancel or get a refund?",
+          "a": "OpenAI says subscriptions can be cancelled at any time and that refund requests are handled by OpenAI. Any order-specific resolution with AI Premium Shop is agreed on WhatsApp before payment."
+        },
+        {
+          "q": "ChatGPT Go এর দাম কত?",
+          "a": "AI Premium Shop-এ ChatGPT Go Personal-এর বর্তমান মূল্য {price}। পেমেন্টের আগে WhatsApp-এ সঠিক মূল্য ও অ্যাক্সেসের ধরন নিশ্চিত করা হয়।"
+        }
       ]
     },
     "chatgpt-plus-bangladesh": {
