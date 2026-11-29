@@ -105,7 +105,7 @@ function offerHtml(tool) {
       .map((plan) => `<li><a href="${plan.href}">${esc(plan.label)}</a>: ${takaText(plan.price)}</li>`)
       .join("")}</ul><p>Confirm the exact plan, access type and price before payment.</p>`;
   }
-  const heading = { ask: "Price on request", service: "Setup service available", info: "Information page", none: "Not in our catalog yet" }[offer.kind];
+  const heading = { ask: "Price on request", service: "Setup service available", info: "Not currently offered", none: "Not in our catalog yet" }[offer.kind];
   const links = offer.links.map((link) => `<a href="${link.href}">${esc(link.label)}</a>`).join(", ");
   return `<p>${heading}${links ? `: ${links}` : ""}</p>`;
 }
@@ -134,7 +134,7 @@ ${meta.sectors
     .map((sector) => `<h3>${esc(sector.en)}</h3><ul>${meta.tasks
       .filter((task) => task.sector === sector.key)
       .map((task) => `<li><strong>${esc(task.en)}.</strong> ${esc(task.how.en)} ${task.tools
-        .map((slug) => `<a href="/ai-tools/category/${meta.taskTools[slug].category}">${esc(meta.taskTools[slug].name)}</a>`)
+        .map((slug) => `<a href="/ai-tools/category/${meta.taskTools[slug].category}#${slug}">${esc(meta.taskTools[slug].name)}</a>`)
         .join(", ")}</li>`)
       .join("")}</ul>`)
     .join("\n")}

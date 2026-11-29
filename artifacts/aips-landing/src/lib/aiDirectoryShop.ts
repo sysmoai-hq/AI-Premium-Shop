@@ -101,11 +101,14 @@ export function shopOffer(
   return NOTHING;
 }
 
-/** Order tools for a reader: shop prices first, then other shop pages, then the rest, closed last. */
+/** Something the shop sells now. An information page is a reference, not an offer. */
+export const isOffered = (kind: OfferKind) => kind === "priced" || kind === "ask" || kind === "service";
+
+/** Order tools for a reader: shop prices first, then other offers, then the rest, closed last. */
 export function offerRank(kind: OfferKind, closed: boolean): number {
   if (closed) return 3;
   if (kind === "priced") return 0;
-  return kind === "none" ? 2 : 1;
+  return isOffered(kind) ? 1 : 2;
 }
 
 export const takaText = (amount: number) => `৳${amount.toLocaleString("en-US")}`;

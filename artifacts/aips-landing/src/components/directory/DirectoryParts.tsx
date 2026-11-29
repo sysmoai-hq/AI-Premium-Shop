@@ -2,7 +2,7 @@ import { ExternalLink, MessageCircle, Search } from "lucide-react";
 import { Link } from "wouter";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { offerFor, textIn, listIn, type DirectoryLang, type ToolRecord, type ToolSummary } from "@/lib/aiDirectory";
-import { takaText } from "@/lib/aiDirectoryShop";
+import { isOffered, takaText } from "@/lib/aiDirectoryShop";
 import { AIPS_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { TEXT } from "./directoryText";
 
@@ -54,7 +54,7 @@ function Badges({ tool, lang }: { tool: ToolSummary; lang: DirectoryLang }) {
   return (
     <div className="flex flex-wrap gap-2">
       {tool.status === "closed" && <span className={`${badge} border-red-400/40 text-red-300`}>{t.closed}</span>}
-      {offer.kind !== "none" && <span className={`${badge} border-[#f4b942]/40 text-[#f4b942]`}>{t.inShop}</span>}
+      {isOffered(offer.kind) && <span className={`${badge} border-[#f4b942]/40 text-[#f4b942]`}>{t.inShop}</span>}
       {tool.free && <span className={`${badge} border-emerald-400/40 text-emerald-300`}>{t.free}</span>}
       {tool.status === "unchecked" && <span className={`${badge} border-white/20 text-slate-300`}>{t.unchecked}</span>}
     </div>

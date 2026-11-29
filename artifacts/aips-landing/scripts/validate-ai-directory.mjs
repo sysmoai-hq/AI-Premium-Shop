@@ -14,7 +14,12 @@ const fail = (message) => errors.push(message);
 const meta = read(path.join(DATA, "meta.json"));
 const index = read(path.join(DATA, "tools-index.json")).tools;
 const map = read(path.join(DATA, "aips-map.json"));
-const products = new Set(read(path.join(APP, "data/products.json")).products.map((p) => p.slug));
+const catalog = read(path.join(APP, "data/products.json")).products;
+const products = new Set(catalog.map((p) => p.slug));
+// Sold only as setup help: must never be listed as if the shop sold the subscription itself.
+const setupOnly = new Set(
+  [...products].filter((slug) => catalog.filter((p) => p.slug === slug).every((p) => String(p.accessType).toLowerCase() === "service")),
+);
 const files = fs.readdirSync(path.join(DATA, "categories")).filter((f) => f.endsWith(".json"));
 
 const bySlug = new Map(index.map((tool) => [tool.slug, tool]));
@@ -63,6 +68,9 @@ for (const [slug, entry] of Object.entries(map.tools)) {
   if (entry.closed !== (tool.status === "closed")) fail(`map: ${slug} closed flag differs`);
   for (const family of [...(entry.plan ?? []), ...(entry.service ?? [])]) {
     if (!products.has(family)) fail(`map: ${slug} points at a product that does not exist: ${family}`);
+  }
+  for (const family of entry.plan ?? []) {
+    if (setupOnly.has(family)) fail(`map: ${slug} lists the setup service ${family} as a subscription plan`);
   }
 }
 

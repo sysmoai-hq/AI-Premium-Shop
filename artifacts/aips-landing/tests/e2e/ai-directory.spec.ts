@@ -67,6 +67,41 @@ test("a product its maker has closed is labelled and never priced", async ({ pag
   await expect(card.locator('a[href^="https://wa.me/"]')).toHaveCount(0);
 });
 
+test("a product the shop does not offer is never badged as in the catalog", async ({ page }) => {
+  const reference = new Set<string>(read("data/informational-products.json").products.map((p: { slug: string }) => p.slug));
+  const found = Object.entries(map).find(
+    ([, entry]) => !entry.closed && entry.plan?.length && entry.plan.every((family) => reference.has(family)) && !(entry as { service?: string[] }).service?.length,
+  );
+  expect(found).toBeTruthy();
+  const [slug, entry] = found!;
+  await page.goto(`/ai-tools/category/${(entry as { category?: string }).category}`, { waitUntil: "networkidle" });
+  const card = page.locator(`article#${slug}`);
+  await expect(card).toContainText("Not currently offered");
+  await expect(card).not.toContainText("In our catalog");
+  await expect(card).not.toContainText("৳");
+});
+
+test("setup help is shown as a service, not as a subscription", async ({ page }) => {
+  const entry = map["hubspot"] as unknown as { category: string; service?: string[] };
+  expect(entry.service).toContain("hubspot-starter-bangladesh");
+  await page.goto(`/ai-tools/category/${entry.category}`, { waitUntil: "networkidle" });
+  await expect(page.locator("article#hubspot")).toContainText("Setup service available");
+});
+
+// A lost space between two class names silently drops both styles.
+for (const [route, sibling] of [["/", "/pricing"], ["/pricing", "/blog"]]) {
+  test(`the directory link in the header of ${route} looks like its neighbours`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(route, { waitUntil: "networkidle" });
+    const look = (href: string) =>
+      page.locator(`header nav[aria-label="Primary"] a[href="${href}"]`).evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.fontSize, style.color, style.paddingLeft].join(" | ");
+      });
+    expect(await look("/ai-tools")).toBe(await look(sibling));
+  });
+}
+
 test("filters and the Bangla switch change what is shown", async ({ page }) => {
   await page.goto("/ai-tools/category/assistants", { waitUntil: "networkidle" });
   const cards = page.locator("main article");

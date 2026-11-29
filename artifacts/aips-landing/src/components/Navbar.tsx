@@ -85,7 +85,7 @@ export function Navbar() {
   useEffect(() => { setMenu(null); setMobileOpen(false); }, [location]);
 
   const active = (href: string) => href === "/" ? location === "/" : location === href || location.startsWith(`${href}/`);
-  const navClass = (href: string) => `rounded-lg px-2 py-2 xl:px-3 text-sm font-semibold transition${active(href) ? "text-white" : "text-slate-400 hover:text-white"}`;
+  const navClass = (href: string) => `rounded-lg px-2 py-2 xl:px-3 text-sm font-semibold transition ${active(href) ? "text-white" : "text-slate-400 hover:text-white"}`;
 
   return <>
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0e27]/95 backdrop-blur-xl">
