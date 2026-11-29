@@ -7,6 +7,7 @@ const WHATSAPP = "https://wa.me/8801865385348?text=Hi%2C%20please%20help%20me%20
 
 const PRODUCT_LINKS = [
   ["All products", "/products"],
+  ["AI tools directory", "/ai-tools"],
   ["AI assistants", "/ai-assistant"],
   ["AI image", "/ai-image"],
   ["AI video", "/ai-video"],

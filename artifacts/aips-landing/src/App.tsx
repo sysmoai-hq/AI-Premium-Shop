@@ -35,6 +35,9 @@ const SupportPage = lazy(() => import("@/pages/SupportPage"));
 const HowToOrderPage = lazy(() => import("@/pages/HowToOrderPage"));
 const BestAISubscriptionPage = lazy(() => import("@/pages/BestAISubscriptionPage"));
 const ProductPage = lazy(() => import("@/pages/ProductPage"));
+const AiDirectoryPage = lazy(() => import("@/pages/AiDirectoryPage"));
+const AiDirectoryCategoryPage = lazy(() => import("@/pages/AiDirectoryCategoryPage"));
+const AiDirectoryNeedPage = lazy(() => import("@/pages/AiDirectoryNeedPage"));
 const ProviderRestrictedPage = lazy(() => import("@/pages/ProviderRestrictedPage"));
 const HiggsfieldPage = lazy(() => import("@/pages/HiggsfieldPage"));
 const GuidesIndexPage = lazy(() => import("@/pages/GuidesIndexPage"));
@@ -135,6 +138,11 @@ function Router() {
 
       {/* Product catalog */}
       <Route path="/products" component={ProductsPage} />
+
+      {/* AI tools directory */}
+      <Route path="/ai-tools" component={AiDirectoryPage} />
+      <Route path="/ai-tools/category/:key">{(params) => <AiDirectoryCategoryPage categoryKey={params.key} />}</Route>
+      <Route path="/ai-tools/need/:key">{(params) => <AiDirectoryNeedPage needKey={params.key} />}</Route>
 
       {/* Category pages */}
       <Route path="/ai-assistant">{() => <CategoryPage categoryId="ai-assistant" />}</Route>

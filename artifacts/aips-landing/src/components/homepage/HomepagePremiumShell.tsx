@@ -126,6 +126,7 @@ const SOLUTIONS = [
 ] as const;
 
 const LEARN_LINKS = [
+  { label: "AI Tools Directory", href: "/ai-tools", icon: Search, note: "Every tool by category and need" },
   { label: "All Guides", href: "/guides", icon: BookOpen, note: "Practical AI workflows by audience" },
   { label: "AI Blog", href: "/blog", icon: Newspaper, note: "Research, comparisons and buying guidance" },
   { label: "Pricing", href: "/pricing", icon: WalletCards, note: "Compare current public plan records" },
@@ -239,7 +240,7 @@ function NavButton({ id, label, openMenu, setOpenMenu }: {
       onMouseEnter={() => setOpenMenu(id)}
       onFocus={() => setOpenMenu(id)}
       onClick={() => setOpenMenu(open ? null : id)}
-      className={`group inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${open ? "bg-white/[0.07] text-[#ffd26f]" : "text-slate-300 hover:bg-white/[0.05] hover:text-white"}`}
+      className={`group inline-flex items-center gap-1.5 rounded-xl px-2 py-2 text-sm font-semibold transition xl:px-3.5 ${open ? "bg-white/[0.07] text-[#ffd26f]" : "text-slate-300 hover:bg-white/[0.05] hover:text-white"}`}
     >
       {label}
       <motion.span
@@ -660,7 +661,8 @@ function MobileMenu({ close }: { close: () => void }) {
               </AnimatePresence>
             </div>
           ))}
-          <div className="mt-3 grid grid-cols-2 gap-2"><a href="/pricing" onClick={close} className="rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-bold text-white">Pricing</a><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onClick={close} className="rounded-xl bg-[#19a55a] px-4 py-3 text-center text-sm font-bold text-white">Ask on WhatsApp</a></div>
+          <a href="/ai-tools" onClick={close} className="mt-3 block rounded-xl border border-[#f4b942]/30 px-4 py-3 text-center text-sm font-bold text-[#f4b942]">AI Tools Directory</a>
+          <div className="mt-2 grid grid-cols-2 gap-2"><a href="/pricing" onClick={close} className="rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-bold text-white">Pricing</a><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onClick={close} className="rounded-xl bg-[#19a55a] px-4 py-3 text-center text-sm font-bold text-white">Ask on WhatsApp</a></div>
         </div>
       </div>
     </motion.div>
@@ -728,6 +730,7 @@ function PremiumNavigation() {
             <NavButton id="bundles" label="Bundles" openMenu={openMenu} setOpenMenu={setOpenMenu} />
             <NavButton id="solutions" label="Solutions" openMenu={openMenu} setOpenMenu={setOpenMenu} />
             <NavButton id="learn" label="Learn" openMenu={openMenu} setOpenMenu={setOpenMenu} />
+            <a href="/ai-tools" onMouseEnter={() => setOpenMenu(null)} className="whitespace-nowrap rounded-xl px-2 py-2 xl:px-3.5 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">AI Directory</a>
             <a href="/pricing" onMouseEnter={() => setOpenMenu(null)} className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">Pricing</a>
           </nav>
           <div className="ml-auto flex items-center gap-1.5">

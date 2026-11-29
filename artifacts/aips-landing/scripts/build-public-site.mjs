@@ -27,6 +27,7 @@ try {
   run(process.execPath, ["scripts/validate-blog-articles.mjs"]);
   run(process.execPath, ["scripts/validate-media-registry.mjs"]);
   run(process.execPath, ["scripts/validate-legacy-url-registry.mjs"]);
+  run(process.execPath, ["scripts/validate-ai-directory.mjs"]);
   run(process.execPath, ["scripts/validate-indexnow-config.mjs"]);
   run(process.execPath, ["scripts/submit-indexnow.mjs", "ops/seo/indexnow-change-set-2026-09-04.json", "--dry-run"]);
   run(process.execPath, ["scripts/submit-indexnow.mjs", "ops/seo/indexnow-change-set-2026-09-07-go4-tier-a.json", "--dry-run"]);
@@ -64,6 +65,7 @@ try {
   run(process.execPath, ["scripts/prerender-plans.mjs"]);
   run(process.execPath, ["scripts/prerender-products.mjs"]);
   run(process.execPath, ["scripts/prerender-services.mjs"]);
+  run(process.execPath, ["scripts/prerender-ai-directory.mjs"]);
   run(process.execPath, ["scripts/sanitize-brand-prerender.mjs"]);
   run(process.execPath, ["scripts/enhance-chatgpt-money-prerender.mjs"]);
   run(process.execPath, ["scripts/sanitize-chatgpt-business-pricing-unit.mjs"]);
