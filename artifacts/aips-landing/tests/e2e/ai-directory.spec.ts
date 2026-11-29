@@ -94,7 +94,7 @@ for (const [route, sibling] of [["/", "/pricing"], ["/pricing", "/blog"]]) {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(route, { waitUntil: "networkidle" });
     const look = (href: string) =>
-      page.locator(`header nav[aria-label="Primary"] a[href="${href}"]`).evaluate((el) => {
+      page.locator(`header nav[aria-label="Primary"] a[href="${href}"]`).filter({ visible: true }).evaluate((el) => {
         const style = getComputedStyle(el);
         return [style.fontSize, style.color, style.paddingLeft].join(" | ");
       });
