@@ -101,7 +101,7 @@ ${services.filter((service) => service.group !== "ai").map(listItem).join("\n")}
 
 write(
   "/services",
-  "AI Setup, Training & Agent Services in Bangladesh | AI Premium Shop",
+  "AI Setup, Training, Agent Services in Bangladesh | AI Premium Shop",
   "AI Premium Shop services: AI workspace setup and training, team workshops, a monthly managed AI plan, custom AI agents, websites, SEO and content. Prices in BDT.",
   indexBody,
   [{
