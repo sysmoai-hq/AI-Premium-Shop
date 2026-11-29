@@ -46,7 +46,7 @@ export default function ServicesPage() {
   return (
     <PageLayout>
       <SEOHead
-        title="AI Setup, Training & Agent Services in Bangladesh"
+        title="AI Setup, Training, Agent Services in Bangladesh"
         description="AI Premium Shop services: AI workspace setup and training, team workshops, a monthly managed AI plan, custom AI agents, websites, SEO and content. Prices in BDT."
         canonical="https://aipremiumshop.com/services"
       />
