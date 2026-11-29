@@ -164,10 +164,10 @@ function productionDocument(source) {
   html = removeJsonLdType(html, "FAQPage");
   html = html.replace(/\sdata-aips-preview=["']homepage-v2["']/gi, "");
   html = setCanonical(html);
-  html = setTitle(html, "AI Premium Shop — Find the Right AI Tool in Bangladesh");
-  html = setDescription(html, "Find and compare AI tools for study, freelancing, coding, content and business. Understand access models, pay locally in Bangladesh and choose from the current public AIPS catalog.");
-  html = setOg(html, "og:title", "AI Premium Shop — Find the Right AI Tool in Bangladesh");
-  html = setOg(html, "og:description", "Find and compare AI tools for study, freelancing, coding, content and business. Understand access models and pay locally in Bangladesh.");
+  html = setTitle(html, "AI Premium Shop — AI Shop BD for AI Tools in Bangladesh");
+  html = setDescription(html, "AI shop in BD for ChatGPT, Gemini, Claude and more AI tools. See prices in Taka, know the access you get, pay locally in Bangladesh and order on WhatsApp.");
+  html = setOg(html, "og:title", "AI Premium Shop — AI Shop BD for AI Tools in Bangladesh");
+  html = setOg(html, "og:description", "AI shop in BD for ChatGPT, Gemini, Claude and more AI tools. See prices in Taka, pay locally in Bangladesh and order on WhatsApp.");
   html = setOg(html, "og:url", "https://aipremiumshop.com/");
   const head = html.match(/<head[\s\S]*?<\/head>/i)?.[0] ?? "";
   if (/noindex/i.test(head)) throw new Error("Homepage V2 production prerender refused: root head contains noindex");

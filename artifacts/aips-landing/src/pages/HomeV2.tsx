@@ -114,10 +114,10 @@ export default function HomeV2() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#050912] text-white" data-testid="homepage-v2">
       <SEOHead
-        title={isPreview ? "Homepage V2 Preview — AI Premium Shop" : "AI Premium Shop — Find the Right AI Tool in Bangladesh"}
+        title={isPreview ? "Homepage V2 Preview — AI Premium Shop" : "AI Premium Shop — AI Shop BD for AI Tools in Bangladesh"}
         description={isPreview
           ? "Private noindex preview of the next AI Premium Shop homepage experience."
-          : "Find and compare AI tools for study, freelancing, coding, content and business. Understand access models, pay locally in Bangladesh and choose from the current public AIPS catalog."}
+          : "AI shop in BD for ChatGPT, Gemini, Claude and more AI tools. See prices in Taka, know the access you get, pay locally in Bangladesh and order on WhatsApp."}
         canonical="https://aipremiumshop.com/"
         noindex={isPreview}
       />
