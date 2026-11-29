@@ -1,10 +1,131 @@
 {
   "schema_version": 1,
-  "last_verified": "2026-09-28",
+  "last_verified": "2026-11-29",
   "services": [
+    {
+      "slug": "ai-workspace-setup-training",
+      "name": "AI Workspace Setup + Training",
+      "group": "ai",
+      "priceBdt": 2990,
+      "priceSuffix": "one-time",
+      "duration": "One 60-minute video call plus 7 days of follow-up questions on WhatsApp",
+      "summary": "Your ChatGPT, Claude or Gemini plan set up around your own work, with one hour of live training on a video call.",
+      "audience": "Freelancers, students, creators and professionals who pay for an AI plan and want real work done with it from the first week.",
+      "features": [
+        "Short call about your work to pick the right tool and plan",
+        "Setup on your own account while you share your screen",
+        "Custom instructions and one project or custom assistant for your main task",
+        "A prompt pack written for your job, with at least 15 prompts",
+        "60-minute live training on a video call, in Bangla or English",
+        "7 days of follow-up questions on WhatsApp"
+      ],
+      "steps": [
+        "Tell us on WhatsApp what work you do and which AI tools you already use.",
+        "We confirm the scope, the call time and the fee before you pay.",
+        "On the call you sign in yourself and share your screen while we set things up together.",
+        "You receive your prompt pack and can ask follow-up questions for 7 days."
+      ],
+      "limitations": [
+        "The AI subscription itself is a separate cost and is not included in this fee.",
+        "You sign in to your own account yourself. We never ask for your password, OTP or recovery codes.",
+        "Provider features, limits and availability can change and are outside our control.",
+        "AI output can be wrong, so important work still needs your own review. Income or results are not guaranteed."
+      ]
+    },
+    {
+      "slug": "team-ai-training-workshop",
+      "name": "Team AI Training Workshop",
+      "group": "ai",
+      "priceBdt": 14990,
+      "priceSuffix": "from",
+      "duration": "One 3-hour live online session for up to 10 people",
+      "summary": "A live, hands-on AI workshop for your team, built around the tasks your people do every day.",
+      "audience": "Agencies, e-commerce and F-commerce teams, schools, offices and small companies that want the whole team to use AI the same safe way.",
+      "features": [
+        "Discovery call to choose 3 to 5 real tasks from your team's work",
+        "3-hour live online session for up to 10 people, in Bangla or English",
+        "Hands-on practice with ChatGPT, Claude or Gemini on your own examples",
+        "A shared prompt library for your team",
+        "A one-page guide on what your team should and should not paste into AI tools",
+        "Session notes and 14 days of follow-up questions for the team lead"
+      ],
+      "steps": [
+        "Tell us your team size, the kind of work and the tools you already have.",
+        "We send a written scope, date and fee for you to approve.",
+        "We run the live session with practice on your team's own tasks.",
+        "Your team keeps the prompt library and the usage guide."
+      ],
+      "limitations": [
+        "AI subscriptions for team members are a separate cost.",
+        "More than 10 people, extra sessions or an on-site session are quoted separately.",
+        "The workshop teaches practical use. It is not a certification course.",
+        "Productivity gains depend on your team's follow-through and are not guaranteed."
+      ]
+    },
+    {
+      "slug": "ai-360-managed-plan",
+      "name": "AI 360 Managed Plan",
+      "group": "ai",
+      "priceBdt": 9990,
+      "priceSuffix": "per month from",
+      "duration": "Monthly plan; you can stop at the end of any paid month",
+      "summary": "One monthly plan where we look after your AI tools, build or improve one workflow each month and train your people.",
+      "audience": "Business owners and teams who want one partner for their AI tools, setup, training and ongoing improvement instead of buying access alone.",
+      "features": [
+        "Review of the AI tools you pay for, with advice on what to keep, change or drop",
+        "Renewal reminders and plan changes handled for you through AIPS",
+        "One workflow built or improved each month, such as replies, content, reports or research",
+        "Up to 2 hours of live training or working sessions each month",
+        "Priority WhatsApp support during business hours",
+        "A short monthly report of what was done and what comes next"
+      ],
+      "steps": [
+        "We start with a call to understand your business, tools and goals.",
+        "You approve a written plan for the first month with the fee and the scope.",
+        "Each month we deliver the agreed workflow, training time and support.",
+        "At month end you receive a report and decide whether to continue."
+      ],
+      "limitations": [
+        "AI subscriptions, API usage and other third-party charges are billed separately at the current price.",
+        "The monthly scope is one workflow and up to 2 training hours. Larger builds are quoted separately.",
+        "We work on your own accounts with you signed in. We never ask for passwords or OTPs.",
+        "AI output needs human review. Sales, leads, savings or other business results are not guaranteed."
+      ]
+    },
+    {
+      "slug": "custom-ai-agent-workflow-build",
+      "name": "Custom AI Agent + Workflow Build",
+      "group": "ai",
+      "priceBdt": 19990,
+      "priceSuffix": "from",
+      "duration": "Project-based; scope and timeline are confirmed in writing before payment",
+      "summary": "One AI agent or automated workflow designed, built and handed over for a specific job in your business.",
+      "audience": "Businesses with a repeated task, such as answering customer questions, preparing reports, processing documents or following up leads.",
+      "features": [
+        "Process mapping call to choose one job with a clear input and output",
+        "Agent or workflow built on tools that fit the job, such as ChatGPT, Claude, Gemini or their APIs",
+        "Connection to up to 2 of your existing tools, such as Google Sheets, email or a website form",
+        "Guardrails and a human approval step for sensitive actions",
+        "Testing with your real examples before handover",
+        "Handover call, written instructions and 14 days of fixes"
+      ],
+      "steps": [
+        "Describe the task you want to hand over and how it is done today.",
+        "We send a written scope with what is included, the timeline and the fee.",
+        "We build and test with your examples, and you review the results.",
+        "We hand over on a call with written instructions and fix issues for 14 days."
+      ],
+      "limitations": [
+        "AI API usage, automation platform fees and other third-party charges are separate and paid by you.",
+        "The starting price covers one agent or workflow with up to 2 connections. More is quoted separately.",
+        "Automated WhatsApp or Messenger replies depend on Meta's own rules and approvals, which we do not control.",
+        "AI can make mistakes. The build keeps a human approval step for payments, refunds and legal or medical matters."
+      ]
+    },
     {
       "slug": "deepseek-api-credit",
       "name": "DeepSeek API $10 Credit",
+      "group": "ai",
       "priceBdt": 1990,
       "priceSuffix": "usage",
       "duration": "Until purchased API balance is consumed",
@@ -24,6 +145,7 @@
     {
       "slug": "developer-full-setup",
       "name": "Developer Full Setup",
+      "group": "ai",
       "priceBdt": 3490,
       "priceSuffix": "one-time",
       "duration": "One-time environment setup; paid AI/provider usage is separate",
@@ -45,6 +167,7 @@
     {
       "slug": "complete-website-starter",
       "name": "Complete Website Starter",
+      "group": "business",
       "priceBdt": 6990,
       "priceSuffix": "from",
       "duration": "Project-based delivery",
@@ -67,6 +190,7 @@
     {
       "slug": "business-website-pro",
       "name": "Business Website Pro",
+      "group": "business",
       "priceBdt": 9990,
       "priceSuffix": "from",
       "duration": "Project-based delivery",
@@ -88,6 +212,7 @@
     {
       "slug": "landing-page-lead-funnel",
       "name": "Landing Page + Lead Funnel",
+      "group": "business",
       "priceBdt": 4990,
       "priceSuffix": "from",
       "duration": "Project-based delivery",
@@ -109,6 +234,7 @@
     {
       "slug": "ecommerce-starter",
       "name": "E-commerce Starter",
+      "group": "business",
       "priceBdt": 14990,
       "priceSuffix": "from",
       "duration": "Project-based delivery",
@@ -130,6 +256,7 @@
     {
       "slug": "ai-customer-support-assistant",
       "name": "AI Customer Support Assistant",
+      "group": "ai",
       "priceBdt": 6990,
       "priceSuffix": "setup from",
       "duration": "Initial setup; ongoing AI/provider usage is separate",
@@ -151,6 +278,7 @@
     {
       "slug": "lead-automation-setup",
       "name": "Lead Automation Setup",
+      "group": "ai",
       "priceBdt": 7990,
       "priceSuffix": "from",
       "duration": "Project-based setup",
@@ -171,6 +299,7 @@
     {
       "slug": "google-business-local-seo",
       "name": "Google Business + Local SEO",
+      "group": "business",
       "priceBdt": 4990,
       "priceSuffix": "one-time",
       "duration": "Initial optimization project",
@@ -192,6 +321,7 @@
     {
       "slug": "seo-launch-pack",
       "name": "SEO Launch Pack",
+      "group": "business",
       "priceBdt": 5990,
       "priceSuffix": "one-time",
       "duration": "Initial technical SEO project",
@@ -214,6 +344,7 @@
     {
       "slug": "website-speed-security-fix",
       "name": "Website Speed + Security Fix",
+      "group": "business",
       "priceBdt": 3990,
       "priceSuffix": "from",
       "duration": "Audit and remediation project",
@@ -235,6 +366,7 @@
     {
       "slug": "wordpress-rescue-modern-migration",
       "name": "WordPress Rescue / Modern Migration",
+      "group": "business",
       "priceBdt": 7990,
       "priceSuffix": "from",
       "duration": "Project-based delivery",
@@ -257,6 +389,7 @@
     {
       "slug": "website-care-plan",
       "name": "Website Care Plan",
+      "group": "business",
       "priceBdt": 1990,
       "priceSuffix": "per month from",
       "duration": "Monthly recurring service",
@@ -277,6 +410,7 @@
     {
       "slug": "ai-content-starter",
       "name": "AI Content Starter",
+      "group": "business",
       "priceBdt": 4990,
       "priceSuffix": "per month from",
       "duration": "Monthly content service",
@@ -298,6 +432,7 @@
     {
       "slug": "ai-video-content-pack",
       "name": "AI Video Content Pack",
+      "group": "business",
       "priceBdt": 5990,
       "priceSuffix": "per month from",
       "duration": "Monthly video content service",

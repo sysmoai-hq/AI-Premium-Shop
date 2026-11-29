@@ -77,21 +77,32 @@ ${jsonLd.map((entry) => `<script type="application/ld+json">${JSON.stringify(ent
   fs.writeFileSync(path.join(dir, "index.html"), html);
 };
 
+const listItem = (service) => `<li><a href="/services/${esc(service.slug)}">${esc(service.name)}</a> — ${esc(priceLabel(service))}. ${esc(service.summary)}</li>`;
+
 const indexBody = `
 <main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › Services</nav>
-<h1>AI, Website, SEO & Automation Services in Bangladesh</h1>
-<p>AI Premium Shop offers practical setup, website, automation, SEO, maintenance and AI-assisted content services. Third-party provider costs are separate unless explicitly included in the quotation.</p>
+<h1>AI services: setup, training, automation and websites</h1>
+<p>AI Premium Shop offers AI workspace setup and training, team workshops, a monthly managed AI plan, custom AI agents, websites, SEO, maintenance and AI-assisted content services. Third-party provider costs are separate unless explicitly included in the quotation.</p>
+<h2>AI setup, training and managed plans</h2>
+<p>For people and teams who want more than access: the right tools set up on your own accounts, your people trained, and one partner to keep it working.</p>
 <ul>
-${services.map((service) => `<li><a href="/services/${esc(service.slug)}">${esc(service.name)}</a> — ${esc(priceLabel(service))}. ${esc(service.summary)}</li>`).join("\n")}
+${services.filter((service) => service.group === "ai").map(listItem).join("\n")}
 </ul>
+<h2>Website, SEO, maintenance and content</h2>
+<ul>
+${services.filter((service) => service.group !== "ai").map(listItem).join("\n")}
+</ul>
+<h2>How a service order works</h2>
+<ol><li>Tell us on WhatsApp what you need.</li><li>We confirm scope, timeline and fee in writing.</li><li>You pay only after you agree to that scope.</li><li>We deliver on a call and hand over what we built.</li></ol>
+<p>Outside Bangladesh? Send the same message on WhatsApp and we will confirm scope and a quote for your country.</p>
 <p>Paid AI/API usage, domains, premium software, gateway fees, paid hosting and other third-party costs are separate unless explicitly included. SEO rankings, traffic, leads, sales and AI accuracy are not guaranteed outcomes.</p>
 </main>`;
 
 write(
   "/services",
-  "AI, Website, SEO & Automation Services in Bangladesh | AI Premium Shop",
-  "AI Premium Shop service packages for AI/API setup, developer setup, websites, e-commerce, automation, SEO, maintenance and content production.",
+  "AI Setup, Training & Agent Services in Bangladesh | AI Premium Shop",
+  "AI Premium Shop services: AI workspace setup and training, team workshops, a monthly managed AI plan, custom AI agents, websites, SEO and content. Prices in BDT.",
   indexBody,
   [{
     "@context": "https://schema.org",
@@ -110,10 +121,12 @@ for (const service of services) {
 <h1>${esc(service.name)}</h1>
 <p><strong>${esc(priceLabel(service))}</strong></p>
 <p>${esc(service.summary)}</p>
+${service.audience ? `<h2>Who it is for</h2><p>${esc(service.audience)}</p>` : ""}
 <h2>What you get</h2>
 <ul>${(service.features ?? []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 <h2>Duration</h2>
 <p>${esc(service.duration)}</p>
+${(service.steps ?? []).length ? `<h2>How it works</h2><ol>${service.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
 <h2>Important limits</h2>
 <ul>${(service.limitations ?? []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 <p>Final scope, third-party provider charges and delivery details are confirmed before payment.</p>

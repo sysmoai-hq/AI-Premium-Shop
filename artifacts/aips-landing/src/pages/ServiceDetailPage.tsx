@@ -3,20 +3,10 @@ import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import servicesData from "../../data/services.json";
-
-type Service = (typeof servicesData.services)[number];
-
-function priceLabel(service: Service) {
-  const amount = `BDT ${Number(service.priceBdt).toLocaleString("en-BD")}`;
-  if (service.priceSuffix === "from") return `${amount} থেকে`;
-  if (service.priceSuffix === "setup from") return `${amount} setup থেকে`;
-  if (service.priceSuffix === "per month from") return `${amount}/month থেকে`;
-  return amount;
-}
+import { SERVICES, servicePriceLabel as priceLabel, serviceWhatsApp } from "@/lib/services";
 
 export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string }) {
-  const service = (servicesData.services as Service[]).find((item) => item.slug === serviceSlug);
+  const service = SERVICES.find((item) => item.slug === serviceSlug);
 
   if (!service) {
     return (
@@ -31,7 +21,8 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
   }
 
   const canonical = `https://aipremiumshop.com/services/${service.slug}`;
-  const wa = `https://wa.me/8801865385348?text=${encodeURIComponent(`Hi AI Premium Shop, I want to know about the ${service.name} package.`)}`;
+  const wa = serviceWhatsApp(service);
+  const related = SERVICES.filter((item) => item.group === service.group && item.slug !== service.slug).slice(0, 3);
 
   return (
     <PageLayout>
@@ -56,6 +47,13 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
               </div>
             </div>
 
+            {service.audience && (
+              <section className="mt-10">
+                <h2 className="text-2xl font-bold text-white">Who it is for</h2>
+                <p className="mt-4 leading-7 text-[#c9ceda]">{service.audience}</p>
+              </section>
+            )}
+
             <section className="mt-10">
               <h2 className="text-2xl font-bold text-white">What you get</h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -68,6 +66,20 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
               </ul>
             </section>
 
+            {service.steps && service.steps.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-2xl font-bold text-white">How it works</h2>
+                <ol className="mt-5 space-y-3">
+                  {service.steps.map((step, index) => (
+                    <li key={step} className="flex gap-3 rounded-xl border border-white/10 bg-[#151b3d] p-4 text-sm leading-6 text-slate-300">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f4b942]/10 text-xs font-bold text-[#f4b942]">{index + 1}</span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
             <section className="mt-10">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="h-5 w-5 text-[#f4b942]" />
@@ -79,6 +91,22 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
                 ))}
               </ul>
             </section>
+
+            {related.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-2xl font-bold text-white">Related services</h2>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+                  {related.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={`/services/${item.slug}`} className="block h-full rounded-xl border border-white/10 bg-[#151b3d] p-4 hover:border-white/20">
+                        <span className="block text-sm font-semibold text-white">{item.name}</span>
+                        <span className="mt-1 block text-xs text-[#f4b942]">{priceLabel(item)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           <aside className="lg:sticky lg:top-24 h-fit rounded-2xl border border-[#f4b942]/20 bg-[#f4b942]/[0.06] p-6">

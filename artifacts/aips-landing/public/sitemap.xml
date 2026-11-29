@@ -1653,9 +1653,33 @@
   </url>
   <url>
     <loc>https://aipremiumshop.com/services</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aipremiumshop.com/services/ai-workspace-setup-training</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aipremiumshop.com/services/team-ai-training-workshop</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aipremiumshop.com/services/ai-360-managed-plan</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aipremiumshop.com/services/custom-ai-agent-workflow-build</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aipremiumshop.com/services/deepseek-api-credit</loc>
