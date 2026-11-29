@@ -176,7 +176,7 @@
         },
         {
           "q": "Is the OpenAI API included?",
-          "a": "No. OpenAI says API usage is not included and is billed independently."
+          "a": "No. The OpenAI API is a separate product with its own billing, and a ChatGPT Go subscription does not cover it."
         },
         {
           "q": "Can I pay for a full year of ChatGPT Go?",
