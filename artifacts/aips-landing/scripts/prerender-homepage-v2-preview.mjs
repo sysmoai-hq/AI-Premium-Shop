@@ -21,7 +21,7 @@ const shell = `
             <p>AI Premium Shop for Bangladesh</p>
             <h1>Find the right AI tool. Pay locally. Know exactly what access you get.</h1>
             <p>Compare AI tools by the work you need to do, understand the access model before paying, and move from research to the right product without sorting through the entire catalog yourself.</p>
-            <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare AI tool pricing</a></p>
+            <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare AI tool pricing</a> · <a href="/ai-tools">AI tools directory by category and need</a></p>
           </section>
           <section>
             <h2>Browse AI tools by category</h2>
