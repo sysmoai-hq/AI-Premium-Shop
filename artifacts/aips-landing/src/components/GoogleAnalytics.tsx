@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "wouter";
+import { installWhatsAppClickTracking } from "@/lib/whatsappClickTracking";
 
 declare global {
   interface Window {
@@ -12,6 +13,12 @@ export function GoogleAnalytics({ enabled }: { enabled: boolean }) {
   const gaId = import.meta.env.VITE_GA_ID as string | undefined;
   const [location] = useLocation();
   const initialized = useRef(false);
+
+  useEffect(() => {
+    // Installed on consent, independent of the GA id: the listener itself
+    // sends nothing unless gtag exists when a link is clicked.
+    if (enabled) installWhatsAppClickTracking();
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled || !gaId || initialized.current) return;
