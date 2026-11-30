@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import ProductMedia from "@/components/ProductMedia";
 import ProductGuide, { productGuideFor } from "@/components/ProductGuide";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -316,6 +317,15 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
                 <h1 className="text-3xl font-bold leading-tight text-white md:text-4xl">{displayName}</h1>
                 {product.tagline && !isUnsafeClaim(product.tagline) && <p className="mt-1 text-sm text-[#f4b942]">{product.tagline}</p>}
               </div>
+            </div>
+            <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#151b3d] p-4 lg:hidden" data-testid="product-mobile-order">
+              <div>
+                <div className="text-xs text-slate-400">{product.requestPrice || fromPrice <= 0 ? "Current price" : "Published price from"}</div>
+                <div className="text-xl font-bold text-white">{product.requestPrice || fromPrice <= 0 ? "Price on request" : <>{formatBDT(fromPrice)}<span className="ml-1 text-xs font-normal text-slate-400">/mo</span></>}</div>
+              </div>
+              <WhatsAppLink href={whatsappLink} productName={product.slug} buttonLocation="product_mobile_top" className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white">
+                <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
+              </WhatsAppLink>
             </div>
             <p className="max-w-3xl leading-7 text-slate-300">{description}</p>
             {descriptionBN && <p className="mt-4 max-w-3xl leading-7 text-white/85">{descriptionBN}</p>}

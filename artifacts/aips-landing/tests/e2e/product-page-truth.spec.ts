@@ -112,3 +112,15 @@ test("retired Replit generic product route is not rendered by the ProductPage", 
   await expect(page.getByRole("heading", { name: "Product Not Found" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse Current Products" })).toBeVisible();
 });
+
+test("phone-sized product page shows price and a WhatsApp action on the first screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto(COMMERCE_PRODUCT_ROUTE, { waitUntil: "networkidle" });
+  const block = page.getByTestId("product-mobile-order");
+  await expect(block).toBeVisible();
+  const box = await block.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.y + box!.height).toBeLessThan(780);
+  const link = block.getByRole("link", { name: "Ask on WhatsApp" });
+  await expect(link).toHaveAttribute("href", /^https:\/\/wa\.me\/8801865385348\?text=/);
+});
