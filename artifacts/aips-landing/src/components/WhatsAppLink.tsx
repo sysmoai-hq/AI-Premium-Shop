@@ -50,6 +50,7 @@ export function WhatsAppLink({
       style={style}
       aria-label={ariaLabel}
       data-testid={testId}
+      data-wa-tracked=""
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >

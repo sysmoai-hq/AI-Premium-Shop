@@ -159,6 +159,7 @@ export default function HomeV2() {
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-tracked=""
                 onClick={() => trackHomepageEvent({ name: "homepage_whatsapp_click", placement: "header" })}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#19a55a] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition hover:-translate-y-0.5 hover:bg-[#20b965]"
               >
@@ -407,7 +408,7 @@ export default function HomeV2() {
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-400">Use the catalog yourself, or ask AIPS on WhatsApp with your use case, budget and preferred access model.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               {commerceEnabled && (
-                <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onClick={() => trackHomepageEvent({ name: "homepage_whatsapp_click", placement: "final_cta" })} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#19a55a] px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#20b965]">
+                <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" data-wa-tracked="" onClick={() => trackHomepageEvent({ name: "homepage_whatsapp_click", placement: "final_cta" })} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#19a55a] px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#20b965]">
                   <MessageCircle className="h-5 w-5" /> Ask AIPS on WhatsApp
                 </a>
               )}
