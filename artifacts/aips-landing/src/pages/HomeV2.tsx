@@ -84,6 +84,16 @@ function CatalogPulse({ label, value, note }: { label: string; value: string; no
   );
 }
 
+// Direct routes to the pages people ask for most, so a phone visitor can reach
+// a price in one tap instead of scrolling the whole homepage.
+const HERO_QUICK_LINKS: ReadonlyArray<readonly [string, string]> = [
+  ["ChatGPT Plus", "/chatgpt-plus-bangladesh"],
+  ["ChatGPT Business", "/chatgpt-business-bangladesh"],
+  ["Gemini", "/gemini-advanced-bangladesh"],
+  ["Claude Pro", "/claude-pro-bangladesh"],
+  ["Perplexity Pro", "/perplexity-pro-bangladesh"],
+];
+
 export default function HomeV2() {
   const data = HOMEPAGE_V2;
   const reducedMotion = useReducedMotion();
@@ -224,6 +234,16 @@ export default function HomeV2() {
                 <h1 className="max-w-4xl text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[4.5rem]">
                   Find the right AI tool. Pay locally. Know exactly what access you get.
                 </h1>
+              </Reveal>
+
+              <Reveal delay={0.11}>
+                <nav aria-label="Go straight to a tool" data-testid="hero-quick-links" className="-mx-4 mt-5 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+                  {HERO_QUICK_LINKS.map(([label, href]) => (
+                    <a key={href} href={href} className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-semibold text-white transition hover:border-[#f4b942]/40 hover:text-[#ffd26f]">
+                      {label}
+                    </a>
+                  ))}
+                </nav>
               </Reveal>
 
               <Reveal delay={0.14}>

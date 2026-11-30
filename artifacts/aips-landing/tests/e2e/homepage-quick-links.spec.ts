@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+
+const LINKS: Array<[string, string]> = [
+  ["ChatGPT Plus", "/chatgpt-plus-bangladesh"],
+  ["ChatGPT Business", "/chatgpt-business-bangladesh"],
+  ["Gemini", "/gemini-advanced-bangladesh"],
+  ["Claude Pro", "/claude-pro-bangladesh"],
+  ["Perplexity Pro", "/perplexity-pro-bangladesh"],
+];
+
+test("phone-sized homepage offers direct tool links on the first screen", async ({ page, request }) => {
+  await page.setViewportSize({ width: 412, height: 839 });
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const nav = page.getByTestId("hero-quick-links");
+  await expect(nav).toBeVisible();
+  const box = await nav.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.y + box!.height).toBeLessThan(839);
+
+  for (const [label, href] of LINKS) {
+    await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+    expect((await request.get(href)).status()).toBe(200);
+  }
+
+  // The row scrolls inside itself and never widens the page.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
