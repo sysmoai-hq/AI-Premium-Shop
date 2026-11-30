@@ -203,37 +203,37 @@ export default function ProductsPage() {
       />
       <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "All Products" }]} />
 
-      <main className="mx-auto max-w-7xl px-4 py-14 md:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-14">
         <header className="max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f4b942]">Current public catalog</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Find the AI tool that fits your work</h1>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400 md:text-base">
+          <p className="hidden text-xs font-bold uppercase tracking-[0.16em] text-[#f4b942] md:block">Current public catalog</p>
+          <h1 className="text-3xl font-bold tracking-tight text-white md:mt-3 md:text-4xl">Find the AI tool that fits your work</h1>
+          <p className="mt-4 hidden max-w-3xl text-sm leading-7 text-slate-400 md:block md:text-base">
             Browse {ACTIVE_FAMILY_COUNT} active AI tool families and {ALL.length} public plan records. Prices are shown in BDT where available. Access, availability, delivery and support conditions can vary by product and plan, so use the relevant product page as the current buying reference.
           </p>
         </header>
 
-        <section aria-label="Browse by category" className="mt-8 flex flex-wrap gap-2">
+        <section aria-label="Browse by category" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:mt-8 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
           {CATEGORY_ORDER.map((category) => (
             <Link
               key={category}
               href={`/${category}`}
-              className="rounded-full border border-white/10 bg-white/[0.025] px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:border-[#f4b942]/30 hover:text-white"
+              className="shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.025] px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:border-[#f4b942]/30 hover:text-white"
             >
               {CATEGORY_LABELS[category]}
             </Link>
           ))}
         </section>
 
-        <section aria-label="Catalog filters" className="mt-8 rounded-2xl border border-white/10 bg-[#151b3d] p-4">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-sm font-semibold text-slate-400">Find for:</span>
+        <section aria-label="Catalog filters" className="mt-4 rounded-2xl md:mt-8 border border-white/10 bg-[#151b3d] p-4">
+          <div className="-mx-4 mb-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+            <span className="mr-1 shrink-0 text-sm font-semibold text-slate-400">Find for:</span>
             {PERSONAS.map((entry) => (
               <button
                 key={entry.key}
                 type="button"
                 aria-pressed={persona === entry.key}
                 onClick={() => setPersona(persona === entry.key ? "all" : entry.key)}
-                className={`rounded-full border px-3 py-1.5 text-sm transition ${persona === entry.key ? "border-[#f4b942] bg-[#f4b942] font-bold text-[#07101f]" : "border-white/15 text-slate-300 hover:border-white/25"}`}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm transition ${persona === entry.key ? "border-[#f4b942] bg-[#f4b942] font-bold text-[#07101f]" : "border-white/15 text-slate-300 hover:border-white/25"}`}
               >
                 {entry.label}
               </button>
