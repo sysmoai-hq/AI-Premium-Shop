@@ -222,7 +222,7 @@ export default function HomeV2() {
           />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-16 md:px-8 lg:grid-cols-[1.03fr_0.97fr] lg:pb-24 lg:pt-24">
-            <div className="relative z-10">
+            <div className="relative z-10 min-w-0">
               <Reveal>
                 <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f4b942]/25 bg-[#f4b942]/10 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ffd26f] shadow-[0_0_28px_rgba(244,185,66,.08)]">
                   <Sparkles className="h-3.5 w-3.5" />

@@ -23,6 +23,13 @@ test("phone-sized homepage offers direct tool links on the first screen", async 
     expect((await request.get(href)).status()).toBe(200);
   }
 
+  // The row must not widen the hero column: the headline and the main button stay inside the screen.
+  for (const target of [page.locator("h1").first(), page.getByRole("link", { name: /Find my AI tool/ }).first()]) {
+    const targetBox = await target.boundingBox();
+    expect(targetBox).not.toBeNull();
+    expect(targetBox!.x + targetBox!.width).toBeLessThanOrEqual(412);
+  }
+
   // The row scrolls inside itself and never widens the page.
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
