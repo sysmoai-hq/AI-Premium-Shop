@@ -211,6 +211,13 @@
         "openai-plus",
         "openai-account-sharing",
         "openai-pricing"
+      ],
+      "ordering_steps": [
+        "Decide whether Plus is what you need. If a lower-cost individual plan is enough, look at ChatGPT Go.",
+        "Message us on WhatsApp. We confirm the current BDT price, the Personal access model, availability and the delivery ETA for your order.",
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer after those details are confirmed.",
+        "We arrange the plan as confirmed with you and tell you when it is active.",
+        "Open ChatGPT and check that the plan shows as Plus. Message us on WhatsApp if anything does not match your order."
       ]
     },
     "chatgpt-business-bangladesh": {
