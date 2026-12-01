@@ -33,7 +33,8 @@ for (const path of posts) {
         return element === hit || element.contains(hit);
       }))
       .toBe(true);
-    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // Layout reports sub-pixel heights (CI measured 43.99997 for a 44 px box), so compare the rounded height.
+    expect(Math.round((await link.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
 
     const href = new URL((await link.getAttribute("href")) as string);
     expect(href.hostname).toBe("wa.me");
