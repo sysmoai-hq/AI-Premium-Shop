@@ -116,7 +116,7 @@
     {"id":"claude-pro","pattern":"claude pro","allowed_usd":[20]},
     {"id":"claude-max","pattern":"claude max","allowed_usd":[100,200]},
     {"id":"claude-team","pattern":"claude team","allowed_usd":[30]},
-    {"id":"google-ai-plus","pattern":"google ai plus","allowed_usd":[9.99]},
+    {"id":"google-ai-plus","pattern":"google ai plus","allowed_usd":[9.99],"fixed_bdt":1290,"approval_note":"Owner price decision, Emon Hossain in chat on 2026-12-02: BDT 1290. Google lists BDT 600/month for Bangladesh (read on gemini.google/subscriptions?gl=BD 2026-12-02). Floor = 600 x 1.15 VAT planning + max(500, 9.99 x 25) = 1190. VAT inclusion at Google checkout is unconfirmed; recheck per checkout_rule."},
     {"id":"google-ai-pro","pattern":"google ai pro|gemini advanced","allowed_usd":[19.99,20]},
     {"id":"google-ai-ultra","pattern":"google ai ultra","allowed_usd":[100,200]},
     {"id":"perplexity","pattern":"perplexity","allowed_usd":[20,40,200,325]},
