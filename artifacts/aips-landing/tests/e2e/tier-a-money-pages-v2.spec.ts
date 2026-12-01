@@ -7,7 +7,7 @@ const BLOCKED = [
 ];
 
 const CLAUDE_DESCRIPTION = "Claude Pro in Bangladesh: compare the current AI Premium Shop Personal listing, Anthropic's $20/month Pro reference, bKash/Nagad and buying checks.";
-const GOOGLE_DESCRIPTION = "Google AI Pro in Bangladesh: compare current AI Premium Shop Personal and Shared listings, Google's $19.99/month reference, bKash/Nagad and key access checks.";
+const GOOGLE_DESCRIPTION = "Google AI Pro in Bangladesh: compare the current AI Premium Shop Personal listing, Google's $19.99/month reference, bKash/Nagad and key access checks.";
 
 function assertBlockedAbsent(text: string) {
   const lower = text.toLowerCase();
@@ -33,7 +33,7 @@ test("Claude Pro V2 removes shared Anthropic commerce and separates provider ref
   assertBlockedAbsent(text);
 });
 
-test("Google AI Pro V2 keeps legacy canonical but does not equate Shared with family sharing", async ({ page }) => {
+test("Google AI Pro V2 keeps legacy canonical, offers no shared listing and keeps the family sharing caveat", async ({ page }) => {
   await page.goto("/gemini-advanced-bangladesh", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1, name: "Google AI Pro Price in Bangladesh" })).toBeVisible();
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", GOOGLE_DESCRIPTION);
@@ -49,6 +49,7 @@ test("Google AI Pro V2 keeps legacy canonical but does not equate Shared with fa
   expect(text.toLowerCase()).toContain("must not be assumed");
   expect(text.toLowerCase()).toContain("google family sharing");
   expect(text.toLowerCase()).toContain("provider-authorized resale");
+  expect(text.toLowerCase()).not.toContain("shared listing");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://aipremiumshop.com/gemini-advanced-bangladesh");
   assertBlockedAbsent(text);
 });

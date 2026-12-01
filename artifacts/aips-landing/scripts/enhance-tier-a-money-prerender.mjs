@@ -85,7 +85,7 @@ function googleBody(records) {
 <section><h2>Google AI Pro provider facts</h2><p>${esc(facts.pro.positioning)}</p><p>${esc(facts.limits.statement)}</p><p>This established canonical retains legacy Gemini Advanced search and link history, while current provider references use Google's current Google AI Pro name.</p></section>
 <section><h2>Family sharing is not a shortcut assumption</h2><p>${esc(facts.family.statement)}</p>${shared ? `<p>A current AI Premium Shop Shared catalog row exists at ${money(shared.price)}/month. Its exact access mechanism must be confirmed before payment; this page does not label it as Google family sharing or provider-authorized resale.</p>` : "<p>No Shared local row is currently present in the governed projection.</p>"}</section>
 ${localTable(records, "Google")}
-<section><h2>Before ordering Google AI Pro</h2><ul><li>Choose Personal or Shared only after the exact mechanism is clear.</li><li>Reconfirm the current AI Premium Shop price.</li><li>Verify current Google limits and included benefits.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
+<section><h2>Before ordering Google AI Pro</h2><ul><li>Confirm the exact access mechanism before payment.</li><li>Reconfirm the current AI Premium Shop price.</li><li>Verify current Google limits and included benefits.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
