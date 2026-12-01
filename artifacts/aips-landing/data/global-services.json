@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-02",
+  "approved_by": "Emon Hossain",
+  "approval": "Prices and page approved by Emon Hossain in chat on 2026-12-02 (approval item চ).",
+  "currency": "USD",
+  "packages": [
+    {
+      "slug": "setup-and-training",
+      "name": "Setup and training",
+      "price_usd": 149,
+      "price_note": "per session",
+      "summary": "A two-hour live session for up to 5 people, built around the tasks you really do.",
+      "includes": [
+        "A short call first, so we pick the right tool and plan for your work",
+        "Setup in your own accounts while you watch",
+        "Practice on your real tasks, not on demo examples",
+        "A one-page guide you can keep"
+      ]
+    },
+    {
+      "slug": "workflow-automation",
+      "name": "One workflow automation",
+      "price_usd": 699,
+      "price_note": "from, per workflow",
+      "summary": "One repeated task automated and tested with your own data, with a short guide.",
+      "includes": [
+        "A written scope and price before any work starts",
+        "One workflow built and tested with your data",
+        "A short guide so your team can run it",
+        "A first delivery you can check before you decide to continue"
+      ]
+    },
+    {
+      "slug": "monthly-ai-support",
+      "name": "Monthly AI support",
+      "price_usd": 249,
+      "price_note": "per month",
+      "summary": "Improvements, questions and fixes each month for a team already using AI.",
+      "includes": [
+        "Answers to your questions about your tools and workflows",
+        "Small improvements to what we built together",
+        "Fixes when something stops working",
+        "You can stop at the end of any month"
+      ]
+    }
+  ],
+  "steps": [
+    "A short call about one task you want to improve.",
+    "A written scope and price.",
+    "A small first delivery.",
+    "Your decision whether to continue."
+  ],
+  "data_note": "Your data stays in your own accounts. We ask only for the access the task needs, and you can remove it at any time.",
+  "limits": [
+    "AI subscriptions are paid by you directly to the provider. We do not resell accounts.",
+    "AI output can be wrong, so important work still needs your own review.",
+    "We do not promise revenue or business results. We agree on a task and show you whether it works.",
+    "Provider features, limits and prices can change outside our control."
+  ],
+  "page": {
+    "title": "AI Setup and Automation for Small Teams | AI Premium Shop",
+    "description": "Remote AI setup, team training and workflow automation from Bangladesh, in English and Bangla, on your own accounts. Starter prices in USD.",
+    "h1": "AI setup and automation for small teams",
+    "intro": "We help you put AI to work on the tasks you already do, inside your own accounts. We work remotely from Bangladesh, in English and Bangla."
+  }
+}
