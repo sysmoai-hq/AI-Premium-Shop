@@ -154,7 +154,7 @@ function GooglePage({ products }: { products: Product[] }) {
   const facts = evidence.provider_facts.google;
   const personal = tierListing(products, "Personal");
   const shared = products.find((product) => product.accessType === "shared");
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want Google AI Pro. Please confirm the current AI Premium Shop price, whether the exact listing is Personal or Shared, the exact access mechanism, availability, delivery ETA and applicable order terms before payment. Please do not assume a Shared listing is Google family sharing unless that is explicitly confirmed.")}`;
+  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want Google AI Pro. Please confirm the current AI Premium Shop price, the exact access mechanism, availability, delivery ETA and applicable order terms before payment.")}`;
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
@@ -178,7 +178,7 @@ function GooglePage({ products }: { products: Product[] }) {
         <aside className="rounded-2xl border border-white/10 bg-[#151b3d] p-6">
           <h2 className="text-lg font-bold text-white">Before ordering Google AI Pro</h2>
           <div className="mt-4 space-y-3 text-sm text-slate-300">
-            {["Choose Personal or Shared only after the exact mechanism is clear.", "Reconfirm the current AI Premium Shop price.", "Verify current Google limits and included benefits.", "Confirm availability, delivery ETA and applicable order terms."].map((item) => (
+            {["Confirm the exact access mechanism before payment.", "Reconfirm the current AI Premium Shop price.", "Verify current Google limits and included benefits.", "Confirm availability, delivery ETA and applicable order terms."].map((item) => (
               <div key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>{item}</span></div>
             ))}
           </div>
