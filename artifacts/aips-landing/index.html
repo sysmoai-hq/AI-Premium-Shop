@@ -32,6 +32,38 @@
       // #prerender-shell is hidden on the FIRST paint rather than being shown
       // and then removed (which would be the same flash by another route).
       document.documentElement.className += " js";
+
+      // If the entry script (or a file it imports) cannot be fetched, React
+      // never starts and the page stays empty. Reload once; if it fails again,
+      // show the text copy of the page and a WhatsApp link. Errors inside the
+      // running app are handled by src/components/LoadFailureBoundary.tsx.
+      window.addEventListener("error", function (event) {
+        var el = event.target;
+        if (!el || el.tagName !== "SCRIPT" || el.type !== "module") return;
+        if (el.src.indexOf(location.origin + "/") !== 0) return;
+        try {
+          var last = Number(sessionStorage.getItem("aips-load-retry-at") || 0);
+          if (Date.now() - last > 60000) {
+            sessionStorage.setItem("aips-load-retry-at", String(Date.now()));
+            location.reload();
+            return;
+          }
+        } catch (storageBlocked) {
+          // No way to remember the attempt, so do not reload.
+        }
+        function showTextCopy() {
+          document.documentElement.className = document.documentElement.className.replace(/\s*\bjs\b/, "");
+          var help = document.createElement("a");
+          help.href = "https://wa.me/8801865385348?text=" +
+            encodeURIComponent("Hi AI Premium Shop, this page did not load for me: " + location.pathname);
+          help.textContent = "This page did not load completely. Ask on WhatsApp";
+          help.setAttribute("data-testid", "load-failure-link");
+          help.style.cssText = "display:block;padding:16px;text-align:center;font-weight:700;background:#25d366;color:#06210f";
+          document.body.insertBefore(help, document.body.firstChild);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showTextCopy);
+        else showTextCopy();
+      }, true);
     </script>
     <noscript>
       <style>
