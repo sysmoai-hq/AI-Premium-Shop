@@ -29,7 +29,7 @@ test("ChatGPT Plus shows six months as six monthly payments", async ({ page }) =
   await page.goto("/chatgpt-plus-bangladesh");
   const terms = page.getByTestId("chatgpt-terms");
   await expect(terms).toContainText("6 months");
-  await expect(terms).toContainText("20,340");
+  await expect(terms).toContainText("20,940");
   await expect(terms).toContainText("has no annual plan");
 });
 
