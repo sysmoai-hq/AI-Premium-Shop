@@ -8522,6 +8522,57 @@
       "priceBasis": "pricing-v2 formula on provider USD monthly price"
     },
     {
+      "id": "google-ai-plus-personal",
+      "name": "Google AI Plus",
+      "slug": "google-ai-plus-bangladesh",
+      "brand": "Google",
+      "brandSlug": "gemini-advanced-bangladesh",
+      "provider": "Google",
+      "brandColor": "#4285f4",
+      "category": "ai-assistant",
+      "price": 1290,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "Google AI Plus on your own Google account: Google's entry paid AI plan, with higher Gemini usage limits than the free plan. Features, storage and limits are set by Google and can change.",
+      "descriptionBN": "Google AI Plus — আপনার নিজের Google অ্যাকাউন্টে Google-এর শুরুর paid AI প্ল্যান। Feature ও limit Google ঠিক করে।",
+      "capabilities": [
+        "Higher Gemini usage limits than the free plan",
+        "Runs on your own Google account"
+      ],
+      "useCases": [
+        "Students and job holders who outgrow the free Gemini plan",
+        "Daily writing, study and research help",
+        "A lower monthly budget than Google AI Pro"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Google AI Plus (৳1290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://gemini.google/subscriptions/?gl=BD",
+      "lastVerifiedDate": "2026-12-02",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9.99,
+      "faq": [
+        {
+          "q": "I am a student. Do I need to pay for Google AI Plus?",
+          "a": "Maybe not. On 2 December 2026 Google offered eligible students in Bangladesh aged 18 or over 12 months of Google AI Plus free, to be redeemed before 31 December 2026. Check gemini.google/bd/students first and read Google's terms."
+        },
+        {
+          "q": "How long does delivery take for Google AI Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What payment methods can I use for Google AI Plus?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        }
+      ],
+      "priceBasis": "provider BDT price 600 (read 2026-12-02) plus AIPS charge; owner price 2026-12-02"
+    },
+    {
       "id": "google-ai-ultra-ultra-5x-personal",
       "name": "Google AI Ultra 5x",
       "slug": "google-ai-ultra-bangladesh",
