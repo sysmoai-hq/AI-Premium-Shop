@@ -13,6 +13,33 @@ const ROUTES = ["chatgpt-go-bangladesh", "chatgpt-plus-bangladesh", "chatgpt-bus
 
 const esc = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const money = (value) => `BDT ${Number(value).toLocaleString("en-BD")}`;
+
+// Multi-month prices. Six months is six monthly payments; the 12-month Business
+// seat is the governed annual_fixed_bdt in ops/ssot/pricing-v2.json.
+const pricingSsot = JSON.parse(fs.readFileSync(path.join(APP, "../../ops/ssot/pricing-v2.json"), "utf8"));
+const BUSINESS_ANNUAL = Number(pricingSsot.rules.find((rule) => rule.id === "chatgpt-business")?.annual_fixed_bdt);
+if (!Number.isFinite(BUSINESS_ANNUAL)) throw new Error("[chatgpt-prerender] chatgpt-business annual_fixed_bdt missing from pricing-v2.json");
+const BUSINESS_MIN_SEATS = 2;
+
+function personalTerms(plan, listing) {
+  if (!listing) return "";
+  return `<section><h2>Pay for one month or six</h2><ul>
+<li><strong>1 month:</strong> ${money(listing.price)}. The current monthly price.</li>
+<li><strong>6 months:</strong> ${money(listing.price * 6)}. One payment for six months at the same monthly rate (6 × ${money(listing.price)}). We renew the plan each month for the period you paid.</li>
+<li><strong>12 months:</strong> Confirmed on WhatsApp. OpenAI bills ChatGPT ${plan} monthly and has no annual plan, so a 12-month price is confirmed for your order.</li>
+</ul></section>`;
+}
+
+function businessTerms(listing) {
+  if (!listing) return "";
+  const seats = BUSINESS_MIN_SEATS;
+  return `<section><h2>Price per seat for 1, 6 or 12 months</h2>
+<p>Prices below are for one seat. OpenAI's pricing page says Business starts at two users, so a new team pays for ${seats} seats.</p><ul>
+<li><strong>1 month:</strong> ${money(listing.price)} per seat. ${money(listing.price * seats)} for ${seats} seats.</li>
+<li><strong>6 months:</strong> ${money(listing.price * 6)} per seat. ${money(listing.price * 6 * seats)} for ${seats} seats. One payment at the same monthly rate.</li>
+<li><strong>12 months:</strong> ${money(BUSINESS_ANNUAL)} per seat. ${money(BUSINESS_ANNUAL * seats)} for ${seats} seats. That is ${money(listing.price * 12 - BUSINESS_ANNUAL)} per seat less than twelve monthly payments, because OpenAI charges less for seats billed annually.</li>
+</ul><p>OpenAI bills annual Business seats for the full year up front. Confirm the refund terms for a 12-month order before you pay.</p></section>`;
+}
 const access = (value) => value === "personal" ? "Personal access" : value === "team" ? "Team access" : "Confirm exact access model";
 
 function recordsFor(slug) {
@@ -53,6 +80,7 @@ function goBody(records) {
 </ul></section>
 <section><h2>What OpenAI currently says ChatGPT Go includes</h2><p>${esc(go.positioning)}</p><ul>${go.features.map((feature) => `<li>${esc(feature)}</li>`).join("")}</ul><h3>Important provider limits</h3><ul>${go.caveats.map((caveat) => `<li>${esc(caveat)}</li>`).join("")}</ul></section>
 ${safetySection()}
+${personalTerms("Go", listing)}
 <section><h2>Before ordering ChatGPT Go</h2><ul><li>Confirm Personal access for the exact order.</li><li>Reconfirm the current AI Premium Shop price before payment.</li><li>Check OpenAI's current Go availability and plan limits for the account.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
 <section><h2>How ordering works with AI Premium Shop</h2><ol>${route.ordering_steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>
 <section><h2>Go or Plus?</h2><p>Go is positioned as a lower-cost individual plan with expanded access over Free. Compare the exact current provider limits before choosing.</p><p><a href="/chatgpt-plus-bangladesh">Open the ChatGPT Plus guide</a> · <a href="/chatgpt-plans-bangladesh">Compare all ChatGPT plans</a></p></section>
@@ -77,6 +105,7 @@ function plusBody(records) {
 </ul></section>
 <section><h2>What OpenAI currently says ChatGPT Plus includes</h2><p>${esc(plus.positioning)}</p><ul>${plus.features.map((feature) => `<li>${esc(feature)}</li>`).join("")}</ul><p>Model names, feature availability and usage limits are provider-controlled and can change.</p></section>
 ${safetySection()}
+${personalTerms("Plus", listing)}
 <section><h2>Before ordering ChatGPT Plus</h2><ul><li>Confirm Personal access for the exact order.</li><li>Reconfirm the current AI Premium Shop price before payment.</li><li>Check OpenAI's current model and usage limits for Plus.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
 <section><h2>How ordering works with AI Premium Shop</h2><ol>${route.ordering_steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>
 <section><h2>Need to compare other ChatGPT plans?</h2><p><a href="/chatgpt-plans-bangladesh">Compare ChatGPT Go vs Plus vs Pro vs Business in Bangladesh</a>.</p></section>
@@ -100,6 +129,7 @@ function businessBody(records) {
 </ul></section>
 <section><h2>How ChatGPT Business seats work</h2><p>${esc(business.positioning)}</p><ul>${business.features.map((feature) => `<li>${esc(feature)}</li>`).join("")}</ul><h3>Important provider limits</h3><ul>${business.caveats.map((caveat) => `<li>${esc(caveat)}</li>`).join("")}</ul></section>
 <section><h2>Do not infer the workspace from the local listing</h2><p>OpenAI Business requires at least two paid seats. A local AI Premium Shop catalog row or access label does not itself prove that a direct OpenAI workspace, seat count, owner role or specific seat type is included. Confirm the exact arrangement before payment.</p></section>
+${businessTerms(listing)}
 <section><h2>Before ordering ChatGPT Business</h2><ul><li>Confirm exactly what AI Premium Shop is selling and who owns or administers the workspace.</li><li>Confirm the exact number and type of seats, if any, included in the order.</li><li>Reconfirm the current local price, availability and delivery ETA.</li><li>Check OpenAI's current Business billing, usage and workspace rules.</li><li>Confirm applicable order and support terms before payment.</li></ul></section>
 <section><h2>Need an individual ChatGPT plan instead?</h2><p>Business is a workspace product. If you are buying only for yourself, compare Go, Plus and Pro separately.</p><p><a href="/chatgpt-plans-bangladesh">Compare all ChatGPT plans</a></p></section>
 ${sourceList(route.source_ids)}
