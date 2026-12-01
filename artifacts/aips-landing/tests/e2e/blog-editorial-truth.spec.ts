@@ -38,9 +38,9 @@ const publicTitle = (sourceTitle: string) => {
 };
 
 test("all governed blog definitions are unique, concise and free of legacy claim phrases", async () => {
-  // 19 short decision guides + 5 long-form Cartesia articles (2026-11-27).
-  expect(definitions.posts).toHaveLength(24);
-  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(24);
+  // 19 short decision guides + 5 long-form Cartesia articles (2026-11-27) + the student Google AI Plus guide (2026-12-02).
+  expect(definitions.posts).toHaveLength(25);
+  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(25);
   for (const post of definitions.posts) {
     expect(post.title.length, `${post.slug} title length`).toBeLessThanOrEqual(70);
     expect(post.description.length, `${post.slug} description length`).toBeLessThanOrEqual(170);
@@ -103,7 +103,7 @@ test("long-form article shows its sections, FAQ and a link to the product page",
   expect(html).toContain('href="/product/cartesia-bangladesh"');
 });
 
-test("all 24 blog crawler pages are self-canonical and sanitized", async ({ request }) => {
+test("all 25 blog crawler pages are self-canonical and sanitized", async ({ request }) => {
   for (const post of definitions.posts) {
     const response = await request.get(`/blog/${post.slug}/index.html`);
     expect(response.ok(), post.slug).toBeTruthy();
