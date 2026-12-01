@@ -183,6 +183,11 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
           </div>
           <h1 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-5xl">{definition.h1}</h1>
           <p className="text-base leading-7 text-slate-300 md:text-lg">{definition.intro}</p>
+          {/* The data-testid values are reported as `button_location` by the sitewide WhatsApp click listener. */}
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a data-testid="blog_intro_whatsapp" href={askUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#008236] px-5 py-2.5 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask on WhatsApp</a>
+            {productHref && <Link data-testid="blog_intro_prices" href={productHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#f4b942]/40 px-5 py-2.5 text-sm font-bold text-[#f4b942]">Plans and prices <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+          </div>
         </motion.header>
 
         <section className="mb-10 rounded-2xl border border-white/10 bg-[#151b3d] p-6 md:p-8">
