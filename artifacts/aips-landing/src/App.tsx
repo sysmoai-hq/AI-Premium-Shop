@@ -33,6 +33,7 @@ const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
 const BrandPage = lazy(() => import("@/pages/BrandPage"));
 const SupportPage = lazy(() => import("@/pages/SupportPage"));
 const HowToOrderPage = lazy(() => import("@/pages/HowToOrderPage"));
+const GlobalServicesPage = lazy(() => import("@/pages/GlobalServicesPage"));
 const BestAISubscriptionPage = lazy(() => import("@/pages/BestAISubscriptionPage"));
 const ProductPage = lazy(() => import("@/pages/ProductPage"));
 const AiDirectoryPage = lazy(() => import("@/pages/AiDirectoryPage"));
@@ -228,6 +229,7 @@ function Router() {
       <Route path="/pricing" component={PricingPage} />
       <Route path="/support" component={SupportPage} />
       <Route path="/how-to-order" component={HowToOrderPage} />
+      <Route path="/ai-setup-and-automation" component={GlobalServicesPage} />
       <Route path="/refund-policy" component={RefundPolicyPage} />
       <Route path="/terms" component={TermsPage} />
       <Route path="/privacy-policy" component={PrivacyPolicyPage} />

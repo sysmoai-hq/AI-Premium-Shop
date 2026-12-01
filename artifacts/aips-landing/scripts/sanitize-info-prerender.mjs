@@ -7,7 +7,16 @@ const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
 const SITE = "https://aipremiumshop.com";
 
+const GLOBAL = JSON.parse(fs.readFileSync(path.join(APP, "data/global-services.json"), "utf8"));
+const globalBody = `<p>${GLOBAL.page.intro}</p>${GLOBAL.packages.map((item) => `<h2>${item.name}: ${item.price_note.startsWith("from") ? "from " : ""}$${item.price_usd} ${item.price_note.replace(/^from, /, "")}</h2><p>${item.summary}</p><ul>${item.includes.map((line) => `<li>${line}</li>`).join("")}</ul>`).join("")}<h2>How it works</h2><ol>${GLOBAL.steps.map((step) => `<li>${step}</li>`).join("")}</ol><h2>Your data</h2><p>${GLOBAL.data_note}</p><p>Payment terms and the exact scope are agreed in writing before work starts.</p><h2>What to know first</h2><ul>${GLOBAL.limits.map((line) => `<li>${line}</li>`).join("")}</ul>`;
+
 const ROUTES = {
+  "/ai-setup-and-automation": {
+    title: GLOBAL.page.title,
+    description: GLOBAL.page.description,
+    h1: GLOBAL.page.h1,
+    body: globalBody,
+  },
   "/about": {
     title: "About AI Premium Shop | AI Tools in Bangladesh",
     description: "Learn how AI Premium Shop presents current AI catalog prices and access models in Bangladesh, with provider-controlled details verified before purchase.",

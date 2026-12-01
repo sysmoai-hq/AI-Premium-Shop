@@ -905,6 +905,7 @@ const INFO_PAGES = {
   "/faq": { file: "FAQPage.tsx" },
   "/support": { file: "SupportPage.tsx" },
   "/how-to-order": { file: "HowToOrderPage.tsx" },
+  "/ai-setup-and-automation": { file: "GlobalServicesPage.tsx" },
   "/refund-policy": { file: "RefundPolicyPage.tsx" },
   "/terms": { file: "TermsPage.tsx" },
   "/privacy-policy": { file: "PrivacyPolicyPage.tsx" },
