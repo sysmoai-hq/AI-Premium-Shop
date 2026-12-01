@@ -112,7 +112,7 @@
     {"id":"chatgpt-plus","pattern":"chatgpt plus","allowed_usd":[20]},
     {"id":"chatgpt-pro","pattern":"chatgpt pro","allowed_usd":[100],"blocked_usd":[200],"blocked_note":"New $200 Pro 20X subscriptions/upgrades paused as of 2026-09-10; verify before sale."},
     {"id":"chatgpt-business-premium","pattern":"chatgpt business.*premium|premium.*chatgpt business","fixed_bdt":20990,"allowed_usd":[125]},
-    {"id":"chatgpt-business","pattern":"chatgpt business","fixed_bdt":4290,"allowed_usd":[25]},
+    {"id":"chatgpt-business","pattern":"chatgpt business","fixed_bdt":4290,"allowed_usd":[25],"annual_fixed_bdt":44990,"annual_usd_per_month":20,"annual_approved_by":"Emon Hossain","annual_approved_at":"2026-12-01"},
     {"id":"claude-pro","pattern":"claude pro","allowed_usd":[20]},
     {"id":"claude-max","pattern":"claude max","allowed_usd":[100,200]},
     {"id":"claude-team","pattern":"claude team","allowed_usd":[30]},
