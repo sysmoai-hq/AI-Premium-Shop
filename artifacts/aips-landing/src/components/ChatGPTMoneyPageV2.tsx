@@ -127,6 +127,12 @@ function PlusPage({ products }: { products: Product[] }) {
       </section>
       <SafetyPanel />
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><div className="flex items-start gap-3"><Info className="mt-0.5 h-5 w-5 shrink-0 text-[#f4b942]" /><div><h2 className="text-xl font-bold text-white">Not sure Plus is the right plan?</h2><p className="mt-2 text-sm leading-6 text-slate-300">The broader ChatGPT plan guide separates Go, Plus, Pro and Business so the exact Plus transactional page does not compete with the family-comparison intent.</p><Link href="/chatgpt-plans-bangladesh" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Compare all ChatGPT plans <ArrowRight className="h-4 w-4" /></Link></div></div></section>
+      <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-plus-ordering">
+        <h2 id="chatgpt-plus-ordering" className="text-xl font-bold text-white">How ordering works with AI Premium Shop</h2>
+        <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
+          {route.ordering_steps.map((step, index) => <li key={step} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f4b942]/15 text-xs font-bold text-[#f4b942]">{index + 1}</span><span>{step}</span></li>)}
+        </ol>
+      </section>
       <SourceLinks ids={[...route.source_ids]} />
     </div>
   );

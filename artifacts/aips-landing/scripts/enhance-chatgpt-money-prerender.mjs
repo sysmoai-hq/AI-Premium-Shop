@@ -78,6 +78,7 @@ function plusBody(records) {
 <section><h2>What OpenAI currently says ChatGPT Plus includes</h2><p>${esc(plus.positioning)}</p><ul>${plus.features.map((feature) => `<li>${esc(feature)}</li>`).join("")}</ul><p>Model names, feature availability and usage limits are provider-controlled and can change.</p></section>
 ${safetySection()}
 <section><h2>Before ordering ChatGPT Plus</h2><ul><li>Confirm Personal access for the exact order.</li><li>Reconfirm the current AI Premium Shop price before payment.</li><li>Check OpenAI's current model and usage limits for Plus.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
+<section><h2>How ordering works with AI Premium Shop</h2><ol>${route.ordering_steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>
 <section><h2>Need to compare other ChatGPT plans?</h2><p><a href="/chatgpt-plans-bangladesh">Compare ChatGPT Go vs Plus vs Pro vs Business in Bangladesh</a>.</p></section>
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>

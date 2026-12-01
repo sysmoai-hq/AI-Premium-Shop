@@ -17,8 +17,9 @@ test("ChatGPT Plus V2 owns exact transactional intent with first-party evidence"
   await page.goto("/chatgpt-plus-bangladesh", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1, name: "ChatGPT Plus Price in Bangladesh" })).toBeVisible();
   await expect(page.getByText("$20/month", { exact: true })).toBeVisible();
-  await expect(page.getByText(/bKash/)).toBeVisible();
-  await expect(page.getByText(/Nagad/)).toBeVisible();
+  // The payment card and the ordering steps both name the local payment methods.
+  await expect(page.getByText(/bKash/).first()).toBeVisible();
+  await expect(page.getByText(/Nagad/).first()).toBeVisible();
   await expect(page.getByText(/account is meant for the individual who created it/i)).toBeVisible();
   await expect(page.getByRole("link", { name: /Compare all ChatGPT plans/i })).toHaveAttribute("href", "/chatgpt-plans-bangladesh");
   await expect(page.getByText("Personal access").first()).toBeVisible();
