@@ -78,13 +78,13 @@ const COMPARISONS: Record<string, CompConfig> = {
     ]
   },
   "chatgpt-vs-gemini": {
-    title: "ChatGPT Plus vs Google AI Pro | AI Premium Shop",
-    h1: "ChatGPT Plus vs Google AI Pro — Compare Current AIPS Options",
+    title: "ChatGPT Plus vs Gemini (Google AI Pro) | AI Premium Shop",
+    h1: "ChatGPT Plus vs Gemini (Google AI Pro) — Compare Current AIPS Options",
     aioSnippet: "Compare current AI Premium Shop catalog records for ChatGPT Plus and Google AI Pro. Use published BDT price and access model as AIPS evidence, then verify current provider features, limits and plan terms before purchase.",
     metaDescription: "Compare current AIPS ChatGPT Plus and Google AI Pro options by published BDT price and access model. Verify provider terms before purchase.",
     canonical: "https://aipremiumshop.com/chatgpt-vs-gemini",
     productA: { name: "ChatGPT Plus", color: "#10a37f", orderText: "View ChatGPT", slug: "chatgpt-plus-bangladesh" },
-    productB: { name: "Google AI Pro", color: "#4285f4", orderText: "View Google AI Pro", slug: "gemini-advanced-bangladesh" },
+    productB: { name: "Gemini (Google AI Pro)", color: "#4285f4", orderText: "View Google AI Pro", slug: "gemini-advanced-bangladesh" },
     rows: [
       { feature: "AIPS public pricing", a: "See current product page", b: "See current product page" },
       { feature: "Access model", a: "Compare current published plans", b: "Compare current published plans" },
@@ -132,13 +132,13 @@ const COMPARISONS: Record<string, CompConfig> = {
     ]
   },
   "claude-vs-gemini": {
-    title: "Claude vs Google AI Pro in Bangladesh | AI Premium Shop",
-    h1: "Claude vs Google AI Pro — Compare Current AIPS Options",
+    title: "Claude vs Gemini (Google AI Pro) in Bangladesh | AI Premium Shop",
+    h1: "Claude vs Gemini (Google AI Pro) — Compare Current AIPS Options",
     aioSnippet: "Compare current AI Premium Shop catalog records for Claude and Google AI Pro by published BDT price and access model. Verify current provider features, limits and terms before purchase.",
     metaDescription: "Compare current AIPS Claude and Google AI Pro options by published BDT price and access model. Verify provider features and terms before purchase.",
     canonical: "https://aipremiumshop.com/claude-vs-gemini",
     productA: { name: "Claude", color: "#d97706", orderText: "View Claude", slug: "claude-pro-bangladesh" },
-    productB: { name: "Google AI Pro", color: "#4285f4", orderText: "View Google AI Pro", slug: "gemini-advanced-bangladesh" },
+    productB: { name: "Gemini (Google AI Pro)", color: "#4285f4", orderText: "View Google AI Pro", slug: "gemini-advanced-bangladesh" },
     rows: [
       { feature: "AIPS public pricing", a: "See current product page", b: "See current product page" },
       { feature: "Access model", a: "Compare current published plans", b: "Compare current published plans" },

@@ -52,13 +52,21 @@ const supportLabel = (route) => {
   return exact[route] ?? route.replace(/^\//, "").replaceAll("-", " ");
 };
 
+// `brand` is the vendor ("Google", "GitHub"), not always the product a buyer compares.
+// Keep these in step with productA/productB.name in src/pages/ComparisonPage.tsx.
+const PRODUCT_NAMES = {
+  "gemini-advanced-bangladesh": "Gemini (Google AI Pro)",
+  "github-copilot-bangladesh": "GitHub Copilot"
+};
+const MAX_TITLE = 68;
+
 function currentFamily(slug) {
   const rows = products.filter((product) => product.slug === slug);
   if (!rows.length) throw new Error(`[comparison-truth] governed public family missing: ${slug}`);
   const fixed = rows.filter((row) => !row.requestPrice && typeof row.price === "number" && Number.isFinite(row.price) && row.price > 0).map((row) => Number(row.price));
   return {
     slug,
-    name: baseName(rows[0]?.brand || rows[0]?.name || slug),
+    name: PRODUCT_NAMES[slug] ?? baseName(rows[0]?.brand || rows[0]?.name || slug),
     planCount: rows.length,
     minPrice: fixed.length ? Math.min(...fixed) : null,
     maxPrice: fixed.length ? Math.max(...fixed) : null,
@@ -127,6 +135,7 @@ for (const comparison of ownership.comparisons ?? []) {
   if (!fs.existsSync(file)) throw new Error(`[comparison-truth] generated route missing: ${route}`);
 
   const title = `${a.name} vs ${b.name} in Bangladesh | AI Premium Shop`;
+  if (title.length > MAX_TITLE) throw new Error(`[comparison-truth] ${route} title is ${title.length} characters (max ${MAX_TITLE}): ${title}`);
   const description = `Compare current AI Premium Shop catalog records for ${a.name} and ${b.name}: governed published BDT price range and access modes, with provider-controlled features verified separately.`;
   const canonical = `${SITE}${route}`;
   const row = (family) => `<tr data-go6-product="${esc(family.slug)}"><th scope="row"><a href="${esc(family.href)}">${esc(family.name)}</a></th><td>${family.planCount}</td><td>${esc(priceText(family))}</td><td>${esc(family.accessModes.length ? family.accessModes.map(accessLabel).join(", ") : "Confirm before payment")}</td></tr>`;
