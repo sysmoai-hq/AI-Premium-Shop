@@ -4,6 +4,7 @@ import { ConciergeWidget } from "./components/ConciergeWidget";
 import { CONCIERGE_AI_ENABLED } from "./lib/conciergeAvailability";
 import HomepageSkipLink from "./components/homepage/HomepageSkipLink";
 import SafeQuarantineApp from "./SafeQuarantineApp";
+import LoadFailureBoundary from "./components/LoadFailureBoundary";
 import { PUBLICATION_STATE } from "./generated/publicationState";
 
 const App = lazy(() => import("./App"));
@@ -46,13 +47,15 @@ export default function RootApp() {
             <HomeV2 />
           </HomepagePremiumShell>
         </Suspense>
-        {CONCIERGE_AI_ENABLED ? (
-          <ConciergeWidget />
-        ) : (
-          <Suspense fallback={null}>
-            <FloatingWhatsApp />
-          </Suspense>
-        )}
+        <LoadFailureBoundary optional>
+          {CONCIERGE_AI_ENABLED ? (
+            <ConciergeWidget />
+          ) : (
+            <Suspense fallback={null}>
+              <FloatingWhatsApp />
+            </Suspense>
+          )}
+        </LoadFailureBoundary>
       </WouterRouter>
     );
   }
