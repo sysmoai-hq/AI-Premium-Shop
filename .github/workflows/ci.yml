@@ -38,3 +38,4 @@ jobs:
       - run: pnpm run typecheck:libs
       - run: pnpm --filter='!@workspace/api-server' -r --if-present typecheck
       - run: pnpm --filter='!@workspace/api-server' -r --if-present lint
+      - run: node --test scripts/post-deploy-check.test.mjs

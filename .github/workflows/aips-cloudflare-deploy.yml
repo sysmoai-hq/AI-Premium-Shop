@@ -4,6 +4,24 @@ name: AIPS Cloudflare Deploy
 # main. Requires two repository secrets (set by the owner):
 #   CLOUDFLARE_API_TOKEN  — Workers Edit scope, account-level
 #   CLOUDFLARE_ACCOUNT_ID — account id (already present per ops/harness)
+#
+# Gates (a deploy is stopped at the first one that fails):
+#   1. governed build (SSOT, prerender, SEO, truth gates)   -> pnpm run build
+#   2. browser smoke on the BUILT dist/public               -> pnpm run test:e2e:smoke
+#   3. wrangler deploy (main only, never on a dry run)
+#   4. post-deploy check: live /.well-known/aips-build.json must report this
+#      commit and four routes must answer 200   -> scripts/post-deploy-check.mjs
+# Only one production deploy runs at a time; a push that arrives meanwhile waits
+# (GitHub keeps the newest waiting run; the commit it builds contains the older one).
+#
+# DRY RUN: Actions > this workflow > Run workflow > tick "dry_run". Runs gates 1 and 2
+# from any branch and never deploys (the deploy step also requires refs/heads/main).
+#
+# ROLLBACK (needs no code change): in Cloudflare, Workers & Pages > ai-premium-shop >
+# Deployments > pick the previous version > Rollback; or, with the same token,
+# `npx wrangler@4.92.0 rollback`. Then revert the bad commit on main (the revert
+# redeploys through this workflow). After a rollback the post-deploy check will
+# fail on the next run until main matches what is live; that is expected.
 
 on:
   push:
@@ -19,14 +37,23 @@ on:
       - "package.json"
       - ".github/workflows/aips-cloudflare-deploy.yml"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and run the browser gate, but do not deploy"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -53,11 +80,40 @@ jobs:
           VITE_FB_PIXEL_ID: ${{ vars.VITE_FB_PIXEL_ID }}
         run: pnpm run build
 
+      # Gate 2: the only check that runs the built app in a real browser.
+      # smoke.spec.ts opens nine structurally different routes of dist/public and
+      # fails on an empty #root or any console error (a mount crash once reached
+      # production while every other gate was green).
+      - name: Install Playwright browser
+        working-directory: artifacts/aips-landing
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser smoke gate (built site, before deploy)
+        working-directory: artifacts/aips-landing
+        run: pnpm run test:e2e:smoke
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: playwright-report
+          path: artifacts/aips-landing/playwright-report
+          retention-days: 5
+
       - name: Prepare Cloudflare artifact
         run: node scripts/prepare-cloudflare.mjs
 
       - name: Deploy to Cloudflare Workers
+        if: github.ref == 'refs/heads/main' && inputs.dry_run != true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4.92.0 deploy
+
+      - name: Post-deploy check (live build must be this commit)
+        if: github.ref == 'refs/heads/main' && inputs.dry_run != true
+        run: node scripts/post-deploy-check.mjs --site https://aipremiumshop.com --sha "$GITHUB_SHA"
+
+      - name: Dry run summary
+        if: inputs.dry_run == true
+        run: 'echo "Dry run, build and browser gate passed; nothing was deployed." >> "$GITHUB_STEP_SUMMARY"'
