@@ -1077,14 +1077,6 @@ ${d.audiences.cards.map((c) => `<h3>${E(c.title)}</h3>
 <p><a href="${esc(c.href)}">${E(c.title)}দের জন্য বিস্তারিত</a></p>`).join("")}
 </section>
 
-<section><h2>${E(d.planTypes.h2)}</h2>
-<p>${E(d.planTypes.intro)}</p>
-<table><thead><tr><th>বিষয়</th><th>নিজের নামের অ্যাকাউন্ট</th><th>শেয়ার্ড অ্যাকাউন্ট</th></tr></thead><tbody>
-${d.planTypes.rows.map((r) => `<tr><td>${E(r.feature)}</td><td>${E(r.personal)}</td><td>${E(r.shared)}</td></tr>`).join("")}
-</tbody></table>
-<p>${E(d.planTypes.warning)}</p>
-</section>
-
 <section><h2>${E(d.howItWorks.h2)}</h2>
 <ol>${d.howItWorks.steps.map((st) => `<li><strong>${E(st.title)}</strong> — ${E(st.body)}</li>`).join("")}</ol>
 </section>

@@ -12,7 +12,7 @@ const FAQS = [
     a: "Use the current product identity, published AIPS BDT price and stated access model as AIPS catalog information. Provider-controlled models, credits, quotas, storage, exports, integrations and licensing can change, so verify those details for the exact provider plan before buying.",
   },
   {
-    q: "What do Shared, Personal, Team and Service mean?",
+    q: "What do Personal, Team and Service mean?",
     a: "They are catalog access labels that help distinguish the intended arrangement. They do not by themselves guarantee a particular privacy, credential, account-ownership or simultaneous-use setup. Confirm the exact handling for the plan before using it with sensitive data.",
   },
   {
@@ -34,10 +34,6 @@ const FAQS = [
   {
     q: "What should I send when I need support?",
     a: "Send the product or plan name, approximate order time, payment reference if relevant, and a description or screenshot of the issue. Do not send passwords, PINs, OTPs, full card details or unrelated private information.",
-  },
-  {
-    q: "Can I use a shared-access product for private or regulated information?",
-    a: "Do not assume a shared-access arrangement is appropriate for sensitive, client, student, health, financial or confidential data. Confirm the exact account and data-handling arrangement and the provider's current privacy controls before use.",
   },
 ];
 

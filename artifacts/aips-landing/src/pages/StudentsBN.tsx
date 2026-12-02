@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ORG_SCHEMA, WEBSITE_SCHEMA } from "@/utils/schemas";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { bnFrom, bnTaka, priceOf } from "@/lib/banglaPricing";
-import { tierPrice } from "@/lib/catalogStats";
 import { CheckCircle } from "lucide-react";
 
 export default function StudentsBN() {
@@ -115,14 +114,14 @@ export default function StudentsBN() {
               },
               {
                 name: "রিসার্চ অপশন",
-                price: bnTaka(tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0),
-                desc: "Claude Pro Premium",
+                price: bnTaka(priceOf("claude-pro-bangladesh") ?? 0),
+                desc: "Claude Pro",
                 features: ["দীর্ঘ ডকুমেন্ট বিশ্লেষণ", "জটিল সমস্যা ব্যাখ্যা", "থিসিসের কাঠামো", "অ্যাক্সেস ও resolution terms আগে নিশ্চিত করুন"],
                 recommended: true,
               },
               {
                 name: "রিসার্চ কম্বো",
-                price: bnTaka((tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0) + (priceOf("perplexity-pro-bangladesh") ?? 0)),
+                price: bnTaka((priceOf("claude-pro-bangladesh") ?? 0) + (priceOf("perplexity-pro-bangladesh") ?? 0)),
                 desc: "Claude Pro + Perplexity",
                 features: ["একাধিক workflow", "সোর্স যাচাইয়ে সহায়তা", "রিসার্চ সংগঠন", "দুই প্ল্যানের availability আগে নিশ্চিত করুন"],
               },

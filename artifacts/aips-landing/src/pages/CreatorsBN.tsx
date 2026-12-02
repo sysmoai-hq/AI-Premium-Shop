@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ORG_SCHEMA, WEBSITE_SCHEMA } from "@/utils/schemas";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { bnFrom, bnTaka, priceOf } from "@/lib/banglaPricing";
-import { tierPrice } from "@/lib/catalogStats";
 import { CheckCircle } from "lucide-react";
 
 const creatorUses = [
@@ -20,8 +19,8 @@ const creatorUses = [
 export default function CreatorsBN() {
   const packages = [
     { name: "স্ক্রিপ্ট অপশন", price: bnFrom("chatgpt-plus-bangladesh"), desc: "ChatGPT Plus", features: ["Script ও outline", "Idea exploration", "Caption draft", "Exact access model আগে নিশ্চিত করুন"] },
-    { name: "টেক্সট + ইমেজ অপশন", price: bnTaka((tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0) + (priceOf("midjourney-bangladesh") ?? 0)), desc: "Claude Pro + Midjourney", features: ["Long-form draft", "Visual concept", "Prompt iteration", "দুই plan-এর availability আগে নিশ্চিত করুন"], featured: true },
-    { name: "মাল্টি-ফরম্যাট অপশন", price: bnTaka((tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0) + (priceOf("midjourney-bangladesh") ?? 0) + (priceOf("runway-bangladesh") ?? 0)), desc: "Claude + Midjourney + Runway", features: ["Text workflow", "Image workflow", "Video workflow", "Provider credits ও limits আগে যাচাই করুন"] },
+    { name: "টেক্সট + ইমেজ অপশন", price: bnTaka((priceOf("claude-pro-bangladesh") ?? 0) + (priceOf("midjourney-bangladesh") ?? 0)), desc: "Claude Pro + Midjourney", features: ["Long-form draft", "Visual concept", "Prompt iteration", "দুই plan-এর availability আগে নিশ্চিত করুন"], featured: true },
+    { name: "মাল্টি-ফরম্যাট অপশন", price: bnTaka((priceOf("claude-pro-bangladesh") ?? 0) + (priceOf("midjourney-bangladesh") ?? 0) + (priceOf("runway-bangladesh") ?? 0)), desc: "Claude + Midjourney + Runway", features: ["Text workflow", "Image workflow", "Video workflow", "Provider credits ও limits আগে যাচাই করুন"] },
   ];
 
   return (
@@ -84,7 +83,7 @@ export default function CreatorsBN() {
         <section className="max-w-5xl mx-auto px-4 py-16">
           <h2 className="text-3xl font-bold text-center mb-12">ক্রিয়েটরদের জন্য verification checklist</h2>
           <div className="space-y-4">
-            {["Generated claim বা statistic publish করার আগে source যাচাই করুন।", "Image, music, voice ও likeness ব্যবহারে provider license, consent এবং platform policy দেখুন।", "Shared access label-কে privacy guarantee ধরে নেবেন না; exact arrangement নিশ্চিত করুন।", "Credit-based tool-এ একটি কাজ কত credit খরচ করে তা model ও settings অনুযায়ী বদলাতে পারে।", "AI output-কে final creative judgment-এর বিকল্প না ধরে draft ও iteration tool হিসেবে ব্যবহার করুন।"].map((tip) => (
+            {["Generated claim বা statistic publish করার আগে source যাচাই করুন।", "Image, music, voice ও likeness ব্যবহারে provider license, consent এবং platform policy দেখুন।", "Credit-based tool-এ একটি কাজ কত credit খরচ করে তা model ও settings অনুযায়ী বদলাতে পারে।", "AI output-কে final creative judgment-এর বিকল্প না ধরে draft ও iteration tool হিসেবে ব্যবহার করুন।"].map((tip) => (
               <div key={tip} className="bg-gray-900/50 rounded-lg p-4 border-l-4 border-yellow-400"><p className="text-gray-200">✓ {tip}</p></div>
             ))}
           </div>

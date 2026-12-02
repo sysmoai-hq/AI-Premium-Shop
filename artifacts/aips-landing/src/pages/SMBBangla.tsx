@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ORG_SCHEMA, WEBSITE_SCHEMA } from "@/utils/schemas";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { bnFrom, bnTaka, priceOf } from "@/lib/banglaPricing";
-import { tierPrice } from "@/lib/catalogStats";
 import { CheckCircle } from "lucide-react";
 
 const workflows = [
@@ -20,8 +19,8 @@ const workflows = [
 export default function SMBBangla() {
   const packages = [
     { name: "Business writing option", price: bnFrom("chatgpt-plus-bangladesh"), desc: "ChatGPT Plus", features: ["Support reply draft", "Marketing copy", "Analysis assistance", "Exact access model আগে নিশ্চিত করুন"] },
-    { name: "Analysis option", price: bnTaka((tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0) + (priceOf("chatgpt-plus-bangladesh") ?? 0)), desc: "Claude Pro + ChatGPT", features: ["Long-document analysis", "Draft workflows", "Research assistance", "দুই plan-এর terms আগে নিশ্চিত করুন"], featured: true },
-    { name: "Workspace option", price: bnTaka((tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0) + (priceOf("chatgpt-plus-bangladesh") ?? 0) + (priceOf("notion-business-bangladesh") ?? 0)), desc: "Claude + ChatGPT + Notion", features: ["Knowledge workflow", "Documentation", "Team-use planning", "Licensing ও seat/access rules যাচাই করুন"] },
+    { name: "Analysis option", price: bnTaka((priceOf("claude-pro-bangladesh") ?? 0) + (priceOf("chatgpt-plus-bangladesh") ?? 0)), desc: "Claude Pro + ChatGPT", features: ["Long-document analysis", "Draft workflows", "Research assistance", "দুই plan-এর terms আগে নিশ্চিত করুন"], featured: true },
+    { name: "Workspace option", price: bnTaka((priceOf("claude-pro-bangladesh") ?? 0) + (priceOf("chatgpt-plus-bangladesh") ?? 0) + (priceOf("notion-business-bangladesh") ?? 0)), desc: "Claude + ChatGPT + Notion", features: ["Knowledge workflow", "Documentation", "Team-use planning", "Licensing ও seat/access rules যাচাই করুন"] },
   ];
 
   return (
