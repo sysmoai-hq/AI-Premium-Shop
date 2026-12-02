@@ -281,7 +281,6 @@ export default function ProductsPage() {
               className="rounded-lg border border-white/10 bg-[#0a0e27] px-3 py-2 text-sm text-white outline-none focus:border-[#f4b942]/50"
             >
               <option value="all">All Access Types</option>
-              <option value="shared">Shared</option>
               <option value="personal">Personal</option>
             </select>
 
