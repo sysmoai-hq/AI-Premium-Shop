@@ -11,7 +11,9 @@
 //   hidden until the owner supplies approved facts (decision D3).
 // - Motion is CSS only (transform, opacity, stroke offset), switched off for prefers-reduced-motion,
 //   and every image has a reserved aspect ratio, so nothing moves the layout.
+import { useRef } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { useRevealWithin } from "@/hooks/useScrollReveal";
 
 import type { StoryLocale } from "./HomepageStory";
 
@@ -125,8 +127,10 @@ function Scene({ scene, alt, label, className = "" }: { scene: string; alt: stri
 
 export function HomeSegments({ locale = "en", embedded = false }: { locale?: StoryLocale; embedded?: boolean }) {
   const c = COPY[locale];
+  const root = useRef<HTMLElement>(null);
+  useRevealWithin(root);
   return (
-    <section lang={locale} className={embedded ? "mb-20 md:mb-24" : "relative border-b border-white/10 bg-[#050912] px-4 py-16 md:px-8 lg:py-20"} aria-labelledby={`story-segments-${locale}`} data-testid="home-segments">
+    <section ref={root} lang={locale} className={embedded ? "mb-20 md:mb-24" : "relative border-b border-white/10 bg-[#050912] px-4 py-16 md:px-8 lg:py-20"} aria-labelledby={`story-segments-${locale}`} data-testid="home-segments">
       <div className="mx-auto max-w-7xl">
         <div className="scroll-reveal">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#f4b942]">{c.segmentsEyebrow}</p>
@@ -158,8 +162,10 @@ export function HomeSegments({ locale = "en", embedded = false }: { locale?: Sto
 
 export function HomeHowItWorks({ locale = "en" }: { locale?: StoryLocale }) {
   const c = COPY[locale];
+  const root = useRef<HTMLElement>(null);
+  useRevealWithin(root);
   return (
-    <section lang={locale} id="how-an-order-works" className="relative border-y border-white/10 bg-[radial-gradient(circle_at_50%_0%,rgba(244,185,66,.08),transparent_40%),#07101a] px-4 py-16 md:px-8 lg:py-20" aria-labelledby={`story-how-${locale}`} data-testid="home-how-it-works">
+    <section ref={root} lang={locale} id="how-an-order-works" className="relative border-y border-white/10 bg-[radial-gradient(circle_at_50%_0%,rgba(244,185,66,.08),transparent_40%),#07101a] px-4 py-16 md:px-8 lg:py-20" aria-labelledby={`story-how-${locale}`} data-testid="home-how-it-works">
       <div className="mx-auto max-w-7xl">
         <div className="scroll-reveal">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#f4b942]">{c.howEyebrow}</p>
@@ -195,8 +201,10 @@ export function HomeHowItWorks({ locale = "en" }: { locale?: StoryLocale }) {
 
 export function HomeWhoBehind({ locale = "en", embedded = false }: { locale?: StoryLocale; embedded?: boolean }) {
   const c = COPY[locale];
+  const root = useRef<HTMLElement>(null);
+  useRevealWithin(root);
   return (
-    <section lang={locale} className={embedded ? "mb-20 md:mb-24" : "relative bg-[#050912] px-4 py-16 md:px-8 lg:py-20"} aria-labelledby={`story-behind-${locale}`} data-testid="home-who-behind">
+    <section ref={root} lang={locale} className={embedded ? "mb-20 md:mb-24" : "relative bg-[#050912] px-4 py-16 md:px-8 lg:py-20"} aria-labelledby={`story-behind-${locale}`} data-testid="home-who-behind">
       <div className="scroll-reveal mx-auto grid max-w-5xl items-center gap-8 rounded-[28px] border border-white/10 bg-white/[0.04] p-6 sm:p-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-10">
         <Scene scene="desk-lamp" alt={c.behindAlt} label={c.illustration} />
         <div>

@@ -21,6 +21,8 @@ for (const route of ROUTES) {
       await expect(segments.locator("li")).toHaveCount(6);
       await expect(segments.locator("figure")).toHaveCount(6);
       await expect(segments.locator("figcaption", { hasText: route.label })).toHaveCount(6);
+      // The blocks load late (own chunk); they must really fade in, not stay at opacity 0.
+      await expect(segments.locator("li").first()).toHaveCSS("opacity", "1");
       for (const href of await segments.locator("a").evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")))) {
         expect(href).toMatch(/^\//);
       }
@@ -28,6 +30,7 @@ for (const route of ROUTES) {
       const behind = page.getByTestId("home-who-behind");
       await behind.scrollIntoViewIfNeeded();
       await expect(behind.locator("figcaption")).toHaveText(route.label);
+      await expect(behind.locator("> div").first()).toHaveCSS("opacity", "1");
       // Only wording the site already uses: no placeholder, no name or city field.
       await expect(behind).not.toContainText(/\{\{|OWNER_NAME|CITY/);
     });
