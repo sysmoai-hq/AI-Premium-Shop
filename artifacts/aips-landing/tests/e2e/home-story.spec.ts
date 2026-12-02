@@ -4,13 +4,13 @@ import { test, expect } from "@playwright/test";
 // illustration, add no retired or protected wording, stay inside a 320 px screen and obey reduced motion.
 
 const ROUTES = [
-  { path: "/", h1: /Find the right AI/i, label: "Illustration" },
-  { path: "/bn", h1: /প্রিমিয়াম/, label: "ইলাস্ট্রেশন" },
+  { path: "/", h1: /Find the right AI/i, note: /fictional characters. This is not a customer review/ },
+  { path: "/bn", h1: /প্রিমিয়াম/, note: /কাল্পনিক/ },
 ];
 
 for (const route of ROUTES) {
   test.describe(`home story blocks at ${route.path}`, () => {
-    test("renders the hero scene, the segment cards and the who-is-behind block, each drawing labelled", async ({ page }) => {
+    test("renders the hero scene, the segment cards and the who-is-behind block; no badge is printed on a picture", async ({ page }) => {
       await page.goto(route.path, { waitUntil: "load" });
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toContainText(route.h1);
@@ -20,7 +20,11 @@ for (const route of ROUTES) {
       await segments.scrollIntoViewIfNeeded();
       await expect(segments.locator("li")).toHaveCount(6);
       await expect(segments.locator("figure")).toHaveCount(6);
-      await expect(segments.locator("figcaption", { hasText: route.label })).toHaveCount(6);
+      // Pictures carry alt text, not a printed badge; one small muted line says the drawn people are fictional.
+      await expect(segments.locator("figcaption")).toHaveCount(0);
+      await expect(segments.locator("img[alt]")).toHaveCount(6);
+      await expect(segments.getByText(route.note)).toBeVisible();
+      await expect(page.getByTestId("homepage-hero-scene").locator("figcaption")).toHaveCount(0);
       // The blocks load late (own chunk); they must really fade in, not stay at opacity 0.
       await expect(segments.locator("li").first()).toHaveCSS("opacity", "1");
       for (const href of await segments.locator("a").evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")))) {
@@ -29,7 +33,8 @@ for (const route of ROUTES) {
 
       const behind = page.getByTestId("home-who-behind");
       await behind.scrollIntoViewIfNeeded();
-      await expect(behind.locator("figcaption")).toHaveText(route.label);
+      await expect(behind.locator("figcaption")).toHaveCount(0);
+      await expect(behind.locator("img[alt]")).toHaveCount(1);
       await expect(behind.locator("> div").first()).toHaveCSS("opacity", "1");
       // Only wording the site already uses: no placeholder, no name or city field.
       await expect(behind).not.toContainText(/\{\{|OWNER_NAME|CITY/);

@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HeroScene, HomeWhoBehind } from "@/components/homepage/HomepageStory";
+import { HeroScene, HomeWhoBehind, StoryNote } from "@/components/homepage/HomepageStory";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { AI_SERVICES, BUSINESS_SERVICES, servicePriceLabel as priceLabel, serviceWhatsApp as whatsapp, type Service } from "@/lib/services";
 
@@ -68,7 +68,7 @@ export default function ServicesPage() {
             Choose a ready package or ask us to scope your exact requirement. One-time service fees, recurring provider costs and optional maintenance are separated before payment.
           </p>
           </div>
-          <div className="max-w-md lg:max-w-none"><HeroScene flush /></div>
+          <div className="max-w-md lg:max-w-none"><HeroScene flush /><StoryNote className="mt-2" /></div>
         </header>
 
         <section aria-labelledby="ai-services-title">
