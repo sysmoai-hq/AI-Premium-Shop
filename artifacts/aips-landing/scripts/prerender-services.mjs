@@ -10,7 +10,13 @@ const services = JSON.parse(fs.readFileSync(path.join(APP, "data/services.json")
 
 const templatePath = path.join(DIST, "index.html");
 if (!fs.existsSync(templatePath)) throw new Error("[services-prerender] dist/public/index.html missing");
-const template = fs.readFileSync(templatePath, "utf8");
+// Keep only site-level structured data (Organization, WebSite) from the homepage template.
+// index.html can carry page-specific blocks such as the homepage FAQPage; a route built from the
+// template must never inherit them, because structured data has to match what that page shows.
+const SITE_LEVEL_LD = /"@type"\s*:\s*(?:\[\s*"Organization"|"Organization"|"WebSite")/;
+const template = fs
+  .readFileSync(templatePath, "utf8")
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, (block) => (SITE_LEVEL_LD.test(block) ? block : ""));
 
 const esc = (s) => String(s ?? "")
   .replace(/&/g, "&amp;")
