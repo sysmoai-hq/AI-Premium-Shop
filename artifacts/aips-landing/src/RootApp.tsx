@@ -13,6 +13,11 @@ const HomepagePremiumShell = lazy(() => import("./components/homepage/HomepagePr
 // The homepage does not use PageLayout, so it had no floating WhatsApp button.
 const FloatingWhatsApp = lazy(() => import("./components/FloatingWhatsApp").then((m) => ({ default: m.FloatingWhatsApp })));
 const PlanPage = lazy(() => import("./pages/PlanPage"));
+// v2 design preview: additive, noindex, and compiled in only when the build sets
+// VITE_V2_PREVIEW=1. With the flag unset this branch is removed at build time.
+const V2_PREVIEW_ENABLED = import.meta.env.VITE_V2_PREVIEW === "1";
+const V2PreviewApp = import.meta.env.VITE_V2_PREVIEW === "1" ? lazy(() => import("./v2/V2PreviewApp")) : null;
+const V2_PREVIEW_PATH = "/__preview/v2";
 
 const HOMEPAGE_V2_PREVIEW_PATH = "/__preview/homepage-v2";
 const PLAN_PATH = /^\/product\/([^/]+)\/plans\/([^/]+)\/?$/;
@@ -57,6 +62,14 @@ export default function RootApp() {
           )}
         </LoadFailureBoundary>
       </WouterRouter>
+    );
+  }
+
+  if (V2_PREVIEW_ENABLED && V2PreviewApp && (pathname === V2_PREVIEW_PATH || pathname.startsWith(`${V2_PREVIEW_PATH}/`))) {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <V2PreviewApp />
+      </Suspense>
     );
   }
 
