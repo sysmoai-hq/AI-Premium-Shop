@@ -27,11 +27,8 @@ const ROUTES = [
 
 export default {
   async fetch(request, env, ctx) {
-    // With the current `run_worker_first = ["/api/*"]` and `404-page` handling
-    // the Worker runs only for /api/*: asset hits and missing files are
-    // answered by the assets layer without calling this code. These two edge
-    // rules therefore take effect only if `run_worker_first` is widened (see
-    // ops/cloudflare-migration/EDGE-RULES-2026-12-02.md for the options).
+    // The Worker runs first for pages and /api/* (run_worker_first in wrangler.toml);
+    // hashed assets, images and other static files skip it.
     const redirect = wwwRedirect(request);
     if (redirect) return redirect;
 
