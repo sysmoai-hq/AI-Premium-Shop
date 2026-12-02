@@ -24,6 +24,8 @@ jobs:
         run: |
           node scripts/validate-concierge-log-privacy.mjs
           node --test scripts/validate-concierge-log-privacy.test.mjs
+      - name: Edge rules (www redirect, no-store on 404)
+        run: node --test worker/edge.test.mjs
 
   build:
     runs-on: ubuntu-latest

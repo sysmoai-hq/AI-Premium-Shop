@@ -11,6 +11,10 @@ directory = "./artifacts/aips-landing/dist/public"
 binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "drop-trailing-slash"
+# Only /api/* runs the Worker first. The www redirect and the no-store rule for
+# 404s in worker/edge.mjs need this widened: see
+# ops/cloudflare-migration/EDGE-RULES-2026-12-02.md before changing it
+# (every matched request is billed as a Worker request).
 run_worker_first = ["/api/*"]
 
 [[routes]]

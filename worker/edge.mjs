@@ -1,0 +1,40 @@
+// Edge rules for AI Premium Shop, kept in a module of their own so they can be
+// tested with plain `node --test` (no build, no Cloudflare runtime needed).
+//
+// 1. www -> apex: one canonical host (finding F-020).
+// 2. A 404 is never cacheable: `_headers` marks everything under /assets/* as
+//    `immutable`, and Cloudflare applies that rule to the 404 page too, so a
+//    chunk that is missing during a deploy would be remembered as missing for a
+//    year (finding F-021).
+
+export const APEX_HOST = "aipremiumshop.com";
+export const WWW_HOST = `www.${APEX_HOST}`;
+
+/**
+ * Returns a redirect Response when the request is for the www host, otherwise
+ * null. Path and query string are kept. GET and HEAD get 301; other methods get
+ * 308 so a POST is never turned into a GET.
+ */
+export function wwwRedirect(request) {
+  const url = new URL(request.url);
+  if (url.hostname.toLowerCase() !== WWW_HOST) return null;
+  url.protocol = "https:";
+  url.hostname = APEX_HOST;
+  url.port = "";
+  const safeMethod = request.method === "GET" || request.method === "HEAD";
+  return new Response(null, {
+    status: safeMethod ? 301 : 308,
+    headers: { Location: url.toString(), "Cache-Control": "public, max-age=3600" },
+  });
+}
+
+/**
+ * Returns the response unchanged unless it is a 404; a 404 gets
+ * `Cache-Control: no-store` so no browser or CDN keeps it.
+ */
+export function noStoreOnNotFound(response) {
+  if (response.status !== 404) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "no-store");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}

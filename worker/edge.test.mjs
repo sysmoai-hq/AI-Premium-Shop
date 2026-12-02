@@ -1,0 +1,63 @@
+// Run with: node --test worker/edge.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { wwwRedirect, noStoreOnNotFound, APEX_HOST, WWW_HOST } from "./edge.mjs";
+
+const req = (url, method = "GET") => new Request(url, { method });
+
+test("www host redirects to the apex with 301 and keeps path and query", () => {
+  const res = wwwRedirect(req("https://www.aipremiumshop.com/about?x=1&y=2"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://aipremiumshop.com/about?x=1&y=2");
+});
+
+test("www root and HEAD", () => {
+  const res = wwwRedirect(req("https://www.aipremiumshop.com/", "HEAD"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://aipremiumshop.com/");
+});
+
+test("host name case does not matter", () => {
+  const res = wwwRedirect(req("https://WWW.AIPremiumShop.com/bn"));
+  assert.equal(res?.headers.get("location"), "https://aipremiumshop.com/bn");
+});
+
+test("a POST is redirected with 308 so the method is kept", () => {
+  const res = wwwRedirect(req("https://www.aipremiumshop.com/api/feedback", "POST"));
+  assert.equal(res.status, 308);
+  assert.equal(res.headers.get("location"), "https://aipremiumshop.com/api/feedback");
+});
+
+test("an http www request goes straight to https on the apex", () => {
+  const res = wwwRedirect(req("http://www.aipremiumshop.com:8080/x"));
+  assert.equal(res.headers.get("location"), "https://aipremiumshop.com/x");
+});
+
+test("the apex and other hosts are never redirected (no loop)", () => {
+  assert.equal(wwwRedirect(req(`https://${APEX_HOST}/about`)), null);
+  assert.equal(wwwRedirect(req("https://example.com/about")), null);
+  assert.equal(wwwRedirect(req("https://www.aipremiumshop.com.evil.example/about")), null);
+  assert.equal(wwwRedirect(req("http://localhost:8787/about")), null);
+  // the redirect target must itself pass through without another redirect
+  const target = wwwRedirect(req(`https://${WWW_HOST}/p`)).headers.get("location");
+  assert.equal(wwwRedirect(req(target)), null);
+});
+
+test("a 404 becomes no-store even when it was immutable", () => {
+  const upstream = new Response("not found", {
+    status: 404,
+    headers: { "Cache-Control": "public, max-age=31536000, immutable", "Content-Type": "text/html" },
+  });
+  const res = noStoreOnNotFound(upstream);
+  assert.equal(res.status, 404);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal(res.headers.get("content-type"), "text/html");
+});
+
+test("200 and 304 responses are left exactly as they were", async () => {
+  const ok = new Response("body", { status: 200, headers: { "Cache-Control": "public, max-age=31536000, immutable" } });
+  assert.equal(noStoreOnNotFound(ok), ok);
+  assert.equal(ok.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  const notModified = new Response(null, { status: 304, headers: { "Cache-Control": "public, max-age=0, must-revalidate" } });
+  assert.equal(noStoreOnNotFound(notModified), notModified);
+});
