@@ -762,3 +762,47 @@ html[lang^="bn"] kbd {
 @media (prefers-reduced-motion: reduce) {
   .bn-rise > * { animation: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Home story blocks (src/components/homepage/HomepageStory.tsx)
+   Drawn illustrations, segment cards and the five-step order block.
+   Motion uses only transform, opacity and stroke offset, so it never moves the
+   layout, and every animation sits inside prefers-reduced-motion: no-preference.
+   --------------------------------------------------------------------------- */
+.aips-print__img { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: 50% 60%; }
+.aips-card:hover .aips-print__img,
+.aips-card:focus-visible .aips-print__img { transform: scale(1.04); }
+
+/* End state of the hero scene (also what reduced-motion visitors see): checklist complete. */
+.aips-hero-scene .tick { stroke-dasharray: 20; stroke-dashoffset: 0; }
+.aips-hero-scene .box4 { opacity: 1; }
+.aips-hero-scene .bar4 { fill: #0a0e27; }
+
+@keyframes aips-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes aips-lamp { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.44; } }
+@keyframes aips-live { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes aips-tick { 0%, 26% { stroke-dashoffset: 20; } 42%, 90% { stroke-dashoffset: 0; } 97%, 100% { stroke-dashoffset: 20; } }
+@keyframes aips-box { 0%, 26% { opacity: 0; } 38%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes aips-bar { 0%, 26% { fill: #e4dac6; } 42%, 90% { fill: #0a0e27; } 97%, 100% { fill: #e4dac6; } }
+@keyframes aips-pop { 0% { transform: scale(0.55); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aips-hero-scene { animation: aips-float 7s ease-in-out infinite; }
+  .aips-hero-scene .lamp { animation: aips-lamp 5s ease-in-out infinite; }
+  .aips-hero-scene .live { animation: aips-live 2.4s ease-in-out infinite; }
+  .aips-hero-scene .tick { animation: aips-tick 9s ease-in-out infinite; }
+  .aips-hero-scene .box4 { animation: aips-box 9s ease-in-out infinite; }
+  .aips-hero-scene .bar4 { animation: aips-bar 9s ease-in-out infinite; }
+
+  /* Order steps: cards rise one after another and the numbers pop once, after the block scrolls into view. */
+  .aips-steps.scroll-reveal { opacity: 1; transform: none; }
+  .aips-steps .aips-step { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease-out, transform 0.55s ease-out, border-color 0.25s, background-color 0.25s; transition-delay: calc(var(--i, 0) * 110ms), calc(var(--i, 0) * 110ms), 0s, 0s; }
+  .aips-steps.visible .aips-step { opacity: 1; transform: none; }
+  .aips-steps.visible .aips-step__n { animation: aips-pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms + 250ms); }
+  .aips-steps .aips-step:hover { border-color: rgba(244, 185, 66, 0.4); background-color: rgba(255, 255, 255, 0.06); }
+}
+
+/* Stand-in for a lazily loaded home block: holds the block's approximate height until it arrives. */
+.aips-reserve { min-height: var(--reserve-s, 0); }
+@media (min-width: 640px) { .aips-reserve { min-height: var(--reserve-l, 0); } }
+@media (min-width: 1024px) { .aips-reserve { min-height: var(--reserve-xl, 0); } }

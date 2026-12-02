@@ -23,6 +23,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { PaymentBadges } from "@/components/PaymentBadges";
+import { HeroScene, HomeSegments, HomeWhoBehind } from "@/components/homepage/HomepageStory";
 import { ORG_SCHEMA, WEBSITE_SCHEMA, breadcrumbSchema } from "@/utils/schemas";
 import bn from "../../data/bn-homepage.json";
 
@@ -79,7 +80,7 @@ export default function BanglaBN() {
         <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-10 pb-24">
 
           {/* ══ HERO ══════════════════════════════════════════════════════ */}
-          <header className="bn-rise mb-20 md:mb-28">
+          <header className="bn-rise relative mb-20 md:mb-28 lg:pr-[38%]">
             <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-7"
               style={{ backgroundColor: "rgba(244,185,66,0.1)", color: "#f4b942", border: "1px solid rgba(244,185,66,0.22)" }}>
               <Sparkles className="w-3.5 h-3.5" />
@@ -123,6 +124,10 @@ export default function BanglaBN() {
             </ul>
 
             <PaymentBadges />
+
+            <div className="mt-10 max-w-md lg:absolute lg:right-0 lg:top-2 lg:mt-0 lg:w-[34%] lg:max-w-none">
+              <HeroScene locale="bn" />
+            </div>
           </header>
 
           {/* ══ DISCLAIMER — a signed editorial note, not a warning banner ══ */}
@@ -216,12 +221,15 @@ export default function BanglaBN() {
             </div>
           </section>
 
+          {/* ══ WHO ARE YOU — story cards (v2 design work) ═════════════════ */}
+          <HomeSegments locale="bn" embedded />
+
           {/* ══ ০৩ — HOW IT WORKS ═════════════════════════════════════════ */}
           <section className="scroll-reveal mb-20 md:mb-24">
             <SectionHead n={3} title={sub(bn.howItWorks.h2)} />
-            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0">
+            <ol className="aips-steps scroll-reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0">
               {bn.howItWorks.steps.map((s, i) => (
-                <li key={s.title} className="bn-card p-6">
+                <li key={s.title} className="aips-step bn-card p-6" style={{ ["--i" as string]: i }}>
                   <span className="block text-3xl font-bold mb-4" style={{ color: "#f4b942", opacity: 0.3 }}>
                     {idx(i + 1)}
                   </span>
@@ -231,6 +239,9 @@ export default function BanglaBN() {
               ))}
             </ol>
           </section>
+
+          {/* ══ WHO IS BEHIND THIS — only wording the site already uses ════ */}
+          <HomeWhoBehind locale="bn" embedded />
 
           {/* ══ ০৫ — FAQ ══════════════════════════════════════════════════ */}
           <section className="scroll-reveal mb-20 md:mb-24">

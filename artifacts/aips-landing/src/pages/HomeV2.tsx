@@ -30,6 +30,8 @@ import { HomepageDecisionSupport } from "@/components/homepage/HomepageDecisionS
 import { HomepageDiscovery } from "@/components/homepage/HomepageDiscovery";
 import { HomepageEditorial } from "@/components/homepage/HomepageEditorial";
 import { HomepageHeroMedia } from "@/components/homepage/HomepageHeroMedia";
+import { HomeHowItWorks, HomeSegments, HomeWhoBehind } from "@/components/homepage/HomepageStory";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { HOMEPAGE_V2 } from "@/generated/homepageV2";
 import { trackHomepageEvent } from "@/lib/homepageAnalytics";
 
@@ -97,6 +99,7 @@ const HERO_QUICK_LINKS: ReadonlyArray<readonly [string, string]> = [
 export default function HomeV2() {
   const data = HOMEPAGE_V2;
   const reducedMotion = useReducedMotion();
+  useScrollReveal();
   const commerceEnabled = data.publication.publicationAllowed && !data.publication.quarantine;
   const minPrice = commerceEnabled ? formatBDT(data.catalog.minPrice) : null;
   const [cookieConsent, setCookieConsent] = useState(false);
@@ -379,6 +382,8 @@ export default function HomeV2() {
           </div>
         </section>
 
+        <HomeSegments locale="en" />
+
         <div id="finder" className="scroll-mt-24">
           <HomepageDiscovery data={data} commerceEnabled={commerceEnabled} />
         </div>
@@ -416,6 +421,9 @@ export default function HomeV2() {
 
         <Reveal><HomepageEditorial spotlight={data.editorialSpotlight} campaigns={data.campaigns} /></Reveal>
         <Reveal><HomepageDecisionSupport data={data} commerceEnabled={commerceEnabled} whatsappHref={WHATSAPP_LINK} /></Reveal>
+
+        <HomeHowItWorks locale="en" />
+        <HomeWhoBehind locale="en" />
 
         <section className="relative overflow-hidden border-t border-white/10 bg-[#07101a] px-4 py-16 md:px-8 lg:py-20">
           <div className="absolute left-1/2 top-0 h-64 w-[44rem] -translate-x-1/2 rounded-full bg-[#f4b942]/8 blur-[100px]" aria-hidden="true" />

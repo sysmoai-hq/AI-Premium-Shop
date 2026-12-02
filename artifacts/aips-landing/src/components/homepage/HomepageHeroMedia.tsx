@@ -1,4 +1,5 @@
 import type { HomepageMediaAsset } from "@/lib/homepageV2";
+import { HeroScene } from "./HomepageStory";
 
 interface HomepageHeroMediaProps {
   asset: HomepageMediaAsset | null;
@@ -9,6 +10,7 @@ export function HomepageHeroMedia({ asset }: HomepageHeroMediaProps) {
     return (
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d1930] p-6 sm:p-8" data-testid="homepage-hero-media-placeholder">
         <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[#f4b942]/10 blur-3xl" aria-hidden="true" />
+        <HeroScene locale="en" />
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f4b942]">A simpler way to choose</p>
         <h2 className="mt-3 text-2xl font-semibold">Start with the job, not the brand name.</h2>
         <p className="mt-3 text-sm leading-6 text-slate-300">
