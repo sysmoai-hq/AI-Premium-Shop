@@ -6,7 +6,8 @@
 // reviewer. Nothing here is a price, a plan name, an access label, a count or a speed claim.
 //
 // Rules this file keeps:
-// - Illustrations are drawn SVG, always captioned "Illustration" (the characters are fiction).
+// - Illustrations are drawn SVG with alt text that says so; no badge is printed on a picture. The segment
+//   block carries one small muted line saying the drawn people are fictional (not a customer review).
 // - "Who is behind this" shows only wording already used on the site. Name, city, photo and bio stay
 //   hidden until the owner supplies approved facts (decision D3).
 // - Motion is CSS only (transform, opacity, stroke offset), switched off for prefers-reduced-motion,
@@ -15,13 +16,12 @@ import { useRef } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useRevealWithin } from "@/hooks/useScrollReveal";
 
-import type { StoryLocale } from "./HomepageStory";
+import { StoryNote, type StoryLocale } from "./HomepageStory";
 
 const WHATSAPP_LINK = "https://wa.me/8801865385348";
 
 const COPY = {
   en: {
-    illustration: "Illustration",
     heroAlt: "Illustration: a helper on a video call and a freelancer set up tools together while a checklist fills in.",
     segmentsEyebrow: "For every kind of work",
     segmentsTitle: "Who are you?",
@@ -62,7 +62,6 @@ const COPY = {
     } as Record<string, string>,
   },
   bn: {
-    illustration: "ইলাস্ট্রেশন",
     heroAlt: "ইলাস্ট্রেশন: ভিডিও কলে একজন সহায়ক ও একজন ফ্রিল্যান্সার একসঙ্গে টুল সেটআপ করছেন, তালিকার কাজগুলো একে একে শেষ হচ্ছে।",
     segmentsEyebrow: "সব ধরনের কাজের জন্য",
     segmentsTitle: "আপনি কে?",
@@ -107,10 +106,10 @@ const COPY = {
 COPY.bn.noticeText =
   "এই সাইটের দাম AI Premium Shop-এর তালিকার দাম; আপনার নির্দিষ্ট অর্ডারের দাম WhatsApp-এ নিশ্চিত করা হয়। পাওয়া যাবে কি না, সময় ও শর্তও সেখানেই নিশ্চিত করা হয়। আমরা কখনও পাসওয়ার্ড, পিন বা ওয়ান-টাইম কোড চাই না।";
 
-/** One drawn scene as a framed print. Fixed aspect ratio: no layout shift. Always labelled as an illustration. */
-function Scene({ scene, alt, label, className = "" }: { scene: string; alt: string; label: string; className?: string }) {
+/** One drawn scene as a framed print. Fixed aspect ratio: no layout shift. The alt text says it is an illustration. */
+function Scene({ scene, alt, className = "", framed = true }: { scene: string; alt: string; className?: string; framed?: boolean }) {
   return (
-    <figure className={`aips-print relative m-0 overflow-hidden rounded-2xl border border-white/10 bg-[#FBF6EC] ${className}`} style={{ aspectRatio: "4 / 3" }}>
+    <figure className={`aips-print relative m-0 overflow-hidden bg-[#FBF6EC] ${framed ? "rounded-2xl ring-1 ring-white/10" : ""} ${className}`}>
       <img
         src={`/story/${scene}.svg`}
         alt={alt}
@@ -118,9 +117,8 @@ function Scene({ scene, alt, label, className = "" }: { scene: string; alt: stri
         height={300}
         loading="lazy"
         decoding="async"
-        className="aips-print__img block h-full w-full"
+        className="aips-print__img absolute inset-0 block h-full w-full object-cover object-[50%_35%]"
       />
-      <figcaption className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-[#0a0e27]/85 px-2.5 py-1 text-[11px] font-semibold leading-none text-[#ffd26f]">{label}</figcaption>
     </figure>
   );
 }
@@ -143,11 +141,11 @@ export function HomeSegments({ locale = "en", embedded = false }: { locale?: Sto
                 href={item.href}
                 className="aips-card group flex h-full flex-row overflow-hidden sm:flex-col rounded-2xl border border-white/10 bg-white/[0.035] transition duration-300 hover:-translate-y-1 hover:border-[#f4b942]/40 hover:bg-white/[0.06] focus-visible:-translate-y-1 focus-visible:border-[#f4b942]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4b942]"
               >
-                <Scene scene={item.scene} alt={c.sceneAlt[item.scene]} label={c.illustration} className="w-[44%] shrink-0 self-start rounded-none border-0 border-r border-white/10 sm:w-full sm:self-auto sm:border-b sm:border-r-0" />
-                <div className="flex flex-1 items-start justify-between gap-3 p-4 sm:gap-4 sm:p-5">
+                <Scene scene={item.scene} alt={c.sceneAlt[item.scene]} framed={false} className="min-h-[120px] w-[46%] shrink-0 self-stretch sm:aspect-[16/10] sm:min-h-0 sm:w-full sm:self-auto" />
+                <div className="flex flex-1 items-start justify-between gap-3 border-l border-white/10 p-3.5 sm:gap-4 sm:border-l-0 sm:border-t sm:p-5">
                   <div>
-                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-slate-400">{item.text}</p>
+                    <h3 className="text-base font-bold text-white sm:text-lg">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-5 text-slate-400 sm:mt-1.5 sm:leading-6">{item.text}</p>
                   </div>
                   <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-600 transition group-hover:translate-x-1 group-hover:text-[#f4b942]" aria-hidden="true" />
                 </div>
@@ -155,6 +153,7 @@ export function HomeSegments({ locale = "en", embedded = false }: { locale?: Sto
             </li>
           ))}
         </ul>
+        <StoryNote locale={locale} className="mt-5" />
       </div>
     </section>
   );
@@ -206,7 +205,7 @@ export function HomeWhoBehind({ locale = "en", embedded = false }: { locale?: St
   return (
     <section ref={root} lang={locale} className={embedded ? "mb-20 md:mb-24" : "relative bg-[#050912] px-4 py-16 md:px-8 lg:py-20"} aria-labelledby={`story-behind-${locale}`} data-testid="home-who-behind">
       <div className="scroll-reveal mx-auto grid max-w-5xl items-center gap-8 rounded-[28px] border border-white/10 bg-white/[0.04] p-6 sm:p-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-10">
-        <Scene scene="desk-lamp" alt={c.behindAlt} label={c.illustration} />
+        <Scene scene="desk-lamp" alt={c.behindAlt} className="aspect-[4/3]" />
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#f4b942]">{c.behindEyebrow}</p>
           <h2 id={`story-behind-${locale}`} className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">{c.behindTitle}</h2>
