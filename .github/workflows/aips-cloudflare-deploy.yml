@@ -78,6 +78,8 @@ jobs:
           # Both tags stay behind the visitor's cookie consent in the app.
           VITE_GA_ID: ${{ vars.VITE_GA_ID }}
           VITE_FB_PIXEL_ID: ${{ vars.VITE_FB_PIXEL_ID }}
+          # Design preview at /__preview/v2 (noindex, unlinked, not in the sitemap). Unset = not built.
+          VITE_V2_PREVIEW: ${{ vars.VITE_V2_PREVIEW }}
         run: pnpm run build
 
       # Gate 2: the only check that runs the built app in a real browser.
