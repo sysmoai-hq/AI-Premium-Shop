@@ -237,12 +237,6 @@ const accessModels = [
     caution: "Use product-specific provider terms and privacy guidance for sensitive work.",
   },
   {
-    id: "shared",
-    label: "Shared",
-    description: "A lower-cost access arrangement shared across multiple users where explicitly listed on the product.",
-    caution: "Shared access can have privacy, continuity and provider-policy implications. Review the exact product terms before buying.",
-  },
-  {
     id: "bundle",
     label: "Bundle / package",
     description: "AIPS-curated package combining multiple tools or services under one offer.",
@@ -260,8 +254,8 @@ const accessModels = [
 const payments = (commercial?.public_claim_policy?.payment?.approved_public_methods ?? []).map((label) => ({ id: String(label).toLowerCase().replace(/[^a-z0-9]+/g, "-"), label: String(label) }));
 
 const trustFacts = [];
-const socialProof = commercial?.commercial_facts?.approved_social_proof;
-if (socialProof) trustFacts.push({ id: "social-proof", label: "Owner-attested customer history", value: String(socialProof).split(" -- ")[0], source: "ops/ssot/commercial.json" });
+// D4 (owner, 2026-12-02): no customer-history fact on the home page. Any sentence about customers is a
+// protected fact that the owner words himself; ops/ssot/commercial.json is not read for it.
 trustFacts.push({ id: "catalog", label: "Public AI tool families", value: String(uniqueSlugs.length), source: "public product projection" });
 trustFacts.push({ id: "market", label: "Built for", value: String(site?.identity?.market ?? "Bangladesh"), source: "ops/ssot/site.json" });
 

@@ -17,7 +17,7 @@ export function HomepageHeroMedia({ asset }: HomepageHeroMediaProps) {
         <div className="mt-7 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
           {[
             { title: "1. Pick the task", note: "Study, code, create, research or automate." },
-            { title: "2. Compare access", note: "Check Personal, Shared, Bundle or Setup options." },
+            { title: "2. Compare access", note: "Check Personal, Bundle or Setup options." },
             { title: "3. Confirm the plan", note: "Review the current product details before payment." },
           ].map((item) => (
             <div key={item.title} className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-4">

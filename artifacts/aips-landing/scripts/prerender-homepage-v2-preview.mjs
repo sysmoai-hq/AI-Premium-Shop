@@ -63,7 +63,7 @@ const shell = `
           </section>
           <section>
             <h2>Understand the access model before you pay</h2>
-            <p>Personal, Shared, Bundle and Setup or Service arrangements are explicit buying information rather than details hidden behind a price card.</p>
+            <p>Personal, Bundle and Setup or Service arrangements are explicit buying information rather than details hidden behind a price card.</p>
             <p>Product-specific pages remain the source for current availability, access details and approved commercial terms.</p>
           </section>
         </main>
