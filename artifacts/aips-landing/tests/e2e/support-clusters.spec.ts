@@ -22,8 +22,9 @@ test("ChatGPT vs Claude hydrates without stale shared-plan advice or duplicate W
   await expect(page.getByRole("heading", { level: 1, name: /ChatGPT Plus vs Claude/i })).toBeVisible();
 
   const body = await page.locator("body").innerText();
-  expect(body).not.toMatch(/You can use shared access|Compare shared plans|shared-access arrangement/i);
-  expect(await page.getByText("Not currently published", { exact: true }).count()).toBeGreaterThanOrEqual(2);
+  expect(body).not.toMatch(/You can use shared access|Compare shared plans|shared-access arrangement|Shared access/i);
+  // One Personal access row per compared product; the retired access type has no row at all.
+  expect(await page.getByText("Personal access", { exact: true }).count()).toBeGreaterThanOrEqual(2);
 
   await expect(page.locator('a[href="/chatgpt-plus-bangladesh"]')).toHaveCount(1);
   await expect(page.locator('a[href="/claude-pro-bangladesh"]')).toHaveCount(1);
