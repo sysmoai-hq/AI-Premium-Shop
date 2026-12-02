@@ -15,7 +15,7 @@
 
 import { Link } from "wouter";
 import {
-  MessageCircle, ArrowRight, ArrowUpRight, Check, X, AlertTriangle,
+  MessageCircle, ArrowRight, ArrowUpRight, Check, X,
   ShieldCheck, Wallet, Users, Sparkles,
 } from "lucide-react";
 import { MIN_PRICE, TOTAL_PRODUCTS } from "@/lib/catalogStats";
@@ -216,47 +216,9 @@ export default function BanglaBN() {
             </div>
           </section>
 
-          {/* ══ ০৩ — PLAN TYPES ═══════════════════════════════════════════ */}
+          {/* ══ ০৩ — HOW IT WORKS ═════════════════════════════════════════ */}
           <section className="scroll-reveal mb-20 md:mb-24">
-            <SectionHead n={3} title={sub(bn.planTypes.h2)} lede={sub(bn.planTypes.intro)} />
-
-            <div className="bn-card overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse min-w-[560px]">
-                  <thead>
-                    <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
-                      <th className="text-left py-4 px-5 font-semibold text-xs uppercase tracking-[0.1em]" style={DIM}>বিষয়</th>
-                      <th className="text-left py-4 px-5 font-bold" style={{ color: "#10b981" }}>নিজের নামের অ্যাকাউন্ট</th>
-                      <th className="text-left py-4 px-5 font-bold" style={{ color: "#f4b942" }}>শেয়ার্ড অ্যাকাউন্ট</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {bn.planTypes.rows.map((r, i) => (
-                      <tr key={r.feature}
-                        style={{
-                          borderBottom: i === bn.planTypes.rows.length - 1 ? "none" : "1px solid rgba(255,255,255,0.055)",
-                          backgroundColor: i % 2 ? "rgba(255,255,255,0.014)" : "transparent",
-                        }}>
-                        <td className="py-3.5 px-5 text-white font-medium">{sub(r.feature)}</td>
-                        <td className="py-3.5 px-5" style={MUTED}>{sub(r.personal)}</td>
-                        <td className="py-3.5 px-5" style={MUTED}>{sub(r.shared)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="mt-4 rounded-2xl p-6 flex items-start gap-4"
-              style={{ backgroundColor: "rgba(239,68,68,0.07)", border: "1px solid rgba(239,68,68,0.26)" }}>
-              <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#ef4444" }} />
-              <p className="text-sm" style={{ color: "#e8c9c9" }}>{sub(bn.planTypes.warning)}</p>
-            </div>
-          </section>
-
-          {/* ══ ০৪ — HOW IT WORKS ═════════════════════════════════════════ */}
-          <section className="scroll-reveal mb-20 md:mb-24">
-            <SectionHead n={4} title={sub(bn.howItWorks.h2)} />
+            <SectionHead n={3} title={sub(bn.howItWorks.h2)} />
             <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0">
               {bn.howItWorks.steps.map((s, i) => (
                 <li key={s.title} className="bn-card p-6">
@@ -272,7 +234,7 @@ export default function BanglaBN() {
 
           {/* ══ ০৫ — FAQ ══════════════════════════════════════════════════ */}
           <section className="scroll-reveal mb-20 md:mb-24">
-            <SectionHead n={5} title={sub(bn.faq.h2)} />
+            <SectionHead n={4} title={sub(bn.faq.h2)} />
             {/* Rendered open, not in an accordion: these are the objections that
                 decide a purchase — including the one stating that no written
                 vendor authorization exists — and an accordion hides them from

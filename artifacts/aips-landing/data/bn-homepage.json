@@ -70,21 +70,6 @@
     ]
   },
 
-  "planTypes": {
-    "h2": "কোন ধরনের access নিচ্ছেন — এটা দাম থেকেও জরুরি",
-    "intro": "একই tool-এর offer আলাদা হলে access model, duration, seat arrangement বা service scope আলাদা হতে পারে। শুধু label দেখে privacy বা entitlement অনুমান করবেন না; exact arrangement পেমেন্টের আগে নিশ্চিত করুন।",
-    "rows": [
-      { "feature": "অ্যাকাউন্ট/seat কার নামে", "personal": "Order অনুযায়ী নিজের email/seat হতে পারে", "shared": "একাধিক ব্যবহারকারী বা managed access হতে পারে" },
-      { "feature": "Credential control", "personal": "Exact setup আগে নিশ্চিত করুন", "shared": "Credential বা access অন্যদের সঙ্গে যুক্ত হতে পারে" },
-      { "feature": "Sensitive কাজ", "personal": "Provider ও order privacy controls যাচাই করুন", "shared": "Sensitive data-এর জন্য ব্যবহার না করাই নিরাপদ" },
-      { "feature": "Chat/file privacy", "personal": "Provider settings ও exact account control-এর উপর নির্ভর করে", "shared": "অন্য user/operator access risk থাকতে পারে" },
-      { "feature": "Setup timing", "personal": "Order context অনুযায়ী", "shared": "Order context অনুযায়ী" },
-      { "feature": "Renewal", "personal": "Exact plan/order অনুযায়ী", "shared": "Exact seller/service arrangement অনুযায়ী" },
-      { "feature": "দাম", "personal": "Current catalog/order অনুযায়ী", "shared": "Current catalog/order অনুযায়ী" }
-    ],
-    "warning": "Academic work, client file, financial, legal, health বা confidential business data-এর জন্য shared access এড়িয়ে চলুন। Personal label-ও universal privacy guarantee নয়; provider settings, account control এবং exact order arrangement যাচাই করুন।"
-  },
-
   "howItWorks": {
     "h2": "কীভাবে কাজটা হয়",
     "steps": [
@@ -99,8 +84,8 @@
     "h2": "প্রায়ই যে প্রশ্নগুলো আসে",
     "items": [
       { "q": "AI Premium Shop কি এই ব্র্যান্ডগুলোর authorized partner?", "a": "AIPS-এর কাছে কোনো AI provider-এর লিখিত reseller বা partnership authorization নেই। AIPS একটি independent subscription assistance ও commerce service; কোনো provider-এর অনুমোদিত অংশীদার হিসেবে নিজেকে উপস্থাপন করে না।" },
-      { "q": "আমার data কি অন্য কেউ দেখতে পারবে?", "a": "এটা provider settings, account ownership এবং exact access arrangement-এর উপর নির্ভর করে। Shared access-এ অন্য user/operator access risk থাকতে পারে। Personal label-ও universal privacy guarantee নয়। Sensitive data দেওয়ার আগে arrangement যাচাই করুন।" },
-      { "q": "গোপনীয় কাজের জন্য কোন access ভালো?", "a": "Shared access এড়িয়ে এমন account/seat ব্যবহার করুন যার control ও provider privacy settings আপনি যাচাই করতে পারেন। Client, financial, legal, health বা confidential business data-এর ক্ষেত্রে organization policy-ও মানুন।" },
+      { "q": "আমার data কি অন্য কেউ দেখতে পারবে?", "a": "এটা provider settings, account ownership এবং exact access arrangement-এর উপর নির্ভর করে। Personal label-ও universal privacy guarantee নয়। Sensitive data দেওয়ার আগে arrangement যাচাই করুন।" },
+      { "q": "গোপনীয় কাজের জন্য কোন access ভালো?", "a": "এমন account/seat ব্যবহার করুন যার control ও provider privacy settings আপনি যাচাই করতে পারেন। Client, financial, legal, health বা confidential business data-এর ক্ষেত্রে organization policy-ও মানুন।" },
       { "q": "Usage limit কীভাবে বুঝব?", "a": "Provider model, credits, rate limits ও feature availability বদলাতে পারে। Exact plan-এর current provider limits এবং আপনার AIPS order-এ কী access দেওয়া হচ্ছে—দুটিই কেনার আগে যাচাই করুন।" },
       { "q": "দাম পরিবর্তন হয় কেন?", "a": "Provider pricing, exchange rate, access model, duration ও AIPS offer বদলাতে পারে। তাই current catalog price বা WhatsApp quote অর্ডারের আগে আবার নিশ্চিত করুন।" },
       { "q": "নিজের email-এ subscription পাওয়া যাবে?", "a": "কিছু offer-এ personal email/seat option থাকতে পারে, অন্য offer-এ নাও থাকতে পারে। Product ও plan অনুযায়ী exact arrangement আগে নিশ্চিত করুন।" },
