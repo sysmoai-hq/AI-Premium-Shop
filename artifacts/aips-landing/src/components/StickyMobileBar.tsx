@@ -36,7 +36,7 @@ export function StickyMobileBar({ heroRef }: StickyMobileBarProps) {
           exit={{ y: 80, opacity: 0 }}
           transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
           className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-white/10"
-          style={{ backgroundColor: "#0a0e27" }}
+          style={{ backgroundColor: "#0a0e27", bottom: "var(--cookie-banner-height, 0px)" }}
           data-testid="sticky-mobile-bar"
         >
           <div className="flex items-center justify-between px-4 py-3 gap-4">
