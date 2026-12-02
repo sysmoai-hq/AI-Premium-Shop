@@ -7,13 +7,12 @@ import type {
 } from "@/lib/homepageV2";
 import { trackHomepageEvent } from "@/lib/homepageAnalytics";
 
-type AccessPreference = "any" | "personal" | "shared";
+type AccessPreference = "any" | "personal";
 type BudgetPreference = "any" | "under-1000" | "1001-3000" | "3001-plus";
 
 const ACCESS_FILTERS: Array<{ id: AccessPreference; label: string }> = [
   { id: "any", label: "Any access" },
   { id: "personal", label: "Personal" },
-  { id: "shared", label: "Shared" },
 ];
 
 const BUDGET_FILTERS: Array<{ id: BudgetPreference; label: string }> = [
@@ -32,7 +31,6 @@ function accessLabel(value: string | null) {
   if (!value) return "Access details on product page";
   const normalized = value.toLowerCase();
   if (normalized.includes("personal")) return "Personal";
-  if (normalized.includes("shared")) return "Shared";
   return value;
 }
 
@@ -263,7 +261,6 @@ export function HomepageDiscovery({ data, commerceEnabled }: HomepageDiscoveryPr
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#f4b942]">Fast path</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Popular starting points</h2>
-              <p className="mt-4 text-slate-300">Only data from the governed public projection enters these cards.</p>
             </div>
             <a href="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-[#f4b942]">
               View full catalog <ArrowRight className="h-4 w-4" />

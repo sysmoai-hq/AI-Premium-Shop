@@ -16,7 +16,6 @@ export function HomepageAccessAndEvidence({ data }: HomepageAccessAndEvidencePro
               <ShieldCheck className="h-5 w-5" />
             </div>
             <h2 className="mt-5 text-3xl font-semibold tracking-tight">Understand the access model before you pay</h2>
-            <p className="mt-4 leading-7 text-slate-300">Price is not enough. Homepage V2 makes the account/access arrangement a first-class buying fact.</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">

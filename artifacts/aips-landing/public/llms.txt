@@ -3,7 +3,7 @@
 The production /llms.txt is generated during the Cloudflare public build from
 the governed approved commerce projection and the final canonical sitemap.
 This source-controlled file is a safe fallback ONLY; it must not enumerate
-prices, shared credentials, unverified plan availability or restricted offers.
+prices, account credentials, unverified plan availability or restricted offers.
 
 ## Current Public Resources
 - Main website: https://aipremiumshop.com/
