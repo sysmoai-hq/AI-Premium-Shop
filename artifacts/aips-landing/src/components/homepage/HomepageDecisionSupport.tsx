@@ -50,8 +50,8 @@ export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }:
 
   const faq = [
     {
-      question: "What is the difference between Personal, Shared, Bundle and Service access?",
-      answer: "They describe materially different buying arrangements. Personal or dedicated access is intended for one customer where the product record supports it; Shared access can involve multiple users and additional privacy, continuity or provider-policy considerations; Bundles combine listed tools or services; Service means AIPS is providing setup, implementation or advisory work rather than a conventional subscription login. Always review the exact product record before paying.",
+      question: "What is the difference between Personal, Bundle and Service access?",
+      answer: "They describe materially different buying arrangements. Personal or dedicated access is intended for one customer where the product record supports it; Bundles combine listed tools or services; Service means AIPS is providing setup, implementation or advisory work rather than a conventional subscription login. Always review the exact product record before paying.",
     },
     {
       question: "How do I know the current price and availability?",
@@ -62,10 +62,6 @@ export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }:
     {
       question: "Which local payment methods are currently shown by AIPS?",
       answer: paymentText,
-    },
-    {
-      question: "Can I use a Shared plan for sensitive, private or client work?",
-      answer: "Treat access model and provider privacy terms as part of the buying decision. Shared access can carry additional privacy and continuity implications, so sensitive work should use an arrangement whose ownership, privacy and provider terms meet your requirements.",
     },
     {
       question: "What happens if access or activation has a problem?",
@@ -167,7 +163,7 @@ export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }:
             <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
               <CreditCard className="h-5 w-5 text-[#f4b942]" />
               <h3 className="mt-4 font-semibold text-white">Access before price</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Personal, Shared, Bundle and Service are surfaced as buying facts because the cheapest number can hide a different arrangement.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Personal, Bundle and Service are surfaced as buying facts because the cheapest number can hide a different arrangement.</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
               <CircleHelp className="h-5 w-5 text-[#f4b942]" />

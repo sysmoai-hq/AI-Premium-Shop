@@ -218,3 +218,22 @@ test("Homepage V2 guided finder remains usable on a 390px mobile viewport", asyn
   const bodyWidth = await page.locator("body").evaluate((el) => el.scrollWidth);
   expect(bodyWidth).toBeLessThanOrEqual(390);
 });
+
+// Owner decisions D4 and D6 (2026-12-02): the retired plan type and internal maintainer or policy text must not
+// appear on the home page. The finder must not offer a filter for it either.
+for (const route of ["/", PREVIEW]) {
+  test(`Homepage V2 at ${route} shows no retired plan wording or internal maintainer text`, async ({ page }) => {
+    await page.goto(route, { waitUntil: "networkidle" });
+
+    const text = await page.locator("body").innerText();
+    expect(text).not.toMatch(/\bshared\b/i);
+    expect(text).not.toMatch(/CEO-attested|Owner-attested|fabricated review|must not be rendered/i);
+    expect(text).not.toContain("governed public projection");
+    expect(text).not.toContain("first-class buying fact");
+
+    // The access filters appear once an intent is chosen.
+    await page.getByTestId("finder-intent-content-video").click();
+    await expect(page.getByTestId("finder-access-personal")).toBeVisible();
+    await expect(page.getByTestId("finder-access-shared")).toHaveCount(0);
+  });
+}

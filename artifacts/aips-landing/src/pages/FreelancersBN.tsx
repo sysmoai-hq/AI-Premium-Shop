@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ORG_SCHEMA, WEBSITE_SCHEMA } from "@/utils/schemas";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { bnFrom, bnTaka, priceOf } from "@/lib/banglaPricing";
-import { tierPrice } from "@/lib/catalogStats";
 import { CheckCircle } from "lucide-react";
 
 const useCases = [
@@ -20,8 +19,8 @@ const useCases = [
 export default function FreelancersBN() {
   const packages = [
     { name: "টেক্সট স্টার্টার", price: bnFrom("chatgpt-plus-bangladesh"), desc: "ChatGPT Plus", features: ["Draft ও proposal workflow", "Writing assistance", "Basic coding help", "Exact access model আগে নিশ্চিত করুন"] },
-    { name: "রিসার্চ ও কোড অপশন", price: bnTaka(tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0), desc: "Claude Pro Premium", features: ["Long-context analysis", "Code review assistance", "Document workflow", "Availability ও terms আগে নিশ্চিত করুন"], featured: true },
-    { name: "টেক্সট + ভিজ্যুয়াল অপশন", price: bnTaka((tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0) + (priceOf("midjourney-bangladesh") ?? 0)), desc: "Claude Pro + Midjourney", features: ["Text workflow", "Visual concept", "Multi-format ideation", "দুই plan-এর limits আগে যাচাই করুন"] },
+    { name: "রিসার্চ ও কোড অপশন", price: bnTaka(priceOf("claude-pro-bangladesh") ?? 0), desc: "Claude Pro", features: ["Long-context analysis", "Code review assistance", "Document workflow", "Availability ও terms আগে নিশ্চিত করুন"], featured: true },
+    { name: "টেক্সট + ভিজ্যুয়াল অপশন", price: bnTaka((priceOf("claude-pro-bangladesh") ?? 0) + (priceOf("midjourney-bangladesh") ?? 0)), desc: "Claude Pro + Midjourney", features: ["Text workflow", "Visual concept", "Multi-format ideation", "দুই plan-এর limits আগে যাচাই করুন"] },
   ];
 
   return (
@@ -84,7 +83,7 @@ export default function FreelancersBN() {
         <section className="max-w-5xl mx-auto px-4 py-16">
           <h2 className="text-3xl font-bold text-center mb-12">Client delivery checklist</h2>
           <div className="space-y-4">
-            {["Proposal-এ fabricated experience, metric বা case study যোগ হতে দেবেন না।", "Research citation মূল source-এ যাচাই করুন।", "Code test, lint, security review ও backup ছাড়া deploy করবেন না।", "Generated image, audio, video ও likeness-এর rights এবং client brief মিলিয়ে নিন।", "Shared access হলে sensitive client data দেওয়ার আগে exact privacy arrangement নিশ্চিত করুন।"].map((tip) => <div key={tip} className="bg-gray-900/50 rounded-lg p-4 border-l-4 border-yellow-400"><p className="text-gray-200">✓ {tip}</p></div>)}
+            {["Proposal-এ fabricated experience, metric বা case study যোগ হতে দেবেন না।", "Research citation মূল source-এ যাচাই করুন।", "Code test, lint, security review ও backup ছাড়া deploy করবেন না।", "Generated image, audio, video ও likeness-এর rights এবং client brief মিলিয়ে নিন।"].map((tip) => <div key={tip} className="bg-gray-900/50 rounded-lg p-4 border-l-4 border-yellow-400"><p className="text-gray-200">✓ {tip}</p></div>)}
           </div>
         </section>
 

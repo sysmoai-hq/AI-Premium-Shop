@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ORG_SCHEMA, WEBSITE_SCHEMA } from "@/utils/schemas";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { bnFrom, bnTaka, priceOf } from "@/lib/banglaPricing";
-import { tierPrice } from "@/lib/catalogStats";
 import { CheckCircle } from "lucide-react";
 
 const teachingUses = [
@@ -20,8 +19,8 @@ const teachingUses = [
 export default function EducatorsBangla() {
   const packages = [
     { name: "Lesson-planning option", price: bnFrom("chatgpt-plus-bangladesh"), desc: "ChatGPT Plus", features: ["Lesson draft", "Question ideas", "Resource outline", "Exact access model আগে নিশ্চিত করুন"] },
-    { name: "Long-document option", price: bnTaka(tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0), desc: "Claude Pro Premium", features: ["Long-document analysis", "Rubric draft", "Feedback assistance", "Availability ও terms আগে নিশ্চিত করুন"], featured: true },
-    { name: "Multi-tool option", price: bnTaka((tierPrice("claude-pro-bangladesh", "Premium Shared") ?? 0) + (priceOf("chatgpt-plus-bangladesh") ?? 0) + (priceOf("grammarly-premium-bangladesh") ?? 0)), desc: "Claude + ChatGPT + Grammarly", features: ["Draft workflow", "Editing assistance", "Team-use planning", "Seat/access rules আগে যাচাই করুন"] },
+    { name: "Long-document option", price: bnTaka(priceOf("claude-pro-bangladesh") ?? 0), desc: "Claude Pro", features: ["Long-document analysis", "Rubric draft", "Feedback assistance", "Availability ও terms আগে নিশ্চিত করুন"], featured: true },
+    { name: "Multi-tool option", price: bnTaka((priceOf("claude-pro-bangladesh") ?? 0) + (priceOf("chatgpt-plus-bangladesh") ?? 0) + (priceOf("grammarly-premium-bangladesh") ?? 0)), desc: "Claude + ChatGPT + Grammarly", features: ["Draft workflow", "Editing assistance", "Team-use planning", "Seat/access rules আগে যাচাই করুন"] },
   ];
 
   return (
@@ -50,7 +49,7 @@ export default function EducatorsBangla() {
 
         <section className="max-w-5xl mx-auto px-4 py-16">
           <h2 className="text-3xl font-bold text-center mb-4">Teaching workflow-এ AI কোথায় ব্যবহার করতে পারেন</h2>
-          <p className="text-center text-gray-400 max-w-3xl mx-auto mb-12">Student data, assessment integrity, copyright, institutional AI policy এবং safeguarding requirements মেনে চলুন। Sensitive student information shared access-এ দেওয়ার আগে exact privacy arrangement যাচাই করুন।</p>
+          <p className="text-center text-gray-400 max-w-3xl mx-auto mb-12">Student data, assessment integrity, copyright, institutional AI policy এবং safeguarding requirements মেনে চলুন।</p>
           <div className="grid md:grid-cols-2 gap-8">
             {teachingUses.map((item) => (
               <motion.div key={item.task} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-gray-900/50 rounded-xl p-6 border border-gray-800">

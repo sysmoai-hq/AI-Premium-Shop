@@ -109,7 +109,7 @@ export default function HomeV2() {
     `${data.catalog.publicPlans} public plan records`,
     ...(minPrice ? [`Public prices from ${minPrice}`] : []),
     ...data.payments.map((payment) => `${payment.label} payment`),
-    "Personal · Shared · Bundle · Setup access models",
+    "Personal · Bundle · Setup access models",
     "Bangladesh-first buying guidance",
   ], [data.catalog.productFamilies, data.catalog.publicPlans, data.payments, minPrice]);
 
@@ -319,7 +319,7 @@ export default function HomeV2() {
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <div className="flex items-center gap-2 text-xs font-semibold text-white"><Check className="h-4 w-4 text-emerald-400" />Access clarity</div>
-                  <p className="mt-1 text-[11px] text-slate-400">Personal · Shared · Bundle · Setup</p>
+                  <p className="mt-1 text-[11px] text-slate-400">Personal · Bundle · Setup</p>
                 </motion.div>
               )}
             </Reveal>
@@ -394,14 +394,13 @@ export default function HomeV2() {
                   Buy with context
                 </div>
                 <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">A cheaper price is not useful if you misunderstand the access.</h2>
-                <p className="mt-4 max-w-xl text-base leading-7 text-slate-400">The homepage is designed to surface the buying model early—so Personal, Shared, Bundle and Setup or Service options are decisions, not surprises after payment.</p>
+                <p className="mt-4 max-w-xl text-base leading-7 text-slate-400">The homepage is designed to surface the buying model early—so Personal, Bundle and Setup or Service options are decisions, not surprises after payment.</p>
               </div>
             </Reveal>
             <Reveal delay={0.08}>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   ["Personal", "Dedicated access where the product record says so."],
-                  ["Shared", "Shared access is labeled before you choose a plan."],
                   ["Bundle", "Multiple tools grouped into one commercial offer."],
                   ["Setup / Service", "AIPS performs a setup or implementation service."],
                 ].map(([title, copy]) => (

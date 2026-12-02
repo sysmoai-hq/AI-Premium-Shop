@@ -69,7 +69,6 @@ const COMPARISONS: Record<string, CompConfig> = {
     verdictB: "Choose a Claude plan only when its current access model, price and provider terms fit your workflow.",
     whoTable: [
       { persona: "You need personal access", pick: "Compare personal plans", reason: "Use the current product pages to see which personal access options are actually published." },
-      { persona: "You can use shared access", pick: "Compare shared plans", reason: "Confirm the exact shared-access arrangement and current provider rules before payment." },
       { persona: "A provider feature is essential", pick: "Check provider terms", reason: "Do not rely on a static comparison for model names, quotas, credits or changing feature limits." }
     ],
     relatedGuides: [
@@ -96,7 +95,6 @@ const COMPARISONS: Record<string, CompConfig> = {
     verdictB: "Choose a Google AI Pro plan only when the current plan details fit your workflow.",
     whoTable: [
       { persona: "You need personal access", pick: "Compare personal plans", reason: "Use the current product pages rather than an old feature matrix." },
-      { persona: "You can use shared access", pick: "Compare shared plans", reason: "Confirm the exact access arrangement before payment." },
       { persona: "Storage or ecosystem features matter", pick: "Check provider terms", reason: "Provider-controlled entitlements can change independently of AIPS pricing." }
     ],
     relatedGuides: [
@@ -123,7 +121,6 @@ const COMPARISONS: Record<string, CompConfig> = {
     verdictB: "Choose Perplexity only after checking the current plan and provider terms.",
     whoTable: [
       { persona: "Price is your main constraint", pick: "Compare current BDT plans", reason: "Use live catalog pricing rather than an old comparison snapshot." },
-      { persona: "Access privacy matters", pick: "Compare access modes", reason: "Check whether the current plan is shared or personal before payment." },
       { persona: "A research feature is essential", pick: "Check provider terms", reason: "Verify the exact current provider capability and limits." }
     ],
     relatedGuides: [
@@ -150,7 +147,6 @@ const COMPARISONS: Record<string, CompConfig> = {
     verdictB: "Choose Google AI Pro only after checking the current plan and provider terms.",
     whoTable: [
       { persona: "You need personal access", pick: "Compare personal plans", reason: "Use the current product pages for the real access options." },
-      { persona: "You can use shared access", pick: "Compare shared plans", reason: "Confirm the current arrangement and provider rules." },
       { persona: "An ecosystem feature matters", pick: "Check provider terms", reason: "Do not rely on static feature entitlements." }
     ],
     relatedGuides: [
@@ -244,7 +240,6 @@ const COMPARISONS: Record<string, CompConfig> = {
 const records = (productsData.products as ProductRecord[]).filter((product) => !RETIRED_PRODUCT_SLUGS.has(product.slug));
 
 function displayAccessMode(mode: string | null | undefined) {
-  if (mode === "shared") return "Shared";
   if (mode === "personal") return "Personal";
   if (mode === "team") return "Team";
   if (mode === "bundle") return "Bundle";
@@ -263,7 +258,6 @@ function minimumPrice(items: ProductRecord[], mode?: string) {
 function ProductColumn({ config, items }: { config: CompConfig["productA"]; items: ProductRecord[] }) {
   const first = items[0];
   const lowest = minimumPrice(items);
-  const shared = minimumPrice(items, "shared");
   const personal = minimumPrice(items, "personal");
   const modes = [...new Set(items.map((item) => item.accessType).filter(Boolean))].map(displayAccessMode);
   const tags = [...new Set(items.flatMap((item) => item.capabilities ?? []))].slice(0, 6);
@@ -282,7 +276,6 @@ function ProductColumn({ config, items }: { config: CompConfig["productA"]; item
 
       <dl className="space-y-4 text-sm">
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-slate-400">Lowest published price</dt><dd className="font-semibold text-right text-[#f4b942]">{lowest ? `${formatBDT(lowest)}/mo` : "On request"}</dd></div>
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-slate-400">Shared access</dt><dd className="font-medium text-right text-white">{shared ? `From ${formatBDT(shared)}/mo` : "Not currently published"}</dd></div>
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-slate-400">Personal access</dt><dd className="font-medium text-right text-white">{personal ? `From ${formatBDT(personal)}/mo` : "Not currently published"}</dd></div>
         <div className="flex items-start justify-between gap-4"><dt className="text-slate-400">Published access modes</dt><dd className="font-medium text-right text-white">{modes.length ? modes.join(", ") : "Confirm before payment"}</dd></div>
       </dl>
@@ -346,7 +339,7 @@ export default function ComparisonPage({ compKey }: { compKey: string }) {
             <h2 className="mb-4 text-xl font-bold text-white">How to make the comparison safely</h2>
             <div className="space-y-4">
               {[
-                ["Start with access", "Decide whether your work requires personal access, can tolerate shared access, or needs a team/service arrangement."],
+                ["Start with access", "Decide whether your work requires personal access or needs a team/service arrangement."],
                 ["Verify the provider today", "Check the exact current model lineup, credits, usage limits, storage and other provider-controlled entitlements."],
                 ["Confirm the exact order", "Ask AIPS for current availability, delivery ETA and applicable terms for the exact plan before paying."]
               ].map(([heading, body]) => (

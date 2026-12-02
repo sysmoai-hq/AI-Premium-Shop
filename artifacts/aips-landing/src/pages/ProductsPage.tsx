@@ -50,7 +50,7 @@ const PERSONAS: { key: string; label: string; guide: string; cats: string[]; cap
 ];
 
 const VALID_PERSONA = new Set(PERSONAS.map((persona) => persona.key));
-const VALID_ACCESS = new Set(["all", "shared", "personal"]);
+const VALID_ACCESS = new Set(["all", "personal"]);
 const VALID_SORT = new Set(["price-asc", "price-desc", "name"]);
 
 function matchesPersona(product: Pick<Product, "category" | "capabilities">, key: string) {
@@ -351,7 +351,7 @@ export default function ProductsPage() {
             <div>
               <h2 className="text-xl font-bold text-white">Read the exact plan before you pay</h2>
               <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-400">
-                Shared and personal access are different buying models, and delivery or support conditions can differ by product. This catalog is for discovery and public price comparison; the product page and current support confirmation are the reference for the exact plan you are considering.
+                Delivery or support conditions can differ by product. This catalog is for discovery and public price comparison; the product page and current support confirmation are the reference for the exact plan you are considering.
               </p>
             </div>
           </div>
