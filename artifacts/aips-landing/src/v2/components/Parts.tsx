@@ -6,12 +6,21 @@ import { buildSearchIndex } from "../lib/searchIndex";
 import { itemMessage } from "../lib/whatsapp";
 import type { V2Key } from "../i18n";
 
+// Story pictures live in src/v2/story and are read as text (?raw), so they travel inside the
+// v2 chunk as data URIs and are never copied into dist/public as files. This module is only
+// imported when the build sets VITE_V2_PREVIEW=1, so a normal build ships none of it.
+const STORY_SVG = import.meta.glob<string>("../story/*.svg", { query: "?raw", import: "default", eager: true });
+const storySrc = (scene: string) => {
+  const svg = STORY_SVG[`../story/${scene}.svg`];
+  return svg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}` : undefined;
+};
+
 /** A story scene. Always shown with the visible "Illustration" label: the character is fiction, never a customer or a result. */
 export function Illustration({ scene, alt }: { scene: string; alt: string }) {
   const { t } = useV2();
   return (
     <figure className="v2-figure">
-      <img src={`/v2/story/${scene}.svg`} alt={alt} width={400} height={300} decoding="async" />
+      <img src={storySrc(scene)} alt={alt} width={400} height={300} decoding="async" />
       <figcaption>{t("illustration")}</figcaption>
     </figure>
   );
