@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import seoData from "../../data/tier-a-seo-links.json";
-import productsData from "../../data/catalog-pages.json";
 import informationalProductsData from "../../data/informational-products.json";
 
 type SeoRoute = {
@@ -22,7 +21,12 @@ type CatalogRecord = {
 const SITE = "https://aipremiumshop.com";
 const ROUTES = (seoData.routes as SeoRoute[]) ?? [];
 const BY_PATH = new Map(ROUTES.map((route) => [route.path, route]));
-const CATALOG = ((productsData as { products?: CatalogRecord[] }).products ?? []) as CatalogRecord[];
+// The 230 KB catalog is only needed to price the Product schema of a Tier-A route,
+// so it is loaded on demand instead of riding in the chunk every inner page loads.
+const loadCatalog = () =>
+  import("../../data/catalog-pages.json").then(
+    (module) => ((module.default as { products?: CatalogRecord[] }).products ?? []) as CatalogRecord[],
+  );
 const INFORMATIONAL = new Set(
   (((informationalProductsData as { products?: Array<{ slug?: string }> }).products ?? []))
     .map((product) => product.slug)
@@ -85,7 +89,6 @@ export function TierASeoLayer() {
       };
     }
 
-    const records = CATALOG.filter((record) => record.slug === slug);
     const canonical = `${SITE}${route.path}`;
     const breadcrumb = {
       "@context": "https://schema.org",
@@ -96,20 +99,26 @@ export function TierASeoLayer() {
         { "@type": "ListItem", position: 3, name: route.label, item: canonical },
       ],
     };
-    const offers = offerSchema(records, canonical);
-    const product = records.length ? {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: route.label,
-      url: canonical,
-      category: route.category_label,
-      ...(offers ? { offers } : {}),
-    } : null;
-
+    let cancelled = false;
+    // Breadcrumb needs no catalog data: add it at once. Product waits for prices.
     appendRuntimeSchema(breadcrumb);
-    if (product) appendRuntimeSchema(product);
+    loadCatalog().then((catalog) => {
+      if (cancelled) return;
+      const records = catalog.filter((record) => record.slug === slug);
+      const offers = offerSchema(records, canonical);
+      const product = records.length ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: route.label,
+        url: canonical,
+        category: route.category_label,
+        ...(offers ? { offers } : {}),
+      } : null;
+      if (product) appendRuntimeSchema(product);
+    });
 
     return () => {
+      cancelled = true;
       document.querySelectorAll('script[data-tier-a-runtime]').forEach((node) => node.remove());
     };
   }, [location, route]);
