@@ -11,27 +11,31 @@ export type StoryLocale = "en" | "bn";
 
 const HERO_COPY = {
   en: {
-    illustration: "Illustration",
+    fiction: "The people in these drawings are fictional characters. This is not a customer review.",
     heroAlt: "Illustration: a helper on a video call and a freelancer set up tools together while a checklist fills in.",
   },
   bn: {
-    illustration: "ইলাস্ট্রেশন",
+    fiction: "এই ছবির চরিত্ররা কাল্পনিক। এটি কোনো গ্রাহকের মতামত নয়।",
     heroAlt: "ইলাস্ট্রেশন: ভিডিও কলে একজন সহায়ক ও একজন ফ্রিল্যান্সার একসঙ্গে টুল সেটআপ করছেন, তালিকার কাজগুলো একে একে শেষ হচ্ছে।",
   },
 };
+
+/** One small muted line under a story: the drawn people are fictional and this is not a customer review. */
+export function StoryNote({ locale = "en", className = "" }: { locale?: StoryLocale; className?: string }) {
+  return <p className={`text-xs leading-5 text-slate-500 ${className}`}>{HERO_COPY[locale].fiction}</p>;
+}
 
 /** The animated hero scene: lamp glow, a checklist that completes, a live call dot, a slow float. CSS only. */
 export function HeroScene({ locale = "en", flush = false }: { locale?: StoryLocale; flush?: boolean }) {
   const c = HERO_COPY[locale];
   return (
     <figure
-      className={`aips-hero-scene relative m-0 ${flush ? "" : "mb-6"} overflow-hidden rounded-2xl border border-white/10 bg-[#FBF6EC] shadow-[0_24px_60px_-34px_rgba(244,185,66,0.65)]`}
+      className={`aips-hero-scene relative m-0 ${flush ? "" : "mb-6"} overflow-hidden rounded-2xl bg-[#FBF6EC] ring-1 ring-white/10 shadow-[0_24px_60px_-34px_rgba(244,185,66,0.65)]`}
       style={{ aspectRatio: "4 / 3" }}
       data-testid="homepage-hero-scene"
     >
       {/* Static, bundled SVG from this repository (never user input). */}
       <div role="img" aria-label={c.heroAlt} className="h-full w-full [&>svg]:block [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: heroSceneSvg }} />
-      <figcaption className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-[#0a0e27]/85 px-2.5 py-1 text-[11px] font-semibold leading-none text-[#ffd26f]">{c.illustration}</figcaption>
     </figure>
   );
 }

@@ -3,16 +3,18 @@ import { test, expect } from "@playwright/test";
 // /services keeps its copy; the drawn hero scene, the stepped order block and "Who is behind this" are added.
 
 test.describe("services page story additions", () => {
-  test("keeps its H1 and shows the labelled hero scene and who-is-behind block", async ({ page }) => {
+  test("keeps its H1 and shows the hero scene and who-is-behind block", async ({ page }) => {
     await page.goto("/services", { waitUntil: "load" });
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toHaveText("AI services: setup, training, automation and websites");
     const scene = page.getByTestId("homepage-hero-scene");
     await expect(scene).toBeVisible();
-    await expect(scene.locator("figcaption")).toHaveText("Illustration");
+    // No badge is printed on the picture; one small muted line says the drawn people are fictional.
+    await expect(scene.locator("figcaption")).toHaveCount(0);
+    await expect(page.getByText(/fictional characters. This is not a customer review/)).toBeVisible();
     const behind = page.getByTestId("home-who-behind");
     await behind.scrollIntoViewIfNeeded();
-    await expect(behind.locator("figcaption")).toHaveText("Illustration");
+    await expect(behind.locator("figcaption")).toHaveCount(0);
     await expect(behind.locator("> div").first()).toHaveCSS("opacity", "1");
   });
 
