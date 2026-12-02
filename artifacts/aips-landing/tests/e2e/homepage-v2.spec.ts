@@ -231,6 +231,8 @@ for (const route of ["/", PREVIEW]) {
     expect(text).not.toContain("governed public projection");
     expect(text).not.toContain("first-class buying fact");
 
+    // The access filters appear once an intent is chosen.
+    await page.getByTestId("finder-intent-content-video").click();
     await expect(page.getByTestId("finder-access-personal")).toBeVisible();
     await expect(page.getByTestId("finder-access-shared")).toHaveCount(0);
   });
