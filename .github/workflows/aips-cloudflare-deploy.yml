@@ -19,7 +19,7 @@ name: AIPS Cloudflare Deploy
 #
 # ROLLBACK (needs no code change): in Cloudflare, Workers & Pages > ai-premium-shop >
 # Deployments > pick the previous version > Rollback; or, with the same token,
-# `npx wrangler@4.92.0 rollback`. Then revert the bad commit on main (the revert
+# `pnpm exec wrangler rollback`. Then revert the bad commit on main (the revert
 # redeploys through this workflow). After a rollback the post-deploy check will
 # fail on the next run until main matches what is live; that is expected.
 
@@ -108,7 +108,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.92.0 deploy
+        run: pnpm exec wrangler deploy
 
       - name: Post-deploy check (live build must be this commit)
         if: github.ref == 'refs/heads/main' && inputs.dry_run != true
