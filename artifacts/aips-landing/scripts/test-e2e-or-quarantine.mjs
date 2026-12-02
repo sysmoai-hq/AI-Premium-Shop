@@ -11,10 +11,15 @@ const quarantined = fs.existsSync(indexPath) && fs.readFileSync(indexPath, "utf8
 // suite otherwise (it would always fail against real content, since that's
 // exactly what it's designed to detect).
 const e2eDir = path.resolve("tests/e2e");
-const normalSpecs = fs
-  .readdirSync(e2eDir)
-  .filter((f) => f.endsWith(".spec.ts") && f !== "quarantine.spec.ts")
-  .map((f) => `tests/e2e/${f}`);
+// `--smoke` is the deploy gate: only smoke.spec.ts (every template mounts, no
+// console errors), so an unrelated flaky spec can not block an urgent fix.
+const smokeOnly = process.argv.includes("--smoke");
+const normalSpecs = smokeOnly
+  ? ["tests/e2e/smoke.spec.ts"]
+  : fs
+      .readdirSync(e2eDir)
+      .filter((f) => f.endsWith(".spec.ts") && f !== "quarantine.spec.ts")
+      .map((f) => `tests/e2e/${f}`);
 
 const args = quarantined
   ? ["exec", "playwright", "test", "tests/e2e/quarantine.spec.ts"]

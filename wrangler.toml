@@ -1,6 +1,10 @@
 name = "ai-premium-shop"
 compatibility_date = "2026-05-22"
 main = "worker/index.js"
+# Keep plain-text variables set in the Cloudflare dashboard when this file is
+# deployed (without it every deploy from CI removes them). Secrets are never
+# touched by a deploy.
+keep_vars = true
 
 [assets]
 directory = "./artifacts/aips-landing/dist/public"

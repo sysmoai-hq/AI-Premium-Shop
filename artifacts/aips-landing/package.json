@@ -15,7 +15,8 @@
     "validate:all": "node scripts/validate-catalog.mjs && node scripts/validate-truth.mjs && node scripts/validate-higgsfield-offer.mjs && node scripts/validate-higgsfield-payment-truth.mjs && node scripts/validate-concierge-truth.mjs",
     "validate:offer": "node scripts/validate-higgsfield-offer.mjs && node scripts/validate-higgsfield-payment-truth.mjs",
     "seo:check": "node scripts/seo-check-or-quarantine.mjs",
-    "test:e2e": "node scripts/test-e2e-or-quarantine.mjs"
+    "test:e2e": "node scripts/test-e2e-or-quarantine.mjs",
+    "test:e2e:smoke": "node scripts/test-e2e-or-quarantine.mjs --smoke"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
