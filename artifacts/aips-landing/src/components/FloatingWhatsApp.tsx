@@ -15,7 +15,7 @@ export function FloatingWhatsApp() {
       aria-label="Get help choosing an AI subscription on WhatsApp"
       data-testid="floating-whatsapp"
       className="fixed z-50 flex items-center gap-3"
-      style={{ bottom: 84, right: 24 }}
+      style={{ bottom: "calc(84px + var(--cookie-banner-height, 0px))", right: 24 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
