@@ -12,6 +12,8 @@ import {
   Users,
 } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
+import { StoryPrint } from "@/components/homepage/HomepageStory";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { SEOHead } from "@/components/SEOHead";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import ProductMedia from "@/components/ProductMedia";
@@ -233,6 +235,8 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   const [selectedDuration, setSelectedDuration] = useState(1);
 
+  useScrollReveal();
+
   const plans = useMemo(() => product?.plans ?? [], [product]);
   const cheapestPlan = plans.length ? plans.reduce((a, b) => (a.priceBDT < b.priceBDT ? a : b)) : null;
   const fromPrice = cheapestPlan?.priceBDT ?? 0;
@@ -431,8 +435,11 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
         )}
 
         <section className="mb-14">
-          <h2 className="mb-6 text-2xl font-bold text-white">How the current buying flow works</h2>
-          <div className="grid gap-4 sm:grid-cols-3">{steps.map((step, index) => <div key={`${step.title}-${index}`} className="rounded-xl border border-white/10 bg-[#151b3d] p-5"><div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#f4b942]/10 text-sm font-bold text-[#f4b942]">{index + 1}</div><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{step.desc}</p></div>)}</div>
+          <div className="mb-6 flex items-end justify-between gap-6">
+            <h2 className="text-2xl font-bold text-white">How the current buying flow works</h2>
+            <StoryPrint scene="scene-5-delivered" alt="Illustration: the work is sent on time; a calm thumbs-up reply arrives from the client." className="hidden w-40 shrink-0 sm:block" />
+          </div>
+          <div className="aips-steps scroll-reveal grid gap-4 sm:grid-cols-3">{steps.map((step, index) => <div key={`${step.title}-${index}`} style={{ ["--i" as string]: index }} className="aips-step rounded-xl border border-white/10 bg-[#151b3d] p-5"><div className="aips-step__n mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#f4b942]/10 text-sm font-bold text-[#f4b942]">{index + 1}</div><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{step.desc}</p></div>)}</div>
         </section>
 
         {related.length > 0 && (
