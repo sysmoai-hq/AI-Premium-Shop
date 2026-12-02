@@ -11,11 +11,14 @@ directory = "./artifacts/aips-landing/dist/public"
 binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "drop-trailing-slash"
-# Only /api/* runs the Worker first. The www redirect and the no-store rule for
-# 404s in worker/edge.mjs need this widened: see
-# ops/cloudflare-migration/EDGE-RULES-2026-12-02.md before changing it
-# (every matched request is billed as a Worker request).
-run_worker_first = ["/api/*"]
+# The Worker runs first for pages and /api/*, so worker/edge.mjs can redirect www to
+# the apex and mark 404 pages no-store. Static files (hashed assets, images,
+# generated data, icons, text and XML files) skip the Worker and are served as
+# before: only HTML and API requests count as Worker requests (billed; on the free
+# plan over the limit they would get 429). Header, redirect and 404-page behaviour
+# of the pages was compared with the previous setting before this was enabled:
+# see ops/cloudflare-migration/EDGE-RULES-2026-12-02.md.
+run_worker_first = ["/*", "!/assets/*", "!/images/*", "!/generated/*", "!/*.png", "!/*.jpg", "!/*.svg", "!/*.ico", "!/*.webp", "!/*.txt", "!/*.xml", "!/*.webmanifest"]
 
 [[routes]]
 pattern = "aipremiumshop.com"

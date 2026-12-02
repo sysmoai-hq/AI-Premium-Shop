@@ -31,3 +31,8 @@ curl -s -o /dev/null -D - https://aipremiumshop.com/favicon.ico | grep -i -E "^H
 curl -s -o /dev/null -D - https://aipremiumshop.com/about | grep -i "^HTTP"                              # 200: no redirect loop
 ```
 Rollback: delete the dashboard rule, or `wrangler rollback`.
+
+## Applied (2 Dec 2026, later): option 3, narrowed
+`wrangler.toml` now has `run_worker_first = ["/*", "!/assets/*", "!/images/*", "!/generated/*", "!/*.png", "!/*.jpg", "!/*.svg", "!/*.ico", "!/*.webp", "!/*.txt", "!/*.xml", "!/*.webmanifest"]`: pages and /api/* go through the Worker; static files do not (so hashed assets are not billed as Worker requests). Result: www redirects to the apex (301; 308 for non-GET), 404 pages are `no-store`. A missing `/assets/*` file is still served by the assets layer as an immutable 404: that one still needs the dashboard Response Header rule (option 2) or accepting it (the hashed name never comes back).
+Local proof (wrangler dev, same build, old vs new config, 34 paths x GET/HEAD, bodies for 8): status, CSP, security headers, legacy redirects and the trailing-slash 307 identical; the only difference is `no-store` on 404 pages.
+Rollback: revert the commit that changed run_worker_first (or `wrangler rollback`).
