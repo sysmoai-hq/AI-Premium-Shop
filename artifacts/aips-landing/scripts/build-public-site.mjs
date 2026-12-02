@@ -97,6 +97,8 @@ try {
   run(process.execPath, ["scripts/audit-informational-routes.mjs"]);
   run(process.execPath, ["scripts/audit-homepage-v2-preview.mjs"]);
   run(process.execPath, ["scripts/audit-plan-pages.mjs"]);
+  run(process.execPath, ["--test", "scripts/apply-media-slots.test.mjs"]);
+  run(process.execPath, ["scripts/apply-media-slots.mjs"]);
   run(process.execPath, ["scripts/audit-prerender.mjs"]);
   run(process.execPath, ["scripts/audit-structured-data-parity.mjs"]);
   run(process.execPath, ["scripts/apply-commerce-quarantine.mjs"]);

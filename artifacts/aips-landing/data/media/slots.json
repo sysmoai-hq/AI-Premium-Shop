@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "note": "Slots for images that a person must make (design/ASSET-BRIEFS.md in the audit delivery). A slot is filled by adding an APPROVED asset to manifest.json and a link with the slot's entityType, entityKey and placement. Empty slots change nothing: pages keep the default share image and carry no image property.",
+  "slots": [
+    {
+      "id": "category:ai-assistant",
+      "entityType": "category",
+      "entityKey": "ai-assistant",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-01",
+      "priority": "P0",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:ai-image",
+      "entityType": "category",
+      "entityKey": "ai-image",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-02",
+      "priority": "P1",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:ai-video",
+      "entityType": "category",
+      "entityKey": "ai-video",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-03",
+      "priority": "P1",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:ai-voice-music",
+      "entityType": "category",
+      "entityKey": "ai-voice-music",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-04",
+      "priority": "P1",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:ai-code",
+      "entityType": "category",
+      "entityKey": "ai-code",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-05",
+      "priority": "P1",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:ai-workspace",
+      "entityType": "category",
+      "entityKey": "ai-workspace",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-06",
+      "priority": "P1",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:ai-writing",
+      "entityType": "category",
+      "entityKey": "ai-writing",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-07",
+      "priority": "P1",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:ai-design",
+      "entityType": "category",
+      "entityKey": "ai-design",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-08",
+      "priority": "P1",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "category:bundles",
+      "entityType": "category",
+      "entityKey": "bundles",
+      "placement": "header",
+      "kind": "CATEGORY_HERO",
+      "brief": "C-09",
+      "priority": "P2",
+      "usedFor": "og:image of the category page and of every product page in it; image of the Product markup"
+    },
+    {
+      "id": "template:home",
+      "entityType": "template",
+      "entityKey": "home",
+      "placement": "share",
+      "kind": "OG_IMAGE",
+      "brief": "X-01",
+      "priority": "P0",
+      "usedFor": "og:image and twitter:image of pages of this template that have no more specific image"
+    },
+    {
+      "id": "template:product",
+      "entityType": "template",
+      "entityKey": "product",
+      "placement": "share",
+      "kind": "OG_IMAGE",
+      "brief": "X-02",
+      "priority": "P0",
+      "usedFor": "og:image and twitter:image of pages of this template that have no more specific image"
+    },
+    {
+      "id": "template:service",
+      "entityType": "template",
+      "entityKey": "service",
+      "placement": "share",
+      "kind": "OG_IMAGE",
+      "brief": "X-03",
+      "priority": "P0",
+      "usedFor": "og:image and twitter:image of pages of this template that have no more specific image"
+    },
+    {
+      "id": "template:guide",
+      "entityType": "template",
+      "entityKey": "guide",
+      "placement": "share",
+      "kind": "OG_IMAGE",
+      "brief": "X-04",
+      "priority": "P0",
+      "usedFor": "og:image and twitter:image of pages of this template that have no more specific image"
+    },
+    {
+      "id": "template:segment",
+      "entityType": "template",
+      "entityKey": "segment",
+      "placement": "share",
+      "kind": "OG_IMAGE",
+      "brief": "X-05",
+      "priority": "P0",
+      "usedFor": "og:image and twitter:image of pages of this template that have no more specific image"
+    },
+    {
+      "id": "template:directory",
+      "entityType": "template",
+      "entityKey": "directory",
+      "placement": "share",
+      "kind": "OG_IMAGE",
+      "brief": "X-06",
+      "priority": "P0",
+      "usedFor": "og:image and twitter:image of pages of this template that have no more specific image"
+    }
+  ]
+}
