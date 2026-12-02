@@ -6,14 +6,17 @@ import { test, expect } from "@playwright/test";
 const PRODUCT = "/product/chatgpt-plus-bangladesh";
 
 test.describe("product page story additions", () => {
-  test("keeps the heading and steps, shows a labelled scene on wider screens", async ({ page }) => {
+  test("keeps the heading and steps, shows the scene (no printed badge) on wider screens", async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 800 });
     await page.goto(PRODUCT, { waitUntil: "load" });
     await expect(page.locator("h1")).toHaveCount(1);
     const heading = page.getByRole("heading", { name: "How the current buying flow works" });
     await heading.scrollIntoViewIfNeeded();
     const section = heading.locator("xpath=ancestor::section[1]");
-    await expect(section.locator("figure figcaption")).toHaveText("Illustration");
+    await expect(section.locator("figure")).toBeVisible();
+    await expect(section.locator("figure figcaption")).toHaveCount(0);
+    // One small muted line says the drawn person is fictional (shown with the scene, from 640 px).
+    await expect(section.getByText(/fictional characters/)).toBeVisible();
     const steps = section.locator(".aips-steps > .aips-step");
     expect(await steps.count()).toBeGreaterThanOrEqual(3);
     await expect(steps.first()).toHaveCSS("opacity", "1");

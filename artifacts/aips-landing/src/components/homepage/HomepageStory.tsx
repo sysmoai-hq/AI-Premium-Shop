@@ -40,12 +40,11 @@ export function HeroScene({ locale = "en", flush = false }: { locale?: StoryLoca
   );
 }
 
-/** One drawn scene as a small framed print (fixed aspect ratio, lazy image), labelled as an illustration. */
-export function StoryPrint({ scene, alt, className = "", locale = "en" }: { scene: string; alt: string; className?: string; locale?: StoryLocale }) {
+/** One drawn scene as a small framed print (fixed aspect ratio, lazy image). The alt text says it is an illustration. */
+export function StoryPrint({ scene, alt, className = "" }: { scene: string; alt: string; className?: string }) {
   return (
-    <figure className={`aips-print relative m-0 overflow-hidden rounded-2xl border border-white/10 bg-[#FBF6EC] ${className}`} style={{ aspectRatio: "4 / 3" }}>
+    <figure className={`aips-print relative m-0 overflow-hidden rounded-2xl bg-[#FBF6EC] ring-1 ring-white/10 ${className}`} style={{ aspectRatio: "4 / 3" }}>
       <img src={`/story/${scene}.svg`} alt={alt} width={400} height={300} loading="lazy" decoding="async" className="block h-full w-full" />
-      <figcaption className="pointer-events-none absolute bottom-1.5 left-1.5 rounded-full bg-[#0a0e27]/85 px-2 py-0.5 text-[10px] font-semibold leading-none text-[#ffd26f]">{HERO_COPY[locale].illustration}</figcaption>
     </figure>
   );
 }
