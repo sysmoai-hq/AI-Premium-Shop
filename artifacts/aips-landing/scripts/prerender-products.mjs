@@ -390,7 +390,9 @@ const productLi = (p) => {
   const recs = products.filter((r) => r.slug === p.slug);
   const prices = recs.map((r) => r.price).filter((x) => typeof x === "number");
   const priceStr = prices.length ? ` — from ${fmtBDT(Math.min(...prices))}/month` : " — price on WhatsApp";
-  return `<li><a href="${linkFor(p.slug)}">${esc(p.name)}</a>${priceStr}</li>`;
+  // Name the plan that the "from" price belongs to (the cheapest priced one), not an arbitrary plan of the family.
+  const cheapest = recs.filter((r) => typeof r.price === "number").sort((a, b) => a.price - b.price)[0];
+  return `<li><a href="${linkFor(p.slug)}">${esc((cheapest ?? p).name)}</a>${priceStr}</li>`;
 };
 
 // Category titles/descriptions parsed from CategoryPage.tsx's config blocks.
@@ -429,7 +431,9 @@ function aiVideoHubBody() {
     return ps.length ? ` — from ${fmtBDT(Math.min(...ps))}/month` : " — price on WhatsApp";
   };
   const nameFor = (slug) => {
-    const rec = products.find((p) => p.slug === slug);
+    // The name shown beside "from X" is the plan that costs X (the cheapest priced plan).
+    const recs = products.filter((p) => p.slug === slug);
+    const rec = recs.filter((p) => typeof p.price === "number").sort((a, b) => a.price - b.price)[0] ?? recs[0];
     return rec ? rec.name.split(/—\s*/)[0].trim() : slug;
   };
   return `

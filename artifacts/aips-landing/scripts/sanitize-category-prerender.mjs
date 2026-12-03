@@ -68,12 +68,13 @@ function familiesFor(category) {
   }
   return [...groups.entries()].map(([slug, records]) => {
     const first = records[0];
-    const prices = records
-      .filter((record) => !record.requestPrice && typeof record.price === "number" && Number.isFinite(record.price) && record.price > 0)
-      .map((record) => record.price);
+    const pricedRecords = records.filter((record) => !record.requestPrice && typeof record.price === "number" && Number.isFinite(record.price) && record.price > 0);
+    const prices = pricedRecords.map((record) => record.price);
+    // The name shown beside "From BDT X" must be the plan that costs X, not whichever plan is listed first.
+    const cheapest = pricedRecords.reduce((best, record) => (best === null || record.price < best.price ? record : best), null);
     return {
       slug,
-      label: safeLabel(first),
+      label: safeLabel(cheapest ?? first),
       planCount: records.length,
       minPrice: prices.length ? Math.min(...prices) : null,
       access: [...new Set(records.map((record) => accessLabel(record.accessType)))],
