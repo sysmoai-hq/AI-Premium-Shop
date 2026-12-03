@@ -114,6 +114,36 @@ if (!fs.existsSync(PRODUCT_DIR)) {
   process.exit(0);
 }
 
+// Visitor-facing category names (the static page used to print the raw key, "ai-workspace").
+const CATEGORY_NAMES = {
+  "ai-assistant": "AI Chat & Assistants", "ai-image": "AI Image & Design", "ai-video": "AI Video",
+  "ai-voice-music": "AI Voice & Music", "ai-code": "AI Code & Development", "ai-workspace": "AI Workspace",
+  "ai-writing": "AI Writing & SEO", "ai-design": "AI Design & Creative", bundles: "Bundles & Services",
+};
+const categoryName = (key) => CATEGORY_NAMES[key] ?? String(key).split("-").map((part) => (part === "ai" ? "AI" : part.charAt(0).toUpperCase() + part.slice(1))).join(" ");
+
+// Other tools of the same category, for crawlers and for readers without JavaScript: every generic product page used
+// to link out to only a handful of pages. Only pages that exist in this build are linked; no price or claim is added.
+const pageHref = (slug) =>
+  fs.existsSync(path.join(DIST, slug, "index.html")) ? `/${slug}`
+    : fs.existsSync(path.join(PRODUCT_DIR, slug, "index.html")) ? `/product/${slug}`
+      : null;
+const familiesByCategory = new Map();
+for (const record of products) {
+  if (RETIRED.has(record.slug) || !record.category) continue;
+  if (!familiesByCategory.has(record.category)) familiesByCategory.set(record.category, new Map());
+  const families = familiesByCategory.get(record.category);
+  if (!families.has(record.slug)) families.set(record.slug, { slug: record.slug, name: cleanName(record.familyName ?? record.name), prices: [] });
+  if (!record.requestPrice && typeof record.price === "number" && record.price > 0) families.get(record.slug).prices.push(record.price);
+}
+function relatedLinks(slug, category, limit = 6) {
+  const families = [...(familiesByCategory.get(category)?.values() ?? [])]
+    .filter((family) => family.slug !== slug && !unsafe(family.name) && pageHref(family.slug))
+    .map((family) => ({ ...family, from: family.prices.length ? Math.min(...family.prices) : Infinity }))
+    .sort((a, b) => a.from - b.from || a.name.localeCompare(b.name));
+  return families.slice(0, limit).map((family) => `<li><a href="${esc(pageHref(family.slug))}">${esc(family.name)}</a></li>`).join("");
+}
+
 let rewritten = 0;
 for (const entry of fs.readdirSync(PRODUCT_DIR, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
@@ -142,9 +172,10 @@ for (const entry of fs.readdirSync(PRODUCT_DIR, { withFileTypes: true })) {
     : `${name} current AIPS price is confirmed on request. Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const safeDescription = sanitizeProse(main.description, `${name} is listed in the current AI Premium Shop catalog. Review current plan and access details before purchase.`);
 
+  const related = relatedLinks(slug, main.category);
   const planRows = fixed.map((record) => `<li><strong>${esc(record.tier ?? record.name ?? "Plan")}</strong> — ${fmtBDT(record.price)} · ${esc(accessLabel(record.accessType))}</li>`).join("");
   const body = `<main>
-<nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/${esc(main.category)}">${esc(main.category)}</a> › ${esc(guide ? guide.provider : name)}</nav>
+<nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/${esc(main.category)}">${esc(categoryName(main.category))}</a> › ${esc(guide ? guide.provider : name)}</nav>
 ${logoFor(slug)}
 <h1>${esc(guide ? guide.provider : name)}</h1>
 <p>${esc(safeDescription)}</p>
@@ -155,7 +186,8 @@ ${guide ? guideHtml(guide, records) : ""}
 <p>Models, credits, quotas, storage, export quality, integrations, licensing and other provider-controlled entitlements can change by plan or account. Verify the exact current entitlements for the plan you intend to use instead of inferring them from the product name or price.</p>
 <h2>Before payment</h2>
 <ul><li>Confirm the exact access model.</li><li>Confirm current availability and delivery ETA.</li><li>Check provider-controlled credits, quotas, storage and usage limits for the exact plan.</li><li>Confirm applicable order, refund and replacement terms.</li></ul>
-<p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
+${related ? `<h2>More ${esc(categoryName(main.category))} tools</h2><ul>${related}</ul>` : ""}
+<p><a href="/${esc(main.category)}">All ${esc(categoryName(main.category))} tools</a> · <a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
 
   let html = fs.readFileSync(file, "utf8");
