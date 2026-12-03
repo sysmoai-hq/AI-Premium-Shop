@@ -9,6 +9,7 @@ import { ChatGPTMoneyPageV2 } from "@/components/ChatGPTMoneyPageV2";
 import { TierAMoneyPageV2 } from "@/components/TierAMoneyPageV2";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { formatBDT } from "@/lib/format";
+import { readableAccent } from "@/lib/readableAccent";
 import { productPath } from "@/lib/productRoutes";
 import productsData from "../../data/catalog-pages.json";
 import chatgptMoneyData from "../../data/chatgpt-money-page-v2.json";
@@ -107,7 +108,7 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
               <motion.div initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
                 <div className="mb-5 flex items-center gap-3"><div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10" style={{ backgroundColor: `${accent}18` }}><BrandIcon brand={first.brand ?? name} color={accent} size={36} /></div><span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#f4b942]"><Sparkles className="h-3.5 w-3.5" /> {routeEditorial?.kicker ?? "Current public catalog"}</span></div>
                 <h1 className="text-3xl font-bold tracking-tight text-white md:text-5xl">{h1}</h1>
-                <p className="mt-4 text-xl font-semibold" style={{ color: accent }}>{heroPriceLabel}</p>
+                <p className="mt-4 text-xl font-semibold" style={{ color: readableAccent(accent) }}>{heroPriceLabel}</p>
                 {/* Phones stack the order aside below the first screen, so priced pages repeat the action here. */}
                 {fromPrice !== null && <WhatsAppLink href={askUrl} productName={brandSlug} buttonLocation="brand_mobile_top" data-testid="brand-mobile-order" className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white sm:max-w-xs lg:hidden"><MessageCircle className="h-4 w-4" /> Ask on WhatsApp</WhatsAppLink>}
                 <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300">{heroIntro}</p>
