@@ -58,7 +58,9 @@ jobs:
               FAILURES="$FAILURES\n- \`$route\` returned HTTP $code"
               continue
             fi
-            if ! echo "$html" | grep -qF "$marker"; then
+            # No pipe into `grep -q` anywhere in this script: with pipefail, grep leaving at the first
+            # match makes the writer fail (curl error 23 / SIGPIPE) and the result flips.
+            if ! grep -qF "$marker" <<< "$html"; then
               FAILURES="$FAILURES\n- \`$route\` is 200 but missing expected content: \"$marker\""
             fi
           done <<< "$CHECKS"
@@ -94,7 +96,7 @@ jobs:
           for route in / /products /pricing; do
             html=$(curl -sS --max-time 30 "$SITE$route" || true)
             state="published"
-            if echo "$html" | grep -qF "$VERIFICATION_MARKER"; then
+            if grep -qF "$VERIFICATION_MARKER" <<< "$html"; then
               state="verification"
             fi
             PUBLICATION_STATES="$PUBLICATION_STATES $route=$state"
@@ -113,18 +115,28 @@ jobs:
           fi
 
           # The anti-flash critical CSS must survive future edits to index.html.
-          if ! curl -sS --max-time 30 "$SITE/" | tr -d '\n' | grep -q 'background-color: *#0a0e27'; then
-            FAILURES="$FAILURES\n- homepage is missing the inline anti-flash background (see docs/performance/page-load-flash.md)"
+          # Each page is downloaded in full first and searched afterwards (see the note above).
+          if home_html=$(curl -sS --max-time 30 "$SITE/"); then
+            home_flat=$(printf '%s' "$home_html" | tr -d '\n')
+            if ! grep -q 'background-color: *#0a0e27' <<< "$home_flat"; then
+              FAILURES="$FAILURES\n- homepage is missing the inline anti-flash background (see docs/performance/page-load-flash.md)"
+            fi
+          else
+            FAILURES="$FAILURES\n- homepage could not be downloaded for the anti-flash check"
           fi
 
-          # The WhatsApp CTA is the only conversion path on the Higgsfield enquiry page.
-          if ! curl -sS --max-time 30 "$SITE/product/higgsfield-ai-bangladesh" | grep -q 'wa.me/8801865385348'; then
-            FAILURES="$FAILURES\n- Higgsfield page is missing its WhatsApp CTA"
-          fi
+          if higgsfield_html=$(curl -sS --max-time 30 "$SITE/product/higgsfield-ai-bangladesh"); then
+            # The WhatsApp CTA is the only conversion path on the Higgsfield enquiry page.
+            if ! grep -q 'wa.me/8801865385348' <<< "$higgsfield_html"; then
+              FAILURES="$FAILURES\n- Higgsfield page is missing its WhatsApp CTA"
+            fi
 
-          # An enquiry-only offer must never emit a priced Offer node.
-          if curl -sS --max-time 30 "$SITE/product/higgsfield-ai-bangladesh" | grep -q '"@type":"Offer"'; then
-            FAILURES="$FAILURES\n- Higgsfield page emits Offer structured data while the offer is enquiry-only"
+            # An enquiry-only offer must never emit a priced Offer node.
+            if grep -q '"@type":"Offer"' <<< "$higgsfield_html"; then
+              FAILURES="$FAILURES\n- Higgsfield page emits Offer structured data while the offer is enquiry-only"
+            fi
+          else
+            FAILURES="$FAILURES\n- Higgsfield page could not be downloaded for the CTA and Offer checks"
           fi
 
           if [ -n "$FAILURES" ]; then
