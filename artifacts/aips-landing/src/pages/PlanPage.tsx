@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, ExternalLink, MessageCircle } from "lucide-react";
+import { categoryLabel } from "@/lib/categoryLabels";
 
 const SITE = "https://aipremiumshop.com";
 const WHATSAPP = "https://wa.me/8801865385348";
@@ -247,9 +248,8 @@ export default function PlanPage({ productSlug, planKey }: { productSlug: string
             </a>
 
             <dl className="mt-6 border-t border-white/10 pt-5 space-y-3 text-sm">
-              <div className="flex justify-between gap-4"><dt className="text-white/45">Index state</dt><dd className="text-white/75">Canonical to product</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-white/45">Publication</dt><dd className="text-white/75">{plan.publicationMode}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-white/45">Category</dt><dd className="text-white/75 text-right">{plan.category}</dd></div>
+              {/* "Index state" and "Publication" are internal build states, not visitor information: not shown. */}
+              <div className="flex justify-between gap-4"><dt className="text-white/45">Category</dt><dd className="text-white/75 text-right">{categoryLabel(plan.category)}</dd></div>
             </dl>
           </aside>
         </section>
