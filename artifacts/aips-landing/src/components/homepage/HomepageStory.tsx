@@ -26,11 +26,11 @@ export function StoryNote({ locale = "en", className = "" }: { locale?: StoryLoc
 }
 
 /** The animated hero scene: lamp glow, a checklist that completes, a live call dot, a slow float. CSS only. */
-export function HeroScene({ locale = "en" }: { locale?: StoryLocale }) {
+export function HeroScene({ locale = "en", flush = false }: { locale?: StoryLocale; flush?: boolean }) {
   const c = HERO_COPY[locale];
   return (
     <figure
-      className="aips-hero-scene relative m-0 mb-6 overflow-hidden rounded-2xl bg-[#FBF6EC] ring-1 ring-white/10 shadow-[0_24px_60px_-34px_rgba(244,185,66,0.65)]"
+      className={`aips-hero-scene relative m-0 ${flush ? "" : "mb-6"} overflow-hidden rounded-2xl bg-[#FBF6EC] ring-1 ring-white/10 shadow-[0_24px_60px_-34px_rgba(244,185,66,0.65)]`}
       style={{ aspectRatio: "4 / 3" }}
       data-testid="homepage-hero-scene"
     >
