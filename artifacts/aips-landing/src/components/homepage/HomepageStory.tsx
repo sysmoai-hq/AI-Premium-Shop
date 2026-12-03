@@ -40,6 +40,15 @@ export function HeroScene({ locale = "en", flush = false }: { locale?: StoryLoca
   );
 }
 
+/** One drawn scene as a small framed print (fixed aspect ratio, lazy image). The alt text says it is an illustration. */
+export function StoryPrint({ scene, alt, className = "" }: { scene: string; alt: string; className?: string }) {
+  return (
+    <figure className={`aips-print relative m-0 overflow-hidden rounded-2xl bg-[#FBF6EC] ring-1 ring-white/10 ${className}`} style={{ aspectRatio: "4 / 3" }}>
+      <img src={`/story/${scene}.svg`} alt={alt} width={400} height={300} loading="lazy" decoding="async" className="block h-full w-full" />
+    </figure>
+  );
+}
+
 const Segments = lazy(() => import("./HomepageStoryBlocks").then((m) => ({ default: m.HomeSegments })));
 const HowItWorks = lazy(() => import("./HomepageStoryBlocks").then((m) => ({ default: m.HomeHowItWorks })));
 const WhoBehind = lazy(() => import("./HomepageStoryBlocks").then((m) => ({ default: m.HomeWhoBehind })));
