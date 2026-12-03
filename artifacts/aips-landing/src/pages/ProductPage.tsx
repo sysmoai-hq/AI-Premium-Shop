@@ -90,6 +90,10 @@ const BLOCKED_CLAIMS = [
   /\binstant\s+(?:delivery|access|activation)\b/i,
   /\bfast\s+delivery\b/i,
   /\b\d+\s*(?:min|mins|minutes|hrs?|hours?)\s+(?:delivery|activation)\b/i,
+  // A delivery window ("Delivery in 12h", "Delivery in 2-4 hours", "Delivery in 24h", "Delivery in Custom") is
+  // never shown unless the owner has approved that exact wording. The approved line is
+  // "Delivery timing confirmed on WhatsApp before you pay", which does not match this pattern.
+  /\b(?:delivery|delivered|activation|activated|setup)\s+(?:in|within)\s+(?:\d|custom\b|a\s+few\b|minutes?\b|hours?\b|seconds?\b)/i,
   /\b5\s*[–-]\s*(?:15|30)\s*(?:min|minutes)\b/i,
   /\btrusted\s+by\b/i,
   /\b\d[\d,]*\+?\s+customers\b/i,
