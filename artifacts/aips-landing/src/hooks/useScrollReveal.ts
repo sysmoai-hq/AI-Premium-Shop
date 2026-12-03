@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
 
 /**
  * Reveals `.scroll-reveal` blocks as they enter the viewport.
@@ -65,4 +65,42 @@ export function useScrollReveal() {
       window.clearTimeout(backstop);
     };
   }, []);
+}
+
+/**
+ * Same reveal, for a block that mounts AFTER the page did (a lazily loaded chunk). useScrollReveal looks for
+ * `.scroll-reveal` nodes once, at page mount, so nodes that arrive later would stay at opacity 0 forever.
+ * Call this from the late block with a ref to its root; it reveals the block's own `.scroll-reveal` nodes with
+ * the same rules (one-way, reduced motion shows at once, 3 s fail-open backstop).
+ */
+export function useRevealWithin(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const nodes = Array.from(root.querySelectorAll<HTMLElement>(".scroll-reveal"));
+    if (root.classList.contains("scroll-reveal")) nodes.push(root);
+    if (!nodes.length) return;
+    const revealAll = () => nodes.forEach((el) => el.classList.add("visible"));
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") {
+      revealAll();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px 10% 0px" },
+    );
+    nodes.forEach((el) => observer.observe(el));
+    const backstop = window.setTimeout(revealAll, 3000);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(backstop);
+    };
+  }, [ref]);
 }
