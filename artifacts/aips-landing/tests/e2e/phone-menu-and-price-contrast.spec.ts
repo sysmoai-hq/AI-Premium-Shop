@@ -9,7 +9,8 @@ test("first visit: the menu's 'Confirm current details' button clears the cookie
   await page.goto("/chatgpt-plus-bangladesh", { waitUntil: "load" });
   await expect(page.getByText(/We use cookies/)).toBeVisible();
   await page.getByRole("button", { name: /toggle menu/i }).first().tap();
-  const order = page.getByRole("link", { name: /Confirm current details/ });
+  // The menu panel comes before the page content in the DOM, so its button is the first match.
+  const order = page.getByRole("link", { name: /Confirm current details/ }).first();
   await order.scrollIntoViewIfNeeded();
   const geometry = await page.evaluate(() => {
     const btn = [...document.querySelectorAll("a")].find((e) => /Confirm current details/.test(e.innerText || ""))!;
