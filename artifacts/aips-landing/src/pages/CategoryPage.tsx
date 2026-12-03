@@ -196,12 +196,13 @@ function familyGroups(categoryId: string): ProductFamily[] {
 
   return [...groups.entries()].map(([slug, records]) => {
     const first = records[0];
-    const prices = records
-      .filter((record) => !record.requestPrice && typeof record.price === "number" && record.price > 0)
-      .map((record) => record.price as number);
+    const pricedRecords = records.filter((record) => !record.requestPrice && typeof record.price === "number" && record.price > 0);
+    const prices = pricedRecords.map((record) => record.price as number);
+    // The name shown beside "From BDT X" must be the plan that costs X, not whichever plan happens to be listed first.
+    const cheapest = pricedRecords.reduce<ProductRecord | null>((best, record) => (best === null || (record.price as number) < (best.price as number) ? record : best), null);
     return {
       slug,
-      label: safeFamilyLabel(first),
+      label: safeFamilyLabel(cheapest ?? first),
       brand: first.brand,
       brandColor: first.brandColor,
       category: first.category,
