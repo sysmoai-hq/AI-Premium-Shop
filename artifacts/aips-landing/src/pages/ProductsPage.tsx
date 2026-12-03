@@ -145,8 +145,12 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
+/** On a phone the full catalog is about 100 screens long, so each category shows this many plans until "Show all" is pressed. */
+const PHONE_PLANS_PER_CATEGORY = 6;
+
 export default function ProductsPage() {
   const initial = readParams();
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
   const [categoryFilter, setCategoryFilter] = useState(initial.category);
   const [accessFilter, setAccessFilter] = useState(initial.access);
   const [sort, setSort] = useState<SortKey>(initial.sort);
@@ -193,6 +197,7 @@ export default function ProductsPage() {
   }, [categoryFilter, filtered]);
 
   const activePersona = PERSONAS.find((entry) => entry.key === persona);
+  const collapsePhoneLists = !query.trim() && persona === "all" && accessFilter === "all";
 
   return (
     <PageLayout>
@@ -324,8 +329,27 @@ export default function ProductsPage() {
                   <span className="rounded-full bg-[#f4b942]/10 px-2 py-1 text-xs font-semibold text-[#f4b942]">{grouped[category].length} plans</span>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {grouped[category].map((product) => <ProductCard key={product.id} product={product} />)}
+                  {grouped[category].map((product, index) => {
+                    // Phones only: plans after the first few are tucked away until "Show all". Every plan stays in the page
+                    // (and in the static HTML); from 768 px up nothing is hidden. With a search, persona or access filter
+                    // active the list is already short, so nothing is hidden.
+                    const hiddenOnPhone = collapsePhoneLists && !expandedCategories[category] && index >= PHONE_PLANS_PER_CATEGORY;
+                    return (
+                      <div key={product.id} className={hiddenOnPhone ? "hidden md:contents" : "contents"}>
+                        <ProductCard product={product} />
+                      </div>
+                    );
+                  })}
                 </div>
+                {collapsePhoneLists && !expandedCategories[category] && grouped[category].length > PHONE_PLANS_PER_CATEGORY && (
+                  <button
+                    type="button"
+                    onClick={() => setExpandedCategories((current) => ({ ...current, [category]: true }))}
+                    className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#f4b942]/25 bg-[#f4b942]/10 px-4 py-3 text-sm font-bold text-[#f4b942] md:hidden"
+                  >
+                    Show all {grouped[category].length} plans in {CATEGORY_LABELS[category]}
+                  </button>
+                )}
               </section>
             ))}
           </div>
