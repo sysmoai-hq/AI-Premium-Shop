@@ -104,6 +104,9 @@ const BLOCKED_CLAIMS = [
   /\bnobody\s+can\s+see\b/i,
   /\bprivacy[- ]safe\b/i,
   /\bbest\s+for\b/i,
+  // A "Save ৳789" / "Save BDT 650" line is a savings claim; the listings it sits on publish no fixed price,
+  // so there is nothing to save against. Dropped like any other unapproved claim sentence.
+  /\bsave\s+(?:৳|bdt|tk\.?|taka)?\s*[\d০-৯]/i,
 ];
 const UNLIMITED_SCOPE = /\b(fair[ -]?use|provider\s+limit|subject\s+to|credit|usage\s+limit|rate\s+limit|limits?\s+apply)\b/i;
 
