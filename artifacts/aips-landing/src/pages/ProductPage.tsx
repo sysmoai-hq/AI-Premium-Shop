@@ -14,6 +14,7 @@ import {
 import { PageLayout } from "@/components/PageLayout";
 import { StoryNote, StoryPrint } from "@/components/homepage/HomepageStory";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { categoryLabel } from "@/lib/categoryLabels";
 import { SEOHead } from "@/components/SEOHead";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import ProductMedia from "@/components/ProductMedia";
@@ -267,9 +268,10 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
   const seoTitle = guide?.seoTitle ?? fitTitle(`${familyName} Price in Bangladesh | AI Premium Shop`);
   const seoDescription = guide?.seoDescription ?? fitDescription(`${priceText}. Compare current AIPS access options for ${familyName} and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const canonical = `${SITE}${productPath(product.slug)}`;
-  const breadcrumbs = [
+  // `name` feeds the BreadcrumbList structured data and stays exactly as before; `label` is what the visitor reads.
+  const breadcrumbs: { name: string; label?: string; href?: string }[] = [
     { name: "Home", href: "/" },
-    { name: product.category, href: `/${product.category}` },
+    { name: product.category, label: categoryLabel(product.category), href: `/${product.category}` },
     { name: guide?.provider ?? familyName },
   ];
   // A guided page covers every plan, so it is headed by the product family, not the first tier.
@@ -302,7 +304,7 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
           {breadcrumbs.slice(1).map((item, index) => (
             <span key={`${item.name}-${index}`} className="flex items-center gap-2">
               <ChevronRight className="h-3.5 w-3.5" />
-              {item.href ? <Link href={item.href} className="capitalize transition-colors hover:text-white">{item.name}</Link> : <span className="text-white">{item.name}</span>}
+              {item.href ? <Link href={item.href} className="transition-colors hover:text-white">{item.label ?? item.name}</Link> : <span className="text-white">{item.label ?? item.name}</span>}
             </span>
           ))}
         </nav>
