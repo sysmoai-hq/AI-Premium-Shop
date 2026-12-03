@@ -10,6 +10,18 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+/* Fallback face tuned to Inter's metrics (Arial scaled to match). Text is first painted in this face and swapped
+   to Inter when the web font arrives, so the swap no longer moves the header and the lines below it. Without it the
+   system font is a different width and the desktop header menu shifted when Inter loaded. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -149,7 +161,7 @@
   --chart-4: 262 83% 65%;
   --chart-5: 338 82% 62%;
 
-  --app-font-sans: 'Inter', system-ui, sans-serif;
+  --app-font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: 0.5rem;

@@ -176,7 +176,7 @@ export default function PricingPage() {
                       <td className="px-4 py-4 hidden lg:table-cell"><span className="text-xs px-2 py-0.5 rounded-full border border-white/15" style={{ color: product.accessType === "personal" ? "#f4b942" : "#c9ceda" }}>{accessLabel(product.accessType)}</span></td>
                       <td className="px-4 py-4"><div className="font-bold" style={{ color: "#f4b942" }}>{formatBDT(Number(product.price))}</div></td>
                       <td className="px-4 py-4 hidden lg:table-cell text-xs" style={{ color: "#c9ceda" }}>Confirm before payment</td>
-                      <td className="px-4 py-4"><a href={waLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" style={{ backgroundColor: "#008236", color: "#fff" }}><MessageCircle className="w-3 h-3" /> Confirm</a></td>
+                      <td className="px-4 py-4"><a href={waLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap" style={{ backgroundColor: "#008236", color: "#fff" }}><MessageCircle className="w-3 h-3" /> Confirm</a></td>
                     </tr>
                   );
                 })}
