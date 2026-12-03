@@ -69,11 +69,15 @@ function fitDescription(value) {
   return value.length <= 158 ? value : `${value.slice(0, 157).trimEnd()}…`;
 }
 
+// "Save ৳789" / "Save BDT 650": a savings claim on a listing that publishes no fixed price (same rule as ProductPage.tsx).
+const unsafeSavings = /\bsave\s+(?:৳|bdt|tk\.?|taka)?\s*[\d০-৯]/i;
+
 function unsafe(value) {
   const text = String(value ?? "").trim();
   if (!text) return false;
   const lower = text.toLowerCase();
   if (BLOCKED.some((phrase) => lower.includes(phrase))) return true;
+  if (unsafeSavings.test(text)) return true;
   return unsafeUnlimited.test(text) && !unlimitedScope.test(text);
 }
 
