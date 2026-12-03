@@ -8,7 +8,11 @@ const SAVE_LINE = /\bsave\s+(?:৳|bdt|tk\.?|taka)?\s*[\d০-৯]/i;
 
 for (const path of BUNDLES) {
   test(`${path}: no savings line in the served HTML`, async ({ request }) => {
-    const html = await (await request.get(path)).text();
+    // The built static page (what a crawler reads); `/index.html` bypasses the single-page-app fallback.
+    const response = await request.get(`${path}/index.html`);
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain("<h1>");
     expect(html).not.toMatch(SAVE_LINE);
   });
 
