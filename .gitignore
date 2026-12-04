@@ -74,3 +74,5 @@ functions/api/_catalog.json
 # Approved media intake (source files are never published directly)
 artifacts/aips-landing/media-intake/
 
+# Per-family product data for the product page (build output of scripts/generate-product-families.mjs)
+artifacts/aips-landing/src/generated/product-families/

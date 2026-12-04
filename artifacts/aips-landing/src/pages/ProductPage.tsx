@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -34,7 +34,9 @@ const REGISTERED_LOGO_SLUGS = new Set(
 import { formatBDT } from "@/lib/format";
 import { productPath } from "@/lib/productRoutes";
 import { breadcrumbSchema, schemaJson } from "@/utils/schemas";
-import productsData from "../../data/products.json";
+import { loadProductFamily } from "@/lib/productFamilies";
+// The light catalog (already in the main bundle) is enough for the "related products" cards.
+import catalogLiteData from "../../data/catalog-lite.json";
 
 const WHATSAPP = "https://wa.me/8801865385348";
 const SITE = "https://aipremiumshop.com";
@@ -80,9 +82,10 @@ type RawRecord = ProductDetail & {
   capabilities?: string[];
 };
 
-const rawProducts: RawRecord[] = (Array.isArray(productsData)
-  ? productsData
-  : ((productsData as { products?: RawRecord[] }).products ?? [])) as RawRecord[];
+/** What a "related products" card needs; every field is in data/catalog-lite.json. */
+type LiteRecord = { slug: string; name: string; category: string; price?: number | null; requestPrice?: boolean };
+
+const liteProducts = ((catalogLiteData as { products?: LiteRecord[] }).products ?? []) as LiteRecord[];
 
 const BLOCKED_CLAIMS = [
   /\bwarranty\b/i,
@@ -188,9 +191,10 @@ function normalizeExplicitPlans(plans: Plan[] | undefined): Plan[] {
     }));
 }
 
-function getProductBySlug(slug: string): ProductDetail | undefined {
+/** `familyRecords` are the records of this product family only, in catalog order (see lib/productFamilies). */
+function getProductBySlug(slug: string, familyRecords: RawRecord[]): ProductDetail | undefined {
   if (RETIRED_PRODUCT_SLUGS.has(slug)) return undefined;
-  const all = rawProducts.filter((record) => record.slug === slug && !RETIRED_PRODUCT_SLUGS.has(record.slug));
+  const all = familyRecords.filter((record) => record.slug === slug && !RETIRED_PRODUCT_SLUGS.has(record.slug));
   if (!all.length) return undefined;
 
   const main = all[0];
@@ -220,8 +224,8 @@ function getProductBySlug(slug: string): ProductDetail | undefined {
 }
 
 function relatedProductsFor(product: ProductDetail) {
-  const families = new Map<string, RawRecord>();
-  for (const record of rawProducts) {
+  const families = new Map<string, LiteRecord>();
+  for (const record of liteProducts) {
     if (record.slug === product.slug || RETIRED_PRODUCT_SLUGS.has(record.slug) || record.category !== product.category) continue;
     const current = families.get(record.slug);
     const currentPrice = current?.price ?? Number.POSITIVE_INFINITY;
@@ -248,7 +252,9 @@ const SAFE_STEPS = [
 
 export default function ProductPage({ productSlug }: { productSlug: string }) {
   const reducedMotion = useReducedMotion();
-  const product = getProductBySlug(productSlug);
+  // Only this family's records are downloaded. While they load, the route's Suspense fallback shows.
+  const familyRecords = use(loadProductFamily<RawRecord>(productSlug));
+  const product = useMemo(() => getProductBySlug(productSlug, familyRecords), [productSlug, familyRecords]);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   const [selectedDuration, setSelectedDuration] = useState(1);
 

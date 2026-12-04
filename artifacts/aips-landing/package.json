@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/generate-public-projection.mjs && node scripts/generate-concierge-policy.mjs && node scripts/generate-concierge-catalog.mjs --source-public --public-safe && node scripts/generate-catalog-lite.mjs && node scripts/validate-concierge-truth.mjs --runtime && vite --config vite.config.ts --host 0.0.0.0",
+    "dev": "node scripts/generate-public-projection.mjs && node scripts/generate-concierge-policy.mjs && node scripts/generate-concierge-catalog.mjs --source-public --public-safe && node scripts/generate-catalog-lite.mjs && node scripts/generate-product-families.mjs && node scripts/validate-concierge-truth.mjs --runtime && vite --config vite.config.ts --host 0.0.0.0",
     "build": "node scripts/build-public-site.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
