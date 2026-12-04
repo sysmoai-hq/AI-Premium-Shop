@@ -109,6 +109,7 @@ function blogSchema(definition, canonical) {
     description: definition.description,
     dateModified: definition.updatedOn ?? definitions.updatedOn,
     mainEntityOfPage: canonical,
+    inLanguage: definition.lang ?? "en",
     author: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
     publisher: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
   }).replace(/</g, "\\u003c")}</script>`;
@@ -141,6 +142,11 @@ for (const definition of definitions.posts) {
 
   let html = fs.readFileSync(file, "utf8");
   html = cleanJsonLd(setMeta(html, definition.title, definition.description, canonical));
+  // Posts written in Bangla declare it on the document, like the /bn pages do; the shell defaults to English.
+  if (definition.lang) {
+    html = html.replace(/<html lang="[^"]*"/i, `<html lang="${esc(definition.lang)}"`);
+    if (definition.lang === "bn-BD") html = html.replace(/<meta property="og:locale" content="[^"]*"\s*\/>/i, '<meta property="og:locale" content="bn_BD" />');
+  }
   const faqSchema = isArticle && (definition.faq ?? []).length
     ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: definition.faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }).replace(/</g, "\\u003c")}</script>\n`
     : "";
