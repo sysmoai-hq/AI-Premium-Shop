@@ -2782,62 +2782,50 @@
     },
     {
       "id": "runway-std-personal",
-      "name": "Runway Standard — Personal",
+      "name": "Runway Standard",
       "slug": "runway-bangladesh",
       "brand": "Runway",
       "brandSlug": "runway-bangladesh",
       "provider": "Runway",
       "brandColor": "#111827",
       "category": "ai-video",
-      "price": 1794,
-      "officialUSD": 12,
+      "price": 2740,
       "tier": "Standard",
       "accessType": "personal",
-      "badge": "Best Seller",
-      "description": "Runway Standard. 625 credits/mo, Gen-4 video, image gen, 4K upscale.",
+      "description": "AI video and image generation. The Standard plan has 625 credits a month, up to 3 projects and 20 GB of storage. Runs on your own account; features, limits and prices are set by Runway and can change.",
+      "descriptionBN": "Runway Standard — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে ভিডিও ও ছবি তৈরি। Standard প্ল্যানে মাসে ৬২৫ ক্রেডিট, সর্বোচ্চ ৩টি প্রজেক্ট ও ২০ GB স্টোরেজ।",
       "capabilities": [
-        "video-gen",
-        "video-edit",
-        "image-gen"
+        "AI video generation",
+        "625 credits a month",
+        "20 GB storage"
       ],
-      "deliverySLA": "2-4 hours",
-      "featured": true,
-      "whatsappMsg": "Hi, I want Runway Standard (৳1794/mo)",
-      "status": "Active",
-      "descriptionBN": "Runway — প্রোফেশনাল AI ভিডিও তৈরি টুল। Text-to-video, image-to-video, বিডিও এডিটিং এবং তথে ভিডিও জেনারেশন চে রে সম্ভব। bKash/Nagad দিয়ে পে করুন।",
       "useCases": [
-        "যুটিউব ভিডিও এডিটিং",
-        "সোশ্যাল মিডিয়া এড ক্রিযেশন",
-        "মুভি ট্রেলার এবং শর্ট ফিল্ম তৈরি",
-        "বিজনেস প্রেজেন্টেশন এবং এনিমেশন",
-        "কামার্শিয়াল ভিডিও সার্ভিসেস"
+        "Make short AI video clips from text or images"
       ],
-      "whyBuyFromAIPS": "International card ছাড়াই bKash/Nagad দিয়ে পে করুন। তাত্ক্ষণিক সময়ে ডেলিভারি এবং সাপোর্ট।",
-      "sourceUrl": "https://runwayml.com/",
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Runway Standard (৳2740/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://runway.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 15,
       "faq": [
         {
-          "q": "Is Runway Standard — Personal safe to buy through AI Premium Shop?",
-          "a": "Yes. AIPS provides working access with a 30-day replacement guarantee. We have served 10,000+ customers since 2022."
-        },
-        {
-          "q": "How long does delivery take for Runway Standard — Personal?",
-          "a": "Typically 2-4 hours via WhatsApp after payment confirmation."
-        },
-        {
-          "q": "What payment methods can I use for Runway Standard — Personal?",
+          "q": "What payment methods can I use for Runway Standard?",
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         },
         {
-          "q": "Is Runway Standard — Personal a personal, dedicated account?",
-          "a": "Yes, this is a personal account exclusively yours — full privacy, your own login, no shared limits."
+          "q": "How long does delivery take for Runway Standard?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
         }
       ],
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery in 2-4 hours",
-        "30-day replacement guarantee",
-        "Real human WhatsApp support, not a bot"
-      ]
+      "priceBasis": "provider USD 15 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 2740",
+      "familyName": "Runway"
     },
     {
       "id": "runway-pro-personal",
@@ -2992,59 +2980,50 @@
     },
     {
       "id": "elevenlabs-starter-personal",
-      "name": "ElevenLabs Starter — Personal",
+      "name": "ElevenLabs Starter",
       "slug": "elevenlabs-bangladesh",
       "brand": "ElevenLabs",
       "brandSlug": "elevenlabs-bangladesh",
       "provider": "ElevenLabs",
       "brandColor": "#111827",
       "category": "ai-voice-music",
-      "price": 748,
-      "officialUSD": 5,
+      "price": 1390,
       "tier": "Starter",
       "accessType": "personal",
-      "description": "ElevenLabs Starter. 30K characters TTS/mo, instant voice cloning, commercial license.",
+      "description": "AI voice generation. The Starter plan has 30,000 credits a month with a commercial license and instant voice cloning. Runs on your own account; features, limits and prices are set by ElevenLabs and can change.",
+      "descriptionBN": "ElevenLabs Starter — আপনার নিজের অ্যাকাউন্টে। AI ভয়েস তৈরি। Starter প্ল্যানে মাসে ৩০,০০০ ক্রেডিট, কমার্শিয়াল লাইসেন্স ও ইনস্ট্যান্ট ভয়েস ক্লোনিং।",
       "capabilities": [
-        "voice"
+        "AI voice generation",
+        "30,000 credits a month",
+        "commercial license"
       ],
-      "deliverySLA": "2-4 hours",
-      "featured": false,
-      "whatsappMsg": "Hi, I want ElevenLabs Starter (৳748/mo)",
-      "status": "Active",
-      "descriptionBN": "ElevenLabs — সর্বশেষ AI voice cloning এবং text-to-speech টুল। ভারত এবং বাংলা ভাষার AI voiceover, audiobook তৈরি, podcast এবং e-learning content সহ পান। bKash/Nagad দিয়ে পে করুন।",
       "useCases": [
-        "বাংলা ভাষার AI voiceover এবং audiobook তৈরি",
-        "যুটিউব এবং সোশ্যাল মিডিয়া ন্যারেশন",
-        "ডাবিং এবং podcast voiceover",
-        "এল-লেরনিং কন্টেন্ট এবং এ-কমার্জ ভাইস",
-        "কথা ক্লোনিং এবং ভার্চুয়াল ডেমো"
+        "Voice-overs for short videos"
       ],
-      "whyBuyFromAIPS": "International card ছাড়াই bKash/Nagad দিয়ে পে করুন। তাত্ক্ষণিক সময়ে ডেলিভারি এবং সাপোর্ট।",
-      "sourceUrl": "https://elevenlabs.io/",
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want ElevenLabs Starter (৳1390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://elevenlabs.io/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 6,
       "faq": [
         {
-          "q": "Is ElevenLabs Starter — Personal safe to buy through AI Premium Shop?",
-          "a": "Yes. AIPS provides working access with a 30-day replacement guarantee. We have served 10,000+ customers since 2022."
-        },
-        {
-          "q": "How long does delivery take for ElevenLabs Starter — Personal?",
-          "a": "Typically 2-4 hours via WhatsApp after payment confirmation."
-        },
-        {
-          "q": "What payment methods can I use for ElevenLabs Starter — Personal?",
+          "q": "What payment methods can I use for ElevenLabs Starter?",
           "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
         },
         {
-          "q": "Is ElevenLabs Starter — Personal a personal, dedicated account?",
-          "a": "Yes, this is a personal account exclusively yours — full privacy, your own login, no shared limits."
+          "q": "How long does delivery take for ElevenLabs Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
         }
       ],
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery in 2-4 hours",
-        "30-day replacement guarantee",
-        "Real human WhatsApp support, not a bot"
-      ]
+      "priceBasis": "provider USD 6 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 1390",
+      "familyName": "ElevenLabs"
     },
     {
       "id": "elevenlabs-creator-personal",
