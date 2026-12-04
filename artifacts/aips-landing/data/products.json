@@ -17520,6 +17520,292 @@
       ],
       "priceBasis": "provider USD 39 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 6740",
       "familyName": "Timeless (formerly timeOS)"
+    },
+    {
+      "id": "invideo-ai-basic-personal",
+      "name": "InVideo AI Basic",
+      "slug": "invideo-ai-bangladesh",
+      "brand": "InVideo AI",
+      "brandSlug": "invideo-ai-bangladesh",
+      "provider": "InVideo",
+      "brandColor": "#4f46e5",
+      "category": "ai-video",
+      "price": 1840,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "Turns a prompt or script into marketing videos using AI models. Credit based: top models use credits fast. Runs on your own account; features, limits and prices are set by InVideo and can change.",
+      "descriptionBN": "InVideo AI Basic — আপনার নিজের অ্যাকাউন্টে। প্রম্পট বা স্ক্রিপ্ট থেকে AI মডেল দিয়ে মার্কেটিং ভিডিও বানায়। ক্রেডিট-ভিত্তিক।",
+      "capabilities": [
+        "video from a prompt",
+        "190 credits a month"
+      ],
+      "useCases": [
+        "Make a Facebook video ad",
+        "Create an explainer from a script",
+        "Generate UGC-style ads"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want InVideo AI Basic (৳1840/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://invideo.io/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9,
+      "faq": [
+        {
+          "q": "What payment methods can I use for InVideo AI Basic?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for InVideo AI Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 9 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (relayed by the AI Master Category database session): AIPS stricter September profit_rule price: BDT 1840",
+      "familyName": "InVideo AI"
+    },
+    {
+      "id": "invideo-ai-pro-personal",
+      "name": "InVideo AI Pro",
+      "slug": "invideo-ai-bangladesh",
+      "brand": "InVideo AI",
+      "brandSlug": "invideo-ai-bangladesh",
+      "provider": "InVideo",
+      "brandColor": "#4f46e5",
+      "category": "ai-video",
+      "price": 5190,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Turns a prompt or script into marketing videos using AI models. Credit based: top models use credits fast. Runs on your own account; features, limits and prices are set by InVideo and can change.",
+      "descriptionBN": "InVideo AI Pro — আপনার নিজের অ্যাকাউন্টে। প্রম্পট বা স্ক্রিপ্ট থেকে AI মডেল দিয়ে মার্কেটিং ভিডিও বানায়। ক্রেডিট-ভিত্তিক।",
+      "capabilities": [
+        "video from a prompt",
+        "1,000 credits a month"
+      ],
+      "useCases": [
+        "Make a Facebook video ad",
+        "Create an explainer from a script",
+        "Generate UGC-style ads"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want InVideo AI Pro (৳5190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://invideo.io/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 30,
+      "faq": [
+        {
+          "q": "What payment methods can I use for InVideo AI Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for InVideo AI Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 30 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (relayed by the AI Master Category database session): AIPS stricter September profit_rule price: BDT 5190",
+      "familyName": "InVideo AI"
+    },
+    {
+      "id": "invideo-ai-ultra-personal",
+      "name": "InVideo AI Ultra",
+      "slug": "invideo-ai-bangladesh",
+      "brand": "InVideo AI",
+      "brandSlug": "invideo-ai-bangladesh",
+      "provider": "InVideo",
+      "brandColor": "#4f46e5",
+      "category": "ai-video",
+      "price": 13790,
+      "tier": "Ultra",
+      "accessType": "personal",
+      "description": "Turns a prompt or script into marketing videos using AI models. Credit based: top models use credits fast. Runs on your own account; features, limits and prices are set by InVideo and can change.",
+      "descriptionBN": "InVideo AI Ultra — আপনার নিজের অ্যাকাউন্টে। প্রম্পট বা স্ক্রিপ্ট থেকে AI মডেল দিয়ে মার্কেটিং ভিডিও বানায়। ক্রেডিট-ভিত্তিক।",
+      "capabilities": [
+        "video from a prompt",
+        "3,000 credits a month"
+      ],
+      "useCases": [
+        "Make a Facebook video ad",
+        "Create an explainer from a script",
+        "Generate UGC-style ads"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want InVideo AI Ultra (৳13790/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://invideo.io/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 80,
+      "faq": [
+        {
+          "q": "What payment methods can I use for InVideo AI Ultra?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for InVideo AI Ultra?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 80 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (relayed by the AI Master Category database session): AIPS stricter September profit_rule price: BDT 13790",
+      "familyName": "InVideo AI"
+    },
+    {
+      "id": "zoom-pro-personal",
+      "name": "Zoom Pro",
+      "slug": "zoom-bangladesh",
+      "brand": "Zoom",
+      "brandSlug": "zoom-bangladesh",
+      "provider": "Zoom",
+      "brandColor": "#0b5cff",
+      "category": "ai-workspace",
+      "price": 3040,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Zoom Workplace Pro: video meetings and chat, for personal use or small teams. Features depend on plan and add-ons. Runs on your own account; features, limits and prices are set by Zoom and can change.",
+      "descriptionBN": "Zoom Pro — আপনার নিজের অ্যাকাউন্টে। Zoom Workplace Pro: ভিডিও মিটিং ও চ্যাট, ব্যক্তিগত ব্যবহার বা ছোট টিমের জন্য। ফিচার প্ল্যান ও অ্যাড-অনের ওপর নির্ভর করে।",
+      "capabilities": [
+        "video meetings",
+        "chat"
+      ],
+      "useCases": [
+        "Hold online meetings and classes",
+        "Get meeting notes"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Zoom Pro (৳3040/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://zoom.us/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 16.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Zoom Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Zoom Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 16.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (relayed by the AI Master Category database session): AIPS stricter September profit_rule price: BDT 3040",
+      "familyName": "Zoom"
+    },
+    {
+      "id": "loom-business-personal",
+      "name": "Loom Business",
+      "slug": "loom-bangladesh",
+      "brand": "Loom",
+      "brandSlug": "loom-bangladesh",
+      "provider": "Atlassian",
+      "brandColor": "#625df5",
+      "category": "ai-workspace",
+      "price": 3190,
+      "tier": "Business",
+      "accessType": "personal",
+      "description": "Records the screen and camera into shareable video messages. The Business plan has unlimited videos and recording time; Loom's AI features are in the higher Business + AI plan, not this one. Runs on your own account; features, limits and prices are set by Atlassian and can change.",
+      "descriptionBN": "Loom Business — আপনার নিজের অ্যাকাউন্টে। স্ক্রিন ও ক্যামেরা রেকর্ড করে শেয়ারযোগ্য ভিডিও বার্তা বানায়। Business প্ল্যানে ভিডিও ও রেকর্ডিং সময় সীমাহীন; AI ফিচার উচ্চতর Business + AI প্ল্যানে, এতে নয়।",
+      "capabilities": [
+        "screen recording",
+        "unlimited videos"
+      ],
+      "useCases": [
+        "Send a client a walkthrough instead of a meeting",
+        "Record a how-to for new staff"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Loom Business (৳3190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.atlassian.com/software/loom/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 18,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Loom Business?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Loom Business?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 18 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (relayed by the AI Master Category database session): AIPS stricter September profit_rule price: BDT 3190",
+      "familyName": "Loom"
+    },
+    {
+      "id": "miro-starter-personal",
+      "name": "Miro Starter",
+      "slug": "miro-bangladesh",
+      "brand": "Miro",
+      "brandSlug": "miro-bangladesh",
+      "provider": "Miro",
+      "brandColor": "#ffd02f",
+      "category": "ai-workspace",
+      "price": 1990,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Online whiteboard for teams with built-in AI features. The Starter plan has unlimited private boards. Runs on your own account; features, limits and prices are set by Miro and can change.",
+      "descriptionBN": "Miro Starter — আপনার নিজের অ্যাকাউন্টে। বিল্ট-ইন AI ফিচারসহ টিমের জন্য অনলাইন হোয়াইটবোর্ড। Starter প্ল্যানে ব্যক্তিগত বোর্ড সীমাহীন।",
+      "capabilities": [
+        "whiteboard",
+        "unlimited private boards"
+      ],
+      "useCases": [
+        "Brainstorm on a shared board",
+        "Cluster and summarise sticky notes",
+        "Draft diagrams from prompts"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Miro Starter (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://miro.com/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Miro Starter?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Miro Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 10 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (relayed by the AI Master Category database session): AIPS stricter September profit_rule price: BDT 1990",
+      "familyName": "Miro"
     }
   ]
 }
