@@ -19167,52 +19167,6 @@
       "familyName": "Udio"
     },
     {
-      "id": "midjourney-basic-personal",
-      "name": "Midjourney Basic",
-      "slug": "midjourney-bangladesh",
-      "brand": "Midjourney",
-      "brandSlug": "midjourney-bangladesh",
-      "provider": "Midjourney",
-      "brandColor": "#1a1a2e",
-      "category": "ai-image",
-      "price": 1990,
-      "tier": "Basic",
-      "accessType": "personal",
-      "description": "AI image generation. The Basic plan has 3.3 hours of Fast GPU time a month (200 minutes). Runs on your own account; features, limits and prices are set by Midjourney and can change.",
-      "descriptionBN": "Midjourney Basic — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে ছবি তৈরি। Basic প্ল্যানে মাসে ৩.৩ ঘণ্টা Fast GPU সময় (২০০ মিনিট)।",
-      "capabilities": [
-        "AI image generation",
-        "200 fast minutes a month"
-      ],
-      "useCases": [
-        "Try Midjourney for occasional image work"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Midjourney Basic (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 10,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Midjourney Basic?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Midjourney Basic?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 10 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 1990",
-      "familyName": "Midjourney"
-    },
-    {
       "id": "leonardo-ai-essential-personal",
       "name": "Leonardo AI Essential",
       "slug": "leonardo-ai-bangladesh",
