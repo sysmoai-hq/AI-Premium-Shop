@@ -15,18 +15,16 @@ test("Homepage V2 finder selects matching Personal plans inside the chosen budge
   await page.getByTestId("finder-budget-1001-3000").click();
 
   const results = page.locator('[data-testid^="finder-result-"]');
-  // The current governed public projection has no content/video Personal
-  // recommendation in this budget range. Demand truthful empty state,
-  // and verify customers can recover by clearing filters.
-  await expect(results).toHaveCount(0);
-  await expect(page.getByTestId("finder-results")).toContainText(
+  // Since 2026-12-04 the governed public projection has exactly one
+  // content/video Personal recommendation in this budget range:
+  // Runway Standard at BDT 2,740. The empty state is covered by the
+  // under-1,000 test below.
+  await expect(results).toHaveCount(1);
+  await expect(results.first()).toContainText("Runway");
+  await expect(results.first()).toContainText("BDT 2,740");
+  await expect(page.getByTestId("finder-results")).not.toContainText(
     "No governed recommendation matches all selected filters.",
   );
-  await expect(page.getByTestId("finder-results")).toContainText(
-    "The finder will not invent a plan",
-  );
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(results.first()).toBeVisible();
 });
 
 test("Homepage V2 finder fails closed when no governed plan matches filters", async ({ page }) => {
@@ -40,6 +38,13 @@ test("Homepage V2 finder fails closed when no governed plan matches filters", as
     "No governed recommendation matches all selected filters.",
   );
   await expect(page.locator('[data-testid^="finder-result-"]')).toHaveCount(0);
+  // Truthful empty state, and customers can recover by clearing filters
+  // (moved here from the BDT 1,001–3,000 test, which now has a result).
+  await expect(page.getByTestId("finder-results")).toContainText(
+    "The finder will not invent a plan",
+  );
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.locator('[data-testid^="finder-result-"]').first()).toBeVisible();
 });
 
 test("Homepage V2 renders the full decision-support path", async ({ page }) => {
