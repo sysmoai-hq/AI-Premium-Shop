@@ -5,7 +5,8 @@ import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { formatBDT } from "@/lib/format";
-import productsData from "../../data/products.json";
+// The trimmed catalog has every field this table shows (name, tier, price, access model, category).
+import productsData from "../../data/catalog-pages.json";
 
 const WHATSAPP = "https://wa.me/8801865385348";
 const RETIRED_PRODUCT_SLUGS = new Set(["replit-bangladesh"]);
