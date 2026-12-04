@@ -6687,6 +6687,53 @@
       "sourceUrl": "https://one.google.com/about/ai-premium/"
     },
     {
+      "id": "airtable-team-seat-personal",
+      "name": "Airtable Team Seat",
+      "slug": "airtable-ai-bangladesh",
+      "brand": "Airtable",
+      "brandSlug": "airtable-ai-bangladesh",
+      "provider": "Airtable",
+      "brandColor": "#6366f1",
+      "category": "ai-workspace",
+      "price": 4140,
+      "tier": "Team",
+      "accessType": "personal",
+      "description": "Build team apps on a shared database. The Team plan has 50,000 records per base and 15,000 AI credits per paid user each month. Price is per seat on monthly billing. Runs on your own account; features, limits and prices are set by Airtable and can change.",
+      "descriptionBN": "Airtable Team Seat — আপনার নিজের অ্যাকাউন্টে। শেয়ার্ড ডেটাবেসে টিমের অ্যাপ তৈরি। Team প্ল্যানে প্রতি বেসে ৫০,০০০ রেকর্ড ও প্রতি পেইড ইউজারের জন্য মাসে ১৫,০০০ AI ক্রেডিট। দাম প্রতি সিট, মাসিক বিলিং।",
+      "capabilities": [
+        "team database apps",
+        "50,000 records per base",
+        "15,000 AI credits per user a month"
+      ],
+      "useCases": [
+        "A shared tracker or CRM for a team"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Airtable Team Seat (৳4140/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://airtable.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 24,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Airtable Team Seat?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Airtable Team Seat?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 24 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 4140",
+      "familyName": "Airtable"
+    },
+    {
       "id": "airtable-ai-personal",
       "name": "Airtable (AI) — Personal",
       "slug": "airtable-ai-bangladesh",
@@ -6879,6 +6926,52 @@
       ],
       "sourceUrl": "https://www.chatbase.co/pricing",
       "lastVerifiedDate": "2026-08-02"
+    },
+    {
+      "id": "clickup-core-personal",
+      "name": "ClickUp Core",
+      "slug": "clickup-ai-bangladesh",
+      "brand": "ClickUp",
+      "brandSlug": "clickup-ai-bangladesh",
+      "provider": "ClickUp",
+      "brandColor": "#6366f1",
+      "category": "ai-workspace",
+      "price": 2290,
+      "tier": "Core",
+      "accessType": "personal",
+      "description": "Project and task management with AI features. Core is ClickUp's first paid plan. Price is per user on monthly billing. Runs on your own account; features, limits and prices are set by ClickUp and can change.",
+      "descriptionBN": "ClickUp Core — আপনার নিজের অ্যাকাউন্টে। AI ফিচারসহ প্রজেক্ট ও টাস্ক ম্যানেজমেন্ট। Core হলো ClickUp-এর প্রথম পেইড প্ল্যান। দাম প্রতি ইউজার, মাসিক বিলিং।",
+      "capabilities": [
+        "project and task management",
+        "priced per user"
+      ],
+      "useCases": [
+        "Track a small team's projects and tasks"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want ClickUp Core (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://clickup.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 12,
+      "faq": [
+        {
+          "q": "What payment methods can I use for ClickUp Core?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for ClickUp Core?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 12 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2290",
+      "familyName": "ClickUp"
     },
     {
       "id": "clickup-ai-personal",
@@ -7214,6 +7307,53 @@
       "lastVerifiedDate": "2026-08-02"
     },
     {
+      "id": "google-workspace-business-starter-personal",
+      "name": "Google Workspace Business Starter",
+      "slug": "google-workspace-ai-admin-setup-bangladesh",
+      "brand": "Google Workspace (AI + Admin) Setup Service",
+      "brandSlug": "google-workspace-ai-admin-setup-bangladesh",
+      "provider": "Google Workspace (AI + Admin) Setup Service",
+      "brandColor": "#6366f1",
+      "category": "ai-workspace",
+      "price": 1740,
+      "tier": "Business Starter",
+      "accessType": "personal",
+      "description": "Business email on your own domain with Drive, Meet and Gemini in Gmail. The Starter plan has 30 GB of pooled storage per person and video meetings for 100 participants. Price is per user a month without a yearly commitment. Runs on your own account; features, limits and prices are set by Google and can change.",
+      "descriptionBN": "Google Workspace Business Starter — আপনার নিজের অ্যাকাউন্টে। নিজের ডোমেইনে বিজনেস ইমেইল, সাথে Drive, Meet ও Gmail-এ Gemini। Starter প্ল্যানে প্রতি জনের জন্য ৩০ GB পুলড স্টোরেজ ও ১০০ জনের ভিডিও মিটিং। দাম প্রতি ইউজার প্রতি মাস, বার্ষিক কমিটমেন্ট ছাড়া।",
+      "capabilities": [
+        "business email on your domain",
+        "30 GB storage per person",
+        "100-person video meetings"
+      ],
+      "useCases": [
+        "Company email and shared documents for a small business"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Google Workspace Business Starter (৳1740/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://workspace.google.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 8.4,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Google Workspace Business Starter?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Google Workspace Business Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 8.4 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 1740",
+      "familyName": "Google Workspace"
+    },
+    {
       "id": "google-workspace-ai-admin-setup-service",
       "name": "Google Workspace (AI + Admin) Setup Service — Setup Service",
       "slug": "google-workspace-ai-admin-setup-bangladesh",
@@ -7488,6 +7628,53 @@
       ],
       "sourceUrl": "https://lookerstudio.google.com",
       "lastVerifiedDate": "2026-08-02"
+    },
+    {
+      "id": "mailchimp-essentials-personal",
+      "name": "Mailchimp Essentials",
+      "slug": "mailchimp-ai-copy-bangladesh",
+      "brand": "Mailchimp",
+      "brandSlug": "mailchimp-ai-copy-bangladesh",
+      "provider": "Mailchimp",
+      "brandColor": "#6366f1",
+      "category": "ai-writing",
+      "price": 2440,
+      "tier": "Essentials",
+      "accessType": "personal",
+      "description": "Email marketing with testing and scheduling features. This is the Essentials plan at the 0 to 500 contacts level; Mailchimp charges more for larger lists and for going over the limit. Runs on your own account; features, limits and prices are set by Mailchimp and can change.",
+      "descriptionBN": "Mailchimp Essentials — আপনার নিজের অ্যাকাউন্টে। টেস্টিং ও শিডিউলিং ফিচারসহ ইমেইল মার্কেটিং। এটি ০ থেকে ৫০০ কন্টাক্ট স্তরের Essentials প্ল্যান; বড় লিস্ট বা সীমা পার হলে Mailchimp বেশি চার্জ করে।",
+      "capabilities": [
+        "email marketing",
+        "up to 500 contacts",
+        "testing and scheduling"
+      ],
+      "useCases": [
+        "Newsletters for a small customer list"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Mailchimp Essentials (৳2440/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://mailchimp.com/pricing/marketing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 13,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Mailchimp Essentials?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Mailchimp Essentials?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 13 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2440",
+      "familyName": "Mailchimp"
     },
     {
       "id": "mailchimp-ai-copy-personal",
@@ -8303,6 +8490,53 @@
       ],
       "sourceUrl": "https://tome.app",
       "lastVerifiedDate": "2026-08-02"
+    },
+    {
+      "id": "veed-creator-personal",
+      "name": "VEED Creator",
+      "slug": "veed-pro-bangladesh",
+      "brand": "VEED Pro",
+      "brandSlug": "veed-pro-bangladesh",
+      "provider": "VEED Pro",
+      "brandColor": "#6366f1",
+      "category": "ai-video",
+      "price": 3440,
+      "tier": "Creator",
+      "accessType": "personal",
+      "description": "Online video editor with AI tools and subtitles. On monthly billing the Creator plan has 500 credits a month, 5 GB of storage and 1080p exports without the VEED logo. Price is per user. Runs on your own account; features, limits and prices are set by VEED and can change.",
+      "descriptionBN": "VEED Creator — আপনার নিজের অ্যাকাউন্টে। AI টুল ও সাবটাইটেলসহ অনলাইন ভিডিও এডিটর। মাসিক বিলিংয়ে Creator প্ল্যানে মাসে ৫০০ ক্রেডিট, ৫ GB স্টোরেজ ও VEED লোগো ছাড়া 1080p এক্সপোর্ট। দাম প্রতি ইউজার।",
+      "capabilities": [
+        "online video editor",
+        "500 credits a month",
+        "1080p without logo"
+      ],
+      "useCases": [
+        "Edit and subtitle social videos in the browser"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want VEED Creator (৳3440/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.veed.io/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 20,
+      "faq": [
+        {
+          "q": "What payment methods can I use for VEED Creator?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for VEED Creator?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 20 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 3440",
+      "familyName": "VEED"
     },
     {
       "id": "veed-pro-personal",
@@ -12628,6 +12862,53 @@
       ],
       "priceBasis": "pricing-v2 formula on provider USD monthly price",
       "familyName": "Krisp"
+    },
+    {
+      "id": "lalal-ai-lite-personal",
+      "name": "LALAL.AI Lite",
+      "slug": "lalal-bangladesh",
+      "brand": "LALAL.AI",
+      "brandSlug": "lalal-bangladesh",
+      "provider": "LALAL.AI",
+      "brandColor": "#ef4444",
+      "category": "ai-voice-music",
+      "price": 1990,
+      "tier": "Lite",
+      "accessType": "personal",
+      "description": "Splits a song into vocals and instruments with AI. The Lite plan has 90 minutes a month in the fast queue, a 2 GB upload limit per file and batch processing. Runs on your own account; features, limits and prices are set by LALAL.AI and can change.",
+      "descriptionBN": "LALAL.AI Lite — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে গান থেকে ভোকাল ও ইনস্ট্রুমেন্ট আলাদা করে। Lite প্ল্যানে ফাস্ট কিউতে মাসে ৯০ মিনিট, প্রতি ফাইলে ২ GB আপলোড সীমা ও ব্যাচ প্রসেসিং।",
+      "capabilities": [
+        "AI stem splitter",
+        "90 fast minutes a month",
+        "2 GB upload limit"
+      ],
+      "useCases": [
+        "Make karaoke or remix stems from a song"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want LALAL.AI Lite (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.lalal.ai/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for LALAL.AI Lite?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for LALAL.AI Lite?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 9.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 1990",
+      "familyName": "LALAL.AI"
     },
     {
       "id": "lalal-request",
@@ -18884,6 +19165,472 @@
       ],
       "priceBasis": "provider USD 10 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 1990",
       "familyName": "Udio"
+    },
+    {
+      "id": "leonardo-ai-essential-personal",
+      "name": "Leonardo AI Essential",
+      "slug": "leonardo-ai-bangladesh",
+      "brand": "Leonardo AI",
+      "brandSlug": "leonardo-ai-bangladesh",
+      "provider": "Leonardo AI",
+      "brandColor": "#7c3aed",
+      "category": "ai-image",
+      "price": 2290,
+      "tier": "Essential",
+      "accessType": "personal",
+      "description": "AI image and video generation. The Essential plan has 8,500 fast tokens a month, a 25,500 token bank, 80+ models and private creations. Runs on your own account; features, limits and prices are set by Leonardo.Ai and can change.",
+      "descriptionBN": "Leonardo AI Essential — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে ছবি ও ভিডিও তৈরি। Essential প্ল্যানে মাসে ৮,৫০০ ফাস্ট টোকেন, ২৫,৫০০ টোকেন ব্যাংক, ৮০+ মডেল ও প্রাইভেট ক্রিয়েশন।",
+      "capabilities": [
+        "AI image generation",
+        "8,500 fast tokens a month",
+        "private creations"
+      ],
+      "useCases": [
+        "Daily AI image work for a hobbyist"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Leonardo AI Essential (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://leonardo.ai/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 12,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Leonardo AI Essential?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Leonardo AI Essential?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 12 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2290",
+      "familyName": "Leonardo AI"
+    },
+    {
+      "id": "leonardo-ai-premium-personal",
+      "name": "Leonardo AI Premium",
+      "slug": "leonardo-ai-bangladesh",
+      "brand": "Leonardo AI",
+      "brandSlug": "leonardo-ai-bangladesh",
+      "provider": "Leonardo AI",
+      "brandColor": "#7c3aed",
+      "category": "ai-image",
+      "price": 5190,
+      "tier": "Premium",
+      "accessType": "personal",
+      "description": "AI image and video generation. The Premium plan has 25,000 fast tokens a month, a 75,000 token bank and up to 3 generations at the same time. Runs on your own account; features, limits and prices are set by Leonardo.Ai and can change.",
+      "descriptionBN": "Leonardo AI Premium — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে ছবি ও ভিডিও তৈরি। Premium প্ল্যানে মাসে ২৫,০০০ ফাস্ট টোকেন, ৭৫,০০০ টোকেন ব্যাংক ও একসাথে সর্বোচ্চ ৩টি জেনারেশন।",
+      "capabilities": [
+        "AI image generation",
+        "25,000 fast tokens a month",
+        "3 generations at a time"
+      ],
+      "useCases": [
+        "Regular AI image and video output for client work"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Leonardo AI Premium (৳5190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://leonardo.ai/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 30,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Leonardo AI Premium?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Leonardo AI Premium?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 30 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 5190",
+      "familyName": "Leonardo AI"
+    },
+    {
+      "id": "notion-plus-personal",
+      "name": "Notion Plus",
+      "slug": "notion-business-bangladesh",
+      "brand": "Notion",
+      "brandSlug": "notion-business-bangladesh",
+      "provider": "Notion",
+      "brandColor": "#111827",
+      "category": "ai-workspace",
+      "price": 2290,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "Notes, docs and projects in one workspace. Plus is Notion's plan for small teams and professionals. Price is per seat on monthly billing. Runs on your own account; features, limits and prices are set by Notion and can change.",
+      "descriptionBN": "Notion Plus — আপনার নিজের অ্যাকাউন্টে। নোট, ডক ও প্রজেক্ট এক ওয়ার্কস্পেসে। Plus হলো ছোট টিম ও প্রফেশনালদের জন্য Notion-এর প্ল্যান। দাম প্রতি সিট, মাসিক বিলিং।",
+      "capabilities": [
+        "notes, docs and projects",
+        "priced per seat"
+      ],
+      "useCases": [
+        "A small team's shared workspace"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Notion Plus (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.notion.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 12,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Notion Plus?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Notion Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 12 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2290",
+      "familyName": "Notion"
+    },
+    {
+      "id": "make-core-personal",
+      "name": "Make Core",
+      "slug": "make-pro-bangladesh",
+      "brand": "Make (Integromat) Pro",
+      "brandSlug": "make-pro-bangladesh",
+      "provider": "Make (Integromat) Pro",
+      "brandColor": "#6366f1",
+      "category": "ai-workspace",
+      "price": 2090,
+      "tier": "Core",
+      "accessType": "personal",
+      "description": "Visual workflow automation between apps. The Core plan at 10,000 credits a month adds scheduling down to the minute and access to the Make API. Runs on your own account; features, limits and prices are set by Make and can change.",
+      "descriptionBN": "Make Core — আপনার নিজের অ্যাকাউন্টে। অ্যাপের মধ্যে ভিজ্যুয়াল ওয়ার্কফ্লো অটোমেশন। Core প্ল্যানে মাসে ১০,০০০ ক্রেডিট, মিনিট পর্যন্ত শিডিউলিং ও Make API ব্যবহারের সুযোগ।",
+      "capabilities": [
+        "workflow automation",
+        "10,000 credits a month",
+        "Make API access"
+      ],
+      "useCases": [
+        "Automate repeated tasks between business apps"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Make Core (৳2090/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10.59,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Make Core?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Make Core?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 10.59 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2090",
+      "familyName": "Make"
+    },
+    {
+      "id": "murf-ai-creator-personal",
+      "name": "Murf AI Creator",
+      "slug": "murf-ai-bangladesh",
+      "brand": "Murf",
+      "brandSlug": "murf-ai-bangladesh",
+      "provider": "Murf",
+      "brandColor": "#6366f1",
+      "category": "ai-voice-music",
+      "price": 4990,
+      "tier": "Creator",
+      "accessType": "personal",
+      "description": "AI voice-overs from text. On monthly billing the Creator plan has 2 hours of voice generation a month, 100 projects, 1 editor and commercial rights. Runs on your own account; features, limits and prices are set by Murf and can change.",
+      "descriptionBN": "Murf AI Creator — আপনার নিজের অ্যাকাউন্টে। লেখা থেকে AI ভয়েস-ওভার। মাসিক বিলিংয়ে Creator প্ল্যানে মাসে ২ ঘণ্টা ভয়েস জেনারেশন, ১০০টি প্রজেক্ট, ১ জন এডিটর ও কমার্শিয়াল রাইটস।",
+      "capabilities": [
+        "AI voice-over",
+        "2 hours of voice a month",
+        "commercial rights"
+      ],
+      "useCases": [
+        "Voice-overs for videos and e-learning"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Murf AI Creator (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://murf.ai/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Murf AI Creator?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Murf AI Creator?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 4990",
+      "familyName": "Murf AI"
+    },
+    {
+      "id": "writesonic-starter-personal",
+      "name": "Writesonic Starter",
+      "slug": "writesonic-bangladesh",
+      "brand": "Writesonic",
+      "brandSlug": "writesonic-bangladesh",
+      "provider": "Writesonic",
+      "brandColor": "#6366f1",
+      "category": "ai-writing",
+      "price": 17040,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Tracks how your brand appears in ChatGPT, Gemini and Google AI Overviews, with AI articles and site audits to fix visibility gaps. The Starter plan tracks 50 prompts. Runs on your own account; features, limits and prices are set by Writesonic and can change.",
+      "descriptionBN": "Writesonic Starter — আপনার নিজের অ্যাকাউন্টে। ChatGPT, Gemini ও Google AI Overviews-এ আপনার ব্র্যান্ড কীভাবে দেখায় তা ট্র্যাক করে, সাথে AI আর্টিকেল ও সাইট অডিট। Starter প্ল্যানে ৫০টি প্রম্পট ট্র্যাক হয়।",
+      "capabilities": [
+        "AI search visibility tracking",
+        "50 prompts tracked",
+        "AI articles and site audits"
+      ],
+      "useCases": [
+        "See and improve how AI assistants mention your brand"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Writesonic Starter (৳17040/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://writesonic.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Writesonic Starter?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Writesonic Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 17040",
+      "familyName": "Writesonic"
+    },
+    {
+      "id": "adobe-firefly-standard-personal",
+      "name": "Adobe Firefly Standard",
+      "slug": "adobe-firefly-bangladesh",
+      "brand": "Adobe",
+      "brandSlug": "adobe-firefly-bangladesh",
+      "provider": "Adobe",
+      "brandColor": "#6366f1",
+      "category": "ai-image",
+      "price": 1990,
+      "tier": "Standard",
+      "accessType": "personal",
+      "description": "Adobe's generative AI for images and video. The Standard plan has 2,000 credits a month, enough for up to 400 images and 20 five-second videos. Runs on your own account; features, limits and prices are set by Adobe and can change.",
+      "descriptionBN": "Adobe Firefly Standard — আপনার নিজের অ্যাকাউন্টে। ছবি ও ভিডিওর জন্য Adobe-র জেনারেটিভ AI। Standard প্ল্যানে মাসে ২,০০০ ক্রেডিট, যা দিয়ে সর্বোচ্চ ৪০০টি ছবি ও ২০টি পাঁচ-সেকেন্ডের ভিডিও তৈরি করা যায়।",
+      "capabilities": [
+        "generative AI images and video",
+        "2,000 credits a month"
+      ],
+      "useCases": [
+        "Generate images for social posts and designs"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Adobe Firefly Standard (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.adobe.com/products/firefly/plans.html",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Adobe Firefly Standard?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Adobe Firefly Standard?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 9.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 1990",
+      "familyName": "Adobe Firefly"
+    },
+    {
+      "id": "adobe-firefly-pro-personal",
+      "name": "Adobe Firefly Pro",
+      "slug": "adobe-firefly-bangladesh",
+      "brand": "Adobe",
+      "brandSlug": "adobe-firefly-bangladesh",
+      "provider": "Adobe",
+      "brandColor": "#6366f1",
+      "category": "ai-image",
+      "price": 3440,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Adobe's generative AI for images and video. The Pro plan has 4,000 credits a month. Runs on your own account; features, limits and prices are set by Adobe and can change.",
+      "descriptionBN": "Adobe Firefly Pro — আপনার নিজের অ্যাকাউন্টে। ছবি ও ভিডিওর জন্য Adobe-র জেনারেটিভ AI। Pro প্ল্যানে মাসে ৪,০০০ ক্রেডিট।",
+      "capabilities": [
+        "generative AI images and video",
+        "4,000 credits a month"
+      ],
+      "useCases": [
+        "Higher-volume AI image and video generation"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Adobe Firefly Pro (৳3440/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.adobe.com/products/firefly/plans.html",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 19.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Adobe Firefly Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Adobe Firefly Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 19.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 3440",
+      "familyName": "Adobe Firefly"
+    },
+    {
+      "id": "midjourney-basic-personal",
+      "name": "Midjourney Basic",
+      "slug": "midjourney-bangladesh",
+      "brand": "Midjourney",
+      "brandSlug": "midjourney-bangladesh",
+      "provider": "Midjourney",
+      "brandColor": "#1a1a2e",
+      "category": "ai-image",
+      "price": 1990,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "AI image generation. The Basic plan has 3.3 hours of Fast GPU time a month (200 minutes). Runs on your own account; features, limits and prices are set by Midjourney and can change.",
+      "descriptionBN": "Midjourney Basic — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে ছবি তৈরি। Basic প্ল্যানে মাসে ৩.৩ ঘণ্টা Fast GPU সময় (২০০ মিনিট)।",
+      "capabilities": [
+        "AI image generation",
+        "200 fast minutes a month"
+      ],
+      "useCases": [
+        "Try Midjourney for occasional image work"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Midjourney Basic (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Midjourney Basic?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Midjourney Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 10 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 1990",
+      "familyName": "Midjourney"
+    },
+    {
+      "id": "capcut-pro-personal",
+      "name": "CapCut Pro",
+      "slug": "capcut-pro-bangladesh",
+      "brand": "CapCut",
+      "brandSlug": "capcut-pro-bangladesh",
+      "provider": "ByteDance",
+      "brandColor": "#161823",
+      "category": "ai-video",
+      "price": 2290,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Video editor with AI generation tools. On the Pro plan CapCut lists generating up to 240 seconds at 720p or 600 seconds at 480p with Seedance 2.0 Mini. CapCut shows its Bangladesh price for reference and adds taxes at sign-in. Runs on your own account; features, limits and prices are set by CapCut and can change.",
+      "descriptionBN": "CapCut Pro — আপনার নিজের অ্যাকাউন্টে। AI জেনারেশন টুলসহ ভিডিও এডিটর। Pro প্ল্যানে Seedance 2.0 Mini দিয়ে 720p-তে সর্বোচ্চ ২৪০ সেকেন্ড বা 480p-তে ৬০০ সেকেন্ড ভিডিও তৈরি করা যায়। CapCut বাংলাদেশের দাম রেফারেন্স হিসেবে দেখায় এবং সাইন-ইনের সময় ট্যাক্স যোগ করে।",
+      "capabilities": [
+        "video editor",
+        "AI video generation",
+        "Pro plan"
+      ],
+      "useCases": [
+        "Edit and generate short videos for social media"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want CapCut Pro (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.capcut.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 12,
+      "faq": [
+        {
+          "q": "What payment methods can I use for CapCut Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for CapCut Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider BDT 1,500 per month for Bangladesh, monthly billing, taxes not included (USD 12 at BDT 125) (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2290",
+      "familyName": "CapCut Pro"
     }
   ]
 }

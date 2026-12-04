@@ -15,13 +15,13 @@ test("Homepage V2 finder selects matching Personal plans inside the chosen budge
   await page.getByTestId("finder-budget-1001-3000").click();
 
   const results = page.locator('[data-testid^="finder-result-"]');
-  // Since 2026-12-04 the governed public projection has exactly one
-  // content/video Personal recommendation in this budget range:
-  // Runway Standard at BDT 2,740. The empty state is covered by the
-  // under-1,000 test below.
-  await expect(results).toHaveCount(1);
-  await expect(results.first()).toContainText("Runway");
-  await expect(results.first()).toContainText("BDT 2,740");
+  // Since 2026-12-04 the governed public projection has exactly two
+  // content/video Personal recommendations in this budget range:
+  // Runway Standard at BDT 2,740 and Midjourney Basic at BDT 1,990.
+  // The empty state is covered by the under-1,000 test below.
+  await expect(results).toHaveCount(2);
+  await expect(page.getByTestId("finder-result-runway-bangladesh")).toContainText("BDT 2,740");
+  await expect(page.getByTestId("finder-result-midjourney-bangladesh")).toContainText("BDT 1,990");
   await expect(page.getByTestId("finder-results")).not.toContainText(
     "No governed recommendation matches all selected filters.",
   );
