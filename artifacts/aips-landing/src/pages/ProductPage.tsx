@@ -154,10 +154,19 @@ function accessLabel(value: Plan["deliveryType"]): string {
   return "Personal access";
 }
 
-function fitTitle(value: string): string {
-  if (value.length <= 68) return value;
+// Same rule as productTitle() in scripts/sanitize-product-prerender.mjs: drop "Price", then the
+// brand suffix, before cutting the name with "…", so the title stays within 68 characters.
+function productTitle(name: string): string {
+  const max = 68;
+  const options = [
+    `${name} Price in Bangladesh | AI Premium Shop`,
+    `${name} in Bangladesh | AI Premium Shop`,
+    `${name} Price in Bangladesh`,
+  ];
+  const fit = options.find((option) => option.length <= max);
+  if (fit) return fit;
   const suffix = " | AI Premium Shop";
-  return `${value.slice(0, Math.max(24, 67 - suffix.length)).trimEnd()}…${suffix}`;
+  return `${name.slice(0, max - 1 - suffix.length).trimEnd()}…${suffix}`;
 }
 
 function fitDescription(value: string): string {
@@ -272,7 +281,7 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
   const planPrices = new Map(product.requestPrice ? [] : plans.map((plan) => [plan.planName, plan.priceBDT] as [string, number]));
   const guide = productGuideFor(product.slug, planPrices);
   const familyName = product.familyName ?? product.name;
-  const seoTitle = guide?.seoTitle ?? fitTitle(`${familyName} Price in Bangladesh | AI Premium Shop`);
+  const seoTitle = guide?.seoTitle ?? productTitle(familyName);
   const seoDescription = guide?.seoDescription ?? fitDescription(`${priceText}. Compare current AIPS access options for ${familyName} and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const canonical = `${SITE}${productPath(product.slug)}`;
   // `name` feeds the BreadcrumbList structured data and stays exactly as before; `label` is what the visitor reads.

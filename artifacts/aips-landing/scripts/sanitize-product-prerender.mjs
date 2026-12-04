@@ -57,12 +57,20 @@ const fmtBDT = (value) => `BDT ${Number(value).toLocaleString("en-BD")}`;
 const cleanName = (value) => String(value ?? "AI tool").split(/—\s*/)[0].split(/\s+-\s+/)[0].trim();
 const accessLabel = (value) => value === "shared" ? "Shared access" : value === "team" ? "Team access" : value === "bundle" ? "Bundle" : value === "setup-service" ? "Setup / service" : "Personal access";
 
-function fitTitle(value) {
-  if (value.length <= 70) return value;
+// Search results cut titles after about 68 characters. Long product names first drop "Price",
+// then the brand suffix, so the name and "Bangladesh" stay whole; "…" is only the last resort.
+// Keep in sync with productTitle() in src/pages/ProductPage.tsx.
+const TITLE_MAX = 68;
+function productTitle(name) {
+  const options = [
+    `${name} Price in Bangladesh | AI Premium Shop`,
+    `${name} in Bangladesh | AI Premium Shop`,
+    `${name} Price in Bangladesh`,
+  ];
+  const fit = options.find((option) => option.length <= TITLE_MAX);
+  if (fit) return fit;
   const suffix = " | AI Premium Shop";
-  const stem = value.endsWith(suffix) ? value.slice(0, -suffix.length) : value;
-  const available = 69 - suffix.length;
-  return `${stem.slice(0, Math.max(24, available)).trimEnd()}…${suffix}`;
+  return `${name.slice(0, TITLE_MAX - 1 - suffix.length).trimEnd()}…${suffix}`;
 }
 
 function fitDescription(value) {
@@ -166,7 +174,7 @@ for (const entry of fs.readdirSync(PRODUCT_DIR, { withFileTypes: true })) {
   // so a price that fell back to request-price can never be quoted from guide prose.
   const guide = guides[slug] && fromPrice && validateGuide(slug, guides[slug], records).length === 0 ? guides[slug] : null;
   if (guides[slug] && !guide) console.warn(`[product-truth] ${slug}: guide skipped because it does not match the public catalog`);
-  const title = guide ? guide.seoTitle : fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
+  const title = guide ? guide.seoTitle : productTitle(name);
   const description = guide ? guide.seoDescription : fitDescription(fromPrice
     ? `${name} AIPS plans start from ${fmtBDT(fromPrice)}. Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`
     : `${name} current AIPS price is confirmed on request. Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`);
@@ -206,7 +214,7 @@ ${related ? `<h2>More ${esc(categoryName(main.category))} tools</h2><ul>${relate
   if (unsafeUnlimited.test(html) && !unlimitedScope.test(html)) throw new Error(`[product-truth] ${slug} still contains unscoped unlimited`);
   if (/"availability"\s*:\s*"https:\/\/schema\.org\/instock"/i.test(html)) throw new Error(`[product-truth] ${slug} still contains synthetic InStock schema`);
   if (!guide && /"@type"\s*:\s*"FAQPage"/i.test(html)) throw new Error(`[product-truth] ${slug} still contains FAQPage schema`);
-  if (title.length > 70) throw new Error(`[product-truth] ${slug} title exceeds 70 chars`);
+  if (title.length > TITLE_MAX) throw new Error(`[product-truth] ${slug} title exceeds ${TITLE_MAX} chars`);
   if (description.length > 158) throw new Error(`[product-truth] ${slug} description exceeds 158 chars`);
 
   fs.writeFileSync(file, html, "utf8");

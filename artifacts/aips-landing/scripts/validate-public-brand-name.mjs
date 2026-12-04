@@ -37,7 +37,7 @@ for (const file of walk(DIST, (name) => name.endsWith(".html"))) {
 
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "";
   const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1] ?? "";
-  if (title.length > 70) failures.push(`${relative}: title length ${title.length} exceeds 70`);
+  if (title.length > 68) failures.push(`${relative}: title length ${title.length} exceeds 68`);
   if (description.length > 158) failures.push(`${relative}: meta description length ${description.length} exceeds 158`);
 }
 

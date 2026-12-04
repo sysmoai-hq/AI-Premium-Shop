@@ -21,13 +21,14 @@ function walk(dir) {
 }
 
 function fitTitle(value) {
-  if (value.length <= 70) return value;
+  // 68 = the site-wide title limit (search results cut longer titles).
+  if (value.length <= 68) return value;
   const suffix = ` | ${PUBLIC_NAME}`;
   if (value.endsWith(suffix)) {
-    const available = 69 - suffix.length;
+    const available = 67 - suffix.length;
     return `${value.slice(0, Math.max(20, available)).trimEnd()}…${suffix}`;
   }
-  return `${value.slice(0, 69).trimEnd()}…`;
+  return `${value.slice(0, 67).trimEnd()}…`;
 }
 
 function fitDescription(value) {
