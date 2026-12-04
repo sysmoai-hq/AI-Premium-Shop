@@ -6785,6 +6785,53 @@
       "lastVerifiedDate": "2026-08-02"
     },
     {
+      "id": "chatbase-hobby-personal",
+      "name": "Chatbase Hobby",
+      "slug": "chatbase-ai-chatbot-bangladesh",
+      "brand": "Chatbase",
+      "brandSlug": "chatbase-ai-chatbot-bangladesh",
+      "provider": "Chatbase",
+      "brandColor": "#6366f1",
+      "category": "ai-workspace",
+      "price": 6890,
+      "tier": "Hobby",
+      "accessType": "personal",
+      "description": "Build an AI chatbot trained on your own content. The Hobby plan has 700 message credits a month and 2 workspace members. Runs on your own account; features, limits and prices are set by Chatbase and can change.",
+      "descriptionBN": "Chatbase Hobby — আপনার নিজের অ্যাকাউন্টে। নিজের কনটেন্ট দিয়ে ট্রেইন করা AI চ্যাটবট তৈরি। Hobby প্ল্যানে মাসে ৭০০ মেসেজ ক্রেডিট ও ২ জন ওয়ার্কস্পেস সদস্য।",
+      "capabilities": [
+        "AI chatbot builder",
+        "700 message credits a month",
+        "2 workspace members"
+      ],
+      "useCases": [
+        "A support chatbot for a small website"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Chatbase Hobby (৳6890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.chatbase.co/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 40,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Chatbase Hobby?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Chatbase Hobby?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 40 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 6890",
+      "familyName": "Chatbase"
+    },
+    {
       "id": "chatbase-ai-chatbot-personal",
       "name": "Chatbase (AI Chatbot) — Personal",
       "slug": "chatbase-ai-chatbot-bangladesh",
@@ -6881,6 +6928,53 @@
       ],
       "sourceUrl": "https://clickup.com/pricing",
       "lastVerifiedDate": "2026-08-02"
+    },
+    {
+      "id": "copy-ai-chat-personal",
+      "name": "Copy.ai Chat",
+      "slug": "copy-ai-pro-bangladesh",
+      "brand": "Copy.ai Pro",
+      "brandSlug": "copy-ai-pro-bangladesh",
+      "provider": "Copy.ai Pro",
+      "brandColor": "#6366f1",
+      "category": "ai-writing",
+      "price": 4990,
+      "tier": "Chat",
+      "accessType": "personal",
+      "description": "AI chat for writing and marketing work. The Chat plan covers 5 seats and gives access to OpenAI, Anthropic and Gemini models. Runs on your own account; features, limits and prices are set by Copy.ai and can change.",
+      "descriptionBN": "Copy.ai Chat — আপনার নিজের অ্যাকাউন্টে। লেখা ও মার্কেটিং কাজের জন্য AI চ্যাট। Chat প্ল্যানে ৫টি সিট এবং OpenAI, Anthropic ও Gemini মডেল ব্যবহারের সুযোগ।",
+      "capabilities": [
+        "AI chat for marketing copy",
+        "5 seats",
+        "several model providers"
+      ],
+      "useCases": [
+        "A small team writing marketing copy"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Copy.ai Chat (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.copy.ai/prices",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Copy.ai Chat?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Copy.ai Chat?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
+      "familyName": "Copy.ai"
     },
     {
       "id": "copy-ai-pro-personal",
@@ -7212,6 +7306,53 @@
       ],
       "sourceUrl": "https://www.hootsuite.com/plans",
       "lastVerifiedDate": "2026-08-02"
+    },
+    {
+      "id": "hubspot-starter-seat-personal",
+      "name": "HubSpot Starter Seat",
+      "slug": "hubspot-starter-bangladesh",
+      "brand": "HubSpot",
+      "brandSlug": "hubspot-starter-bangladesh",
+      "provider": "HubSpot",
+      "brandColor": "#6366f1",
+      "category": "ai-workspace",
+      "price": 3440,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "CRM with marketing, sales and service tools. A Starter seat removes HubSpot branding, raises the Free plan's limits and includes 500 HubSpot Credits. Price is per seat. Runs on your own account; features, limits and prices are set by HubSpot and can change.",
+      "descriptionBN": "HubSpot Starter Seat — আপনার নিজের অ্যাকাউন্টে। মার্কেটিং, সেলস ও সার্ভিস টুলসহ CRM। Starter সিটে HubSpot ব্র্যান্ডিং থাকে না, Free প্ল্যানের সীমা বাড়ে এবং ৫০০ HubSpot Credit থাকে। দাম প্রতি সিট।",
+      "capabilities": [
+        "CRM",
+        "no HubSpot branding",
+        "500 HubSpot Credits"
+      ],
+      "useCases": [
+        "A first paid CRM seat for a small business"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want HubSpot Starter Seat (৳3440/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.hubspot.com/pricing/crm",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 20,
+      "faq": [
+        {
+          "q": "What payment methods can I use for HubSpot Starter Seat?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for HubSpot Starter Seat?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 20 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 3440",
+      "familyName": "HubSpot"
     },
     {
       "id": "hubspot-starter-service",
@@ -7635,6 +7776,53 @@
       "lastVerifiedDate": "2026-08-02"
     },
     {
+      "id": "pictory-starter-personal",
+      "name": "Pictory Starter",
+      "slug": "pictory-ai-bangladesh",
+      "brand": "Pictory AI",
+      "brandSlug": "pictory-ai-bangladesh",
+      "provider": "Pictory AI",
+      "brandColor": "#6366f1",
+      "category": "ai-video",
+      "price": 4990,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Turns scripts and articles into videos with AI. On monthly billing the Starter plan has 2,000 credits a month, for 1 user and 1 brand kit. Runs on your own account; features, limits and prices are set by Pictory and can change.",
+      "descriptionBN": "Pictory Starter — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে স্ক্রিপ্ট ও আর্টিকেল থেকে ভিডিও। মাসিক বিলিংয়ে Starter প্ল্যানে মাসে ২,০০০ ক্রেডিট, ১ জন ইউজার ও ১টি ব্র্যান্ড কিট।",
+      "capabilities": [
+        "text to video",
+        "2,000 credits a month",
+        "1 user"
+      ],
+      "useCases": [
+        "Turn a blog post into a short video"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Pictory Starter (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://pictory.ai/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Pictory Starter?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Pictory Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
+      "familyName": "Pictory"
+    },
+    {
       "id": "pictory-ai-personal",
       "name": "Pictory AI — Personal",
       "slug": "pictory-ai-bangladesh",
@@ -7733,6 +7921,53 @@
       "lastVerifiedDate": "2026-08-02"
     },
     {
+      "id": "riverside-pro-personal",
+      "name": "Riverside Pro",
+      "slug": "riverside-ai-clips-bangladesh",
+      "brand": "Riverside",
+      "brandSlug": "riverside-ai-clips-bangladesh",
+      "provider": "Riverside",
+      "brandColor": "#6366f1",
+      "category": "ai-voice-music",
+      "price": 4990,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Record podcasts and video interviews in studio quality. The Pro plan records up to 4K video and 48 kHz audio without a watermark, with 15 hours of separate-track downloads. Runs on your own account; features, limits and prices are set by Riverside and can change.",
+      "descriptionBN": "Riverside Pro — আপনার নিজের অ্যাকাউন্টে। স্টুডিও মানের পডকাস্ট ও ভিডিও ইন্টারভিউ রেকর্ড। Pro প্ল্যানে ওয়াটারমার্ক ছাড়া সর্বোচ্চ 4K ভিডিও ও 48 kHz অডিও, ১৫ ঘণ্টা আলাদা-ট্র্যাক ডাউনলোড।",
+      "capabilities": [
+        "remote recording studio",
+        "up to 4K video",
+        "15 hours of separate tracks"
+      ],
+      "useCases": [
+        "Record a remote podcast or interview"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Riverside Pro (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://riverside.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Riverside Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Riverside Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
+      "familyName": "Riverside"
+    },
+    {
       "id": "riverside-ai-clips-personal",
       "name": "Riverside (AI Clips) — Personal",
       "slug": "riverside-ai-clips-bangladesh",
@@ -7829,6 +8064,53 @@
       ],
       "sourceUrl": "https://www.scholarcy.com/pricing/",
       "lastVerifiedDate": "2026-08-02"
+    },
+    {
+      "id": "semrush-seo-personal",
+      "name": "Semrush SEO",
+      "slug": "semrush-ai-writing-assist-bangladesh",
+      "brand": "Semrush",
+      "brandSlug": "semrush-ai-writing-assist-bangladesh",
+      "provider": "Semrush",
+      "brandColor": "#6366f1",
+      "category": "ai-writing",
+      "price": 23940,
+      "tier": "SEO",
+      "accessType": "personal",
+      "description": "SEO toolkit. The entry SEO plan covers 5 websites and tracks 500 keywords daily, with Position Tracking and Site Audit. Runs on your own account; features, limits and prices are set by Semrush and can change.",
+      "descriptionBN": "Semrush SEO — আপনার নিজের অ্যাকাউন্টে। SEO টুলকিট। প্রাথমিক SEO প্ল্যানে ৫টি ওয়েবসাইট ও দৈনিক ৫০০ কিওয়ার্ড ট্র্যাকিং, সাথে Position Tracking ও Site Audit।",
+      "capabilities": [
+        "SEO toolkit",
+        "5 websites",
+        "500 keywords tracked daily"
+      ],
+      "useCases": [
+        "Keyword research and rank tracking for a few sites"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Semrush SEO (৳23940/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.semrush.com/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 139,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Semrush SEO?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Semrush SEO?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 139 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 23940",
+      "familyName": "Semrush"
     },
     {
       "id": "semrush-ai-writing-assist-service",
@@ -9816,6 +10098,53 @@
       ],
       "priceBasis": "pricing-v2 formula on provider USD monthly price",
       "familyName": "Lindy AI"
+    },
+    {
+      "id": "relevance-ai-pro-personal",
+      "name": "Relevance AI Pro",
+      "slug": "relevance-ai-bangladesh",
+      "brand": "Relevance AI",
+      "brandSlug": "relevance-ai-bangladesh",
+      "provider": "Relevance AI",
+      "brandColor": "#2563eb",
+      "category": "ai-workspace",
+      "price": 4990,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Build AI agents and tools without code. The Pro plan has 2,500 Actions a month, 2 Build Users and 1 Project. Runs on your own account; features, limits and prices are set by Relevance AI and can change.",
+      "descriptionBN": "Relevance AI Pro — আপনার নিজের অ্যাকাউন্টে। কোড ছাড়া AI এজেন্ট ও টুল তৈরি। Pro প্ল্যানে মাসে ২,৫০০ Action, ২ জন Build User ও ১টি Project।",
+      "capabilities": [
+        "no-code AI agents",
+        "2,500 Actions a month",
+        "2 Build Users"
+      ],
+      "useCases": [
+        "Automate a repeated business task with an agent"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Relevance AI Pro (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://relevanceai.com/docs/get-started/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Relevance AI Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Relevance AI Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
+      "familyName": "Relevance AI"
     },
     {
       "id": "relevance-ai-request",
@@ -14473,6 +14802,53 @@
       "familyName": "Akool"
     },
     {
+      "id": "wondershare-filmora-basic-personal",
+      "name": "Wondershare Filmora Basic",
+      "slug": "wondershare-filmora-bangladesh",
+      "brand": "Filmora",
+      "brandSlug": "wondershare-filmora-bangladesh",
+      "provider": "Wondershare",
+      "brandColor": "#000000",
+      "category": "ai-video",
+      "price": 1990,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "Desktop video editor with AI tools. The Basic plan exports 4K without a watermark and includes 1 GB of cloud storage. Runs on your own account; features, limits and prices are set by Wondershare and can change.",
+      "descriptionBN": "Wondershare Filmora Basic — আপনার নিজের অ্যাকাউন্টে। AI টুলসহ ডেস্কটপ ভিডিও এডিটর। Basic প্ল্যানে ওয়াটারমার্ক ছাড়া 4K এক্সপোর্ট ও ১ GB ক্লাউড স্টোরেজ।",
+      "capabilities": [
+        "video editor",
+        "4K export without watermark",
+        "1 GB cloud storage"
+      ],
+      "useCases": [
+        "Edit YouTube videos on your own computer"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Wondershare Filmora Basic (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://filmora.wondershare.com/shop/buy/buy-video-editor.html",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Wondershare Filmora Basic?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Wondershare Filmora Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 9.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 1990",
+      "familyName": "Wondershare Filmora"
+    },
+    {
       "id": "wondershare-filmora-request",
       "name": "Wondershare Filmora",
       "slug": "wondershare-filmora-bangladesh",
@@ -15782,6 +16158,53 @@
       ],
       "priceBasis": "pricing-v2 formula on provider USD monthly price",
       "familyName": "DataCamp"
+    },
+    {
+      "id": "qodo-pro-team-personal",
+      "name": "Qodo Pro Team",
+      "slug": "qodo-bangladesh",
+      "brand": "Qodo",
+      "brandSlug": "qodo-bangladesh",
+      "provider": "Qodo",
+      "brandColor": "#7c3aed",
+      "category": "ai-code",
+      "price": 5190,
+      "tier": "Pro Team",
+      "accessType": "personal",
+      "description": "AI code review for teams. The Pro Team plan is sold as credit packs shared by the whole team, not per seat; this is the 2,000-credit pack, about 19 pull-request reviews. Runs on your own account; features, limits and prices are set by Qodo and can change.",
+      "descriptionBN": "Qodo Pro Team — আপনার নিজের অ্যাকাউন্টে। টিমের জন্য AI কোড রিভিউ। Pro Team প্ল্যান সিট হিসেবে নয়, পুরো টিমের শেয়ার্ড ক্রেডিট প্যাক হিসেবে বিক্রি হয়; এটি ২,০০০ ক্রেডিটের প্যাক, প্রায় ১৯টি পুল-রিকোয়েস্ট রিভিউ।",
+      "capabilities": [
+        "AI code review",
+        "2,000 credits a month",
+        "credits pooled across the team"
+      ],
+      "useCases": [
+        "Automatic pull-request reviews for a small team"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Qodo Pro Team (৳5190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.qodo.ai/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 30,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Qodo Pro Team?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Qodo Pro Team?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 30 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 5190",
+      "familyName": "Qodo"
     },
     {
       "id": "qodo-request",
@@ -18323,53 +18746,6 @@
       "familyName": "Jasper"
     },
     {
-      "id": "semrush-seo-personal",
-      "name": "Semrush SEO",
-      "slug": "semrush-ai-writing-assist-bangladesh",
-      "brand": "Semrush",
-      "brandSlug": "semrush-ai-writing-assist-bangladesh",
-      "provider": "Semrush",
-      "brandColor": "#6366f1",
-      "category": "ai-writing",
-      "price": 23940,
-      "tier": "SEO",
-      "accessType": "personal",
-      "description": "SEO toolkit. The entry SEO plan covers 5 websites and tracks 500 keywords daily, with Position Tracking and Site Audit. Runs on your own account; features, limits and prices are set by Semrush and can change.",
-      "descriptionBN": "Semrush SEO — আপনার নিজের অ্যাকাউন্টে। SEO টুলকিট। প্রাথমিক SEO প্ল্যানে ৫টি ওয়েবসাইট ও দৈনিক ৫০০ কিওয়ার্ড ট্র্যাকিং, সাথে Position Tracking ও Site Audit।",
-      "capabilities": [
-        "SEO toolkit",
-        "5 websites",
-        "500 keywords tracked daily"
-      ],
-      "useCases": [
-        "Keyword research and rank tracking for a few sites"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Semrush SEO (৳23940/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://www.semrush.com/pricing/",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 139,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Semrush SEO?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Semrush SEO?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 139 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 23940",
-      "familyName": "Semrush"
-    },
-    {
       "id": "synthesia-starter-personal",
       "name": "Synthesia Starter",
       "slug": "synthesia-bangladesh",
@@ -18463,288 +18839,6 @@
       "familyName": "Otter.ai"
     },
     {
-      "id": "copy-ai-chat-personal",
-      "name": "Copy.ai Chat",
-      "slug": "copy-ai-pro-bangladesh",
-      "brand": "Copy.ai Pro",
-      "brandSlug": "copy-ai-pro-bangladesh",
-      "provider": "Copy.ai Pro",
-      "brandColor": "#6366f1",
-      "category": "ai-writing",
-      "price": 4990,
-      "tier": "Chat",
-      "accessType": "personal",
-      "description": "AI chat for writing and marketing work. The Chat plan covers 5 seats and gives access to OpenAI, Anthropic and Gemini models. Runs on your own account; features, limits and prices are set by Copy.ai and can change.",
-      "descriptionBN": "Copy.ai Chat — আপনার নিজের অ্যাকাউন্টে। লেখা ও মার্কেটিং কাজের জন্য AI চ্যাট। Chat প্ল্যানে ৫টি সিট এবং OpenAI, Anthropic ও Gemini মডেল ব্যবহারের সুযোগ।",
-      "capabilities": [
-        "AI chat for marketing copy",
-        "5 seats",
-        "several model providers"
-      ],
-      "useCases": [
-        "A small team writing marketing copy"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Copy.ai Chat (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://www.copy.ai/prices",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 29,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Copy.ai Chat?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Copy.ai Chat?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
-      "familyName": "Copy.ai"
-    },
-    {
-      "id": "relevance-ai-pro-personal",
-      "name": "Relevance AI Pro",
-      "slug": "relevance-ai-bangladesh",
-      "brand": "Relevance AI",
-      "brandSlug": "relevance-ai-bangladesh",
-      "provider": "Relevance AI",
-      "brandColor": "#2563eb",
-      "category": "ai-workspace",
-      "price": 4990,
-      "tier": "Pro",
-      "accessType": "personal",
-      "description": "Build AI agents and tools without code. The Pro plan has 2,500 Actions a month, 2 Build Users and 1 Project. Runs on your own account; features, limits and prices are set by Relevance AI and can change.",
-      "descriptionBN": "Relevance AI Pro — আপনার নিজের অ্যাকাউন্টে। কোড ছাড়া AI এজেন্ট ও টুল তৈরি। Pro প্ল্যানে মাসে ২,৫০০ Action, ২ জন Build User ও ১টি Project।",
-      "capabilities": [
-        "no-code AI agents",
-        "2,500 Actions a month",
-        "2 Build Users"
-      ],
-      "useCases": [
-        "Automate a repeated business task with an agent"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Relevance AI Pro (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://relevanceai.com/docs/get-started/pricing",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 29,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Relevance AI Pro?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Relevance AI Pro?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
-      "familyName": "Relevance AI"
-    },
-    {
-      "id": "chatbase-hobby-personal",
-      "name": "Chatbase Hobby",
-      "slug": "chatbase-ai-chatbot-bangladesh",
-      "brand": "Chatbase",
-      "brandSlug": "chatbase-ai-chatbot-bangladesh",
-      "provider": "Chatbase",
-      "brandColor": "#6366f1",
-      "category": "ai-workspace",
-      "price": 6890,
-      "tier": "Hobby",
-      "accessType": "personal",
-      "description": "Build an AI chatbot trained on your own content. The Hobby plan has 700 message credits a month and 2 workspace members. Runs on your own account; features, limits and prices are set by Chatbase and can change.",
-      "descriptionBN": "Chatbase Hobby — আপনার নিজের অ্যাকাউন্টে। নিজের কনটেন্ট দিয়ে ট্রেইন করা AI চ্যাটবট তৈরি। Hobby প্ল্যানে মাসে ৭০০ মেসেজ ক্রেডিট ও ২ জন ওয়ার্কস্পেস সদস্য।",
-      "capabilities": [
-        "AI chatbot builder",
-        "700 message credits a month",
-        "2 workspace members"
-      ],
-      "useCases": [
-        "A support chatbot for a small website"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Chatbase Hobby (৳6890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://www.chatbase.co/pricing",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 40,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Chatbase Hobby?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Chatbase Hobby?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 40 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 6890",
-      "familyName": "Chatbase"
-    },
-    {
-      "id": "hubspot-starter-seat-personal",
-      "name": "HubSpot Starter Seat",
-      "slug": "hubspot-starter-bangladesh",
-      "brand": "HubSpot",
-      "brandSlug": "hubspot-starter-bangladesh",
-      "provider": "HubSpot",
-      "brandColor": "#6366f1",
-      "category": "ai-workspace",
-      "price": 3440,
-      "tier": "Starter",
-      "accessType": "personal",
-      "description": "CRM with marketing, sales and service tools. A Starter seat removes HubSpot branding, raises the Free plan's limits and includes 500 HubSpot Credits. Price is per seat. Runs on your own account; features, limits and prices are set by HubSpot and can change.",
-      "descriptionBN": "HubSpot Starter Seat — আপনার নিজের অ্যাকাউন্টে। মার্কেটিং, সেলস ও সার্ভিস টুলসহ CRM। Starter সিটে HubSpot ব্র্যান্ডিং থাকে না, Free প্ল্যানের সীমা বাড়ে এবং ৫০০ HubSpot Credit থাকে। দাম প্রতি সিট।",
-      "capabilities": [
-        "CRM",
-        "no HubSpot branding",
-        "500 HubSpot Credits"
-      ],
-      "useCases": [
-        "A first paid CRM seat for a small business"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want HubSpot Starter Seat (৳3440/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://www.hubspot.com/pricing/crm",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 20,
-      "faq": [
-        {
-          "q": "What payment methods can I use for HubSpot Starter Seat?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for HubSpot Starter Seat?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 20 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 3440",
-      "familyName": "HubSpot"
-    },
-    {
-      "id": "pictory-starter-personal",
-      "name": "Pictory Starter",
-      "slug": "pictory-ai-bangladesh",
-      "brand": "Pictory AI",
-      "brandSlug": "pictory-ai-bangladesh",
-      "provider": "Pictory AI",
-      "brandColor": "#6366f1",
-      "category": "ai-video",
-      "price": 4990,
-      "tier": "Starter",
-      "accessType": "personal",
-      "description": "Turns scripts and articles into videos with AI. On monthly billing the Starter plan has 2,000 credits a month, for 1 user and 1 brand kit. Runs on your own account; features, limits and prices are set by Pictory and can change.",
-      "descriptionBN": "Pictory Starter — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে স্ক্রিপ্ট ও আর্টিকেল থেকে ভিডিও। মাসিক বিলিংয়ে Starter প্ল্যানে মাসে ২,০০০ ক্রেডিট, ১ জন ইউজার ও ১টি ব্র্যান্ড কিট।",
-      "capabilities": [
-        "text to video",
-        "2,000 credits a month",
-        "1 user"
-      ],
-      "useCases": [
-        "Turn a blog post into a short video"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Pictory Starter (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://pictory.ai/pricing",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 29,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Pictory Starter?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Pictory Starter?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
-      "familyName": "Pictory"
-    },
-    {
-      "id": "riverside-pro-personal",
-      "name": "Riverside Pro",
-      "slug": "riverside-ai-clips-bangladesh",
-      "brand": "Riverside",
-      "brandSlug": "riverside-ai-clips-bangladesh",
-      "provider": "Riverside",
-      "brandColor": "#6366f1",
-      "category": "ai-voice-music",
-      "price": 4990,
-      "tier": "Pro",
-      "accessType": "personal",
-      "description": "Record podcasts and video interviews in studio quality. The Pro plan records up to 4K video and 48 kHz audio without a watermark, with 15 hours of separate-track downloads. Runs on your own account; features, limits and prices are set by Riverside and can change.",
-      "descriptionBN": "Riverside Pro — আপনার নিজের অ্যাকাউন্টে। স্টুডিও মানের পডকাস্ট ও ভিডিও ইন্টারভিউ রেকর্ড। Pro প্ল্যানে ওয়াটারমার্ক ছাড়া সর্বোচ্চ 4K ভিডিও ও 48 kHz অডিও, ১৫ ঘণ্টা আলাদা-ট্র্যাক ডাউনলোড।",
-      "capabilities": [
-        "remote recording studio",
-        "up to 4K video",
-        "15 hours of separate tracks"
-      ],
-      "useCases": [
-        "Record a remote podcast or interview"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Riverside Pro (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://riverside.com/pricing",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 29,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Riverside Pro?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Riverside Pro?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
-      "familyName": "Riverside"
-    },
-    {
       "id": "udio-standard-personal",
       "name": "Udio Standard",
       "slug": "udio-bangladesh",
@@ -18790,100 +18884,6 @@
       ],
       "priceBasis": "provider USD 10 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 1990",
       "familyName": "Udio"
-    },
-    {
-      "id": "qodo-pro-team-personal",
-      "name": "Qodo Pro Team",
-      "slug": "qodo-bangladesh",
-      "brand": "Qodo",
-      "brandSlug": "qodo-bangladesh",
-      "provider": "Qodo",
-      "brandColor": "#7c3aed",
-      "category": "ai-code",
-      "price": 5190,
-      "tier": "Pro Team",
-      "accessType": "personal",
-      "description": "AI code review for teams. The Pro Team plan is sold as credit packs shared by the whole team, not per seat; this is the 2,000-credit pack, about 19 pull-request reviews. Runs on your own account; features, limits and prices are set by Qodo and can change.",
-      "descriptionBN": "Qodo Pro Team — আপনার নিজের অ্যাকাউন্টে। টিমের জন্য AI কোড রিভিউ। Pro Team প্ল্যান সিট হিসেবে নয়, পুরো টিমের শেয়ার্ড ক্রেডিট প্যাক হিসেবে বিক্রি হয়; এটি ২,০০০ ক্রেডিটের প্যাক, প্রায় ১৯টি পুল-রিকোয়েস্ট রিভিউ।",
-      "capabilities": [
-        "AI code review",
-        "2,000 credits a month",
-        "credits pooled across the team"
-      ],
-      "useCases": [
-        "Automatic pull-request reviews for a small team"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Qodo Pro Team (৳5190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://www.qodo.ai/pricing/",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 30,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Qodo Pro Team?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Qodo Pro Team?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 30 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 5190",
-      "familyName": "Qodo"
-    },
-    {
-      "id": "wondershare-filmora-basic-personal",
-      "name": "Wondershare Filmora Basic",
-      "slug": "wondershare-filmora-bangladesh",
-      "brand": "Filmora",
-      "brandSlug": "wondershare-filmora-bangladesh",
-      "provider": "Wondershare",
-      "brandColor": "#000000",
-      "category": "ai-video",
-      "price": 1990,
-      "tier": "Basic",
-      "accessType": "personal",
-      "description": "Desktop video editor with AI tools. The Basic plan exports 4K without a watermark and includes 1 GB of cloud storage. Runs on your own account; features, limits and prices are set by Wondershare and can change.",
-      "descriptionBN": "Wondershare Filmora Basic — আপনার নিজের অ্যাকাউন্টে। AI টুলসহ ডেস্কটপ ভিডিও এডিটর। Basic প্ল্যানে ওয়াটারমার্ক ছাড়া 4K এক্সপোর্ট ও ১ GB ক্লাউড স্টোরেজ।",
-      "capabilities": [
-        "video editor",
-        "4K export without watermark",
-        "1 GB cloud storage"
-      ],
-      "useCases": [
-        "Edit YouTube videos on your own computer"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Wondershare Filmora Basic (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://filmora.wondershare.com/shop/buy/buy-video-editor.html",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 9.99,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Wondershare Filmora Basic?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Wondershare Filmora Basic?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 9.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 1990",
-      "familyName": "Wondershare Filmora"
     }
   ]
 }

@@ -25,12 +25,13 @@ const BLOCKED_PRODUCT_COPY = [
 
 // Keep the generic commerce assertions on a current non-restricted product.
 // Provider-restricted URL preservation is tested separately below.
-const COMMERCE_PRODUCT_ROUTE = "/product/copy-ai-pro-bangladesh";
+// DeepL Pro since 2026-12-04: Copy.ai, the earlier sample, now publishes a fixed plan price.
+const COMMERCE_PRODUCT_ROUTE = "/product/deepl-pro-bangladesh";
 const RESTRICTED_PRODUCT_ROUTE = "/product/removebg-pro-bangladesh";
 
 test("generic active product runtime is confirm-first and does not invent trust or delivery facts", async ({ page }) => {
   await page.goto(COMMERCE_PRODUCT_ROUTE, { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { name: /Copy\.ai Pro/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /DeepL Pro/i })).toBeVisible();
   await expect(page.getByText("Current AI Premium Shop listing")).toBeVisible();
   await expect(page.getByRole("link", { name: "Confirm current plan" })).toBeVisible();
   await expect(page.getByRole("main")).toHaveCount(1);
@@ -49,7 +50,7 @@ test("generic active product generated HTML removes stale FAQ, stock and univers
   expect(response.ok()).toBeTruthy();
   const html = (await response.text()).toLowerCase();
 
-  expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/product/copy-ai-pro-bangladesh"');
+  expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/product/deepl-pro-bangladesh"');
   expect(html).toContain("before payment");
   expect(html).toContain("provider-controlled credits");
   for (const phrase of BLOCKED_PRODUCT_COPY) expect(html).not.toContain(phrase);
@@ -61,7 +62,7 @@ test("generic active product generated HTML removes stale FAQ, stock and univers
 
 test("generic request-price product never invents fixed-price Personal cards or SLA", async ({ page }) => {
   await page.goto(COMMERCE_PRODUCT_ROUTE, { waitUntil: "networkidle" });
-  // Copy.ai currently remains in the governed public catalog as request-price.
+  // DeepL Pro currently remains in the governed public catalog as request-price.
   await expect(page.getByRole("heading", { name: "Current plan details are confirmed on request" })).toBeVisible();
   await expect(page.getByText("Confirm on WhatsApp", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Confirm current plan" })).toBeVisible();
