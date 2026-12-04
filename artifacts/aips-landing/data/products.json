@@ -17540,9 +17540,7 @@
         "190 credits a month"
       ],
       "useCases": [
-        "Make a Facebook video ad",
-        "Create an explainer from a script",
-        "Generate UGC-style ads"
+        "Make a marketing video from a prompt or script"
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
@@ -17588,9 +17586,7 @@
         "1,000 credits a month"
       ],
       "useCases": [
-        "Make a Facebook video ad",
-        "Create an explainer from a script",
-        "Generate UGC-style ads"
+        "Make a marketing video from a prompt or script"
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
@@ -17636,9 +17632,7 @@
         "3,000 credits a month"
       ],
       "useCases": [
-        "Make a Facebook video ad",
-        "Create an explainer from a script",
-        "Generate UGC-style ads"
+        "Make a marketing video from a prompt or script"
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
@@ -17771,16 +17765,16 @@
       "price": 1990,
       "tier": "Starter",
       "accessType": "personal",
-      "description": "Online whiteboard for teams with built-in AI features. The Starter plan has unlimited private boards. Runs on your own account; features, limits and prices are set by Miro and can change.",
-      "descriptionBN": "Miro Starter — আপনার নিজের অ্যাকাউন্টে। বিল্ট-ইন AI ফিচারসহ টিমের জন্য অনলাইন হোয়াইটবোর্ড। Starter প্ল্যানে ব্যক্তিগত বোর্ড সীমাহীন।",
+      "description": "Online whiteboard for teams. The Starter plan has unlimited private boards, timer and voting, and 25 AI credits per member per month. Runs on your own account; features, limits and prices are set by Miro and can change.",
+      "descriptionBN": "Miro Starter — আপনার নিজের অ্যাকাউন্টে। টিমের জন্য অনলাইন হোয়াইটবোর্ড। Starter প্ল্যানে ব্যক্তিগত বোর্ড সীমাহীন, টাইমার ও ভোটিং আছে, আর প্রতি সদস্যের জন্য মাসে ২৫ AI ক্রেডিট।",
       "capabilities": [
         "whiteboard",
-        "unlimited private boards"
+        "unlimited private boards",
+        "25 AI credits per member a month"
       ],
       "useCases": [
         "Brainstorm on a shared board",
-        "Cluster and summarise sticky notes",
-        "Draft diagrams from prompts"
+        "Run a workshop with timer and voting"
       ],
       "deliverySLA": "Confirmed on WhatsApp",
       "featured": false,
