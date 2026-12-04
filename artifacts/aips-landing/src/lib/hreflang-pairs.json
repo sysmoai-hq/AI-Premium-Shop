@@ -1,0 +1,16 @@
+{
+  "/": "/bn",
+  "/bn": "/",
+  "/best-ai-for-students": "/students-bn",
+  "/students-bn": "/best-ai-for-students",
+  "/best-ai-for-freelancers": "/freelancers-bn",
+  "/freelancers-bn": "/best-ai-for-freelancers",
+  "/best-ai-for-creators": "/creators-bn",
+  "/creators-bn": "/best-ai-for-creators",
+  "/best-ai-for-business": "/smb-bn",
+  "/smb-bn": "/best-ai-for-business",
+  "/best-ai-for-developers": "/developers-bn",
+  "/developers-bn": "/best-ai-for-developers",
+  "/guides/educators": "/educators-bn",
+  "/educators-bn": "/guides/educators"
+}
