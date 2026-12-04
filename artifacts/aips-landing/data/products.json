@@ -6930,6 +6930,53 @@
       "lastVerifiedDate": "2026-08-02"
     },
     {
+      "id": "copy-ai-chat-personal",
+      "name": "Copy.ai Chat",
+      "slug": "copy-ai-pro-bangladesh",
+      "brand": "Copy.ai Pro",
+      "brandSlug": "copy-ai-pro-bangladesh",
+      "provider": "Copy.ai Pro",
+      "brandColor": "#6366f1",
+      "category": "ai-writing",
+      "price": 4990,
+      "tier": "Chat",
+      "accessType": "personal",
+      "description": "AI chat for writing and marketing work. The Chat plan covers 5 seats and gives access to OpenAI, Anthropic and Gemini models. Runs on your own account; features, limits and prices are set by Copy.ai and can change.",
+      "descriptionBN": "Copy.ai Chat — আপনার নিজের অ্যাকাউন্টে। লেখা ও মার্কেটিং কাজের জন্য AI চ্যাট। Chat প্ল্যানে ৫টি সিট এবং OpenAI, Anthropic ও Gemini মডেল ব্যবহারের সুযোগ।",
+      "capabilities": [
+        "AI chat for marketing copy",
+        "5 seats",
+        "several model providers"
+      ],
+      "useCases": [
+        "A small team writing marketing copy"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Copy.ai Chat (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.copy.ai/prices",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Copy.ai Chat?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Copy.ai Chat?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
+      "familyName": "Copy.ai"
+    },
+    {
       "id": "copy-ai-pro-personal",
       "name": "Copy.ai Pro — Personal",
       "slug": "copy-ai-pro-bangladesh",
@@ -18790,53 +18837,6 @@
       ],
       "priceBasis": "provider USD 16.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 3040",
       "familyName": "Otter.ai"
-    },
-    {
-      "id": "copy-ai-chat-personal",
-      "name": "Copy.ai Chat",
-      "slug": "copy-ai-pro-bangladesh",
-      "brand": "Copy.ai Pro",
-      "brandSlug": "copy-ai-pro-bangladesh",
-      "provider": "Copy.ai Pro",
-      "brandColor": "#6366f1",
-      "category": "ai-writing",
-      "price": 4990,
-      "tier": "Chat",
-      "accessType": "personal",
-      "description": "AI chat for writing and marketing work. The Chat plan covers 5 seats and gives access to OpenAI, Anthropic and Gemini models. Runs on your own account; features, limits and prices are set by Copy.ai and can change.",
-      "descriptionBN": "Copy.ai Chat — আপনার নিজের অ্যাকাউন্টে। লেখা ও মার্কেটিং কাজের জন্য AI চ্যাট। Chat প্ল্যানে ৫টি সিট এবং OpenAI, Anthropic ও Gemini মডেল ব্যবহারের সুযোগ।",
-      "capabilities": [
-        "AI chat for marketing copy",
-        "5 seats",
-        "several model providers"
-      ],
-      "useCases": [
-        "A small team writing marketing copy"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want Copy.ai Chat (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://www.copy.ai/prices",
-      "lastVerifiedDate": "2026-12-04",
-      "uniqueSellingPoints": [
-        "Pay with bKash or Nagad — no international card needed",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "officialUSD": 29,
-      "faq": [
-        {
-          "q": "What payment methods can I use for Copy.ai Chat?",
-          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
-        },
-        {
-          "q": "How long does delivery take for Copy.ai Chat?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        }
-      ],
-      "priceBasis": "provider USD 29 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 4990",
-      "familyName": "Copy.ai"
     },
     {
       "id": "udio-standard-personal",
