@@ -13,8 +13,8 @@ const BUDGETS = {
   homepageV2GzipKb: 15,
   cssGzipKb: 35,
   productsGzipKb: 80,
-  // Raised 600 -> 700 on 2026-12-04: the lazily loaded products data chunk grew from about 576 kB to 633 kB raw
-  // (63 kB gzip, productsGzipKb unchanged) when 28 owner-approved plans were added. Proper fix: split that chunk.
+  // Raised 600 -> 700 on 2026-12-04: the lazily loaded products data chunk grew from about 576 kB to about 631 kB raw
+  // (63 kB gzip, productsGzipKb unchanged) when 27 owner-approved plans were added. Proper fix: split that chunk.
   anyJsRawKb: 700,
 };
 
