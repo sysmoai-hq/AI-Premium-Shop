@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { faqSchema, guideHtml, loadGuides, productSchema, validateGuide } from "./lib/product-guides.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -12,6 +13,13 @@ const block = routesSource.match(/BRAND_PAGE_SLUGS\s*=\s*\[([\s\S]*?)\]\s*as con
 if (!block) throw new Error("[brand-truth] cannot parse BRAND_PAGE_SLUGS");
 const brandSlugs = [...block[1].matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]);
 const retired = new Set(["replit-bangladesh"]);
+// A brand route with a validated guide (data/product-guides.json) gets its title, heading,
+// long-form sections and FAQ. Routes with their own money-page editorial keep that instead.
+const guides = loadGuides();
+const editorialRoutes = new Set([
+  ...Object.keys(JSON.parse(fs.readFileSync(path.join(APP, "data/tier-a-money-page-v2.json"), "utf8")).routes ?? {}),
+  ...Object.keys(JSON.parse(fs.readFileSync(path.join(APP, "data/chatgpt-money-page-v2.json"), "utf8")).routes ?? {}),
+]);
 
 const BLOCKED = [
   "30-day warranty", "30 day warranty", "replacement guarantee", "instant delivery", "instant access",
@@ -82,20 +90,31 @@ for (const slug of brandSlugs) {
   const displayName = slug === "chatgpt-plans-bangladesh" ? "ChatGPT" : nameOf(first.name);
   const priced = records.filter((record) => !record.requestPrice && typeof record.price === "number" && record.price > 0).sort((a, b) => a.price - b.price);
   const min = priced[0]?.price ?? null;
-  const title = fit(`${displayName} Price in Bangladesh | AI Premium Shop`, 68);
-  const description = fit(`${min ? `${displayName} AIPS plans currently start from ${money(min)}.` : `Check the current AIPS price for ${displayName}.`} Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`, 158);
   const canonical = `https://aipremiumshop.com/${slug}`;
+  // Same rule as productGuideFor() in src/components/ProductGuide.tsx: the guide renders only
+  // when it still validates against the public records this page is built from.
+  const guideProblems = guides[slug] && !editorialRoutes.has(slug) ? validateGuide(slug, guides[slug], records) : null;
+  const guide = guideProblems && guideProblems.length === 0 ? guides[slug] : null;
+  if (guideProblems?.length) throw new Error(`[brand-truth] ${slug}: guide does not match the public catalog: ${guideProblems.join("; ")}`);
+  const title = guide ? guide.seoTitle : fit(`${displayName} Price in Bangladesh | AI Premium Shop`, 68);
+  const description = guide ? guide.seoDescription : fit(`${min ? `${displayName} AIPS plans currently start from ${money(min)}.` : `Check the current AIPS price for ${displayName}.`} Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`, 158);
+  const h1 = guide?.h1 ?? `${displayName} in Bangladesh`;
   const rows = records.map((record) => `<li><strong>${esc(scopedTier(record.tier ?? nameOf(record.name)))}</strong> — ${record.requestPrice || typeof record.price !== "number" ? "Price on request" : money(record.price)} · ${esc(access(record.accessType))}</li>`).join("");
-  const body = `<main><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/${esc(first.category)}">${esc(first.category)}</a> › ${esc(displayName)}</nav><h1>${esc(displayName)} in Bangladesh</h1><p>Compare current public AIPS catalog records for ${esc(displayName)}. Published AIPS price and access information can be compared here; provider-controlled models, quotas, credits, storage and feature limits should be verified for the exact plan.</p><h2>Current public plans</h2><ul>${rows}</ul><h2>Before payment</h2><ul><li>Confirm the exact access model.</li><li>Confirm current availability and delivery ETA.</li><li>Check provider-controlled limits for the exact plan.</li><li>Confirm applicable order and support terms.</li></ul><p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a></p></main>`;
+  const body = `<main><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/${esc(first.category)}">${esc(first.category)}</a> › ${esc(displayName)}</nav><h1>${esc(h1)}</h1><p>Compare current public AIPS catalog records for ${esc(displayName)}. Published AIPS price and access information can be compared here; provider-controlled models, quotas, credits, storage and feature limits should be verified for the exact plan.</p><h2>Current public plans</h2><ul>${rows}</ul>${guide ? guideHtml(guide, records) : ""}<h2>Before payment</h2><ul><li>Confirm the exact access model.</li><li>Confirm current availability and delivery ETA.</li><li>Check provider-controlled limits for the exact plan.</li><li>Confirm applicable order and support terms.</li></ul><p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a></p></main>`;
 
   let html = fs.readFileSync(file, "utf8");
   html = removeUnsafeJsonLd(setMeta(html, title, description, canonical));
   html = replaceRoot(html, body);
+  if (guide) {
+    const blocks = [faqSchema(guide), productSchema(guide, records, canonical)].filter(Boolean);
+    html = html.replace(/<\/head>/i, `${blocks.map((item) => `  <script type="application/ld+json">${JSON.stringify(item).replace(/</g, "\\u003c")}</script>\n`).join("")}  </head>`);
+  }
+  if (title.length > 68) throw new Error(`[brand-truth] ${slug} title exceeds 68 chars`);
   const lower = html.toLowerCase();
   for (const phrase of BLOCKED) {
     if (lower.includes(phrase.toLowerCase())) throw new Error(`[brand-truth] ${slug} still contains blocked phrase: ${phrase}`);
   }
-  if (/"@type"\s*:\s*"faqpage"/i.test(html)) throw new Error(`[brand-truth] ${slug} still contains FAQPage schema`);
+  if (!guide && /"@type"\s*:\s*"faqpage"/i.test(html)) throw new Error(`[brand-truth] ${slug} still contains FAQPage schema`);
   fs.writeFileSync(file, html, "utf8");
   count++;
 }
