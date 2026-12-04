@@ -65,7 +65,8 @@ test("the first-screen button reports one lead per click", async ({ page }) => {
 
 test("a page with no published price keeps only the existing action", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/capcut-pro-bangladesh");
+  // Canva Pro since 2026-12-04: CapCut, the earlier sample, now publishes a plan price.
+  await page.goto("/canva-pro-bangladesh");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByTestId("brand-mobile-order")).toHaveCount(0);
 });

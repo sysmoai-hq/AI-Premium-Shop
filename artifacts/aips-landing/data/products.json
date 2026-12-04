@@ -19538,6 +19538,99 @@
       ],
       "priceBasis": "provider USD 19.99 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 3440",
       "familyName": "Adobe Firefly"
+    },
+    {
+      "id": "midjourney-basic-personal",
+      "name": "Midjourney Basic",
+      "slug": "midjourney-bangladesh",
+      "brand": "Midjourney",
+      "brandSlug": "midjourney-bangladesh",
+      "provider": "Midjourney",
+      "brandColor": "#1a1a2e",
+      "category": "ai-image",
+      "price": 1990,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "AI image generation. The Basic plan has 3.3 hours of Fast GPU time a month (200 minutes). Runs on your own account; features, limits and prices are set by Midjourney and can change.",
+      "descriptionBN": "Midjourney Basic — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে ছবি তৈরি। Basic প্ল্যানে মাসে ৩.৩ ঘণ্টা Fast GPU সময় (২০০ মিনিট)।",
+      "capabilities": [
+        "AI image generation",
+        "200 fast minutes a month"
+      ],
+      "useCases": [
+        "Try Midjourney for occasional image work"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Midjourney Basic (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Midjourney Basic?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Midjourney Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 10 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 1990",
+      "familyName": "Midjourney"
+    },
+    {
+      "id": "capcut-pro-personal",
+      "name": "CapCut Pro",
+      "slug": "capcut-pro-bangladesh",
+      "brand": "CapCut",
+      "brandSlug": "capcut-pro-bangladesh",
+      "provider": "ByteDance",
+      "brandColor": "#161823",
+      "category": "ai-video",
+      "price": 2290,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Video editor with AI generation tools. On the Pro plan CapCut lists generating up to 240 seconds at 720p or 600 seconds at 480p with Seedance 2.0 Mini. CapCut shows its Bangladesh price for reference and adds taxes at sign-in. Runs on your own account; features, limits and prices are set by CapCut and can change.",
+      "descriptionBN": "CapCut Pro — আপনার নিজের অ্যাকাউন্টে। AI জেনারেশন টুলসহ ভিডিও এডিটর। Pro প্ল্যানে Seedance 2.0 Mini দিয়ে 720p-তে সর্বোচ্চ ২৪০ সেকেন্ড বা 480p-তে ৬০০ সেকেন্ড ভিডিও তৈরি করা যায়। CapCut বাংলাদেশের দাম রেফারেন্স হিসেবে দেখায় এবং সাইন-ইনের সময় ট্যাক্স যোগ করে।",
+      "capabilities": [
+        "video editor",
+        "AI video generation",
+        "Pro plan"
+      ],
+      "useCases": [
+        "Edit and generate short videos for social media"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want CapCut Pro (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.capcut.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 12,
+      "faq": [
+        {
+          "q": "What payment methods can I use for CapCut Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for CapCut Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider BDT 1,500 per month for Bangladesh, monthly billing, taxes not included (USD 12 at BDT 125) (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2290",
+      "familyName": "CapCut Pro"
     }
   ]
 }
