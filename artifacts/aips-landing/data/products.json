@@ -17081,6 +17081,445 @@
         "Real human support, not a bot"
       ],
       "atlas_source": "ATLAS registered-pricing-tbd, CEO-approved 2026-08-02"
+    },
+    {
+      "id": "granola-business-personal",
+      "name": "Granola Business",
+      "slug": "granola-bangladesh",
+      "brand": "Granola",
+      "brandSlug": "granola-bangladesh",
+      "provider": "Granola",
+      "brandColor": "#16a34a",
+      "category": "ai-workspace",
+      "price": 2590,
+      "tier": "Business",
+      "accessType": "personal",
+      "description": "A notepad that listens to your meeting without a bot and tidies your notes. Runs on your own account; features, limits and prices are set by Granola and can change.",
+      "descriptionBN": "Granola Business — আপনার নিজের অ্যাকাউন্টে। কোনো বট না পাঠিয়েই মিটিং শুনে আপনার নোট গুছিয়ে দেওয়ার নোটপ্যাড।",
+      "capabilities": [
+        "meetings",
+        "notes",
+        "follow-up emails"
+      ],
+      "useCases": [
+        "Write cleaner client-call notes",
+        "Ask questions across past meetings",
+        "Draft follow-up emails"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Granola Business (৳2590/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.granola.ai/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 14,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Granola Business?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Granola Business?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 14 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 2590",
+      "familyName": "Granola"
+    },
+    {
+      "id": "julius-ai-plus-personal",
+      "name": "Julius AI Plus",
+      "slug": "julius-ai-bangladesh",
+      "brand": "Julius AI",
+      "brandSlug": "julius-ai-bangladesh",
+      "provider": "Julius",
+      "brandColor": "#2563eb",
+      "category": "ai-workspace",
+      "price": 3440,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "An AI workspace that analyses spreadsheets and data in plain language and makes charts, reports and presentations. Runs on your own account; features, limits and prices are set by Julius and can change.",
+      "descriptionBN": "Julius AI Plus — আপনার নিজের অ্যাকাউন্টে। AI ডেটা বিশ্লেষণ টুল, যেখানে নিজের ডেটা নিয়ে প্রশ্ন করা যায়।",
+      "capabilities": [
+        "data analysis",
+        "charts",
+        "reports"
+      ],
+      "useCases": [
+        "Chart monthly sales from an Excel file",
+        "Run statistics for a thesis dataset",
+        "Build a shareable dashboard report"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Julius AI Plus (৳3440/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://julius.ai/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 20,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Julius AI Plus?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Julius AI Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 20 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 3440",
+      "familyName": "Julius AI"
+    },
+    {
+      "id": "julius-ai-pro-personal",
+      "name": "Julius AI Pro",
+      "slug": "julius-ai-bangladesh",
+      "brand": "Julius AI",
+      "brandSlug": "julius-ai-bangladesh",
+      "provider": "Julius",
+      "brandColor": "#2563eb",
+      "category": "ai-workspace",
+      "price": 7740,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "An AI workspace that analyses spreadsheets and data in plain language and makes charts, reports and presentations. Runs on your own account; features, limits and prices are set by Julius and can change.",
+      "descriptionBN": "Julius AI Pro — আপনার নিজের অ্যাকাউন্টে। AI ডেটা বিশ্লেষণ টুল, যেখানে নিজের ডেটা নিয়ে প্রশ্ন করা যায়।",
+      "capabilities": [
+        "data analysis",
+        "charts",
+        "reports"
+      ],
+      "useCases": [
+        "Chart monthly sales from an Excel file",
+        "Run statistics for a thesis dataset",
+        "Build a shareable dashboard report"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Julius AI Pro (৳7740/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://julius.ai/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 45,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Julius AI Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Julius AI Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 45 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 7740",
+      "familyName": "Julius AI"
+    },
+    {
+      "id": "paperguide-plus-personal",
+      "name": "Paperguide Plus",
+      "slug": "paperguide-bangladesh",
+      "brand": "Paperguide",
+      "brandSlug": "paperguide-bangladesh",
+      "provider": "Paperguide",
+      "brandColor": "#ea580c",
+      "category": "ai-workspace",
+      "price": 2890,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "AI research assistant for finding papers, managing references and drafting literature reviews. Runs on your own account; features, limits and prices are set by Paperguide and can change.",
+      "descriptionBN": "Paperguide Plus — আপনার নিজের অ্যাকাউন্টে। সাহিত্য পর্যালোচনা, সিস্টেমেটিক রিভিউ ও গবেষণাপত্র থেকে প্রমাণ সংগ্রহের AI গবেষণা টুল।",
+      "capabilities": [
+        "research",
+        "literature review",
+        "references"
+      ],
+      "useCases": [
+        "Run a literature search for a thesis",
+        "Chat with a PDF paper",
+        "Manage and export references"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Paperguide Plus (৳2890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://paperguide.ai/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 16,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Paperguide Plus?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Paperguide Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 16 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 2890",
+      "familyName": "Paperguide"
+    },
+    {
+      "id": "paperguide-pro-personal",
+      "name": "Paperguide Pro",
+      "slug": "paperguide-bangladesh",
+      "brand": "Paperguide",
+      "brandSlug": "paperguide-bangladesh",
+      "provider": "Paperguide",
+      "brandColor": "#ea580c",
+      "category": "ai-workspace",
+      "price": 6740,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "AI research assistant for finding papers, managing references and drafting literature reviews. Runs on your own account; features, limits and prices are set by Paperguide and can change.",
+      "descriptionBN": "Paperguide Pro — আপনার নিজের অ্যাকাউন্টে। সাহিত্য পর্যালোচনা, সিস্টেমেটিক রিভিউ ও গবেষণাপত্র থেকে প্রমাণ সংগ্রহের AI গবেষণা টুল।",
+      "capabilities": [
+        "research",
+        "literature review",
+        "references"
+      ],
+      "useCases": [
+        "Run a literature search for a thesis",
+        "Chat with a PDF paper",
+        "Manage and export references"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Paperguide Pro (৳6740/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://paperguide.ai/pricing/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 39,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Paperguide Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Paperguide Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 39 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 6740",
+      "familyName": "Paperguide"
+    },
+    {
+      "id": "musicgpt-plus-personal",
+      "name": "MusicGPT Plus",
+      "slug": "musicgpt-bangladesh",
+      "brand": "MusicGPT",
+      "brandSlug": "musicgpt-bangladesh",
+      "provider": "MusicGPT",
+      "brandColor": "#7c3aed",
+      "category": "ai-voice-music",
+      "price": 2290,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "Prompt-based song and sound effect generator. Runs on your own account; features, limits and prices are set by MusicGPT and can change.",
+      "descriptionBN": "MusicGPT Plus — আপনার নিজের অ্যাকাউন্টে। লিখিত নির্দেশ থেকে গান ও সাউন্ড ইফেক্ট তৈরির টুল।",
+      "capabilities": [
+        "music",
+        "sound effects"
+      ],
+      "useCases": [
+        "Make a promo song",
+        "Generate sound effects",
+        "Create social video music"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want MusicGPT Plus (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://musicgpt.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 11.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for MusicGPT Plus?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for MusicGPT Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 11.99 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 2290",
+      "familyName": "MusicGPT"
+    },
+    {
+      "id": "musicgpt-pro-personal",
+      "name": "MusicGPT Pro",
+      "slug": "musicgpt-bangladesh",
+      "brand": "MusicGPT",
+      "brandSlug": "musicgpt-bangladesh",
+      "provider": "MusicGPT",
+      "brandColor": "#7c3aed",
+      "category": "ai-voice-music",
+      "price": 3790,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Prompt-based song and sound effect generator. Runs on your own account; features, limits and prices are set by MusicGPT and can change.",
+      "descriptionBN": "MusicGPT Pro — আপনার নিজের অ্যাকাউন্টে। লিখিত নির্দেশ থেকে গান ও সাউন্ড ইফেক্ট তৈরির টুল।",
+      "capabilities": [
+        "music",
+        "sound effects"
+      ],
+      "useCases": [
+        "Make a promo song",
+        "Generate sound effects",
+        "Create social video music"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want MusicGPT Pro (৳3790/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://musicgpt.com/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 21.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for MusicGPT Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for MusicGPT Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 21.99 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 3790",
+      "familyName": "MusicGPT"
+    },
+    {
+      "id": "timeless-pro-personal",
+      "name": "Timeless Pro",
+      "slug": "timeless-bangladesh",
+      "brand": "Timeless (formerly timeOS)",
+      "brandSlug": "timeless-bangladesh",
+      "provider": "Timeless",
+      "brandColor": "#0d9488",
+      "category": "ai-workspace",
+      "price": 4990,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "An AI meeting notetaker (formerly called timeOS) that records meetings, writes notes in 60+ languages and drafts follow-ups. Runs on your own account; features, limits and prices are set by Timeless and can change.",
+      "descriptionBN": "Timeless Pro — আপনার নিজের অ্যাকাউন্টে। মিটিং রেকর্ডার (আগের নাম timeOS), যা কথোপকথন লিখিত রূপে এনে সারসংক্ষেপ ও ডকুমেন্ট বানায়।",
+      "capabilities": [
+        "meetings",
+        "notes",
+        "follow-up emails"
+      ],
+      "useCases": [
+        "Capture notes from client calls",
+        "Draft follow-up emails after meetings",
+        "Search past conversations"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Timeless Pro (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.timeless.day/en/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Timeless Pro?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Timeless Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 4990",
+      "familyName": "Timeless (formerly timeOS)"
+    },
+    {
+      "id": "timeless-max-personal",
+      "name": "Timeless Max",
+      "slug": "timeless-bangladesh",
+      "brand": "Timeless (formerly timeOS)",
+      "brandSlug": "timeless-bangladesh",
+      "provider": "Timeless",
+      "brandColor": "#0d9488",
+      "category": "ai-workspace",
+      "price": 6740,
+      "tier": "Max",
+      "accessType": "personal",
+      "description": "An AI meeting notetaker (formerly called timeOS) that records meetings, writes notes in 60+ languages and drafts follow-ups. Runs on your own account; features, limits and prices are set by Timeless and can change.",
+      "descriptionBN": "Timeless Max — আপনার নিজের অ্যাকাউন্টে। মিটিং রেকর্ডার (আগের নাম timeOS), যা কথোপকথন লিখিত রূপে এনে সারসংক্ষেপ ও ডকুমেন্ট বানায়।",
+      "capabilities": [
+        "meetings",
+        "notes",
+        "follow-up emails"
+      ],
+      "useCases": [
+        "Capture notes from client calls",
+        "Draft follow-up emails after meetings",
+        "Search past conversations"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Timeless Max (৳6740/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.timeless.day/en/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 39,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Timeless Max?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for Timeless Max?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 39 per month (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (UTSHO price batch 13, stricter September profit_rule prices): BDT 6740",
+      "familyName": "Timeless (formerly timeOS)"
     }
   ]
 }
