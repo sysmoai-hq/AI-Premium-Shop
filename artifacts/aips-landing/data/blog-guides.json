@@ -145,7 +145,7 @@
             "উপরের সব কৌশল Free plan-এই চলে। paid plan মূলত সীমা বাড়ায় আর কিছু বাড়তি feature দেয়। OpenAI-এর pricing ও help পাতা অনুযায়ী পার্থক্যগুলো এমন:",
             "Free: প্রতিদিনের লেখা-চ্যাট চলে। file upload, ছবি বানানো, voice chat, deep research আর memory সীমিত।",
             "Go: Free-এর সব কিছু, সাথে tool-সহ বেশি message, বেশি upload, বেশি ছবি, বেশি voice chat আর লম্বা memory। শুধু মাসিক বিল হয়, বার্ষিক বিল নেই। pricing পাতা বলছে এই plan-এ বিজ্ঞাপন থাকতে পারে।",
-            "Plus: Go-র সব কিছু, সাথে উন্নত reasoning model, আরও বেশি message ও upload, বেশি deep research, বড় memory ও context, scheduled tasks, custom GPTs আর নতুন feature আগে পাওয়া। Custom instructions-এ লেখার জায়গাও বেশি।",
+            "Plus: Go-র সব কিছু, সাথে উন্নত reasoning model, আরও বেশি message ও upload, বেশি deep research, বড় memory ও context আর নতুন feature আগে পাওয়া। (OpenAI-এর help পাতা অনুযায়ী Projects, tasks আর custom GPTs Go-তেও আছে।) Custom instructions-এ লেখার জায়গাও বেশি।",
             "কখন upgrade ভাববেন: Free-তে প্রায়ই সীমায় আটকে গেলে, বা অনেক file ও ছবি নিয়ে কাজ করলে। মাঝে মাঝে ব্যবহার করলে Free-ই যথেষ্ট হতে পারে।",
             "আগে Free-তে এই গাইডের prompt-গুলো চালিয়ে দেখুন। সীমায় বারবার আটকালে তখন paid plan ভাবুন। AI Premium Shop-এ ChatGPT Go ও ChatGPT Plus টাকায় নেওয়া যায়, আপনার নিজের account-এ। দাম ও প্ল্যান দেখুন: aipremiumshop.com/chatgpt-go-bangladesh এবং aipremiumshop.com/chatgpt-plus-bangladesh।",
             "নিজের কাজের জন্য ChatGPT সাজিয়ে নিতে আর ব্যবহার শিখতে চাইলে আমাদের AI Workspace Setup + Training সার্ভিস দেখুন: aipremiumshop.com/services/ai-workspace-setup-training। এই গাইডের plan ও setting-এর তথ্য chatgpt.com/pricing আর help.openai.com-এর পাতা থেকে 4 December 2026-এ পড়া।"
@@ -179,7 +179,7 @@
         },
         {
           "q": "ChatGPT Go আর Plus-এর মধ্যে পার্থক্য কী?",
-          "a": "দুটোই Free-এর চেয়ে বেশি সীমা দেয়। Go-তে বেশি message, upload, ছবি আর লম্বা memory থাকে; বিজ্ঞাপন থাকতে পারে। Plus-এ এর ওপর উন্নত reasoning model, বেশি deep research, scheduled tasks আর custom GPTs আছে। OpenAI-এর ডলারের দাম chatgpt.com/pricing-এ দেখুন।"
+          "a": "দুটোই Free-এর চেয়ে বেশি সীমা দেয়। Go-তে বেশি message, upload, ছবি আর লম্বা memory থাকে; বিজ্ঞাপন থাকতে পারে। Plus-এ এর ওপর উন্নত reasoning model, বেশি deep research, বড় memory ও context আর নতুন feature আগে পাওয়া যায়। OpenAI-এর help পাতা অনুযায়ী Projects, tasks আর custom GPTs Go-তেও আছে। OpenAI-এর ডলারের দাম chatgpt.com/pricing-এ দেখুন।"
         },
         {
           "q": "ChatGPT-তে কোন তথ্য দেওয়া উচিত নয়?",
@@ -295,7 +295,7 @@
             "ফ্রি plan-এই ছবি বানানো, Deep Research, Gemini Live আর Canvas পাওয়া যায়। Google-এর বাংলাদেশ subscription পাতা অনুযায়ী Google AI Pro-তে এর ওপর যা বাড়ে:"
           ],
           "bullets": [
-            "ব্যবহারের সীমা: ফ্রি plan-এর চেয়ে 4 গুণ বেশি ব্যবহারের সুযোগ। ভিডিও বানানোর মতো feature-ও ফ্রি-র চারগুণ সীমায়।",
+            "ব্যবহারের সীমা: ফ্রি plan-এর চেয়ে 4 গুণ বেশি ব্যবহারের সুযোগ। ভিডিও বানানোর সীমাও বেশি।",
             "Storage: Gmail, Drive ও Photos মিলিয়ে 5 TB cloud storage। ফ্রি-তে এটা 15 GB।",
             "Google app-এ Gemini: Gmail, Docs, Vids-সহ Google app-এর ভেতরে সরাসরি Gemini।",
             "Google Flow: AI দিয়ে ভিডিও দৃশ্য বানানোর জন্য 1,000 Flow credits।",
@@ -453,7 +453,7 @@
           ],
           "bullets": [
             "Share চাপুন, তারপর Download।",
-            "File type হিসেবে PNG বা WebP বেছে নিন। JPG আর PDF স্বচ্ছতা রাখে না।",
+            "File type হিসেবে PNG বা WebP বেছে নিন (কম্পিউটারে SVG আর GIF-ও স্বচ্ছতা রাখে)। JPG আর PDF স্বচ্ছতা রাখে না।",
             "Transparent background চালু করুন, তারপর Download।",
             "design-এ কোনো background ছবি, shape বা frame থাকলে আগে মুছে দিন। নাহলে সেগুলো ফাইলে থেকে যাবে।",
             "Canva-র help পাতা অনুযায়ী transparent download-ও Canva Free-তে নেই। এটা Pro, Teams, Business, Education, Enterprise আর Nonprofits plan-এ আছে।"

@@ -19,7 +19,7 @@ async function language(page: Page) {
 
 for (const slug of ["how-to-use-chatgpt-effectively-bangla", "google-ai-plus-free-for-students-bangladesh"]) {
   test(`/blog/${slug} crawler HTML is marked Bangla`, async ({ request }) => {
-    const html = await (await request.get(`/blog/${slug}`)).text();
+    const html = await (await request.get(`/blog/${slug}/index.html`)).text();
     expect(html).toContain('<html lang="bn-BD"');
     expect(html).toContain('<meta property="og:locale" content="bn_BD" />');
     expect(html).toContain('"inLanguage":"bn-BD"');
