@@ -7164,6 +7164,53 @@
       "lastVerifiedDate": "2026-08-02"
     },
     {
+      "id": "deepl-individual-personal",
+      "name": "DeepL Individual",
+      "slug": "deepl-pro-bangladesh",
+      "brand": "DeepL Pro",
+      "brandSlug": "deepl-pro-bangladesh",
+      "provider": "DeepL Pro",
+      "brandColor": "#6366f1",
+      "category": "ai-writing",
+      "price": 2090,
+      "tier": "Individual",
+      "accessType": "personal",
+      "description": "AI translation for single users. The Individual plan has 300,000 characters and 3 file translations a month, 1 glossary, and DeepL does not train on your texts. Runs on your own account; features, limits and prices are set by DeepL and can change.",
+      "descriptionBN": "DeepL Individual — আপনার নিজের অ্যাকাউন্টে। একক ব্যবহারকারীর জন্য AI অনুবাদ। Individual প্ল্যানে মাসে ৩,০০,০০০ ক্যারেক্টার ও ৩টি ফাইল অনুবাদ, ১টি গ্লসারি, এবং DeepL আপনার লেখা দিয়ে ট্রেনিং করে না।",
+      "capabilities": [
+        "AI translation",
+        "300,000 characters a month",
+        "3 file translations a month"
+      ],
+      "useCases": [
+        "Translate documents and emails accurately"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want DeepL Individual (৳2090/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.deepl.com/en/pro",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay with bKash or Nagad — no international card needed",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10.49,
+      "faq": [
+        {
+          "q": "What payment methods can I use for DeepL Individual?",
+          "a": "bKash, Nagad, Rocket, or bank transfer. No international card needed."
+        },
+        {
+          "q": "How long does delivery take for DeepL Individual?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 10.49 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (after the second Chrome pass he said 'move the DeepL test sample and add DeepL too'): AIPS stricter September profit_rule price: BDT 2090",
+      "familyName": "DeepL Pro"
+    },
+    {
       "id": "deepl-pro-personal",
       "name": "DeepL Pro — Personal",
       "slug": "deepl-pro-bangladesh",
