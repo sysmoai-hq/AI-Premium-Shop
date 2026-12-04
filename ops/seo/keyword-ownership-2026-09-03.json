@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-09-08",
+  "as_of": "2026-12-04",
   "market": "Bangladesh",
   "domain": "aipremiumshop.com",
   "production_baseline_sha": "2eab01895dd01ea5f54eca36cbe4651e3408ab62",
@@ -11,7 +11,8 @@
     "Google Search Console transactional email evidence available in the connected AI Premium Shop mailbox",
     "2026-09-03 web SERP sampling for Bangladesh-oriented AI subscription queries",
     "2026-09-08 first-party OpenAI ChatGPT Go and ChatGPT Business evidence plus live-route review",
-    "current commercial and provider SSOT"
+    "current commercial and provider SSOT",
+    "2026-12-04 Semrush Bangladesh (bd) buyer-intent keyword research and the matching page work in draft PR sysmoai-hq/AI-Premium-Shop#268"
   ],
   "rules": [
     "One primary AI Premium Shop URL owns one primary transactional intent family.",
@@ -36,9 +37,9 @@
       "entity": "ChatGPT plan family",
       "primary_url": "/chatgpt-plans-bangladesh",
       "primary_intent": "ChatGPT plans Bangladesh; compare ChatGPT Go vs Plus vs Business vs Pro",
-      "supports": ["ChatGPT plans price Bangladesh", "which ChatGPT plan should I buy in Bangladesh"],
+      "supports": ["ChatGPT plans price Bangladesh", "which ChatGPT plan should I buy in Bangladesh", "ChatGPT pricing Bangladesh", "ChatGPT price Bangladesh"],
       "must_not_replace": "/chatgpt-plus-bangladesh",
-      "notes": "Broad family/plan-comparison hub. Exact ChatGPT Plus, ChatGPT Go and ChatGPT Business transactional intent belongs to their exact plan pages."
+      "notes": "Broad family/plan-comparison hub. Exact ChatGPT Plus, ChatGPT Go and ChatGPT Business transactional intent belongs to their exact plan pages. Generic 'ChatGPT pricing' intent was added on 2026-12-04; /chatgpt-plans-comparison-bangladesh already 301s here, so no second hub may be created. ChatGPT premium/mod APK queries are informational and belong to /blog/chatgpt-premium-mod-apk-bangladesh."
     },
     {
       "priority": "P1",
@@ -73,7 +74,8 @@
       "entity": "Claude Pro",
       "primary_url": "/claude-pro-bangladesh",
       "primary_intent": "Claude Pro price in Bangladesh; buy Claude Pro Bangladesh",
-      "supports": ["Claude subscription Bangladesh", "Claude Pro bKash", "Claude Pro Nagad"]
+      "supports": ["Claude subscription Bangladesh", "Claude Pro bKash", "Claude Pro Nagad", "Claude AI pricing Bangladesh", "Claude pricing Bangladesh", "Claude subscription price Bangladesh"],
+      "notes": "Claude AI pricing and Claude subscription intent were added on 2026-12-04 and stay on this one page; do not create a separate Claude pricing page."
     },
     {
       "priority": "P0",
@@ -98,7 +100,8 @@
       "entity": "SuperGrok",
       "primary_url": "/supergrok-bangladesh",
       "primary_intent": "SuperGrok price in Bangladesh; Grok premium subscription Bangladesh",
-      "supports": ["buy SuperGrok Bangladesh", "Grok subscription price Bangladesh"]
+      "supports": ["buy SuperGrok Bangladesh", "Grok subscription price Bangladesh", "Grok Premium Bangladesh", "Grok Premium price Bangladesh"],
+      "notes": "On 2026-12-04 grok.com/plans showed xAI consumer plans named Plus, Premium, Super and Ultra. Which xAI plan the AI Premium Shop SuperGrok listing maps to, and its price, is an open founder decision; until then the page must not name a specific new xAI plan as the one sold."
     },
     {
       "priority": "P0",
@@ -114,8 +117,8 @@
       "entity": "Canva Pro",
       "primary_url": "/canva-pro-bangladesh",
       "primary_intent": "Canva Pro price in Bangladesh; buy Canva Pro Bangladesh",
-      "supports": ["Canva Pro subscription Bangladesh"],
-      "notes": "Only provider-compatible eligible access survives current governance; do not revive blocked shared-credential records."
+      "supports": ["Canva Pro subscription Bangladesh", "Canva Premium Bangladesh", "Canva Premium price Bangladesh"],
+      "notes": "Only provider-compatible eligible access survives current governance; do not revive blocked shared-credential records. 'Canva Premium' is the same product intent as Canva Pro (added 2026-12-04). The public catalog lists Canva Pro as price on request, so the page must not quote a BDT figure."
     },
     {
       "priority": "P0",
@@ -221,6 +224,53 @@
       "primary_url": "/manus-ai-bangladesh",
       "primary_intent": "Manus AI price in Bangladesh; Manus subscription Bangladesh",
       "supports": ["buy Manus AI Bangladesh"]
+    },
+    {
+      "priority": "P1",
+      "tier_a": false,
+      "entity": "CapCut Pro",
+      "primary_url": "/capcut-pro-bangladesh",
+      "primary_intent": "CapCut Pro price in Bangladesh; CapCut Premium Bangladesh",
+      "supports": ["CapCut Premium price Bangladesh", "CapCut Premium version", "CapCut Pro Premium", "buy CapCut Pro Bangladesh", "CapCut Pro bKash"],
+      "notes": "Added 2026-12-04. 'CapCut Premium' is the same product intent as CapCut Pro. /product/capcut-pro-bangladesh 301s here. CapCut mod/premium APK queries are answered on this page with a safety section only; never link to or explain modified apps."
+    },
+    {
+      "priority": "P1",
+      "tier_a": false,
+      "entity": "Coursera Plus",
+      "primary_url": "/product/coursera-plus-bangladesh",
+      "primary_intent": "Coursera Plus price in Bangladesh; buy Coursera Plus Bangladesh",
+      "supports": ["Coursera Plus Bangladesh", "Coursera Plus subscription Bangladesh", "Coursera Plus bKash"],
+      "notes": "Added 2026-12-04. Dedicated product page with a validated product guide; do not create a second Coursera page for the same intent."
+    },
+    {
+      "priority": "P1",
+      "tier_a": false,
+      "entity": "Envato Elements",
+      "primary_url": "/product/envato-elements-bangladesh",
+      "primary_intent": "Envato Elements price in Bangladesh; buy Envato Elements Bangladesh",
+      "supports": ["Envato Elements Bangladesh", "Envato Elements subscription Bangladesh", "Envato Elements Core Plus Ultimate", "Envato Elements bKash"],
+      "notes": "Added 2026-12-04. One page owns all Envato Elements plan intent (Core, Plus, Ultimate); do not split plans into separate pages."
+    },
+    {
+      "priority": "P2",
+      "tier_a": false,
+      "entity": "ChatGPT premium / mod APK (informational)",
+      "primary_url": "/blog/chatgpt-premium-mod-apk-bangladesh",
+      "primary_intent": "ChatGPT Premium APK; ChatGPT Plus mod APK; is a ChatGPT mod APK safe",
+      "supports": ["ChatGPT mod APK", "ChatGPT Pro APK", "ChatGPT premium free"],
+      "must_not_replace": "/chatgpt-plans-bangladesh",
+      "notes": "Added 2026-12-04. Informational safety article: it explains risks and points to legitimate plans. It must never link to, host or explain modified apps, and must not compete for ChatGPT price or plan intent."
+    },
+    {
+      "priority": "P2",
+      "tier_a": false,
+      "entity": "Bangla text to speech (informational hub)",
+      "primary_url": "/blog/bangla-text-to-speech-ai-tools",
+      "primary_intent": "Bangla text to speech; Bangla text to speech AI tools",
+      "supports": ["text to speech Bangla", "Bengali text to speech AI", "বাংলা টেক্সট টু স্পিচ", "free Bangla text to speech"],
+      "must_not_replace": "/elevenlabs-bangladesh",
+      "notes": "Added 2026-12-04. Broad tool-comparison hub. Cartesia-specific Bangla TTS intent stays with /blog/cartesia-bangla-text-to-speech-guide, and ElevenLabs or Cartesia purchase intent stays with their product pages."
     }
   ],
   "next_expansion_after_tier_a": [
