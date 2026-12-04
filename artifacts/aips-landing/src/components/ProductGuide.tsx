@@ -11,6 +11,8 @@ export interface ProductGuideData {
   sourceCheckedOn: string;
   seoTitle: string;
   seoDescription: string;
+  /** Optional page heading for a brand route (e.g. "CapCut Pro (Premium) Price in Bangladesh"). */
+  h1?: string;
   summary: string;
   summaryBN?: string;
   plans?: { tier: string; providerUSD?: number; points: string[]; fit: string }[];
@@ -26,11 +28,16 @@ export interface ProductGuideData {
 
 const guides = (guidesData as { guides?: Record<string, ProductGuideData> }).guides ?? {};
 
-/** Returns the guide only when every plan it describes has a published price. */
+/**
+ * Returns the guide only when every plan it describes has a published price. A guide with no
+ * plans may also serve a price-on-request listing: its prose is validated to quote no BDT figure.
+ */
 export function productGuideFor(slug: string, prices: Map<string, number>): ProductGuideData | null {
   const guide = guides[slug];
-  if (!guide || prices.size === 0) return null;
-  if ((guide.plans ?? []).some((plan) => !prices.has(plan.tier))) return null;
+  if (!guide) return null;
+  const plans = guide.plans ?? [];
+  if (prices.size === 0 && plans.length > 0) return null;
+  if (plans.some((plan) => !prices.has(plan.tier))) return null;
   return guide;
 }
 
@@ -61,7 +68,7 @@ export default function ProductGuide({ guide, prices, whatsappLink, canonical }:
   return (
     <div data-testid="product-guide">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson(productSchema) }} />
+      {priced.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson(productSchema) }} />}
 
       <section className={`mb-12 ${card}`} aria-labelledby="guide-overview">
         <h2 id="guide-overview" className="mb-3 text-2xl font-bold text-white">{guide.provider} in Bangladesh at a glance</h2>
@@ -155,6 +162,7 @@ export default function ProductGuide({ guide, prices, whatsappLink, canonical }:
           ))}
         </div>
         <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#008236] px-6 py-3 font-bold text-white">Ask a question on WhatsApp</a>
+        <p className="mt-4 text-sm leading-6 text-slate-300">Want help using it after you buy? See our <Link href="/services" className="font-semibold text-[#f4b942] underline-offset-4 hover:underline">AI setup and training services</Link>.</p>
       </section>
 
       {guide.alternatives && guide.alternatives.items.length > 0 && (

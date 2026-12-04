@@ -25,7 +25,7 @@ export function approvedPaymentMethods() {
 
 // Every string a visitor or crawler can read from a guide.
 export function guideTexts(guide) {
-  const out = [guide.seoTitle, guide.seoDescription, guide.summary, guide.summaryBN, guide.planNote, ...(guide.relatedGuides ?? []).map((item) => item.title)];
+  const out = [guide.seoTitle, guide.seoDescription, guide.h1, guide.summary, guide.summaryBN, guide.planNote, ...(guide.relatedGuides ?? []).map((item) => item.title)];
   for (const plan of guide.plans ?? []) out.push(plan.tier, plan.fit, ...(plan.points ?? []));
   for (const section of guide.sections ?? []) out.push(section.heading, ...(section.paragraphs ?? []), ...(section.bullets ?? []), ...(section.steps ?? []));
   for (const item of guide.faq ?? []) out.push(item.q, item.a);
@@ -72,7 +72,9 @@ export function validateGuide(slug, guide, records) {
   const fail = (message) => errors.push(`${slug}: ${message}`);
   if (!records.length) fail("no product record with this slug");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(guide.sourceCheckedOn ?? "")) fail("sourceCheckedOn must be YYYY-MM-DD");
-  if (!guide.seoTitle || guide.seoTitle.length > 70) fail("seoTitle missing or over 70 characters");
+  // Search results cut titles after about 68 characters (same limit as the product and brand sanitizers).
+  if (!guide.seoTitle || guide.seoTitle.length > 68) fail(`seoTitle missing or over 68 characters (${guide.seoTitle?.length})`);
+  if (guide.h1 !== undefined && (!guide.h1.trim() || guide.h1.length > 90)) fail("h1, when set, must be 1 to 90 characters");
   if (!guide.seoDescription || guide.seoDescription.length > 158) fail(`seoDescription missing or over 158 characters (${guide.seoDescription?.length})`);
   if (!guide.summary) fail("summary missing");
   if (!Array.isArray(guide.sections) || guide.sections.length < 2) fail("at least 2 sections required");
@@ -184,7 +186,7 @@ export function guideHtml(guide, records) {
     ? `<h2>${esc(guide.provider)} plans and prices in Bangladesh</h2>${plans.map((plan) => `<h3>${esc(guide.provider)} ${esc(plan.tier)} — ${fmtBDT(prices.get(plan.tier))} per month</h3>${list(plan.points)}<p>${esc(plan.fit)}</p>`).join("")}<p>${esc(guide.planNote)}</p>`
     : "";
   const sections = (guide.sections ?? []).map((section) => `<h2>${esc(section.heading)}</h2>${(section.paragraphs ?? []).map((p) => `<p>${esc(p)}</p>`).join("")}${list(section.bullets)}${list(section.steps, "ol")}`).join("");
-  const faq = `<h2>${esc(guide.provider)} in Bangladesh: questions and answers</h2>${(guide.faq ?? []).map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join("")}`;
+  const faq = `<h2>${esc(guide.provider)} in Bangladesh: questions and answers</h2>${(guide.faq ?? []).map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join("")}<p>Want help using it after you buy? See our <a href="/services">AI setup and training services</a>.</p>`;
   const sources = `<h2>Sources</h2><p>Provider facts on this page were checked against these ${esc(guide.provider)} pages on ${esc(guide.sourceCheckedOn)}.</p><ul>${(guide.sources ?? []).map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.label)}</a></li>`).join("")}</ul>`;
   const related = (guide.relatedGuides ?? []).length
     ? `<h2>${esc(guide.provider)} guides</h2><ul>${guide.relatedGuides.map((item) => `<li><a href="${esc(item.href)}">${esc(item.title)}</a></li>`).join("")}</ul>`

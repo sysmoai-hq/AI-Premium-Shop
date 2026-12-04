@@ -68,7 +68,7 @@ test("ChatGPT plan-family crawler artifact remains distinct from exact Plus inte
   expect(response.ok()).toBeTruthy();
   const html = await response.text();
   const lower = html.toLowerCase();
-  expect(html).toContain('<title>ChatGPT Plans Bangladesh: Go vs Plus vs Pro vs Business</title>');
+  expect(html).toContain('<title>ChatGPT Plans and Pricing in Bangladesh: Go vs Plus vs Pro</title>');
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/chatgpt-plans-bangladesh"');
   expect(html).toContain("$100 and $200 Pro tiers");
   expect(lower).toContain("at least two paid seats");
