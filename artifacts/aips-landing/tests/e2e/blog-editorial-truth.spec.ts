@@ -38,9 +38,10 @@ const publicTitle = (sourceTitle: string) => {
 };
 
 test("all governed blog definitions are unique, concise and free of legacy claim phrases", async () => {
-  // 19 short decision guides + 5 long-form Cartesia articles (2026-11-27) + the student Google AI Plus guide (2026-12-02).
-  expect(definitions.posts).toHaveLength(25);
-  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(25);
+  // 19 short decision guides + 5 long-form Cartesia articles (2026-11-27) + the student Google AI Plus guide (2026-12-02)
+  // + the ChatGPT mod APK safety guide and the Bangla text to speech guide (2026-12-04).
+  expect(definitions.posts).toHaveLength(27);
+  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(27);
   for (const post of definitions.posts) {
     expect(post.title.length, `${post.slug} title length`).toBeLessThanOrEqual(70);
     expect(post.description.length, `${post.slug} description length`).toBeLessThanOrEqual(170);

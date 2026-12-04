@@ -6,7 +6,7 @@ const BLOCKED = [
   "lifetime support", "guaranteed activation", "guaranteed delivery",
 ];
 
-const CLAUDE_DESCRIPTION = "Claude Pro in Bangladesh: compare the current AI Premium Shop Personal listing, Anthropic's $20/month Pro reference, bKash/Nagad and buying checks.";
+const CLAUDE_DESCRIPTION = "Claude AI pricing in Bangladesh: compare the AI Premium Shop Claude Pro subscription, Anthropic's $20/month Pro reference, bKash/Nagad and buying checks.";
 const GOOGLE_DESCRIPTION = "Google AI Pro in Bangladesh: compare the current AI Premium Shop Personal listing, Google's $19.99/month reference, bKash/Nagad and key access checks.";
 
 function assertBlockedAbsent(text: string) {
