@@ -130,7 +130,7 @@ export default function GuidePage({ guideKey }: { guideKey: string }) {
   if (!definition) return <PageLayout><SEOHead title="Guide Not Found | AI Premium Shop" description="This AI tool guide is not available." noindex /><div id="main-content" className="mx-auto max-w-4xl px-4 py-24 text-center"><h1 className="mb-4 text-3xl font-bold text-white">Guide not found</h1><Link href="/guides" className="inline-flex items-center gap-2 rounded-xl bg-[#f4b942] px-5 py-3 font-semibold text-[#0a0e27]">Browse guides <ArrowRight className="h-4 w-4" /></Link></div></PageLayout>;
 
   const canonical = `${SITE}/best-ai-for-${guideKey}`;
-  const title = fit(`${definition.heading} | Current AIPS Guide`, 68);
+  const title = fit(`${definition.heading} | AI Premium Shop`, 68);
   const description = fit(`${definition.intro} Compare current AIPS prices/access and confirm provider limits, availability, delivery ETA and terms before payment.`, 158);
   const askUrl = `${WHATSAPP}?text=${encodeURIComponent(`Hi, I need help choosing an AI tool for ${definition.label.toLowerCase()}. Please compare current AIPS price and access, then confirm availability, provider limits, delivery ETA and terms before payment.`)}`;
 

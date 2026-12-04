@@ -74,7 +74,9 @@ for (const [key, guide] of Object.entries(GUIDES)) {
   if (!fs.existsSync(file)) throw new Error(`[guide-truth] missing ${route}`);
   const shortlist = uniqueFor(guide.categories);
   const list = shortlist.map((row) => `<li><a href="${esc(hrefFor(row.slug))}">${esc(nameOf(row.name))}</a> — ${row.requestPrice || typeof row.price !== "number" ? "Check current price" : money(row.price)} · ${esc(access(row.accessType))}</li>`).join("");
-  const title = `${guide.heading} | Current AIPS Guide`;
+  // "AIPS" is expanded to "AI Premium Shop" after this step, so write the full name here and keep it within 68.
+  const title = `${guide.heading} | AI Premium Shop`;
+  if (title.length > 68) throw new Error(`[guide-truth] ${route} title is ${title.length} chars (max 68)`);
   const description = `Compare current AI Premium Shop catalog options for ${key.replaceAll("-", " ")} by published BDT price and access. Confirm provider limits, availability, delivery ETA and terms before payment.`;
   const canonical = `${SITE}${route}`;
   const body = `<main><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/guides">Guides</a> › ${esc(key.replaceAll("-", " "))}</nav><h1>${esc(guide.heading)}</h1><p>This is a current-catalog decision guide. The shortlist helps discovery; it is not an objective product ranking and does not publish fixed provider model, quota, earnings or delivery claims.</p><h2>Relevant current catalog options</h2><ul>${list}</ul><h2>Before choosing</h2><ul><li>Choose an access model appropriate for the data and workflow.</li><li>Verify provider-controlled features and limits for the exact plan.</li><li>Confirm current availability, delivery ETA and applicable terms before payment.</li></ul><p><a href="/products">Browse all tools</a> · <a href="/pricing">Current pricing</a> · <a href="/guides">All guides</a></p></main>`;
