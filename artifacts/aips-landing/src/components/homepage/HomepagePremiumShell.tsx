@@ -31,6 +31,7 @@ import { PrimaryBrandLogo } from "@/components/PrimaryBrandLogo";
 import { HOMEPAGE_V2 } from "@/generated/homepageV2";
 import { BLOG_CATEGORIES } from "@/lib/blogTaxonomy";
 import { taka } from "@/lib/catalogStats";
+import { DIRECTORY_TOOL_COUNT } from "@/lib/directoryCount";
 import { computeTopBrands } from "@/lib/topBrands";
 import { productPath } from "@/lib/productRoutes";
 import productsData from "../../../data/catalog-lite.json";
@@ -720,7 +721,7 @@ function PremiumNavigation() {
 
   return (
     <>
-      <div className="border-b border-white/10 bg-[#03070d]"><div className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-hidden px-4 py-2 text-center text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400 sm:text-[11px]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />{ACTIVE_PRODUCT_FAMILIES} active AI tool families · BDT pricing{PAYMENT_LABELS.length ? ` · ${PAYMENT_LABELS.join(" · ")}` : ""}</div></div>
+      <div className="border-b border-white/10 bg-[#03070d]"><div className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-hidden px-4 py-2 text-center text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400 sm:text-[11px]"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />{ACTIVE_PRODUCT_FAMILIES} active AI tool families · <a href="/ai-tools" data-testid="topbar-directory-link" className="underline decoration-white/25 underline-offset-2 hover:text-white">{DIRECTORY_TOOL_COUNT} tools in the AI Directory</a> · BDT pricing{PAYMENT_LABELS.length ? ` · ${PAYMENT_LABELS.join(" · ")}` : ""}</div></div>
 
       <header data-testid="premium-homepage-nav" onMouseLeave={scheduleClose} className="sticky top-0 z-[70] border-b border-white/10 bg-[#050912]/88 backdrop-blur-2xl supports-[backdrop-filter]:bg-[#050912]/76">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-8">

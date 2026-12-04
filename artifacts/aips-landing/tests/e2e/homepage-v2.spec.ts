@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 const PREVIEW = "/__preview/homepage-v2";
 
@@ -237,3 +242,18 @@ for (const route of ["/", PREVIEW]) {
     await expect(page.getByTestId("finder-access-shared")).toHaveCount(0);
   });
 }
+
+// Owner question (2026-12-04): the shop lists 177 orderable tool families while the AI Directory holds 825 tools.
+// The home page must say both, take the directory size from the exported data (never typed by hand) and link to /ai-tools.
+test("Homepage shows the AI Directory size next to the shop catalog size", async ({ page }) => {
+  const meta = JSON.parse(fs.readFileSync(path.join(APP, "data/ai-directory/meta.json"), "utf8"));
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const block = page.getByTestId("home-directory-bridge");
+  await expect(block).toContainText(`${meta.toolCount} AI tools explained`);
+  await expect(block).toContainText("You can order");
+  await expect(page.getByTestId("home-directory-cta")).toHaveAttribute("href", "/ai-tools");
+  await expect(page.getByTestId("hero-directory-link")).toContainText(`${meta.toolCount} tools explained`);
+  await expect(page.getByTestId("hero-directory-link")).toHaveAttribute("href", "/ai-tools");
+  await expect(page.getByTestId("topbar-directory-link")).toHaveText(`${meta.toolCount} tools in the AI Directory`);
+});

@@ -33,6 +33,7 @@ import { HomepageHeroMedia } from "@/components/homepage/HomepageHeroMedia";
 import { HomeHowItWorks, HomeSegments, HomeWhoBehind } from "@/components/homepage/HomepageStory";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { HOMEPAGE_V2 } from "@/generated/homepageV2";
+import { DIRECTORY_TOOL_COUNT } from "@/lib/directoryCount";
 import { trackHomepageEvent } from "@/lib/homepageAnalytics";
 
 const WHATSAPP_LINK = "https://wa.me/8801865385348";
@@ -309,8 +310,11 @@ export default function HomeV2() {
                   <HomepageHeroMedia asset={data.media.hero} />
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-3">
-                  <CatalogPulse label="Catalog" value={`${data.catalog.productFamilies} tools`} note="Organized by real use case" />
+                  <CatalogPulse label="In the shop" value={`${data.catalog.productFamilies} tools`} note="Organized by real use case" />
                   <CatalogPulse label="Plans" value={`${data.catalog.publicPlans} records`} note="Compare access before buying" />
+                  <a href="/ai-tools" data-testid="hero-directory-link" className="col-span-2 block rounded-2xl transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f4b942]">
+                    <CatalogPulse label="AI Directory" value={`${DIRECTORY_TOOL_COUNT} tools explained`} note="Free to browse: what each tool does, its limits and plans" />
+                  </a>
                 </div>
               </motion.div>
 
@@ -379,6 +383,47 @@ export default function HomeV2() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="home-directory-title"
+          data-testid="home-directory-bridge"
+          className="relative border-b border-white/10 bg-[#050912] px-4 py-14 md:px-8 lg:py-16"
+        >
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+            <Reveal>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#f4b942]">AI Directory</p>
+              <h2 id="home-directory-title" className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+                {DIRECTORY_TOOL_COUNT} AI tools explained, free to browse
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base sm:leading-7">
+                Not sure which tool you need? The directory lists what each tool does, who it suits and the limits to know before you choose.
+                We sell {data.catalog.productFamilies} of these tool families; the rest are there so you can compare, whether or not you buy from us.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="/ai-tools" data-testid="home-directory-cta" className="inline-flex items-center gap-2 rounded-xl bg-[#f4b942] px-5 py-3 text-sm font-extrabold text-[#07101a] transition hover:-translate-y-0.5 hover:bg-[#ffc95c]">
+                  Browse the AI Directory <ArrowRight className="h-4 w-4" />
+                </a>
+                <a href="/products" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-bold text-slate-200 transition hover:border-[#f4b942]/40 hover:text-white">
+                  See what you can order
+                </a>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <dl className="grid grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">In the AI Directory</dt>
+                  <dd className="mt-1 text-3xl font-bold tracking-tight text-white">{DIRECTORY_TOOL_COUNT}</dd>
+                  <dd className="mt-1 text-xs leading-5 text-slate-400">tools to read about and compare</dd>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">You can order</dt>
+                  <dd className="mt-1 text-3xl font-bold tracking-tight text-white">{data.catalog.productFamilies}</dd>
+                  <dd className="mt-1 text-xs leading-5 text-slate-400">tool families with BDT plans in the shop</dd>
+                </div>
+              </dl>
+            </Reveal>
           </div>
         </section>
 
