@@ -111,10 +111,10 @@
   },
   "catalog_snapshot": {
     "as_of": "2026-12-04",
-    "record_count": 364,
+    "record_count": 379,
     "shared_access_records": 44,
-    "records_missing_commercialStatus": 364,
-    "records_missing_verificationDate": 364,
+    "records_missing_commercialStatus": 379,
+    "records_missing_verificationDate": 379,
     "records_missing_sourceUrl": 14,
     "records_missing_officialUSD": 88,
     "records_with_unverified_trust_rating_or_reviewCount": 9,
