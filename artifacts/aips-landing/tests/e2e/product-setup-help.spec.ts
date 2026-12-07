@@ -78,3 +78,42 @@ test("the setup help button reports one service lead per click", async ({ page }
   ]);
   expect(calls.fbq).toEqual([["track", "Lead", { content_name: "ai-workspace-setup-training" }]]);
 });
+
+// The single-plan money pages carry the same offer. The plan comparison hub does not.
+const MONEY_PAGES = [
+  { path: "/chatgpt-go-bangladesh", tool: "ChatGPT Go" },
+  { path: "/chatgpt-plus-bangladesh", tool: "ChatGPT Plus" },
+  { path: "/chatgpt-business-bangladesh", tool: "ChatGPT Business" },
+  { path: "/claude-pro-bangladesh", tool: "Claude Pro" },
+  { path: "/gemini-advanced-bangladesh", tool: "Google AI Pro" },
+];
+
+for (const { path: pagePath, tool } of MONEY_PAGES) {
+  test(`${pagePath}: one setup strip that fits a phone and names ${tool}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(pagePath);
+
+    const strip = page.getByTestId("service-upsell");
+    await expect(strip).toHaveCount(1);
+    await expect(strip).toBeVisible();
+    await expect(strip.getByRole("link", { name: /Setup \+ training/ })).toContainText(
+      `BDT ${Number(setup!.priceBdt).toLocaleString("en-US")}`,
+    );
+
+    const button = page.getByTestId("service-upsell-whatsapp");
+    const href = new URL((await button.getAttribute("href")) as string);
+    expect(href.pathname).toBe("/8801865385348");
+    expect(href.searchParams.get("text")).toBe(
+      `Hi AI Premium Shop, I want to know about the ${setup!.name} package for ${tool}.`,
+    );
+
+    const box = await button.boundingBox();
+    expect(box && box.x >= 0 && box.x + box.width <= 390 && box.height >= 44, "button fits the screen and is tappable").toBe(true);
+  });
+}
+
+test("the plan comparison hub has no setup strip", async ({ page }) => {
+  await page.goto("/chatgpt-plans-bangladesh");
+  await expect(page.getByRole("heading", { name: "Go vs Plus vs Pro vs Business" }).first()).toBeVisible();
+  await expect(page.getByTestId("service-upsell")).toHaveCount(0);
+});
