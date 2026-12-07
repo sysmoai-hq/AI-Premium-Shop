@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, ExternalLink, Info, MessageCircle, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 import { formatBDT } from "@/lib/format";
+import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import evidence from "../../data/chatgpt-money-page-v2.json";
 import { CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT, CHATGPT_BUSINESS_MIN_SEATS } from "@/lib/termPricing";
 
@@ -135,6 +136,7 @@ function GoPage({ products }: { products: Product[] }) {
       </section>
       <SafetyPanel />
       {listing?.price ? <PersonalTerms plan="Go" monthly={listing.price} /> : null}
+      <SetupHelpStrip tool="ChatGPT Go" />
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><div className="flex items-start gap-3"><Info className="mt-0.5 h-5 w-5 shrink-0 text-[#f4b942]" /><div><h2 className="text-xl font-bold text-white">Go or Plus?</h2><p className="mt-2 text-sm leading-6 text-slate-300">Go is positioned as a lower-cost individual plan with expanded access over Free. If you need broader advanced-plan capabilities, compare the exact current provider limits and the current AI Premium Shop listings before choosing.</p><div className="mt-4 flex flex-wrap gap-4"><Link href="/chatgpt-plus-bangladesh" className="inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Open the ChatGPT Plus guide <ArrowRight className="h-4 w-4" /></Link><Link href="/chatgpt-plans-bangladesh" className="inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Compare all ChatGPT plans <ArrowRight className="h-4 w-4" /></Link></div></div></div></section>
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-go-ordering">
         <h2 id="chatgpt-go-ordering" className="text-xl font-bold text-white">How ordering works with AI Premium Shop</h2>
@@ -171,6 +173,7 @@ function PlusPage({ products }: { products: Product[] }) {
       </section>
       <SafetyPanel />
       {listing?.price ? <PersonalTerms plan="Plus" monthly={listing.price} /> : null}
+      <SetupHelpStrip tool="ChatGPT Plus" />
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><div className="flex items-start gap-3"><Info className="mt-0.5 h-5 w-5 shrink-0 text-[#f4b942]" /><div><h2 className="text-xl font-bold text-white">Not sure Plus is the right plan?</h2><p className="mt-2 text-sm leading-6 text-slate-300">The broader ChatGPT plan guide separates Go, Plus, Pro and Business so the exact Plus transactional page does not compete with the family-comparison intent.</p><Link href="/chatgpt-plans-bangladesh" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Compare all ChatGPT plans <ArrowRight className="h-4 w-4" /></Link></div></div></section>
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-plus-ordering">
         <h2 id="chatgpt-plus-ordering" className="text-xl font-bold text-white">How ordering works with AI Premium Shop</h2>
@@ -200,6 +203,7 @@ function BusinessPage({ products }: { products: Product[] }) {
         <div className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><h2 className="text-lg font-bold text-white">Before ordering Business</h2><div className="mt-4 space-y-3 text-sm text-slate-300">{["Confirm exactly what AIPS is selling and who owns/administers the workspace.", "Confirm the exact number and type of seats, if any, included in the order.", "Reconfirm the current AIPS price, availability and delivery ETA.", "Check OpenAI's current Business billing, usage and workspace rules.", "Confirm applicable order and support terms before payment."].map((item) => <div key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>{item}</span></div>)}</div><a href={askUrl} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" /> Confirm Business details</a></div>
       </section>
       {listing?.price ? <BusinessTerms monthly={listing.price} /> : null}
+      <SetupHelpStrip tool="ChatGPT Business" />
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><h2 className="text-xl font-bold text-white">Important provider limits</h2><ul className="mt-4 space-y-3 text-sm text-slate-300">{business.caveats.map((caveat) => <li key={caveat} className="flex gap-2"><Info className="mt-0.5 h-4 w-4 shrink-0 text-[#f4b942]" /><span>{caveat}</span></li>)}</ul></section>
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><h2 className="text-xl font-bold text-white">Need an individual ChatGPT plan instead?</h2><p className="mt-2 text-sm leading-6 text-slate-300">Business is a workspace product. If you are buying only for yourself, compare Go, Plus and Pro separately rather than assuming Business is the correct individual plan.</p><Link href="/chatgpt-plans-bangladesh" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Compare all ChatGPT plans <ArrowRight className="h-4 w-4" /></Link></section>
       <SourceLinks ids={[...route.source_ids]} />
