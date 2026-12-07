@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { SERVICES, servicePriceLabel as priceLabel, serviceWhatsApp } from "@/lib/services";
 
 export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string }) {
@@ -46,6 +47,17 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
                 <div className="mt-2 text-sm leading-6 font-semibold text-white">{service.duration}</div>
               </div>
             </div>
+
+            {/* On a phone the package box with its button comes after the whole page; give the first screen its own button. */}
+            <WhatsAppLink
+              href={wa}
+              productName={service.slug}
+              buttonLocation="service_detail_top"
+              data-testid="service-top-whatsapp"
+              className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white lg:hidden"
+            >
+              <MessageCircle className="h-4 w-4" /> Ask about this package on WhatsApp
+            </WhatsAppLink>
 
             {service.audience && (
               <section className="mt-10">
