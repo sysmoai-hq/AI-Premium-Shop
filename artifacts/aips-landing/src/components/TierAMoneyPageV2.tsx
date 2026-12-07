@@ -1,5 +1,6 @@
 import { CheckCircle2, ExternalLink, Info, MessageCircle, ShieldCheck } from "lucide-react";
 import { formatBDT } from "@/lib/format";
+import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import evidence from "../../data/tier-a-money-page-v2.json";
 
 type Product = {
@@ -144,6 +145,7 @@ function ClaudePage({ products }: { products: Product[] }) {
       </section>
 
       <LocalListings products={products} provider="Claude" />
+      <SetupHelpStrip tool="Claude Pro" />
       <SourceLinks ids={route.source_ids} />
     </div>
   );
@@ -191,6 +193,7 @@ function GooglePage({ products }: { products: Product[] }) {
       </section>
 
       <LocalListings products={products} provider="Google" />
+      <SetupHelpStrip tool="Google AI Pro" />
       <SourceLinks ids={route.source_ids} />
     </div>
   );

@@ -33,6 +33,24 @@ test("an http www request goes straight to https on the apex", () => {
   assert.equal(res.headers.get("location"), "https://aipremiumshop.com/x");
 });
 
+test("plain http on the apex redirects to https with 301 and keeps path and query", () => {
+  const res = wwwRedirect(req("http://aipremiumshop.com/products?tab=ai&x=1"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://aipremiumshop.com/products?tab=ai&x=1");
+});
+
+test("plain http POST on the apex gets 308", () => {
+  const res = wwwRedirect(req("http://aipremiumshop.com/api/feedback", "POST"));
+  assert.equal(res.status, 308);
+  assert.equal(res.headers.get("location"), "https://aipremiumshop.com/api/feedback");
+});
+
+test("the https target of an http redirect is not redirected again", () => {
+  const target = wwwRedirect(req("http://aipremiumshop.com/bn")).headers.get("location");
+  assert.equal(target, "https://aipremiumshop.com/bn");
+  assert.equal(wwwRedirect(req(target)), null);
+});
+
 test("the apex and other hosts are never redirected (no loop)", () => {
   assert.equal(wwwRedirect(req(`https://${APEX_HOST}/about`)), null);
   assert.equal(wwwRedirect(req("https://example.com/about")), null);

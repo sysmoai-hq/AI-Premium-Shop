@@ -328,22 +328,9 @@ const ALIAS_CANONICAL = (() => {
 // pages that have one, but only after React mounts — never reaching the
 // prerendered HTML crawlers and view-source see. This fixes both: correct
 // pairs where one exists, none where it doesn't, in the static HTML itself.
-const HREFLANG_PAIRS = {
-  "/": "/bn",
-  "/bn": "/",
-  "/best-ai-for-students": "/students-bn",
-  "/students-bn": "/best-ai-for-students",
-  "/best-ai-for-freelancers": "/freelancers-bn",
-  "/freelancers-bn": "/best-ai-for-freelancers",
-  "/best-ai-for-creators": "/creators-bn",
-  "/creators-bn": "/best-ai-for-creators",
-  "/best-ai-for-business": "/smb-bn",
-  "/smb-bn": "/best-ai-for-business",
-  "/best-ai-for-developers": "/developers-bn",
-  "/developers-bn": "/best-ai-for-developers",
-  "/guides/educators": "/educators-bn",
-  "/educators-bn": "/guides/educators",
-};
+// Shared with src/components/SEOHead.tsx (via src/lib/hreflang.ts) so the
+// tags after hydration match the static HTML.
+const HREFLANG_PAIRS = JSON.parse(fs.readFileSync(path.join(APP, "src/lib/hreflang-pairs.json"), "utf8"));
 const isBnRoute = (r) => HREFLANG_PAIRS[r] !== undefined && (r === "/bn" || r.endsWith("-bn"));
 
 const writeRoute = (route, title, desc, body, extraLd = [], lang = null) => {

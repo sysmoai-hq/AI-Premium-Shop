@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { hreflangFor } from "@/lib/hreflang";
 
 const DEFAULT_OG_IMAGE = "https://aipremiumshop.com/images/og/default-og.png";
 const SITE_URL = "https://aipremiumshop.com";
@@ -19,7 +20,11 @@ interface SEOHeadProps {
   ogImages?: string[];
   /** JSON-LD structured data entries to inject */
   jsonLd?: JsonLdEntry[];
-  /** Hreflang tags: e.g. { en: "/", bn: "/faq" } */
+  /**
+   * Fallback hreflang tags, used only when the current path is not in
+   * src/lib/hreflang-pairs.json (that table wins, so runtime matches the
+   * prerendered HTML).
+   */
   hreflang?: Record<string, string>;
   /**
    * BCP-47 language tag for the document, e.g. "bn-BD".
@@ -125,10 +130,16 @@ export function SEOHead({
     // Canonical
     setLink("canonical", canonicalUrl);
 
-    // Hreflang — remove existing, set new
+    // Hreflang — remove existing, set the route's pair (or nothing).
+    // The pair comes from the same table the prerender uses, keyed by the
+    // current path, so hydration never changes what crawlers saw in the
+    // static HTML. Routes without a Bangla/English pair get no hreflang at
+    // all: an x-default pointing at the homepage on every other page told
+    // Google those pages' default version was the homepage.
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
-    if (hreflang) {
-      Object.entries(hreflang).forEach(([hrefLangCode, path]) => {
+    const alternates = noindex ? null : hreflangFor(window.location.pathname) ?? hreflang ?? null;
+    if (alternates) {
+      Object.entries(alternates).forEach(([hrefLangCode, path]) => {
         const href = path.startsWith("http") ? path : `${SITE_URL}${path}`;
         const link = document.createElement("link");
         link.setAttribute("rel", "alternate");
@@ -136,14 +147,6 @@ export function SEOHead({
         link.setAttribute("href", href);
         document.head.appendChild(link);
       });
-    }
-    // Always keep x-default
-    if (!hreflang?.["x-default"]) {
-      const xd = document.createElement("link");
-      xd.setAttribute("rel", "alternate");
-      xd.setAttribute("hreflang", "x-default");
-      xd.setAttribute("href", SITE_URL);
-      document.head.appendChild(xd);
     }
 
     // JSON-LD structured data — remove old, inject new

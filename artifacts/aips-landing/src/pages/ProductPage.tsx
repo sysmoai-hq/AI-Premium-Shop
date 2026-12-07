@@ -17,6 +17,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { categoryLabel } from "@/lib/categoryLabels";
 import { SEOHead } from "@/components/SEOHead";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import ProductMedia from "@/components/ProductMedia";
 import ProductGuide, { productGuideFor } from "@/components/ProductGuide";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -449,6 +450,8 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
           )}
         </AnimatePresence>
 
+        <SetupHelpStrip tool={displayName} className="mb-14" />
+
         {guide && <ProductGuide guide={guide} prices={planPrices} whatsappLink={whatsappLink} canonical={canonical} />}
 
         {useCases.length > 0 && (
@@ -473,15 +476,6 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{related.map((item) => <Link key={item.slug} href={productPath(item.slug)} className="rounded-xl border border-white/10 bg-[#151b3d] p-4 transition hover:border-white/20"><div className="font-semibold text-white">{cleanName(item.name)}</div><div className="mt-2 text-xs text-slate-400">{item.requestPrice || typeof item.price !== "number" ? "Check current price" : `From ${formatBDT(item.price)}`}</div></Link>)}</div>
           </section>
         )}
-
-        <section className="mb-8 rounded-2xl border border-[#f4b942]/20 bg-[#f4b942]/[0.06] p-6" data-testid="service-upsell">
-          <h2 className="text-xl font-bold text-white">Want it set up for your work?</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">A plan is only the start. AIPS can set up the tool on your own account, write prompts for your job and train you or your team on a live call. Service fees are separate from the subscription.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/services/ai-workspace-setup-training" className="inline-flex min-h-11 items-center rounded-xl border border-[#f4b942]/40 px-4 py-2 text-sm font-bold text-[#f4b942] hover:bg-[#f4b942]/10">Setup + training, BDT 2,990</Link>
-            <Link href="/services" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/5">All AI services</Link>
-          </div>
-        </section>
 
         <section className="mb-8 rounded-2xl border border-white/10 bg-[#151b3d] p-6 text-center">
           <h2 className="text-xl font-bold text-white">Confirm the exact plan before payment</h2>
