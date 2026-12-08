@@ -343,7 +343,7 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
               {product.logo && <img src={product.logo} alt={`${product.name} logo`} width={56} height={56} className="rounded-xl object-contain" />}
               {!product.logo && guide && !hasRegisteredLogo && <BrandIcon brand={guide.provider} color={product.brandColor} size={52} />}
               <div>
-                <h1 className="text-3xl font-bold leading-tight text-white md:text-4xl">{displayName}</h1>
+                <h1 className="text-3xl font-bold leading-tight text-white md:text-4xl">{guide?.h1 ?? displayName}</h1>
                 {product.tagline && !isUnsafeClaim(product.tagline) && <p className="mt-1 text-sm text-[#f4b942]">{product.tagline}</p>}
               </div>
             </div>
