@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -17,6 +17,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { categoryLabel } from "@/lib/categoryLabels";
 import { SEOHead } from "@/components/SEOHead";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import ProductMedia from "@/components/ProductMedia";
 import ProductGuide, { productGuideFor } from "@/components/ProductGuide";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -34,7 +35,9 @@ const REGISTERED_LOGO_SLUGS = new Set(
 import { formatBDT } from "@/lib/format";
 import { productPath } from "@/lib/productRoutes";
 import { breadcrumbSchema, schemaJson } from "@/utils/schemas";
-import productsData from "../../data/products.json";
+import { loadProductFamily } from "@/lib/productFamilies";
+// The light catalog (already in the main bundle) is enough for the "related products" cards.
+import catalogLiteData from "../../data/catalog-lite.json";
 
 const WHATSAPP = "https://wa.me/8801865385348";
 const SITE = "https://aipremiumshop.com";
@@ -80,9 +83,10 @@ type RawRecord = ProductDetail & {
   capabilities?: string[];
 };
 
-const rawProducts: RawRecord[] = (Array.isArray(productsData)
-  ? productsData
-  : ((productsData as { products?: RawRecord[] }).products ?? [])) as RawRecord[];
+/** What a "related products" card needs; every field is in data/catalog-lite.json. */
+type LiteRecord = { slug: string; name: string; category: string; price?: number | null; requestPrice?: boolean };
+
+const liteProducts = ((catalogLiteData as { products?: LiteRecord[] }).products ?? []) as LiteRecord[];
 
 const BLOCKED_CLAIMS = [
   /\bwarranty\b/i,
@@ -188,9 +192,10 @@ function normalizeExplicitPlans(plans: Plan[] | undefined): Plan[] {
     }));
 }
 
-function getProductBySlug(slug: string): ProductDetail | undefined {
+/** `familyRecords` are the records of this product family only, in catalog order (see lib/productFamilies). */
+function getProductBySlug(slug: string, familyRecords: RawRecord[]): ProductDetail | undefined {
   if (RETIRED_PRODUCT_SLUGS.has(slug)) return undefined;
-  const all = rawProducts.filter((record) => record.slug === slug && !RETIRED_PRODUCT_SLUGS.has(record.slug));
+  const all = familyRecords.filter((record) => record.slug === slug && !RETIRED_PRODUCT_SLUGS.has(record.slug));
   if (!all.length) return undefined;
 
   const main = all[0];
@@ -220,8 +225,8 @@ function getProductBySlug(slug: string): ProductDetail | undefined {
 }
 
 function relatedProductsFor(product: ProductDetail) {
-  const families = new Map<string, RawRecord>();
-  for (const record of rawProducts) {
+  const families = new Map<string, LiteRecord>();
+  for (const record of liteProducts) {
     if (record.slug === product.slug || RETIRED_PRODUCT_SLUGS.has(record.slug) || record.category !== product.category) continue;
     const current = families.get(record.slug);
     const currentPrice = current?.price ?? Number.POSITIVE_INFINITY;
@@ -248,7 +253,9 @@ const SAFE_STEPS = [
 
 export default function ProductPage({ productSlug }: { productSlug: string }) {
   const reducedMotion = useReducedMotion();
-  const product = getProductBySlug(productSlug);
+  // Only this family's records are downloaded. While they load, the route's Suspense fallback shows.
+  const familyRecords = use(loadProductFamily<RawRecord>(productSlug));
+  const product = useMemo(() => getProductBySlug(productSlug, familyRecords), [productSlug, familyRecords]);
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   const [selectedDuration, setSelectedDuration] = useState(1);
 
@@ -443,6 +450,8 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
           )}
         </AnimatePresence>
 
+        <SetupHelpStrip tool={displayName} className="mb-14" />
+
         {guide && <ProductGuide guide={guide} prices={planPrices} whatsappLink={whatsappLink} canonical={canonical} />}
 
         {useCases.length > 0 && (
@@ -467,15 +476,6 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{related.map((item) => <Link key={item.slug} href={productPath(item.slug)} className="rounded-xl border border-white/10 bg-[#151b3d] p-4 transition hover:border-white/20"><div className="font-semibold text-white">{cleanName(item.name)}</div><div className="mt-2 text-xs text-slate-400">{item.requestPrice || typeof item.price !== "number" ? "Check current price" : `From ${formatBDT(item.price)}`}</div></Link>)}</div>
           </section>
         )}
-
-        <section className="mb-8 rounded-2xl border border-[#f4b942]/20 bg-[#f4b942]/[0.06] p-6" data-testid="service-upsell">
-          <h2 className="text-xl font-bold text-white">Want it set up for your work?</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">A plan is only the start. AIPS can set up the tool on your own account, write prompts for your job and train you or your team on a live call. Service fees are separate from the subscription.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/services/ai-workspace-setup-training" className="inline-flex min-h-11 items-center rounded-xl border border-[#f4b942]/40 px-4 py-2 text-sm font-bold text-[#f4b942] hover:bg-[#f4b942]/10">Setup + training, BDT 2,990</Link>
-            <Link href="/services" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/5">All AI services</Link>
-          </div>
-        </section>
 
         <section className="mb-8 rounded-2xl border border-white/10 bg-[#151b3d] p-6 text-center">
           <h2 className="text-xl font-bold text-white">Confirm the exact plan before payment</h2>

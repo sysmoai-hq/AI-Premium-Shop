@@ -52,6 +52,7 @@ try {
   console.log(`[public-build] activated ${projected.projection.mode} projection for all renderers`);
 
   run(process.execPath, ["scripts/generate-catalog-lite.mjs"]);
+  run(process.execPath, ["scripts/generate-product-families.mjs"]);
   run(process.execPath, ["scripts/generate-route-registry.mjs"]);
   run(process.execPath, ["scripts/generate-plan-catalog.mjs"]);
   run(process.execPath, ["scripts/generate-media-catalog.mjs"]);

@@ -28,7 +28,8 @@ import { PaymentBadges } from "@/components/PaymentBadges";
 import { productPath } from "@/lib/productRoutes";
 import { formatBDT } from "@/lib/format";
 import offer from "../../data/higgsfield-offer.json";
-import productsData from "../../data/products.json";
+// The light catalog has the three fields the alternatives list needs (slug, name, price).
+import productsData from "../../data/catalog-lite.json";
 
 const WHATSAPP = "https://wa.me/8801865385348";
 const CARD = { backgroundColor: "#151b3d" };
