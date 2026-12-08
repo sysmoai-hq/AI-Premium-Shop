@@ -188,7 +188,7 @@
         },
         {
           "q": "Will the plan be on my own ChatGPT account?",
-          "a": "The listing is Personal access. OpenAI says an account is meant for the individual who created it. We confirm on WhatsApp exactly how the plan is activated for your account before you pay, and we never ask for your payment PIN or OTP."
+          "a": "The listing is Personal access. OpenAI says an account is meant for the individual who created it. We confirm on WhatsApp exactly how the plan is activated for your account before you pay, and we never ask for your payment PIN."
         },
         {
           "q": "Can I cancel or get a refund?",
@@ -218,6 +218,44 @@
         "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer after those details are confirmed.",
         "We arrange the plan as confirmed with you and tell you when it is active.",
         "Open ChatGPT and check that the plan shows as Plus. Message us on WhatsApp if anything does not match your order."
+      ],
+      "faq": [
+        {
+          "q": "What is the price of ChatGPT Plus in Bangladesh?",
+          "a": "The current AI Premium Shop listing is {price} for Personal access. We reconfirm the exact price on WhatsApp before you pay. OpenAI lists Plus at $20/month; its own provider price is separate from our local price and can differ by country and currency."
+        },
+        {
+          "q": "What does ChatGPT Plus include?",
+          "a": "OpenAI lists advanced reasoning access, voice conversations, image generation, file uploads and analysis, and Deep Research where available, with higher model limits than Free. Exact model availability and usage limits are set by OpenAI and can change."
+        },
+        {
+          "q": "ChatGPT Plus or ChatGPT Go: which should I choose?",
+          "a": "Go costs less and suits everyday study, writing and image work. OpenAI says Go does not include its top reasoning model or legacy models, and some advanced products and higher-tier features need Plus or another eligible plan. If you rely on those, choose Plus."
+        },
+        {
+          "q": "Is the OpenAI API included?",
+          "a": "No. The OpenAI API is a separate product with its own billing, and a ChatGPT Plus subscription does not cover it."
+        },
+        {
+          "q": "Can I pay for six months or a full year of ChatGPT Plus?",
+          "a": "Yes for six months: one payment at the same monthly rate, and we renew the plan each month for the period you paid. OpenAI bills Plus monthly and has no annual plan, so a 12-month price is confirmed for your order on WhatsApp."
+        },
+        {
+          "q": "How can I pay for ChatGPT Plus from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka with bKash, Nagad, Rocket, Upay or bank transfer. These are our payment methods. They do not describe payment methods accepted directly by OpenAI."
+        },
+        {
+          "q": "Will the plan be on my own ChatGPT account?",
+          "a": "The listing is Personal access. OpenAI says an account is meant for the individual who created it. We confirm on WhatsApp exactly how the plan is activated for your account before you pay, and we never ask for your payment PIN."
+        },
+        {
+          "q": "Can I cancel or get a refund?",
+          "a": "OpenAI says subscriptions can be cancelled at any time and that refund requests are handled by OpenAI. Any order-specific resolution with AI Premium Shop is agreed on WhatsApp before payment."
+        },
+        {
+          "q": "ChatGPT Plus এর দাম কত?",
+          "a": "AI Premium Shop-এ ChatGPT Plus Personal-এর বর্তমান মূল্য {price}। পেমেন্টের আগে WhatsApp-এ সঠিক মূল্য ও অ্যাক্সেসের ধরন নিশ্চিত করা হয়।"
+        }
       ]
     },
     "chatgpt-business-bangladesh": {
