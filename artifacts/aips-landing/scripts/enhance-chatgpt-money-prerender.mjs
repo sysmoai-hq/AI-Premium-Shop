@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { NOT_AFFILIATED } from "./lib/product-guides.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -72,6 +73,7 @@ function goBody(records) {
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat & Assistants</a> › ChatGPT Go</nav>
 <h1>${esc(route.h1)}</h1>
+<p>${esc(NOT_AFFILIATED)}</p>
 <p>Compare the current AI Premium Shop Personal listing with OpenAI's first-party ChatGPT Go information before you order in Bangladesh.</p>
 <section><h2>Quick answer</h2><ul>
 <li><strong>Current AI Premium Shop listing:</strong> ${listing ? `${money(listing.price)}/month · ${esc(access(listing.accessType))}` : "Confirm current price and access"}. Exact order price is reconfirmed before payment.</li>
@@ -97,6 +99,7 @@ function plusBody(records) {
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat & Assistants</a> › ChatGPT Plus</nav>
 <h1>${esc(route.h1)}</h1>
+<p>${esc(NOT_AFFILIATED)}</p>
 <p>Compare the current AI Premium Shop Personal listing with OpenAI's first-party ChatGPT Plus reference before you order in Bangladesh.</p>
 <section><h2>Quick answer</h2><ul>
 <li><strong>Current AI Premium Shop listing:</strong> ${listing ? `${money(listing.price)}/month · ${esc(access(listing.accessType))}` : "Confirm current price and access"}. Exact order price is reconfirmed before payment.</li>
@@ -121,6 +124,7 @@ function businessBody(records) {
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat & Assistants</a> › ChatGPT Business</nav>
 <h1>${esc(route.h1)}</h1>
+<p>${esc(NOT_AFFILIATED)}</p>
 <p>Compare the current AI Premium Shop listing with OpenAI's current ChatGPT Business seat and workspace rules. The two references are separate facts and must not be treated as automatically equivalent.</p>
 <section><h2>Quick answer</h2><ul>
 <li><strong>Current AI Premium Shop listing:</strong> ${listing ? `${money(listing.price)}/month · catalog label ${esc(access(listing.accessType))}` : "Confirm current price and access"}. The local label is not proof of an OpenAI workspace or seat configuration.</li>
@@ -154,6 +158,7 @@ function plansBody(records) {
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat & Assistants</a> › ChatGPT plans</nav>
 <h1>${esc(route.h1)}</h1>
+<p>${esc(NOT_AFFILIATED)}</p>
 <p>Compare OpenAI's current plan structure with the separate AI Premium Shop local catalog references. Provider references and local seller prices are different facts and should not be treated as a hidden conversion of each other.</p>
 <section><h2>Go vs Plus vs Pro vs Business</h2><table><thead><tr><th>Plan</th><th>OpenAI reference</th><th>Current AI Premium Shop listing</th><th>Best fit and what to check</th></tr></thead><tbody>${rows}</tbody></table><p>AI Premium Shop prices come from the current governed public catalog and are reconfirmed before payment.</p></section>
 <section><h2>How to choose</h2><ul><li>Start with whether this is individual use or a team workspace.</li><li>Compare provider-controlled limits and tools for the exact plan.</li><li>Use the AI Premium Shop BDT price only as the current local seller reference.</li><li>Confirm access, availability, delivery ETA and applicable order terms before payment.</li></ul></section>

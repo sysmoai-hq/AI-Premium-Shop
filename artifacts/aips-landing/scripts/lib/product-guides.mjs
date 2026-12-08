@@ -42,6 +42,11 @@ export function guideTexts(guide) {
 }
 
 // Same phrases the generic product sanitizer refuses, kept in one place for guides.
+// Shown with every guide and money page heading so a brand name is never read as the seller.
+// Keep in step with src/lib/notAffiliated.ts (the React copy).
+export const NOT_AFFILIATED =
+  "AI Premium Shop is an independent shop in Bangladesh. We are not affiliated with or endorsed by the companies whose products we list; product names and trademarks belong to their owners.";
+
 export const BLOCKED_PHRASES = [
   "30-day warranty", "30 day warranty", "replacement guarantee", "money-back", "instant delivery", "instant access",
   "fast delivery", "5-15 min", "5–15 min", "5-30 min", "5–30 min", "trusted by", "10,000+ customers", "best seller",
@@ -197,7 +202,7 @@ export function guideHtml(guide, records) {
   const alternatives = (guide.alternatives?.items ?? []).length
     ? `<h2>${esc(guide.alternatives.heading)}</h2><p>${esc(guide.alternatives.intro)}</p><ul>${guide.alternatives.items.map((item) => `<li><a href="${esc(item.href)}">${esc(item.name)}</a>: ${esc(item.note)}</li>`).join("")}</ul>`
     : "";
-  return `<p>${esc(guide.summary)}</p>${guide.summaryBN ? `<p lang="bn">${esc(guide.summaryBN)}</p>` : ""}${planHtml}${comparison}${sections}${faq}${alternatives}${related}${sources}`;
+  return `<p>${esc(NOT_AFFILIATED)}</p><p>${esc(guide.summary)}</p>${guide.summaryBN ? `<p lang="bn">${esc(guide.summaryBN)}</p>` : ""}${planHtml}${comparison}${sections}${faq}${alternatives}${related}${sources}`;
 }
 
 // Product structured data for a guided page. Same shape as the approved Tier-A layer

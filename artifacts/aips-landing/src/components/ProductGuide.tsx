@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { formatBDT } from "@/lib/format";
 import { schemaJson } from "@/utils/schemas";
 import guidesData from "../../data/product-guides.json";
+import { NOT_AFFILIATED } from "@/lib/notAffiliated";
 
 // Long-form, validated product content. The same file feeds the crawler HTML
 // (scripts/lib/product-guides.mjs) and is checked by scripts/validate-product-guides.mjs.
@@ -11,7 +12,7 @@ export interface ProductGuideData {
   sourceCheckedOn: string;
   seoTitle: string;
   seoDescription: string;
-  /** Optional page heading for a brand route (e.g. "CapCut Pro (Premium) Price in Bangladesh"). */
+  /** Optional page heading for a brand route (e.g. "CapCut Pro (Premium) subscription in Bangladesh, paid via bKash"). */
   h1?: string;
   summary: string;
   summaryBN?: string;
@@ -43,7 +44,8 @@ export function productGuideFor(slug: string, prices: Map<string, number>): Prod
 
 const card = "rounded-2xl border border-white/10 bg-[#151b3d] p-6";
 
-export default function ProductGuide({ guide, prices, whatsappLink, canonical }: { guide: ProductGuideData; prices: Map<string, number>; whatsappLink: string; canonical: string }) {
+// showNotAffiliated: false where the page already shows the line under its own heading (BrandPage).
+export default function ProductGuide({ guide, prices, whatsappLink, canonical, showNotAffiliated = true }: { guide: ProductGuideData; prices: Map<string, number>; whatsappLink: string; canonical: string; showNotAffiliated?: boolean }) {
   // Same shape as the approved Tier-A product schema: published BDT prices only, and
   // deliberately no availability, shipping, return policy, rating or review fields.
   const priced = [...prices.values()];
@@ -72,6 +74,7 @@ export default function ProductGuide({ guide, prices, whatsappLink, canonical }:
 
       <section className={`mb-12 ${card}`} aria-labelledby="guide-overview">
         <h2 id="guide-overview" className="mb-3 text-2xl font-bold text-white">{guide.provider} in Bangladesh at a glance</h2>
+        {showNotAffiliated && <p className="mb-3 text-sm leading-6 text-slate-400" data-testid="not-affiliated">{NOT_AFFILIATED}</p>}
         <p className="leading-7 text-slate-300">{guide.summary}</p>
         {guide.summaryBN && <p lang="bn" className="mt-4 leading-7 text-white/85">{guide.summaryBN}</p>}
       </section>

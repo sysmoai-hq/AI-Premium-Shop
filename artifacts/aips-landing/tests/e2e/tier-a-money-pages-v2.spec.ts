@@ -16,7 +16,7 @@ function assertBlockedAbsent(text: string) {
 
 test("Claude Pro V2 removes shared Anthropic commerce and separates provider references", async ({ page }) => {
   await page.goto("/claude-pro-bangladesh", { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { level: 1, name: "Claude Pro Price and Subscription in Bangladesh" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Claude Pro subscription and pricing in Bangladesh, paid via bKash" })).toBeVisible();
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", CLAUDE_DESCRIPTION);
   const main = page.getByRole("main");
   const text = await main.innerText();
@@ -59,7 +59,7 @@ test("Claude crawler artifact matches V2 evidence and contains no shared offer",
   expect(response.ok()).toBeTruthy();
   const html = await response.text();
   const lower = html.toLowerCase();
-  expect(html).toContain("<title>Claude Pro Price and Subscription in Bangladesh | AI Premium Shop</title>");
+  expect(html).toContain("<title>Claude Pro Subscription in Bangladesh via bKash | AI Premium Shop</title>");
   expect(html).toContain(`<meta name="description" content="${CLAUDE_DESCRIPTION}" />`);
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/claude-pro-bangladesh"');
   expect(html).toContain("$20/month or $200/year");
