@@ -37,6 +37,8 @@ interface BlogDefinition {
   categories: string[];
   focusSlugs: string[];
   // Long-form articles only (validated by scripts/validate-blog-articles.mjs).
+  /** BCP-47 tag of the article text, e.g. "bn-BD" for posts written in Bangla. Omitted = English. */
+  lang?: string;
   updatedOn?: string;
   productSlug?: string;
   sections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
@@ -157,6 +159,7 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
     description: definition.description,
     dateModified: definition.updatedOn ?? blogGuides.updatedOn,
     mainEntityOfPage: canonical,
+    inLanguage: definition.lang ?? "en",
     author: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
     publisher: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
   };
@@ -170,7 +173,7 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
 
   return (
     <PageLayout>
-      <SEOHead title={definition.title} description={definition.description} canonical={canonical} jsonLd={faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd]} />
+      <SEOHead title={definition.title} description={definition.description} canonical={canonical} lang={definition.lang} jsonLd={faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd]} />
       <article id="main-content" className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-14">
         <nav aria-label="breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-slate-400">
           <Link href="/">Home</Link><ChevronRight className="h-3.5 w-3.5" /><Link href="/blog">Blog</Link><ChevronRight className="h-3.5 w-3.5" /><span className="text-white">{definition.categoryLabel}</span>
