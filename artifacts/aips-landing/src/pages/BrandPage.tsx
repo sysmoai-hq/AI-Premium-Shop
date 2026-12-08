@@ -6,6 +6,7 @@ import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { BrandIcon } from "@/components/BrandIcon";
 import { ChatGPTMoneyPageV2 } from "@/components/ChatGPTMoneyPageV2";
+import ProductGuide, { productGuideFor } from "@/components/ProductGuide";
 import { TierAMoneyPageV2 } from "@/components/TierAMoneyPageV2";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { formatBDT } from "@/lib/format";
@@ -14,6 +15,7 @@ import { productPath } from "@/lib/productRoutes";
 import productsData from "../../data/catalog-pages.json";
 import chatgptMoneyData from "../../data/chatgpt-money-page-v2.json";
 import tierAMoneyData from "../../data/tier-a-money-page-v2.json";
+import { NOT_AFFILIATED } from "@/lib/notAffiliated";
 
 const SITE = "https://aipremiumshop.com";
 const WHATSAPP = "https://wa.me/8801865385348";
@@ -81,9 +83,13 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
     : null;
   const routeEditorial = chatgptRouteEditorial ?? tierARouteEditorial;
   const suppressGenericPlanGrid = tierARouteEditorial?.suppress_generic_plan_grid === true;
-  const title = routeEditorial?.title ?? fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
-  const description = routeEditorial?.description ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
-  const h1 = routeEditorial?.h1 ?? `${name} in Bangladesh`;
+  // Validated long-form guide (data/product-guides.json), keyed by tier like the product page.
+  // Money-page editorial routes keep their own copy. Mirrors scripts/sanitize-brand-prerender.mjs.
+  const guidePrices = new Map(priced.map((product) => [product.tier ?? baseName(product.name), Number(product.price)] as [string, number]));
+  const guide = routeEditorial ? null : productGuideFor(brandSlug, guidePrices);
+  const title = routeEditorial?.title ?? guide?.seoTitle ?? fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
+  const description = routeEditorial?.description ?? guide?.seoDescription ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
+  const h1 = routeEditorial?.h1 ?? guide?.h1 ?? `${name} in Bangladesh`;
   const heroPriceLabel = tierARouteEditorial?.hero_price_label ?? (fromPrice ? `Published plans from ${formatBDT(fromPrice)}/month` : "Current price on request");
   const heroIntro = tierARouteEditorial?.hero_intro ?? `Compare the current AI Premium Shop listings for ${name}. This page publishes AI Premium Shop catalog price and access information; provider-controlled models, quotas, credits, storage and feature limits can change independently.`;
   const canonical = `${SITE}/${brandSlug}`;
@@ -108,6 +114,7 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
               <motion.div initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
                 <div className="mb-5 flex items-center gap-3"><div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10" style={{ backgroundColor: `${accent}18` }}><BrandIcon brand={first.brand ?? name} color={accent} size={36} /></div><span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-[#f4b942]"><Sparkles className="h-3.5 w-3.5" /> {routeEditorial?.kicker ?? "Current public catalog"}</span></div>
                 <h1 className="text-3xl font-bold tracking-tight text-white md:text-5xl">{h1}</h1>
+                {(routeEditorial || guide) && <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400" data-testid="not-affiliated">{NOT_AFFILIATED}</p>}
                 <p className="mt-4 text-xl font-semibold" style={{ color: readableAccent(accent) }}>{heroPriceLabel}</p>
                 {/* Phones stack the order aside below the first screen, so priced pages repeat the action here. */}
                 {fromPrice !== null && <WhatsAppLink href={askUrl} productName={brandSlug} buttonLocation="brand_mobile_top" data-testid="brand-mobile-order" className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white sm:max-w-xs lg:hidden"><MessageCircle className="h-4 w-4" /> Ask on WhatsApp</WhatsAppLink>}
@@ -128,6 +135,8 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
             })}
           </div>
         </section>}
+
+        {guide && <section className="mx-auto max-w-6xl px-4 py-12 md:px-8"><ProductGuide guide={guide} prices={guidePrices} whatsappLink={askUrl} canonical={canonical} showNotAffiliated={false} /></section>}
 
         <ChatGPTMoneyPageV2 brandSlug={brandSlug} products={products} />
         <TierAMoneyPageV2 brandSlug={brandSlug} products={products} />

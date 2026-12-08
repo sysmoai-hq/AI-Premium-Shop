@@ -23,7 +23,6 @@ try {
   run(process.execPath, ["scripts/validate-blog-prices.mjs"]);
   run(process.execPath, ["scripts/validate-higgsfield-offer.mjs"]);
   run(process.execPath, ["scripts/validate-higgsfield-payment-truth.mjs"]);
-  run(process.execPath, ["scripts/validate-product-guides.mjs"]);
   run(process.execPath, ["scripts/validate-blog-articles.mjs"]);
   run(process.execPath, ["scripts/validate-media-registry.mjs"]);
   run(process.execPath, ["scripts/validate-legacy-url-registry.mjs"]);
@@ -39,6 +38,8 @@ try {
   run(process.execPath, ["scripts/audit-provider-coverage.mjs", "--strict"]);
   run(process.execPath, ["scripts/generate-public-projection.mjs"]);
   run(process.execPath, ["scripts/normalize-approved-access-models.mjs"]);
+  // Guides are checked against the public projection, the same records the sanitizers render from.
+  run(process.execPath, ["scripts/validate-product-guides.mjs"]);
   run(process.execPath, ["scripts/audit-provider-coverage.mjs", "--strict", "--projection"]);
   run(process.execPath, ["scripts/generate-publication-state.mjs"]);
 

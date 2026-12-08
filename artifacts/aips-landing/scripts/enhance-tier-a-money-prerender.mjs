@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { NOT_AFFILIATED } from "./lib/product-guides.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -51,6 +52,7 @@ function claudeBody(records) {
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat &amp; Assistants</a> › Claude Pro</nav>
 <h1>${esc(route.h1)}</h1>
+<p>${esc(NOT_AFFILIATED)}</p>
 <p>${esc(route.hero_intro)}</p>
 <section><h2>Quick answer</h2><ul>
 <li><strong>Current AI Premium Shop Personal listing:</strong> ${personal ? `${money(personal.price)}/month · ${esc(access(personal.accessType))}` : "Confirm current price and access"}. Exact order price is reconfirmed before payment.</li>
@@ -75,6 +77,7 @@ function googleBody(records) {
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat &amp; Assistants</a> › Google AI Pro</nav>
 <h1>${esc(route.h1)}</h1>
+<p>${esc(NOT_AFFILIATED)}</p>
 <p>${esc(route.hero_intro)}</p>
 <section><h2>Quick answer</h2><ul>
 <li><strong>Current AI Premium Shop Personal listing:</strong> ${personal ? `${money(personal.price)}/month · ${esc(access(personal.accessType))}` : "Confirm current price and access"}. Exact order price is reconfirmed before payment.</li>

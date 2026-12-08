@@ -127,9 +127,15 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
             <p className="mt-3 text-sm leading-6 text-[#c9ceda]">
               Final scope, third-party fees and delivery details are confirmed before payment.
             </p>
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white">
+            <WhatsAppLink
+              href={wa}
+              productName={service.slug}
+              buttonLocation="service_detail_sidebar"
+              data-testid="service-sidebar-whatsapp"
+              className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white"
+            >
               <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
-            </a>
+            </WhatsAppLink>
           </aside>
         </div>
       </div>
