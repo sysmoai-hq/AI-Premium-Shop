@@ -32,7 +32,7 @@ test("ChatGPT Plus V2 owns exact transactional intent with first-party evidence"
 
 test("ChatGPT plan-family V2 owns broad Go vs Plus vs Pro vs Business comparison", async ({ page }) => {
   await page.goto("/chatgpt-plans-bangladesh", { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { level: 1, name: "ChatGPT Plans in Bangladesh: Go vs Plus vs Pro vs Business" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "ChatGPT plans and pricing in Bangladesh: Go vs Plus vs Pro, paid via bKash" })).toBeVisible();
   const main = page.getByRole("main");
   const text = await main.innerText();
   for (const plan of ["Go", "Plus", "Pro", "Business"]) expect(text).toContain(plan);
@@ -68,7 +68,7 @@ test("ChatGPT plan-family crawler artifact remains distinct from exact Plus inte
   expect(response.ok()).toBeTruthy();
   const html = await response.text();
   const lower = html.toLowerCase();
-  expect(html).toContain('<title>ChatGPT Plans Bangladesh: Go vs Plus vs Pro vs Business</title>');
+  expect(html).toContain('<title>ChatGPT Plans and Pricing in Bangladesh, Paid via bKash</title>');
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/chatgpt-plans-bangladesh"');
   expect(html).toContain("$100 and $200 Pro tiers");
   expect(lower).toContain("at least two paid seats");
