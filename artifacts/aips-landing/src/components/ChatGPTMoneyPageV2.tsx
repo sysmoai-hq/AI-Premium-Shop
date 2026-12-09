@@ -159,6 +159,7 @@ function PlusPage({ products }: { products: Product[] }) {
   const listing = currentPrice(products.filter((product) => product.slug === "chatgpt-plus-bangladesh"));
   const plus = evidence.provider_facts.plus;
   const route = evidence.routes["chatgpt-plus-bangladesh"];
+  const priceText = listing?.price ? `${formatBDT(listing.price)}/month` : "confirmed on WhatsApp";
   const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want ChatGPT Plus Personal. Please confirm the current AI Premium Shop price, personal access model, availability, delivery ETA and applicable order terms before payment.")}`;
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
@@ -180,6 +181,12 @@ function PlusPage({ products }: { products: Product[] }) {
         <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
           {route.ordering_steps.map((step, index) => <li key={step} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f4b942]/15 text-xs font-bold text-[#f4b942]">{index + 1}</span><span>{step}</span></li>)}
         </ol>
+      </section>
+      <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-plus-faq">
+        <h2 id="chatgpt-plus-faq" className="text-xl font-bold text-white">ChatGPT Plus in Bangladesh: questions and answers</h2>
+        <div className="mt-4 space-y-5">
+          {route.faq.map((item) => <div key={item.q}><h3 className="text-sm font-bold text-white">{item.q}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{item.a.replace("{price}", priceText)}</p></div>)}
+        </div>
       </section>
       <SourceLinks ids={[...route.source_ids]} />
     </div>

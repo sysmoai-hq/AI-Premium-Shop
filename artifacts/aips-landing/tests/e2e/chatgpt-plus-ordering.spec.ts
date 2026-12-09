@@ -12,3 +12,14 @@ test("ChatGPT Plus page explains how ordering works in five steps", async ({ pag
   await expect(steps.nth(2)).toContainText("bKash, Nagad, Rocket, Upay or bank transfer");
   await expect(steps.nth(4)).toContainText("shows as Plus");
 });
+
+test("ChatGPT Plus page answers buyer questions with the listed price", async ({ page }) => {
+  await page.goto("/chatgpt-plus-bangladesh");
+
+  const section = page.locator('section[aria-labelledby="chatgpt-plus-faq"]');
+  await expect(section.getByRole("heading", { name: "ChatGPT Plus in Bangladesh: questions and answers" })).toBeVisible();
+  await expect(section.locator("h3")).toHaveCount(9);
+  await expect(section).toContainText("Is the OpenAI API included?");
+  await expect(section).not.toContainText("{price}");
+  await expect(section).not.toContainText(/shared/i);
+});

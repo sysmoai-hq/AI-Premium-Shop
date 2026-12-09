@@ -96,6 +96,7 @@ function plusBody(records) {
   const route = evidence.routes["chatgpt-plus-bangladesh"];
   const plus = evidence.provider_facts.plus;
   const listing = currentRecord(records, "chatgpt-plus-bangladesh");
+  const priceText = listing ? `${money(listing.price)}/month` : "confirmed on WhatsApp";
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat & Assistants</a> › ChatGPT Plus</nav>
 <h1>${esc(route.h1)}</h1>
@@ -112,6 +113,7 @@ ${personalTerms("Plus", listing)}
 <section><h2>Before ordering ChatGPT Plus</h2><ul><li>Confirm Personal access for the exact order.</li><li>Reconfirm the current AI Premium Shop price before payment.</li><li>Check OpenAI's current model and usage limits for Plus.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
 <section><h2>How ordering works with AI Premium Shop</h2><ol>${route.ordering_steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>
 <section><h2>Need to compare other ChatGPT plans?</h2><p><a href="/chatgpt-plans-bangladesh">Compare ChatGPT Go vs Plus vs Pro vs Business in Bangladesh</a>.</p></section>
+<section><h2>ChatGPT Plus in Bangladesh: questions and answers</h2>${route.faq.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a.replace("{price}", priceText))}</p>`).join("")}</section>
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
