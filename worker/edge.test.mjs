@@ -1,7 +1,7 @@
 // Run with: node --test worker/edge.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { wwwRedirect, noStoreOnNotFound, APEX_HOST, WWW_HOST } from "./edge.mjs";
+import { wwwRedirect, trailingSlashRedirect, noStoreOnNotFound, APEX_HOST, WWW_HOST } from "./edge.mjs";
 
 const req = (url, method = "GET") => new Request(url, { method });
 
@@ -78,4 +78,35 @@ test("200 and 304 responses are left exactly as they were", async () => {
   assert.equal(ok.headers.get("cache-control"), "public, max-age=31536000, immutable");
   const notModified = new Response(null, { status: 304, headers: { "Cache-Control": "public, max-age=0, must-revalidate" } });
   assert.equal(noStoreOnNotFound(notModified), notModified);
+});
+
+test("a trailing slash is removed with 301 and the query is kept", () => {
+  const res = trailingSlashRedirect(req("https://aipremiumshop.com/products/?q=chatgpt&x=1"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://aipremiumshop.com/products?q=chatgpt&x=1");
+  const head = trailingSlashRedirect(req("https://aipremiumshop.com/blog/cartesia-ai-bangladesh-guide/", "HEAD"));
+  assert.equal(head.status, 301);
+  assert.equal(head.headers.get("location"), "https://aipremiumshop.com/blog/cartesia-ai-bangladesh-guide");
+});
+
+test("several trailing slashes collapse in one hop and the target is not redirected again", () => {
+  const target = trailingSlashRedirect(req("https://aipremiumshop.com/bn///")).headers.get("location");
+  assert.equal(target, "https://aipremiumshop.com/bn");
+  assert.equal(trailingSlashRedirect(req(target)), null);
+});
+
+test("the root, pages without a slash, /api/* and non-GET requests are left alone", () => {
+  assert.equal(trailingSlashRedirect(req("https://aipremiumshop.com/")), null);
+  assert.equal(trailingSlashRedirect(req("https://aipremiumshop.com/?utm_source=x")), null);
+  assert.equal(trailingSlashRedirect(req("https://aipremiumshop.com/products")), null);
+  assert.equal(trailingSlashRedirect(req("https://aipremiumshop.com/api/feedback/")), null);
+  assert.equal(trailingSlashRedirect(req("https://aipremiumshop.com/products/", "POST")), null);
+  assert.equal(trailingSlashRedirect(req("https://aipremiumshop.com//")), null);
+});
+
+test("a trailing-slash redirect never leaves the site", () => {
+  const res = trailingSlashRedirect(req("https://aipremiumshop.com//example.com/"));
+  assert.equal(new URL(res.headers.get("location")).hostname, "aipremiumshop.com");
+  // previews and localhost keep their own origin
+  assert.equal(trailingSlashRedirect(req("http://localhost:8787/about/")).headers.get("location"), "http://localhost:8787/about");
 });

@@ -9,7 +9,7 @@
 import { onRequest as concierge } from "../functions/api/concierge.js";
 import { onRequest as feedback } from "../functions/api/feedback.js";
 import { onRequest as insights } from "../functions/api/insights.js";
-import { wwwRedirect, noStoreOnNotFound } from "./edge.mjs";
+import { wwwRedirect, trailingSlashRedirect, noStoreOnNotFound } from "./edge.mjs";
 
 const API_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -29,7 +29,7 @@ export default {
   async fetch(request, env, ctx) {
     // The Worker runs first for pages and /api/* (run_worker_first in wrangler.toml);
     // hashed assets, images and other static files skip it.
-    const redirect = wwwRedirect(request);
+    const redirect = wwwRedirect(request) ?? trailingSlashRedirect(request);
     if (redirect) return redirect;
 
     const { pathname } = new URL(request.url);
