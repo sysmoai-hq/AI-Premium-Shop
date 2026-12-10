@@ -663,6 +663,7 @@ function MobileMenu({ close }: { close: () => void }) {
             </div>
           ))}
           <a href="/ai-tools" onClick={close} className="mt-3 block rounded-xl border border-[#f4b942]/30 px-4 py-3 text-center text-sm font-bold text-[#f4b942]">AI Tools Directory</a>
+          <div className="mt-2"><a href="/services" onClick={close} className="block rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-bold text-white">AI services (setup, training, workshops)</a></div>
           <div className="mt-2 grid grid-cols-2 gap-2"><a href="/pricing" onClick={close} className="rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-bold text-white">Pricing</a><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onClick={close} className="rounded-xl bg-[#19a55a] px-4 py-3 text-center text-sm font-bold text-white">Ask on WhatsApp</a></div>
         </div>
       </div>
@@ -733,6 +734,7 @@ function PremiumNavigation() {
             <NavButton id="learn" label="Learn" openMenu={openMenu} setOpenMenu={setOpenMenu} />
             <a href="/ai-tools" onMouseEnter={() => setOpenMenu(null)} className="whitespace-nowrap rounded-xl px-2 py-2 xl:px-3.5 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">AI Directory</a>
             <a href="/pricing" onMouseEnter={() => setOpenMenu(null)} className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">Pricing</a>
+            <a href="/services" onMouseEnter={() => setOpenMenu(null)} className="whitespace-nowrap rounded-xl px-2 py-2 xl:px-3.5 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">AI services</a>
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
             <button ref={searchButtonRef} type="button" onClick={openSearch} aria-label="Search AI tools" className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white"><Search className="h-4 w-4" /></button>
@@ -852,7 +854,7 @@ function PremiumFooter() {
           </div>
           <div><h2 className="text-sm font-bold">Popular products</h2><div className="mt-3 space-y-2">{FOOTER_PRODUCT_LINKS.map((link) => <a key={link.href} href={link.href} className="block text-sm text-slate-400 hover:text-white">{link.label}</a>)}</div></div>
           <div><h2 className="text-sm font-bold">Best AI for</h2><div className="mt-3 space-y-2">{SOLUTIONS.map((link) => <a key={link.href} href={link.href} className="block text-sm text-slate-400 hover:text-white">{link.label}</a>)}</div></div>
-          <div><h2 className="text-sm font-bold">Explore</h2><div className="mt-3 space-y-2"><a href="/blog" className="block text-sm text-slate-400 hover:text-white">Blog</a><a href="/guides" className="block text-sm text-slate-400 hover:text-white">Guides</a><a href="/pricing" className="block text-sm text-slate-400 hover:text-white">Pricing</a><a href="/support" className="block text-sm text-slate-400 hover:text-white">Support</a><a href="/how-to-order" className="block text-sm text-slate-400 hover:text-white">How to order</a><a href="/faq" className="block text-sm text-slate-400 hover:text-white">FAQ</a><a href="/bn" className="block text-sm text-slate-400 hover:text-white">বাংলা</a></div></div>
+          <div><h2 className="text-sm font-bold">Explore</h2><div className="mt-3 space-y-2"><a href="/blog" className="block text-sm text-slate-400 hover:text-white">Blog</a><a href="/guides" className="block text-sm text-slate-400 hover:text-white">Guides</a><a href="/pricing" className="block text-sm text-slate-400 hover:text-white">Pricing</a><a href="/services" className="block text-sm text-slate-400 hover:text-white">AI services</a><a href="/support" className="block text-sm text-slate-400 hover:text-white">Support</a><a href="/how-to-order" className="block text-sm text-slate-400 hover:text-white">How to order</a><a href="/faq" className="block text-sm text-slate-400 hover:text-white">FAQ</a><a href="/bn" className="block text-sm text-slate-400 hover:text-white">বাংলা</a></div></div>
         </div>
         <div className="mt-9 flex flex-col gap-3 border-t border-white/8 pt-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 AI Premium Shop</p><nav aria-label="Legal" className="flex flex-wrap gap-4"><a href="/privacy-policy" className="hover:text-white">Privacy</a><a href="/terms" className="hover:text-white">Terms</a><a href="/refund-policy" className="hover:text-white">Refund policy</a><a href="/contact" className="hover:text-white">Contact</a></nav></div>
       </div>
