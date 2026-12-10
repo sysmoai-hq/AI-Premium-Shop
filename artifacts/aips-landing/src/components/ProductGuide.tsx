@@ -45,7 +45,8 @@ export function productGuideFor(slug: string, prices: Map<string, number>): Prod
 const card = "rounded-2xl border border-white/10 bg-[#151b3d] p-6";
 
 // showNotAffiliated: false where the page already shows the line under its own heading (BrandPage).
-export default function ProductGuide({ guide, prices, whatsappLink, canonical, showNotAffiliated = true }: { guide: ProductGuideData; prices: Map<string, number>; whatsappLink: string; canonical: string; showNotAffiliated?: boolean }) {
+// showProductSchema: false on Tier-A SEO-layer routes, which already emit the one Product node.
+export default function ProductGuide({ guide, prices, whatsappLink, canonical, showNotAffiliated = true, showProductSchema = true }: { guide: ProductGuideData; prices: Map<string, number>; whatsappLink: string; canonical: string; showNotAffiliated?: boolean; showProductSchema?: boolean }) {
   // Same shape as the approved Tier-A product schema: published BDT prices only, and
   // deliberately no availability, shipping, return policy, rating or review fields.
   const priced = [...prices.values()];
@@ -70,7 +71,7 @@ export default function ProductGuide({ guide, prices, whatsappLink, canonical, s
   return (
     <div data-testid="product-guide">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson(faqSchema) }} />
-      {priced.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson(productSchema) }} />}
+      {showProductSchema && priced.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson(productSchema) }} />}
 
       <section className={`mb-12 ${card}`} aria-labelledby="guide-overview">
         <h2 id="guide-overview" className="mb-3 text-2xl font-bold text-white">{guide.provider} in Bangladesh at a glance</h2>
