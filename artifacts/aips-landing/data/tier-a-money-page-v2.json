@@ -178,15 +178,49 @@
         "anthropic-pricing",
         "anthropic-availability",
         "anthropic-consumer-terms"
+      ],
+      "faq": [
+        {
+          "q": "What is the Claude Pro price in Bangladesh?",
+          "a": "The current AI Premium Shop Claude Pro Personal listing is {price}. We reconfirm the price, access and delivery time on WhatsApp before you pay."
+        },
+        {
+          "q": "Claude Pro dam koto?",
+          "a": "বাংলাদেশে AI Premium Shop-এ Claude Pro পার্সোনাল লিস্টিং এখন {price}। পেমেন্টের আগে WhatsApp-এ দাম, অ্যাক্সেস আর ডেলিভারির সময় লিখিতভাবে নিশ্চিত করা হয়।"
+        },
+        {
+          "q": "Can I pay for Claude Pro with bKash?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are given only after the order is confirmed. These are AI Premium Shop payment methods, not methods accepted directly by Anthropic."
+        },
+        {
+          "q": "Is Claude available in Bangladesh?",
+          "a": "Yes. Anthropic lists Bangladesh among the locations where Claude can be accessed."
+        },
+        {
+          "q": "Does Claude Pro include Claude Code?",
+          "a": "Yes. Anthropic says Claude Pro includes Claude Code and Cowork, along with more usage per session than the Free plan and early access to new features."
+        },
+        {
+          "q": "Claude Pro or Claude Max?",
+          "a": "Start with Pro. Anthropic positions Max above Pro with 5x or 20x the Pro usage capacity, so Max only makes sense if you regularly hit Pro's limits."
+        },
+        {
+          "q": "Is the Claude API included in Claude Pro?",
+          "a": "No. Anthropic bills API usage separately from the Claude Pro subscription."
+        },
+        {
+          "q": "Can one Claude account be used by several people?",
+          "a": "No. Anthropic's Consumer Terms say users may not share account login information or make the account available to anyone else. Each person should have their own account."
+        }
       ]
     },
     "gemini-advanced-bangladesh": {
       "path": "/gemini-advanced-bangladesh",
       "provider": "Google",
       "page_type": "transactional",
-      "title": "Google AI Pro (Gemini) Price in Bangladesh | AI Premium Shop",
-      "description": "Google AI Pro (Gemini) in Bangladesh: compare the current AI Premium Shop Personal listing, Google's $19.99/month reference, bKash/Nagad and key access checks.",
-      "h1": "Google AI Pro (Gemini) Price in Bangladesh",
+      "title": "Gemini Pro (Google AI Pro) Price in Bangladesh | AI Premium Shop",
+      "description": "Gemini Pro (Google AI Pro) price in Bangladesh: the current AI Premium Shop listing in BDT, bKash or Nagad payment, Google's plan facts and FAQ.",
+      "h1": "Gemini Pro (Google AI Pro) Price in Bangladesh",
       "kicker": "Google AI Pro buying guide",
       "hero_price_label": "Compare the current Personal listing below",
       "hero_intro": "This established URL also serves legacy Gemini Advanced search intent. Google currently presents the paid Google One AI tier as Google AI Pro. Compare provider facts separately from AI Premium Shop local catalog listings and confirm the exact access mechanism before payment.",
@@ -197,6 +231,36 @@
         "google-pro-benefits",
         "google-family-sharing",
         "google-gemini-limits"
+      ],
+      "faq": [
+        {
+          "q": "What is the Gemini Pro price in Bangladesh?",
+          "a": "Google's paid Gemini plan is now called Google AI Pro. The current AI Premium Shop Personal listing is {price}. We reconfirm the price, access and delivery time on WhatsApp before you pay."
+        },
+        {
+          "q": "Gemini Pro koto taka?",
+          "a": "বাংলাদেশে AI Premium Shop-এ Google AI Pro (Gemini Pro) পার্সোনাল লিস্টিং এখন {price}। পেমেন্টের আগে WhatsApp-এ দাম, অ্যাক্সেস আর ডেলিভারির সময় লিখিতভাবে নিশ্চিত করা হয়।"
+        },
+        {
+          "q": "Can I pay for Gemini Pro with bKash?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are given only after the order is confirmed. These are AI Premium Shop payment methods, not methods accepted directly by Google."
+        },
+        {
+          "q": "Is Gemini Advanced the same as Google AI Pro?",
+          "a": "Gemini Advanced was the earlier name for Google's paid Gemini tier. Google now presents the paid Google One AI plan as Google AI Pro, which is why this page uses both names."
+        },
+        {
+          "q": "What does Google AI Pro include?",
+          "a": "Google describes Google AI Pro as a Google One AI plan with 5 TB of storage and expanded access to Gemini and other Google AI features. Exact models, features and usage limits are set by Google and can change."
+        },
+        {
+          "q": "Is Google AI Pro available in Bangladesh?",
+          "a": "Yes. Google lists Bangladesh among the countries where Google AI Pro and Google AI Ultra are available."
+        },
+        {
+          "q": "Google AI Pro or ChatGPT Plus: which should I buy?",
+          "a": "Both are general AI assistants. Google AI Pro also brings Google One storage, so it suits people who already work in Google's apps; ChatGPT Plus suits people who mainly use ChatGPT. Compare them side by side on the ChatGPT vs Google AI Pro page before you decide."
+        }
       ]
     }
   }

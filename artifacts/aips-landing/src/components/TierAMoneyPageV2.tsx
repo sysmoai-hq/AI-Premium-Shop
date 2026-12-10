@@ -41,6 +41,17 @@ function tierListing(products: Product[], tier: string) {
   return fixedListings(products).find((product) => String(product.tier ?? "").toLowerCase() === tier.toLowerCase()) ?? null;
 }
 
+function FaqSection({ id, heading, items, priceText }: { id: string; heading: string; items: readonly { q: string; a: string }[]; priceText: string }) {
+  return (
+    <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby={id}>
+      <h2 id={id} className="text-xl font-bold text-white">{heading}</h2>
+      <div className="mt-4 space-y-5">
+        {items.map((item) => <div key={item.q}><h3 className="text-sm font-bold text-white">{item.q}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{item.a.replace("{price}", priceText)}</p></div>)}
+      </div>
+    </section>
+  );
+}
+
 function SourceLinks({ ids }: { ids: readonly string[] }) {
   const sources = evidence.sources.filter((source) => ids.includes(source.id));
   return (
@@ -108,6 +119,7 @@ function ClaudePage({ products }: { products: Product[] }) {
   const route = evidence.routes["claude-pro-bangladesh"];
   const facts = evidence.provider_facts.claude;
   const personal = tierListing(products, "Personal");
+  const priceText = personal?.price ? `${formatBDT(Number(personal.price))}/month` : "confirmed on WhatsApp";
   const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want Claude Pro. Please confirm the current AI Premium Shop Personal price, exact access model, availability, delivery ETA and applicable order terms before payment. I do not want a shared Claude account.")}`;
 
   return (
@@ -146,6 +158,7 @@ function ClaudePage({ products }: { products: Product[] }) {
 
       <LocalListings products={products} provider="Claude" />
       <SetupHelpStrip tool="Claude Pro" />
+      <FaqSection id="claude-pro-faq" heading="Claude Pro in Bangladesh: questions and answers" items={route.faq} priceText={priceText} />
       <SourceLinks ids={route.source_ids} />
     </div>
   );
@@ -155,6 +168,7 @@ function GooglePage({ products }: { products: Product[] }) {
   const route = evidence.routes["gemini-advanced-bangladesh"];
   const facts = evidence.provider_facts.google;
   const personal = tierListing(products, "Personal");
+  const priceText = personal?.price ? `${formatBDT(Number(personal.price))}/month` : "confirmed on WhatsApp";
   const shared = products.find((product) => product.accessType === "shared");
   const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want Google AI Pro. Please confirm the current AI Premium Shop price, the exact access mechanism, availability, delivery ETA and applicable order terms before payment.")}`;
 
@@ -194,6 +208,7 @@ function GooglePage({ products }: { products: Product[] }) {
 
       <LocalListings products={products} provider="Google" />
       <SetupHelpStrip tool="Google AI Pro" />
+      <FaqSection id="google-ai-pro-faq" heading="Gemini Pro (Google AI Pro) in Bangladesh: questions and answers" items={route.faq} priceText={priceText} />
       <SourceLinks ids={route.source_ids} />
     </div>
   );
