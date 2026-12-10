@@ -25,6 +25,11 @@ for (const route of [
   "/claude-pro-bangladesh",
   "/gemini-advanced-bangladesh",
   "/midjourney-bangladesh",
+  // Tier-A routes that also render a product guide: still exactly one Product node.
+  "/perplexity-pro-bangladesh",
+  "/github-copilot-bangladesh",
+  "/grammarly-premium-bangladesh",
+  "/supergrok-bangladesh",
 ]) {
   test(`${route} has hydrated Tier-A Product + Breadcrumb schema without protected merchant fields`, async ({ page }) => {
     await page.goto(route);
@@ -48,6 +53,16 @@ for (const route of [
       expect(["Offer", "AggregateOffer"]).toContain(types(products[0].offers)[0]);
       expect(products[0].offers.priceCurrency).toBe("BDT");
     }
+  });
+}
+
+for (const route of ["/suno-ai-bangladesh", "/elevenlabs-bangladesh", "/opus-clip-bangladesh"]) {
+  test(`${route} renders its product guide with one Product node and FAQ schema`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.getByTestId("product-guide")).toBeVisible();
+    const nodes = await jsonLd(page);
+    expect(nodes.filter((node) => types(node).includes("Product"))).toHaveLength(1);
+    expect(nodes.filter((node) => types(node).includes("FAQPage"))).toHaveLength(1);
   });
 }
 
