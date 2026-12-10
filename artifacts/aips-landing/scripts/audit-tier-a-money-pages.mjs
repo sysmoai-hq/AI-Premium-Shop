@@ -64,7 +64,7 @@ const googlePersonal = googleRows.find((p) => String(p?.tier ?? "").toLowerCase(
 const googleShared = googleRows.find((p) => p?.accessType === "shared");
 if (!googlePersonal?.price || !google.includes(`${money(googlePersonal.price)}/month`)) fail("Google AI Pro: Personal catalog price missing");
 if (!google.includes("$19.99/month on the current Google One plan page")) fail("Google AI Pro: provider price reference missing");
-if (!/google ai pro (\(gemini\) )?price in bangladesh/.test(google.toLowerCase())) fail("Google AI Pro: current naming missing");
+if (!/(gemini pro \()?google ai pro( \(gemini\))?\)? price in bangladesh/.test(google.toLowerCase())) fail("Google AI Pro: current naming missing");
 if (!google.toLowerCase().includes("legacy gemini advanced")) fail("Google AI Pro: legacy query continuity explanation missing");
 if (googleShared) {
   if (!google.includes(`${money(googleShared.price)}/month`)) fail("Google AI Pro: governed Shared catalog price missing");
