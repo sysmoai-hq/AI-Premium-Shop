@@ -734,7 +734,6 @@ function PremiumNavigation() {
             <NavButton id="learn" label="Learn" openMenu={openMenu} setOpenMenu={setOpenMenu} />
             <a href="/ai-tools" onMouseEnter={() => setOpenMenu(null)} className="whitespace-nowrap rounded-xl px-2 py-2 xl:px-3.5 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">AI Directory</a>
             <a href="/pricing" onMouseEnter={() => setOpenMenu(null)} className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">Pricing</a>
-            <a href="/services" onMouseEnter={() => setOpenMenu(null)} className="whitespace-nowrap rounded-xl px-2 py-2 xl:px-3.5 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">AI services</a>
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
             <button ref={searchButtonRef} type="button" onClick={openSearch} aria-label="Search AI tools" className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white"><Search className="h-4 w-4" /></button>
