@@ -8,6 +8,7 @@ import { ServiceCrossSell } from "@/components/ServiceCrossSell";
 import { BrandIcon } from "@/components/BrandIcon";
 import { formatBDT } from "@/lib/format";
 import { productPath } from "@/lib/productRoutes";
+import { SERVICES, servicePriceLabel, type Service } from "@/lib/services";
 import blogGuides from "../../data/blog-guides.json";
 import productsData from "../../data/catalog-pages.json";
 
@@ -42,7 +43,9 @@ interface BlogDefinition {
   lang?: string;
   updatedOn?: string;
   productSlug?: string;
-  sections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+  /** Service packages (data/services.json slugs) this article leads to. The first one is the page's main call to action. */
+  serviceSlugs?: string[];
+  sections?: { heading: string; paragraphs?: string[]; bullets?: string[]; links?: { href: string; label: string }[] }[];
   faq?: { q: string; a: string }[];
 }
 
@@ -170,7 +173,11 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
     ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }
     : null;
   const productHref = definition.productSlug ? productPath(definition.productSlug) : null;
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent(`Hi, I read the AIPS guide: ${definition.h1}. Please help me compare current catalog price and access, then confirm availability, provider-controlled limits, delivery ETA and applicable terms before payment. Page: ${canonical}`)}`;
+  const services = (definition.serviceSlugs ?? []).map((slug) => SERVICES.find((service) => service.slug === slug)).filter((service): service is Service => Boolean(service));
+  const serviceHref = services.length ? `/services/${services[0].slug}` : null;
+  const askUrl = services.length
+    ? `${WHATSAPP}?text=${encodeURIComponent(`Hi, I read the AIPS guide: ${definition.h1}. I want to discuss the ${services.map((service) => service.name).join(" / ")} package. Please confirm the scope, timeline and fee in writing before payment. Page: ${canonical}`)}`
+    : `${WHATSAPP}?text=${encodeURIComponent(`Hi, I read the AIPS guide: ${definition.h1}. Please help me compare current catalog price and access, then confirm availability, provider-controlled limits, delivery ETA and applicable terms before payment. Page: ${canonical}`)}`;
 
   return (
     <PageLayout>
@@ -190,7 +197,8 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
           {/* The data-testid values are reported as `button_location` by the sitewide WhatsApp click listener. */}
           <div className="mt-5 flex flex-wrap gap-3">
             <a data-testid="blog_intro_whatsapp" href={askUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#008236] px-5 py-2.5 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask on WhatsApp</a>
-            {productHref && <Link data-testid="blog_intro_prices" href={productHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#f4b942]/40 px-5 py-2.5 text-sm font-bold text-[#f4b942]">Plans and prices <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+            {serviceHref && <Link data-testid="blog_intro_service" href={serviceHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#f4b942]/40 px-5 py-2.5 text-sm font-bold text-[#f4b942]">Service package and price <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+            {!serviceHref && productHref && <Link data-testid="blog_intro_prices" href={productHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#f4b942]/40 px-5 py-2.5 text-sm font-bold text-[#f4b942]">Plans and prices <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
           </div>
         </motion.header>
 
@@ -213,9 +221,33 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
                     {section.bullets.map((bullet) => <li key={bullet} className="flex gap-3 leading-7 text-slate-300"><CheckCircle2 className="mt-1.5 h-4 w-4 shrink-0 text-[#f4b942]" aria-hidden="true" />{bullet}</li>)}
                   </ul>
                 )}
+                {section.links && (
+                  <ul className="mt-4 flex flex-wrap gap-3">
+                    {section.links.map((link) => <li key={link.href}><Link href={link.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-[#f4b942] hover:border-[#f4b942]/40">{link.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></li>)}
+                  </ul>
+                )}
               </section>
             ))}
-            {productHref && (
+            {services.length > 0 && (
+              <div className="rounded-2xl border border-[#f4b942]/30 bg-[#151b3d] p-6" data-testid="blog-services">
+                <h2 className="text-xl font-bold text-white">Service packages for this work</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-300">Starting fees from our services page. The exact scope, timeline and fee are confirmed in writing on WhatsApp before you pay.</p>
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  {services.map((service) => (
+                    <Link key={service.slug} href={`/services/${service.slug}`} className="rounded-xl border border-white/10 bg-[#0a0e27] p-4 transition hover:border-[#f4b942]/40">
+                      <p className="font-bold text-white">{service.name}</p>
+                      <p className="mt-1 text-sm font-semibold text-[#f4b942]">{servicePriceLabel(service)}</p>
+                      <p className="mt-2 text-xs leading-5 text-slate-400">{service.summary}</p>
+                    </Link>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link href={serviceHref ?? "/services"} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#f4b942] px-5 py-2.5 text-sm font-bold text-[#0a0e27]">View the package <ArrowRight className="h-4 w-4" /></Link>
+                  <a href={askUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#008236] px-5 py-2.5 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" /> Ask on WhatsApp</a>
+                </div>
+              </div>
+            )}
+            {!services.length && productHref && (
               <div className="rounded-2xl border border-[#f4b942]/30 bg-[#151b3d] p-6">
                 <h2 className="text-xl font-bold text-white">See current plans and prices</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-300">Published Taka prices, plan details and the full question list are on the product page. Confirm the plan on WhatsApp before you pay.</p>
