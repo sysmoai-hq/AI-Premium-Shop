@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
+import { ServiceCrossSell } from "@/components/ServiceCrossSell";
 import { productPath } from "@/lib/productRoutes";
 import productsData from "../../data/catalog-pages.json";
 
@@ -368,6 +369,8 @@ export default function ProductsPage() {
             </a>
           </div>
         )}
+
+        <ServiceCrossSell location="products_service_crosssell" className="mt-16" />
 
         <section className="mt-16 rounded-3xl border border-white/10 bg-[#151b3d] p-6 md:p-8">
           <div className="flex items-start gap-3">
