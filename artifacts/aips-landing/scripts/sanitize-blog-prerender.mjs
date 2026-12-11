@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { articleHtml, validateArticle } from "./lib/product-guides.mjs";
+import { articleHtml, loadServices, servicePriceLabel, validateArticle } from "./lib/product-guides.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -136,9 +136,11 @@ for (const definition of definitions.posts) {
     if (problems.length) throw new Error(`[blog-truth] ${route} article does not match the public catalog: ${problems.join("; ")}`);
   }
   const article = isArticle ? articleHtml(definition) : "";
-  const productLink = isArticle && definition.productSlug ? `<p><a href="${esc(hrefFor(definition.productSlug))}">View current plans and prices</a></p>` : "";
+  const services = (definition.serviceSlugs ?? []).map((slug) => loadServices().find((service) => service.slug === slug)).filter(Boolean);
+  const serviceList = isArticle && services.length ? `<h2>Service packages for this work</h2><p>Starting fees from our services page. The exact scope, timeline and fee are confirmed in writing on WhatsApp before you pay.</p><ul>${services.map((service) => `<li><a href="/services/${esc(service.slug)}">${esc(service.name)}</a> — ${esc(servicePriceLabel(service))}. ${esc(service.summary)}</li>`).join("")}</ul>` : "";
+  const productLink = isArticle && !services.length && definition.productSlug ? `<p><a href="${esc(hrefFor(definition.productSlug))}">View current plans and prices</a></p>` : "";
   const updated = definition.updatedOn ?? definitions.updatedOn;
-  const body = `<article><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › ${esc(definition.categoryLabel)}</nav><h1>${esc(definition.h1)}</h1><p><strong>Updated ${esc(updated)}.</strong> Verification-first editorial.</p><p>${esc(definition.intro)}</p><h2>What to verify first</h2><ol>${checks}</ol>${article}${productLink}${catalogList}<h2>Separate provider facts from AIPS commercial facts</h2><p>AIPS catalog fields can establish the public product identity, published BDT price and stated access model. Provider-controlled models, credits, quotas, storage, exports, integrations, licensing and other entitlements can change and must be verified for the exact plan. Availability and delivery ETA are order-specific; confirm them with applicable terms before payment.</p><h2>Before using the tool</h2><p>Choose an access model appropriate for the data and workflow. Verify important generated facts and outputs before relying on them. For privacy-sensitive or client work, review the provider's current data controls and your own contractual or organizational requirements.</p><p><a href="/products">Current catalog</a> · <a href="/pricing">Current pricing</a> · <a href="/blog">All decision guides</a></p></article>`;
+  const body = `<article><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › ${esc(definition.categoryLabel)}</nav><h1>${esc(definition.h1)}</h1><p><strong>Updated ${esc(updated)}.</strong> Verification-first editorial.</p><p>${esc(definition.intro)}</p><h2>What to verify first</h2><ol>${checks}</ol>${article}${serviceList}${productLink}${catalogList}<h2>Separate provider facts from AIPS commercial facts</h2><p>AIPS catalog fields can establish the public product identity, published BDT price and stated access model. Provider-controlled models, credits, quotas, storage, exports, integrations, licensing and other entitlements can change and must be verified for the exact plan. Availability and delivery ETA are order-specific; confirm them with applicable terms before payment.</p><h2>Before using the tool</h2><p>Choose an access model appropriate for the data and workflow. Verify important generated facts and outputs before relying on them. For privacy-sensitive or client work, review the provider's current data controls and your own contractual or organizational requirements.</p><p><a href="/products">Current catalog</a> · <a href="/pricing">Current pricing</a> · <a href="/blog">All decision guides</a></p></article>`;
 
   let html = fs.readFileSync(file, "utf8");
   html = cleanJsonLd(setMeta(html, definition.title, definition.description, canonical));

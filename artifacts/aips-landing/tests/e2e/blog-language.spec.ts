@@ -17,7 +17,7 @@ async function language(page: Page) {
   });
 }
 
-for (const slug of ["how-to-use-chatgpt-effectively-bangla", "google-ai-plus-free-for-students-bangladesh"]) {
+for (const slug of ["how-to-use-chatgpt-effectively-bangla", "google-ai-plus-free-for-students-bangladesh", "website-cost-in-bangladesh"]) {
   test(`/blog/${slug} crawler HTML is marked Bangla`, async ({ request }) => {
     const html = await (await request.get(`/blog/${slug}/index.html`)).text();
     expect(html).toContain('<html lang="bn-BD"');

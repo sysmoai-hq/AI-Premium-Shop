@@ -21,6 +21,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   { key: "students", label: "For Students", emoji: "🎓", color: "#3b82f6", href: "/blog?category=students", description: "Study, research and academic-policy guidance for AI use." },
   { key: "freelancers", label: "For Freelancers", emoji: "💼", color: "#f97316", href: "/blog?category=freelancers", description: "Client-work, QA and tool-selection guidance for freelancers." },
   { key: "strategy", label: "Strategy & Comparisons", emoji: "💡", color: "#eab308", href: "/blog?category=strategy", description: "Workflow-first comparison and tool-stack decision guides." },
+  { key: "business", label: "AI for Business", emoji: "🏢", color: "#14b8a6", href: "/blog?category=business", description: "Guides for businesses that need AI setup, automation, websites, content or local search work done." },
 ];
 
 export const BLOG_CATEGORY_MAP: Record<string, BlogCategory> = Object.fromEntries(BLOG_CATEGORIES.map((category) => [category.key, category]));

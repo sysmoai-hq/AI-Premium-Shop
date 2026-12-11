@@ -148,9 +148,23 @@ export function proseErrors(text, allowedPrices, approved) {
 // Long-form blog article fields (optional on a blog definition): sections, faq, productSlug, updatedOn.
 export function articleTexts(post) {
   const out = [post.title, post.description, post.h1, post.intro, ...(post.checks ?? [])];
-  for (const section of post.sections ?? []) out.push(section.heading, ...(section.paragraphs ?? []), ...(section.bullets ?? []));
+  for (const section of post.sections ?? []) out.push(section.heading, ...(section.paragraphs ?? []), ...(section.bullets ?? []), ...(section.links ?? []).map((link) => link.label));
   for (const item of post.faq ?? []) out.push(item.q, item.a);
   return out.filter((value) => typeof value === "string" && value.trim());
+}
+
+// Service packages (data/services.json) an article may point to and quote prices from.
+export function loadServices() {
+  return JSON.parse(fs.readFileSync(path.join(APP, "data/services.json"), "utf8")).services ?? [];
+}
+
+// Same wording as servicePriceLabel() in src/lib/services.ts.
+export function servicePriceLabel(service) {
+  const amount = `BDT ${Number(service.priceBdt).toLocaleString("en-BD")}`;
+  if (service.priceSuffix === "from") return `${amount} থেকে`;
+  if (service.priceSuffix === "setup from") return `${amount} setup থেকে`;
+  if (service.priceSuffix === "per month from") return `${amount}/month থেকে`;
+  return amount;
 }
 
 export function validateArticle(post, products) {
@@ -165,6 +179,21 @@ export function validateArticle(post, products) {
   const records = products.filter((record) => record.slug === post.productSlug);
   if (post.productSlug && !records.length) fail(`productSlug ${post.productSlug} is not in the catalog`);
   const allowed = new Set(records.filter((r) => typeof r.price === "number" && !r.requestPrice).map((r) => r.price));
+  // A service article may quote only the starting fees of the packages it names.
+  const services = loadServices();
+  for (const slug of post.serviceSlugs ?? []) {
+    const service = services.find((item) => item.slug === slug);
+    if (!service) fail(`serviceSlug ${slug} is not in data/services.json`);
+    else allowed.add(service.priceBdt);
+  }
+  const blogSlugs = new Set(JSON.parse(fs.readFileSync(path.join(APP, "data/blog-guides.json"), "utf8")).posts.map((item) => item.slug));
+  const serviceSlugs = new Set(services.map((item) => item.slug));
+  for (const section of post.sections ?? []) for (const link of section.links ?? []) {
+    const service = /^\/services\/([a-z0-9-]+)$/.exec(link.href ?? "");
+    const blog = /^\/blog\/([a-z0-9-]+)$/.exec(link.href ?? "");
+    const ok = link.label?.trim() && ((service && serviceSlugs.has(service[1])) || (blog && blogSlugs.has(blog[1]) && blog[1] !== post.slug) || link.href === "/services");
+    if (!ok) fail(`section link is not an existing service package or another blog post: ${link.href}`);
+  }
   const approved = approvedPaymentMethods();
   for (const text of articleTexts(post)) for (const problem of proseErrors(text, allowed, approved)) fail(problem);
   return errors;
@@ -174,7 +203,8 @@ const list2 = (items) => (items?.length ? `<ul>${items.map((item) => `<li>${esc(
 
 // Crawler HTML for an article body. Mirrors the sections/FAQ block in src/pages/BlogPostPage.tsx.
 export function articleHtml(post) {
-  const sections = (post.sections ?? []).map((section) => `<h2>${esc(section.heading)}</h2>${(section.paragraphs ?? []).map((p) => `<p>${esc(p)}</p>`).join("")}${list2(section.bullets)}`).join("");
+  const links = (items) => (items?.length ? `<ul>${items.map((link) => `<li><a href="${esc(link.href)}">${esc(link.label)}</a></li>`).join("")}</ul>` : "");
+  const sections = (post.sections ?? []).map((section) => `<h2>${esc(section.heading)}</h2>${(section.paragraphs ?? []).map((p) => `<p>${esc(p)}</p>`).join("")}${list2(section.bullets)}${links(section.links)}`).join("");
   const faq = (post.faq ?? []).length ? `<h2>Questions and answers</h2>${post.faq.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join("")}` : "";
   return `${sections}${faq}`;
 }

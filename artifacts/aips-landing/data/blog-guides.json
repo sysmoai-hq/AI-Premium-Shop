@@ -1494,6 +1494,911 @@
           "a": "You can pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer, and we arrange the plan. We confirm the plan and price before you pay."
         }
       ]
+    },
+    {
+      "slug": "facebook-whatsapp-auto-reply-ai-chatbot-bangladesh",
+      "lang": "bn-BD",
+      "title": "Facebook ও WhatsApp auto reply: ব্যবসার AI chatbot",
+      "description": "Facebook page, WhatsApp ও website-এ AI chatbot দিয়ে auto reply কীভাবে কাজ করে, কোনটা ফ্রি, কোথায় Meta-র নিয়ম লাগে আর setup খরচ কত, সহজ বাংলায়।",
+      "h1": "ব্যবসার জন্য AI chatbot: Facebook page, WhatsApp ও website-এ auto reply",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "একই প্রশ্ন দিনে পঞ্চাশবার: দাম কত, delivery কবে, কীভাবে order করব। রাত দুটোয় message এলে কেউ উত্তর দেয় না, সকালে customer অন্য page-এ চলে যায়। এই guide-এ দেখাচ্ছি কোন auto reply আপনি নিজেই ফ্রি চালু করতে পারেন, কোথায় AI chatbot সত্যিই কাজে লাগে, আর কোথায় Meta-র নিয়ম আপনার হাত বেঁধে রাখে।",
+      "checks": [
+        "আগে লিখে ফেলুন customer-রা সবচেয়ে বেশি কোন 10-15টি প্রশ্ন করে। chatbot এই তালিকার চেয়ে ভালো হবে না।",
+        "ঠিক করুন bot কোথায় থামবে: payment, refund, অভিযোগ বা অস্পষ্ট প্রশ্নে মানুষের কাছে পাঠাতে হবে।",
+        "AI ব্যবহারের খরচ (API usage) setup fee-র বাইরে আলাদা চলে। মাসে কত message আসে তার একটা আন্দাজ রাখুন।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "ai-customer-support-assistant",
+        "custom-ai-agent-workflow-build"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "প্রথমে ফ্রি অংশটা চালু করুন",
+          "paragraphs": [
+            "অনেক ব্যবসার আসলে AI লাগেই না, লাগে গোছানো উত্তর। Meta Business Suite-এ Facebook page-এর জন্য instant reply, away message আর সাধারণ প্রশ্নের তৈরি উত্তর রাখা যায়। WhatsApp Business app-এ greeting message, away message আর quick reply আছে। এগুলো ফ্রি, নিজেই চালু করতে পারবেন।",
+            "যদি আপনার প্রশ্নগুলো সবসময় একই রকম হয়, এখান থেকেই শুরু করুন। এক-দুই সপ্তাহ চালিয়ে দেখুন কোন প্রশ্নে তৈরি উত্তর আর কাজ করছে না। সেখানেই AI-র দরকার শুরু।"
+          ]
+        },
+        {
+          "heading": "AI chatbot কখন আসলে কাজে লাগে",
+          "bullets": [
+            "customer একই কথা নানা ভাবে জিজ্ঞেস করে, তৈরি উত্তর মেলে না।",
+            "আপনার পণ্য বা সেবার তথ্য অনেক: size, রং, এলাকা অনুযায়ী delivery, নিয়ম।",
+            "রাতে বা ছুটির দিনেও প্রশ্ন আসে, আর আপনি চান customer-এর নাম ও নম্বর রেখে সকালে ফোন করতে।",
+            "আপনার website আছে এবং সেখানে আসা মানুষ প্রশ্ন করে চলে যায়।"
+          ]
+        },
+        {
+          "heading": "Website AI assistant: আমাদের AI Customer Support Assistant",
+          "paragraphs": [
+            "এই package-এ আপনার website-এ একটি chat assistant বসানো হয়, যেটা শুধু আপনার অনুমোদিত তথ্য থেকে উত্তর দেয়। setup শুরু ৳6,990 থেকে।",
+            "যা থাকে: website chat assistant setup, আপনার ব্যবসার FAQ ও তথ্য সাজিয়ে দেওয়া, lead capture (নাম ও যোগাযোগ রাখা), কঠিন প্রশ্নে মানুষের কাছে পাঠানোর পথ, মৌলিক guardrail, আর testing ও handover।",
+            "AI বা API ব্যবহারের খরচ আলাদা। উত্তরের মান নির্ভর করে আপনি কতটা পরিষ্কার তথ্য দেন তার উপর। payment, refund বা আইনি বিষয়ে bot নিজে সিদ্ধান্ত নেবে না; সেখানে মানুষ লাগবে।"
+          ],
+          "links": [
+            {
+              "href": "/services/ai-customer-support-assistant",
+              "label": "AI Customer Support Assistant package দেখুন"
+            }
+          ]
+        },
+        {
+          "heading": "Facebook Messenger ও WhatsApp-এ AI reply: সত্যি কথা",
+          "paragraphs": [
+            "Messenger বা WhatsApp-এ AI দিয়ে স্বয়ংক্রিয় উত্তর দিতে হলে Meta-র নিজের নিয়ম, অনুমোদন আর platform মানতে হয়। কোনটা অনুমোদন পাবে, কত সময় লাগবে, Meta কী চার্জ নেবে, এসব Meta ঠিক করে; আমরা নিয়ন্ত্রণ করি না।",
+            "তাই এটা আলাদা project হিসেবে ধরা হয়, আমাদের Custom AI Agent + Workflow Build-এর মধ্যে, যা শুরু ৳19,990 থেকে। শুরুর আগে লিখিত scope, সময় আর fee জানিয়ে দেওয়া হয়। এতে থাকে একটি নির্দিষ্ট কাজের agent, আপনার সর্বোচ্চ 2টি tool-এর সাথে connection, sensitive কাজে মানুষের approval step, আর handover-এর পর 14 দিন fix।"
+          ],
+          "links": [
+            {
+              "href": "/services/custom-ai-agent-workflow-build",
+              "label": "Custom AI Agent package দেখুন"
+            },
+            {
+              "href": "/blog/ai-agent-cost-bangladesh",
+              "label": "Custom AI agent কী ও কত খরচ"
+            }
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "bullets": [
+            "দিনে হাতে গোনা কয়েকটা message আসে: ফ্রি তৈরি উত্তরই যথেষ্ট।",
+            "আপনার দাম, stock বা নিয়ম এখনো ঠিক হয়নি: আগে তথ্য গোছান, নইলে bot ভুল বলবে।",
+            "আপনি চান bot নিজে টাকা নেবে বা refund দেবে: এটা আমরা মানুষের approval ছাড়া বানাই না।"
+          ]
+        },
+        {
+          "heading": "শুরু করার আগে যা তৈরি রাখবেন",
+          "bullets": [
+            "সবচেয়ে বেশি আসা প্রশ্ন আর তার সঠিক উত্তর, এক জায়গায় লেখা।",
+            "দাম, delivery এলাকা, সময় আর return-এর নিয়ম।",
+            "কে মানুষ হিসেবে কঠিন প্রশ্ন ধরবেন, আর কোন নম্বরে।"
+          ],
+          "links": [
+            {
+              "href": "/blog/business-automation-ai-bangladesh",
+              "label": "Lead ও order follow-up automation"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Facebook page-এ auto reply কি ফ্রি দেওয়া যায়?",
+          "a": "হ্যাঁ, Meta Business Suite-এ instant reply, away message আর সাধারণ প্রশ্নের তৈরি উত্তর ফ্রি। এগুলো AI নয়, আপনার লেখা নির্দিষ্ট উত্তর। অনেক ছোট ব্যবসার জন্য শুরুতে এটাই যথেষ্ট।"
+        },
+        {
+          "q": "AI Customer Support Assistant কি Facebook Messenger-এ চলে?",
+          "a": "এই package website chat assistant-এর জন্য। Messenger বা WhatsApp-এ AI reply Meta-র নিয়ম ও অনুমোদনের উপর নির্ভর করে, তাই সেটা Custom AI Agent project হিসেবে আলাদা scope-এ করা হয়।"
+        },
+        {
+          "q": "setup fee ছাড়া আর কী খরচ আছে?",
+          "a": "AI বা API ব্যবহারের চার্জ আলাদা, message যত বেশি তত বেশি। Meta বা অন্য platform কোনো চার্জ নিলে সেটাও আলাদা। শুরুর আগে আন্দাজ জানিয়ে দেওয়া হয়।"
+        },
+        {
+          "q": "bot ভুল উত্তর দিলে কী হবে?",
+          "a": "AI ভুল করতে পারে, তাই bot শুধু আপনার দেওয়া তথ্য থেকে উত্তর দেয় আর অস্পষ্ট প্রশ্নে মানুষের কাছে পাঠায়। প্রথম কয়েক সপ্তাহ কথোপকথন দেখে তথ্য ঠিক করলে মান ভালো হয়।"
+        },
+        {
+          "q": "এতে কি sales বাড়বে?",
+          "a": "দ্রুত উত্তর customer হারানো কমাতে পারে, কিন্তু sales বা lead বাড়ার কোনো নিশ্চয়তা আমরা দিই না। ফল নির্ভর করে আপনার পণ্য, দাম আর follow-up-এর উপর।"
+        }
+      ]
+    },
+    {
+      "slug": "business-automation-ai-bangladesh",
+      "lang": "bn-BD",
+      "title": "ছোট ব্যবসার AI automation: lead ও order follow-up",
+      "description": "ছোট ব্যবসার lead, order follow-up আর Google Sheet-এ হিসাব automation দিয়ে কীভাবে গোছাবেন, কী লাগে, খরচ কত আর কখন এটা আপনার দরকার নেই, জানুন।",
+      "h1": "ছোট ব্যবসার AI ও business automation: lead আর order follow-up",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "Form-এ কেউ নাম দিল, কেউ দেখল না। WhatsApp-এ order এল, তিন দিন পরে মনে পড়ল follow-up করা হয়নি। ছোট ব্যবসায় টাকা হারায় এই ফাঁকগুলো দিয়ে। Automation মানে রোবট বসানো নয়; মানে প্রতিটি lead একটা নির্দিষ্ট জায়গায় যাবে, কেউ না কেউ জানবে, আর follow-up বাদ পড়বে না।",
+      "checks": [
+        "আজ lead কোথা থেকে আসে (website form, Facebook, WhatsApp, ফোন) আর কোথায় লেখা হয়, এক পাতায় এঁকে ফেলুন।",
+        "প্রতিটি lead-এর একটা অবস্থা ঠিক করুন: নতুন, কথা হয়েছে, দাম পাঠানো, order, বাতিল।",
+        "কোন tool আগে থেকেই আছে (Google Sheet, email, CRM) দেখুন। নতুন subscription-এর খরচ আলাদা।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "lead-automation-setup"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "Automation দিয়ে আসলে কী হয়",
+          "bullets": [
+            "website form পূরণ হলেই আপনার email বা নির্দিষ্ট জায়গায় notification যায়।",
+            "প্রতিটি lead নিজে থেকে Google Sheet বা আপনার CRM-এ নতুন সারি হয়ে বসে।",
+            "lead-এর অবস্থা (status) আলাদা column-এ থাকে, তাই এক নজরে দেখা যায় কার সাথে কথা বাকি।",
+            "কখন, কাকে, কী বলে follow-up করবেন তার একটা নিয়ম লেখা থাকে।"
+          ]
+        },
+        {
+          "heading": "AI কোথায় লাগে, কোথায় লাগে না",
+          "paragraphs": [
+            "বেশিরভাগ follow-up-এর জন্য AI লাগেই না; লাগে পরিষ্কার নিয়ম। AI কাজে লাগে যখন lead-এর লেখা message পড়ে বুঝতে হয় সে কী চায়, বা প্রতিটি follow-up message একটু নিজের মতো করে লিখতে হয়। সেটাও শেষ পাঠানোর আগে মানুষ দেখে নেওয়া ভালো।",
+            "তাই আমরা আগে সাধারণ workflow বানাই। AI যোগ করার দরকার হলে সেটা আলাদা scope, যেমন Custom AI Agent।"
+          ],
+          "links": [
+            {
+              "href": "/blog/ai-agent-cost-bangladesh",
+              "label": "AI agent কখন লাগে"
+            }
+          ]
+        },
+        {
+          "heading": "আমাদের Lead Automation Setup-এ যা থাকে",
+          "paragraphs": [
+            "শুরু ৳7,990 থেকে, project অনুযায়ী। আপনার ব্যবসা দেখে লিখিত scope আর fee আগে জানানো হয়।"
+          ],
+          "bullets": [
+            "lead form workflow",
+            "email বা notification routing",
+            "Google Sheet বা সমর্থিত CRM-এ lead লেখা",
+            "lead status-এর কাঠামো",
+            "follow-up workflow-এর নকশা",
+            "testing আর লিখিত documentation"
+          ],
+          "links": [
+            {
+              "href": "/services/lead-automation-setup",
+              "label": "Lead Automation Setup package দেখুন"
+            }
+          ]
+        },
+        {
+          "heading": "যা এই package-এ নেই",
+          "bullets": [
+            "CRM, email, WhatsApp বা automation platform-এর নিজস্ব subscription খরচ।",
+            "বড় প্রতিষ্ঠানের জটিল routing, অনেক টিম বা অনেক branch: এটা আলাদা scope।",
+            "lead বা sales বাড়ার নিশ্চয়তা: automation শুধু নিশ্চিত করে যে আসা lead হারাবে না।"
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "paragraphs": [
+            "মাসে অল্প কয়েকটা lead আসলে একটা খাতা বা সাধারণ Google Sheet-ই যথেষ্ট; নিজেই করে ফেলুন। আর যদি এখনো website বা form-ই না থাকে, আগে সেটা দরকার।"
+          ],
+          "links": [
+            {
+              "href": "/blog/website-cost-in-bangladesh",
+              "label": "Business website বানাতে খরচ কত"
+            },
+            {
+              "href": "/blog/facebook-whatsapp-auto-reply-ai-chatbot-bangladesh",
+              "label": "Facebook ও WhatsApp auto reply"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "business automation করতে কি দামি software কিনতে হবে?",
+          "a": "সবসময় না। অনেক ছোট ব্যবসার কাজ Google Sheet আর email notification দিয়েই হয়ে যায়। অন্য tool লাগলে তার খরচ আলাদা, আর শুরুর আগে সেটা জানিয়ে দেওয়া হয়।"
+        },
+        {
+          "q": "Facebook বা WhatsApp-এর message কি নিজে থেকে Sheet-এ যাবে?",
+          "a": "website form-এর lead সহজে যায়। Facebook বা WhatsApp থেকে স্বয়ংক্রিয়ভাবে আনতে Meta-র নিয়ম ও অনুমোদন লাগে; সেটা আলাদা scope হিসেবে দেখা হয়।"
+        },
+        {
+          "q": "setup শেষে নিজে চালাতে পারব?",
+          "a": "হ্যাঁ। testing-এর পর লিখিত documentation দেওয়া হয়, যাতে আপনি বা আপনার টিম নিজেই দেখতে ও বদলাতে পারেন।"
+        },
+        {
+          "q": "দাম কীভাবে ঠিক হয়?",
+          "a": "শুরু ৳7,990 থেকে। কতগুলো form, কোথায় notification যাবে, কোন CRM, এসব দেখে লিখিত scope ও fee দেওয়া হয়, আপনি অনুমোদন দিলে কাজ শুরু।"
+        },
+        {
+          "q": "Automation কি follow-up message নিজেই পাঠাবে?",
+          "a": "নকশা নির্ভর করে আপনার tool আর নিয়মের উপর। আমরা সাধারণত পরামর্শ দিই, customer-এর কাছে যাওয়া message শেষবার মানুষ দেখে পাঠাক।"
+        }
+      ]
+    },
+    {
+      "slug": "chatgpt-ai-training-office-team-bangladesh",
+      "lang": "bn-BD",
+      "title": "অফিস টিমের ChatGPT ও AI training: কী শিখবেন",
+      "description": "অফিস টিম বা নিজের জন্য ChatGPT, Claude, Gemini training: কী শেখানো হয়, কত সময় লাগে, খরচ কত, আর কোন অবস্থায় এই training আপনার দরকার নেই।",
+      "h1": "অফিস টিমকে ChatGPT ও AI training: কাজের সাথে মিলিয়ে শেখা",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "টিমের অর্ধেক মানুষ ChatGPT খোলে, একটা প্রশ্ন করে, সাধারণ উত্তর পেয়ে বন্ধ করে দেয়। বাকিরা হয়তো client-এর গোপন তথ্য paste করে বসে আছে। সমস্যা tool-এ নয়, শেখার পদ্ধতিতে। ভালো AI training হয় আপনার টিমের রোজকার কাজ দিয়ে, YouTube-এর সাধারণ উদাহরণ দিয়ে নয়।",
+      "checks": [
+        "টিমের 3-5টি বাস্তব কাজ বেছে নিন যেগুলো রোজ সময় খায়: email, report, caption, proposal, research।",
+        "টিমে কারা আছে আর কোন AI plan আগে থেকেই আছে, লিখে রাখুন। subscription-এর খরচ training fee-র বাইরে।",
+        "কী তথ্য AI-তে দেওয়া যাবে না (client data, হিসাব, ব্যক্তিগত তথ্য) তা নিয়ে আগে ভাবুন।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "team-ai-training-workshop",
+        "ai-workspace-setup-training"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "দুই ধরনের training, কোনটা আপনার",
+          "paragraphs": [
+            "টিম হলে Team AI Training Workshop, শুরু ৳14,990 থেকে। এক জন হলে (freelancer, ছাত্র, পেশাজীবী, ব্যবসার মালিক নিজে) AI Workspace Setup + Training, ৳2,990, এককালীন।"
+          ],
+          "links": [
+            {
+              "href": "/services/team-ai-training-workshop",
+              "label": "Team AI Training Workshop"
+            },
+            {
+              "href": "/services/ai-workspace-setup-training",
+              "label": "AI Workspace Setup + Training"
+            }
+          ]
+        },
+        {
+          "heading": "Team AI Training Workshop-এ যা থাকে",
+          "bullets": [
+            "discovery call-এ আপনার টিমের কাজ থেকে 3-5টি বাস্তব কাজ বেছে নেওয়া।",
+            "সর্বোচ্চ 10 জনের জন্য 3 ঘণ্টার live online session, বাংলা বা English-এ।",
+            "আপনার নিজের উদাহরণ দিয়ে ChatGPT, Claude বা Gemini-তে হাতে-কলমে অনুশীলন।",
+            "টিমের জন্য একটি shared prompt library।",
+            "AI-তে কী paste করা যাবে আর কী যাবে না, তার এক পাতার guide।",
+            "session notes আর team lead-এর জন্য 14 দিন follow-up প্রশ্নের সুযোগ।"
+          ],
+          "paragraphs": [
+            "10 জনের বেশি, বাড়তি session বা অফিসে এসে session আলাদা করে quote করা হয়। এটা practical ব্যবহার শেখানো, certification course নয়।"
+          ]
+        },
+        {
+          "heading": "একা শিখতে চাইলে: AI Workspace Setup + Training",
+          "bullets": [
+            "আপনার কাজ বুঝে ঠিক tool ও plan বাছাই নিয়ে ছোট আলোচনা।",
+            "আপনি screen share করবেন, আপনার নিজের account-এ setup একসাথে হবে।",
+            "custom instructions আর আপনার মূল কাজের জন্য একটি project বা custom assistant।",
+            "আপনার কাজের জন্য লেখা অন্তত 15টি prompt।",
+            "60 মিনিটের live training video call-এ, বাংলা বা English-এ।",
+            "7 দিন WhatsApp-এ follow-up প্রশ্ন।"
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "bullets": [
+            "আপনি AI নিয়ে certificate চান চাকরির আবেদনের জন্য: এটা certification নয়।",
+            "টিম এখনো কোন কাজে AI লাগাবে ঠিক করেনি আর ঠিক করতেও চায় না: training-এর পর অভ্যাস না হলে ফল থাকে না।",
+            "আপনি আশা করছেন training-এর পরই খরচ অর্ধেক হবে: productivity কতটা বাড়বে তা টিমের চর্চার উপর নির্ভর করে, কোনো নিশ্চয়তা নেই।"
+          ]
+        },
+        {
+          "heading": "training-এর পর যা করলে কাজে আসে",
+          "paragraphs": [
+            "প্রতিদিন একটা কাজ AI দিয়ে করুন, prompt library-তে ভালো prompt যোগ করুন, আর মাসে একবার দেখুন কোন কাজে সময় বাঁচছে। নিয়মিত সাহায্য চাইলে মাসিক plan-ও আছে।"
+          ],
+          "links": [
+            {
+              "href": "/blog/monthly-ai-support-plan-business-bangladesh",
+              "label": "মাসিক AI support plan"
+            },
+            {
+              "href": "/blog/how-to-use-chatgpt-effectively-bangla",
+              "label": "ChatGPT ভালোভাবে ব্যবহারের guide"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "training কি online হয়?",
+          "a": "হ্যাঁ। Team workshop 3 ঘণ্টার live online session, আর একক training 60 মিনিটের video call। অফিসে এসে session চাইলে আলাদা quote হয়।"
+        },
+        {
+          "q": "ChatGPT subscription কি fee-র মধ্যে আছে?",
+          "a": "না। AI subscription-এর খরচ আলাদা। কোন plan কিনবেন সেটা ঠিক করতে আলোচনায় সাহায্য করা হয়।"
+        },
+        {
+          "q": "কোন tool শেখানো হয়?",
+          "a": "ChatGPT, Claude বা Gemini, আপনার টিম যেটা ব্যবহার করে বা যেটা কাজের সাথে মেলে। provider-এর feature ও সীমা বদলাতে পারে।"
+        },
+        {
+          "q": "টিমে 10 জনের বেশি হলে?",
+          "a": "শুরুর দাম 10 জন পর্যন্ত। বেশি মানুষ বা বাড়তি session হলে লিখিত scope দেখে আলাদা fee জানানো হয়।"
+        },
+        {
+          "q": "বাংলায় শেখানো হয়?",
+          "a": "হ্যাঁ, বাংলা বা English, যেটায় আপনার টিম স্বচ্ছন্দ।"
+        }
+      ]
+    },
+    {
+      "slug": "ai-agent-cost-bangladesh",
+      "lang": "bn-BD",
+      "title": "Custom AI agent: কী, কত খরচ, কখন লাগে",
+      "description": "AI agent আসলে কী, ব্যবসায় কোন কাজে custom AI agent লাগে, বাংলাদেশে বানাতে খরচ কত আর কোন খরচ আলাদা, chatbot থেকে পার্থক্য কী, সহজ বাংলায়।",
+      "h1": "Custom AI agent: কী, কত খরচ, আর কখন আপনার ব্যবসায় লাগে",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "AI agent এখন সবার মুখে, কিন্তু বেশিরভাগ ব্যাখ্যা হয় খুব জটিল, নয়তো জাদুর মতো শোনায়। সহজ কথায়: AI agent এমন একটা ব্যবস্থা যা একটা নির্দিষ্ট কাজ নিজে কয়েক ধাপে করে, যেমন email পড়ে ধরন বুঝে Sheet-এ লেখা, বা document থেকে তথ্য তুলে report বানানো। শর্ত একটাই: কাজটা বারবার হয় আর এর input ও output পরিষ্কার।",
+      "checks": [
+        "এমন একটা কাজ বাছুন যা সপ্তাহে বহুবার একই ভাবে হয়, আর আজ কে কীভাবে করে লিখে ফেলুন।",
+        "কোথা থেকে তথ্য আসে আর কোথায় যায় (email, Google Sheet, website form) ঠিক করুন।",
+        "API, automation platform বা অন্য tool-এর ব্যবহার খরচ আলাদা; মাসে কত কাজ হবে তার আন্দাজ রাখুন।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "custom-ai-agent-workflow-build"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "Chatbot আর AI agent-এর পার্থক্য",
+          "paragraphs": [
+            "Chatbot মূলত প্রশ্নের উত্তর দেয়। Agent একটা কাজ শেষ করে: পড়ে, সিদ্ধান্ত নেয় কোন ধাপে যাবে, অন্য tool-এ কিছু লেখে বা পাঠায়। তাই agent-এ ভুলের দাম বেশি, আর guardrail ও মানুষের approval আরও জরুরি।"
+          ],
+          "links": [
+            {
+              "href": "/blog/facebook-whatsapp-auto-reply-ai-chatbot-bangladesh",
+              "label": "ব্যবসার AI chatbot guide"
+            }
+          ]
+        },
+        {
+          "heading": "কোন কাজে AI agent মানায়",
+          "bullets": [
+            "customer-এর সাধারণ প্রশ্নের উত্তর খসড়া করে মানুষের কাছে approval-এর জন্য পাঠানো।",
+            "নিয়মিত report তৈরি: Sheet-এর তথ্য পড়ে সারাংশ লেখা।",
+            "invoice, form বা document থেকে নির্দিষ্ট তথ্য তুলে টেবিলে রাখা।",
+            "নতুন lead-এর message পড়ে ধরন অনুযায়ী ভাগ করা আর follow-up খসড়া করা।"
+          ]
+        },
+        {
+          "heading": "খরচ কত: আমাদের Custom AI Agent + Workflow Build",
+          "paragraphs": [
+            "শুরু ৳19,990 থেকে, project অনুযায়ী। এই দামে থাকে একটি agent বা workflow, আপনার সর্বোচ্চ 2টি tool-এর সাথে connection। বেশি হলে লিখিত scope দেখে আলাদা quote।"
+          ],
+          "bullets": [
+            "process mapping call-এ পরিষ্কার input ও output সহ একটি কাজ বাছাই।",
+            "কাজের সাথে মেলে এমন tool দিয়ে agent বা workflow, যেমন ChatGPT, Claude, Gemini বা তাদের API।",
+            "Google Sheets, email বা website form-এর মতো সর্বোচ্চ 2টি tool-এর সাথে connection।",
+            "guardrail আর sensitive কাজে মানুষের approval step।",
+            "handover-এর আগে আপনার বাস্তব উদাহরণ দিয়ে testing।",
+            "handover call, লিখিত নির্দেশনা আর 14 দিন fix।"
+          ],
+          "links": [
+            {
+              "href": "/services/custom-ai-agent-workflow-build",
+              "label": "Custom AI Agent package দেখুন"
+            }
+          ]
+        },
+        {
+          "heading": "যে খরচ আলাদা",
+          "bullets": [
+            "AI API ব্যবহারের চার্জ, যা কাজের পরিমাণ অনুযায়ী বাড়ে-কমে।",
+            "automation platform বা অন্য third-party tool-এর fee।",
+            "WhatsApp বা Messenger-এ automated reply হলে Meta-র নিজস্ব নিয়ম ও অনুমোদন, যা আমরা নিয়ন্ত্রণ করি না।"
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "bullets": [
+            "কাজটা মাসে দুই-একবার হয়: হাতে করাই সস্তা।",
+            "কাজের নিয়ম এখনো মাথায়, কোথাও লেখা নেই: আগে প্রক্রিয়া ঠিক করুন।",
+            "আপনি চান AI নিজে payment, refund, আইনি বা চিকিৎসা-সংক্রান্ত সিদ্ধান্ত নেবে: এসব ক্ষেত্রে আমরা সবসময় মানুষের approval রাখি।",
+            "শুধু lead Sheet-এ তোলা আর notification দরকার: সেটা সাধারণ automation-এ হয়।"
+          ],
+          "links": [
+            {
+              "href": "/blog/business-automation-ai-bangladesh",
+              "label": "ছোট ব্যবসার lead automation"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "AI agent কি মানুষের কাজ পুরো নিয়ে নেবে?",
+          "a": "না। ভালো agent পুনরাবৃত্তিমূলক অংশটা করে আর গুরুত্বপূর্ণ সিদ্ধান্তে মানুষের approval চায়। AI ভুল করতে পারে, তাই শেষ দায়িত্ব মানুষেরই।"
+        },
+        {
+          "q": "বানাতে কত সময় লাগে?",
+          "a": "project অনুযায়ী। শুরুর আগে লিখিত scope-এ সময়সূচি আর fee জানানো হয়, আপনি অনুমোদন দিলে কাজ শুরু।"
+        },
+        {
+          "q": "মাসিক খরচ কত পড়বে?",
+          "a": "API ও platform-এর ব্যবহার খরচ কাজের পরিমাণের উপর নির্ভর করে, আর এটা আপনি সরাসরি দেন। scope-এর সময় একটা আন্দাজ দেওয়া হয়।"
+        },
+        {
+          "q": "handover-এর পর সমস্যা হলে?",
+          "a": "handover-এর পর 14 দিন fix অন্তর্ভুক্ত। এর পরে নিয়মিত দেখাশোনা চাইলে মাসিক AI 360 Managed Plan আছে।"
+        },
+        {
+          "q": "আমার data কোথায় থাকবে?",
+          "a": "আপনার নিজের account ও tool-এ। কোন provider ব্যবহার হবে আর তাদের data নিয়ম কী, scope-এর সময় দেখে নেওয়া ভালো।"
+        }
+      ]
+    },
+    {
+      "slug": "website-cost-in-bangladesh",
+      "lang": "bn-BD",
+      "title": "Business website বানাতে খরচ কত? বাংলাদেশ 2026",
+      "description": "বাংলাদেশে business website, landing page বা AI দিয়ে website বানাতে খরচ কত, দাম কী দেখে ঠিক হয়, domain-hosting-এর আলাদা খরচ আর কোন package কার জন্য।",
+      "h1": "বাংলাদেশে business website বানাতে খরচ কত, আর AI এতে কোথায় কাজে লাগে",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "কেউ বলে 3 হাজারে website, কেউ বলে 50 হাজার। আসলে প্রশ্নটা ভুল: আগে জানতে হবে website দিয়ে আপনি কী চান। শুধু Facebook page-এর বাইরে একটা ঠিকানা, নাকি Google থেকে customer আনা, নাকি একটা নির্দিষ্ট offer-এ WhatsApp message পাওয়া। উত্তর অনুযায়ী খরচ আর package বদলায়।",
+      "checks": [
+        "website-এর একটা মূল কাজ ঠিক করুন: পরিচিতি, lead আনা, নাকি একটা offer বিক্রি।",
+        "কয়টা page লাগবে আর লেখা ও ছবি কে দেবে, আগে ঠিক করুন। দাম মূলত এখান থেকেই বদলায়।",
+        "domain ও paid third-party service-এর খরচ সাধারণত আলাদা; quote-এ কী আছে লিখিত দেখে নিন।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "landing-page-lead-funnel",
+        "complete-website-starter",
+        "business-website-pro"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "দাম কী দেখে ঠিক হয়",
+          "bullets": [
+            "page-এর সংখ্যা আর design কতটা নিজস্ব।",
+            "form, booking, login, payment gateway বা database-এর মতো integration লাগবে কিনা।",
+            "লেখা ও ছবি আপনি দেবেন, নাকি বানাতে হবে।",
+            "SEO, analytics আর speed-এর কাজ শুরু থেকেই হবে কিনা।"
+          ]
+        },
+        {
+          "heading": "AI দিয়ে website: কোথায় সাহায্য করে",
+          "paragraphs": [
+            "AI দিয়ে প্রথম খসড়া লেখা, page-এর কাঠামো আর ছবির ধারণা দ্রুত হয়। কিন্তু AI-র লেখা দাম, নিয়ম বা ঠিকানা ভুল লিখতে পারে, আর সব ব্যবসার website একই রকম শোনাতে পারে। তাই চূড়ান্ত লেখা আপনার ব্যবসার আসল তথ্য দিয়ে মানুষকে মিলিয়ে নিতে হয়।"
+          ]
+        },
+        {
+          "heading": "তিনটি package, তিন রকম কাজ",
+          "paragraphs": [
+            "Landing Page + Lead Funnel, শুরু ৳4,990 থেকে: একটা offer-এর জন্য এক পাতা, lead form, WhatsApp CTA, মৌলিক analytics, mobile ও speed optimization আর confirmation flow।",
+            "Complete Website Starter, শুরু ৳6,990 থেকে: responsive business website, cloud deployment, domain-DNS-SSL setup, মৌলিক technical SEO, speed ও security baseline আর contact বা WhatsApp CTA।",
+            "Business Website Pro, শুরু ৳9,990 থেকে: 5-8টি মূল page, lead বা contact form, WhatsApp CTA, analytics, Google Search Console setup, technical SEO ভিত্তি আর performance ও security optimization।"
+          ],
+          "links": [
+            {
+              "href": "/services/landing-page-lead-funnel",
+              "label": "Landing Page + Lead Funnel"
+            },
+            {
+              "href": "/services/complete-website-starter",
+              "label": "Complete Website Starter"
+            },
+            {
+              "href": "/services/business-website-pro",
+              "label": "Business Website Pro"
+            }
+          ]
+        },
+        {
+          "heading": "যা আলাদা খরচ",
+          "bullets": [
+            "domain আর paid third-party service, quote-এ না থাকলে।",
+            "উন্নত e-commerce, login, dashboard, database বা payment gateway: আলাদা scope।",
+            "custom booking, CRM বা অনেক বেশি লেখার কাজ।"
+          ],
+          "paragraphs": [
+            "SEO setup ranking, lead বা sales-এর নিশ্চয়তা দেয় না; শুধু ভিত্তিটা ঠিক রাখে।"
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "bullets": [
+            "আপনার এখনো কী বিক্রি করবেন আর কত দামে, ঠিক হয়নি: আগে সেটা ঠিক করুন।",
+            "পুরো online shop চান cart ও payment সহ: এটা e-commerce scope, এই তিন package নয়।",
+            "website বানিয়ে আর কখনো ছোঁবেন না: পুরোনো তথ্য customer হারায়; পরে দেখাশোনার ব্যবস্থা রাখুন।"
+          ],
+          "links": [
+            {
+              "href": "/blog/google-business-profile-local-seo-bangladesh",
+              "label": "Google Business Profile ও local SEO"
+            },
+            {
+              "href": "/blog/monthly-ai-support-plan-business-bangladesh",
+              "label": "Website ও AI-র মাসিক দেখাশোনা"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "সবচেয়ে কম খরচে কোনটা দিয়ে শুরু করব?",
+          "a": "একটা নির্দিষ্ট offer বা সেবার জন্য customer আনতে চাইলে Landing Page + Lead Funnel, শুরু ৳4,990 থেকে। পুরো ব্যবসার পরিচিতি চাইলে Complete Website Starter।"
+        },
+        {
+          "q": "domain আর hosting কি দামের মধ্যে আছে?",
+          "a": "domain ও paid third-party service সাধারণত আলাদা, quote-এ না থাকলে। Complete Website Starter-এ cloud deployment আর domain-DNS-SSL setup-এর কাজ থাকে।"
+        },
+        {
+          "q": "website বানালেই কি Google-এ আসব?",
+          "a": "technical SEO ভিত্তি থাকলে Google-এর জন্য website তৈরি থাকে, কিন্তু ranking বা visitor-এর কোনো নিশ্চয়তা নেই। Google নিজে ranking ঠিক করে।"
+        },
+        {
+          "q": "লেখা আর ছবি কে দেবে?",
+          "a": "সাধারণত আপনার ব্যবসার আসল তথ্য আপনি দেন, আমরা গুছিয়ে বসাই। বেশি লেখার কাজ লাগলে আলাদা quote হয়।"
+        },
+        {
+          "q": "final দাম কখন জানব?",
+          "a": "page, design আর integration দেখে লিখিত scope ও fee দেওয়া হয়, আপনি অনুমোদন দিলে কাজ শুরু।"
+        }
+      ]
+    },
+    {
+      "slug": "ai-content-video-facebook-youtube-bangladesh",
+      "lang": "bn-BD",
+      "title": "Facebook ও YouTube-এর জন্য AI content ও AI video",
+      "description": "Facebook page ও YouTube-এর জন্য AI content creation আর AI video দিয়ে নিয়মিত post ও short video কীভাবে বানাবেন, কোথায় মানুষ লাগে আর মাসিক খরচ কত।",
+      "h1": "Facebook ও YouTube-এর জন্য AI content আর AI video: ব্যবসার জন্য বাস্তব পথ",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "Page চালানোর সবচেয়ে কঠিন অংশ ভালো post নয়, নিয়মিত post। AI দিয়ে caption, ধারণা আর short video অনেক দ্রুত বানানো যায়, কিন্তু শুধু AI-র হাতে ছেড়ে দিলে সব post একই রকম, প্রাণহীন শোনায়। কাজের পথ হলো: AI খসড়া করবে, মানুষ আপনার brand-এর মতো করে ঠিক করবে।",
+      "checks": [
+        "আপনার customer কারা আর তারা Facebook-এ না YouTube-এ বেশি, আগে ঠিক করুন।",
+        "সপ্তাহে কয়টা post বা video বাস্তবে চালাতে পারবেন, সেটা দিয়ে শুরু করুন।",
+        "photography, licensed music বা media আর ad খরচ content fee-র মধ্যে নেই; আলাদা ধরে রাখুন।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "ai-content-starter",
+        "ai-video-content-pack"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "AI কোথায় সময় বাঁচায়",
+          "bullets": [
+            "মাসের content-এর ধারণা আর calendar তৈরি।",
+            "caption, product description আর post-এর লেখার প্রথম খসড়া।",
+            "short video-র script, subtitle আর বিভিন্ন platform-এর মাপে সাজানো।",
+            "একই ধারণা থেকে Facebook post, Reel আর YouTube Shorts বানানো।"
+          ]
+        },
+        {
+          "heading": "কোথায় মানুষ লাগবেই",
+          "paragraphs": [
+            "দাম, offer বা পণ্যের তথ্য AI ভুল লিখতে পারে। অন্যের trademark, গান বা ছবি ব্যবহারে নিয়ম ভাঙার ঝুঁকি থাকে। আর আপনার ব্যবসার নিজস্ব ভাষা AI নিজে জানে না। তাই আমাদের দুই package-এই delivery-র আগে মানুষ দেখে নেয়।"
+          ]
+        },
+        {
+          "heading": "AI Content Starter",
+          "paragraphs": [
+            "মাসে শুরু ৳4,990 থেকে। সামাজিক মাধ্যম আর ব্যবসার content-এর জন্য AI-সহায়ক workflow, মানুষের review সহ।"
+          ],
+          "bullets": [
+            "content planning আর মৌলিক content calendar",
+            "AI-সহায়ক caption ও লেখা",
+            "brand-এর সাথে মেলানো visual ধারণা",
+            "delivery-র আগে মানুষের review",
+            "বারবার ব্যবহারযোগ্য content workflow"
+          ],
+          "links": [
+            {
+              "href": "/services/ai-content-starter",
+              "label": "AI Content Starter package দেখুন"
+            }
+          ]
+        },
+        {
+          "heading": "AI Video Content Pack",
+          "paragraphs": [
+            "মাসে শুরু ৳5,990 থেকে। সামাজিক মাধ্যম আর প্রচারের জন্য AI-সহায়ক short-form video।"
+          ],
+          "bullets": [
+            "short video-র ধারণা",
+            "AI-সহায়ক production",
+            "caption ও subtitle",
+            "platform অনুযায়ী মাপ (Reel, Shorts ইত্যাদি)",
+            "মৌলিক brand consistency আর delivery-র আগে মানুষের review"
+          ],
+          "links": [
+            {
+              "href": "/services/ai-video-content-pack",
+              "label": "AI Video Content Pack package দেখুন"
+            }
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "bullets": [
+            "আপনি viral হওয়ার নিশ্চয়তা চান: view, reach বা sales-এর কোনো নিশ্চয়তা আমরা দিই না।",
+            "আপনার দরকার পুরো shooting, model বা studio: custom filming আলাদা।",
+            "সপ্তাহে একটা post-ও আপনি review করার সময় পাবেন না: content-এ আপনার মতামত লাগে।"
+          ],
+          "paragraphs": [
+            "post বা video-র সঠিক সংখ্যা আর ধরন quotation-এ লেখা থাকে।"
+          ],
+          "links": [
+            {
+              "href": "/blog/google-business-profile-local-seo-bangladesh",
+              "label": "Google-এ local customer আনার guide"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "মাসে কয়টা post বা video পাব?",
+          "a": "সঠিক সংখ্যা, দৈর্ঘ্য আর ধরন আপনার প্রয়োজন দেখে quotation-এ লেখা হয়। শুরুর দাম AI Content Starter মাসে ৳4,990 থেকে, AI Video Content Pack মাসে ৳5,990 থেকে।"
+        },
+        {
+          "q": "AI video কি আসল মানুষের মতো দেখায়?",
+          "a": "ধরন অনুযায়ী আলাদা। আমরা AI-সহায়ক short video বানাই, তবে কোনো আসল মানুষের চেহারা বা কণ্ঠ তার অনুমতি ছাড়া নকল করি না।"
+        },
+        {
+          "q": "post কি আপনারাই publish করবেন?",
+          "a": "content delivery হয় review-এর পর। কোথায় কীভাবে publish হবে তা scope-এ ঠিক হয়; আপনার page-এর নিয়ন্ত্রণ আপনার কাছেই থাকে।"
+        },
+        {
+          "q": "গান বা ছবির copyright?",
+          "a": "licensed media-র খরচ আলাদা। অনুমতি ছাড়া অন্যের গান, ছবি বা trademark ব্যবহার করা উচিত নয়, এতে page-এ সমস্যা হতে পারে।"
+        },
+        {
+          "q": "মাঝপথে বন্ধ করা যায়?",
+          "a": "এটা মাসিক সেবা। কোন মাসে কী থাকবে আর কীভাবে বন্ধ করবেন, quotation-এ লেখা থাকে।"
+        }
+      ]
+    },
+    {
+      "slug": "google-business-profile-local-seo-bangladesh",
+      "lang": "bn-BD",
+      "title": "Google Business Profile ও local SEO বাংলাদেশ",
+      "description": "Google Business Profile (Google My Business) ঠিকভাবে সাজানো আর local SEO দিয়ে কাছের customer-এর search-এ আসার বাস্তব ধাপ, খরচ আর কী আমাদের হাতে নেই।",
+      "h1": "Google Business Profile ও local SEO: কাছের customer-এর search-এ আসার বাস্তব পথ",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "কেউ Google-এ লিখছে \"near me\" বা এলাকার নাম দিয়ে আপনার ধরনের দোকান। Map-এ যারা আসে, ফোন পায় তারাই। Google Business Profile (আগের নাম Google My Business) ফ্রি, কিন্তু অর্ধেক তথ্য খালি, ভুল ফোন নম্বর বা পুরোনো সময় দিয়ে রাখলে সেটা উল্টো ক্ষতি করে।",
+      "checks": [
+        "আপনার ব্যবসার নাম, ঠিকানা আর ফোন নম্বর (NAP) Facebook, website আর Google-এ হুবহু এক কিনা মিলিয়ে নিন।",
+        "profile verification Google নিজে করে; ঠিকানা বা ফোনে যাচাইয়ের জন্য প্রস্তুত থাকুন।",
+        "Google ranking ঠিক করে; কোনো সেবাই Map-এ নির্দিষ্ট অবস্থানের নিশ্চয়তা দিতে পারে না।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "google-business-local-seo",
+        "seo-launch-pack"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "নিজে আজই যা করতে পারেন",
+          "bullets": [
+            "সঠিক category বেছে নিন, এক-দুইটা মূল category যথেষ্ট।",
+            "খোলার সময়, ছুটির দিন আর ফোন নম্বর হালনাগাদ রাখুন।",
+            "দোকান, পণ্য আর টিমের আসল ছবি দিন।",
+            "সন্তুষ্ট customer-কে review দিতে অনুরোধ করুন, আর প্রতিটি review-র ভদ্র উত্তর দিন। নকল review কিনবেন না; Google সরিয়ে দিতে পারে।"
+          ]
+        },
+        {
+          "heading": "Local SEO মানে শুধু profile নয়",
+          "paragraphs": [
+            "Google দেখে আপনার website-এ এলাকা ও সেবার তথ্য আছে কিনা, সব জায়গায় তথ্য মিলছে কিনা, আর মানুষ আপনার সম্পর্কে কী বলছে। তাই profile-এর সাথে website-এর local page আর Search Console connection-ও গুরুত্বপূর্ণ।"
+          ]
+        },
+        {
+          "heading": "Google Business + Local SEO package",
+          "paragraphs": [
+            "৳4,990, এককালীন। শুরুর optimization project।"
+          ],
+          "bullets": [
+            "Google Business Profile optimization-এর নির্দেশনা",
+            "ব্যবসার তথ্য সব জায়গায় এক কিনা যাচাই",
+            "local keyword আর page-এর সুপারিশ",
+            "website-এ local SEO ভিত্তি",
+            "প্রযোজ্য হলে Search Console connection",
+            "review আর স্থানীয় আস্থা বাড়ানোর সুপারিশ"
+          ],
+          "links": [
+            {
+              "href": "/services/google-business-local-seo",
+              "label": "Google Business + Local SEO package"
+            }
+          ]
+        },
+        {
+          "heading": "Website নতুন হলে: SEO Launch Pack",
+          "paragraphs": [
+            "৳5,990, এককালীন। Website-কে search engine-এর জন্য তৈরি করা: technical SEO review, metadata ভিত্তি, sitemap ও robots, Google Search Console আর analytics setup, indexing ও crawl যাচাই আর page কাঠামোর সুপারিশ। এটা launch-এর ভিত্তি, চলমান SEO campaign নয়; content লেখা আর backlink campaign আলাদা।"
+          ],
+          "links": [
+            {
+              "href": "/services/seo-launch-pack",
+              "label": "SEO Launch Pack package"
+            },
+            {
+              "href": "/blog/website-cost-in-bangladesh",
+              "label": "Website বানাতে খরচ কত"
+            }
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "bullets": [
+            "আপনার কোনো দোকান বা সেবা-এলাকা নেই, পুরোটাই online: local SEO-র চেয়ে সাধারণ SEO বেশি দরকার।",
+            "আপনি নির্দিষ্ট দিনের মধ্যে Map-এর প্রথম তিনে আসার কথা চান: এটা কেউ সৎভাবে দিতে পারে না।",
+            "চলমান citation বা content campaign চান: এটা আলাদা scope।"
+          ],
+          "links": [
+            {
+              "href": "/blog/ai-content-video-facebook-youtube-bangladesh",
+              "label": "AI content ও video guide"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Google Business Profile কি ফ্রি?",
+          "a": "হ্যাঁ, profile বানানো ও চালানো ফ্রি। আমাদের package-এর fee শুধু optimization আর local SEO-র কাজের জন্য।"
+        },
+        {
+          "q": "Google My Business আর Google Business Profile কি একই?",
+          "a": "হ্যাঁ। Google আগের নাম বদলে Google Business Profile রেখেছে।"
+        },
+        {
+          "q": "verification না হলে কী করবেন?",
+          "a": "verification Google নিজে নিয়ন্ত্রণ করে। কী তথ্য ও প্রমাণ লাগবে তা নিয়ে নির্দেশনা দেওয়া হয়, তবে ফল Google-এর হাতে।"
+        },
+        {
+          "q": "কত দিনে ফল দেখা যাবে?",
+          "a": "নির্দিষ্ট সময় বলা যায় না। এলাকা, প্রতিযোগিতা আর review-এর উপর নির্ভর করে। ranking, ফোন বা lead-এর কোনো নিশ্চয়তা নেই।"
+        },
+        {
+          "q": "দুটো package কি একসাথে লাগবে?",
+          "a": "দোকান বা সেবা-এলাকা থাকলে Google Business + Local SEO দিয়ে শুরু করুন। website নতুন বা Search Console না থাকলে SEO Launch Pack-ও কাজে আসে।"
+        }
+      ]
+    },
+    {
+      "slug": "monthly-ai-support-plan-business-bangladesh",
+      "lang": "bn-BD",
+      "title": "ব্যবসার জন্য মাসিক AI support plan: কী পাবেন",
+      "description": "ব্যবসার AI tools, workflow, training আর website-এর মাসিক দেখাশোনা: AI 360 Managed Plan ও Website Care Plan-এ কী থাকে, খরচ কত, কার দরকার নেই।",
+      "h1": "ব্যবসার জন্য মাসিক AI support ও website care plan",
+      "categoryKey": "business",
+      "categoryLabel": "AI for Business",
+      "intro": "AI tool কেনা সহজ, কাজে লাগানো কঠিন। তিনটা subscription চলছে, কেউ ঠিকমতো ব্যবহার করছে না, renewal-এর দিন কেউ মনে রাখে না, আর website-এর ছোট একটা ভুল মাসের পর মাস থেকে যায়। মাসিক plan মানে একজন নির্দিষ্ট মানুষ নিয়মিত দেখছে, যাতে এই ফাঁকগুলো বন্ধ থাকে।",
+      "checks": [
+        "এখন কোন AI tool ও subscription-এ টাকা যাচ্ছে আর কে ব্যবহার করে, তালিকা করুন।",
+        "এ মাসে কোন একটা কাজ সবচেয়ে বেশি সময় খায়, যেটা workflow দিয়ে সহজ করা যায়, বেছে নিন।",
+        "subscription, API আর third-party চার্জ plan fee-র বাইরে আলাদা চলে।"
+      ],
+      "categories": [],
+      "focusSlugs": [],
+      "serviceSlugs": [
+        "ai-360-managed-plan",
+        "website-care-plan"
+      ],
+      "updatedOn": "2026-12-11",
+      "sections": [
+        {
+          "heading": "AI 360 Managed Plan-এ যা থাকে",
+          "paragraphs": [
+            "মাসে শুরু ৳9,990 থেকে। যেকোনো paid মাসের শেষে বন্ধ করতে পারেন।"
+          ],
+          "bullets": [
+            "আপনি যেসব AI tool-এ টাকা দেন তার review, কোনটা রাখবেন, বদলাবেন বা বাদ দেবেন সে পরামর্শ।",
+            "আমাদের মাধ্যমে renewal reminder আর plan বদল।",
+            "প্রতি মাসে একটি workflow তৈরি বা উন্নত করা, যেমন reply, content, report বা research।",
+            "মাসে সর্বোচ্চ 2 ঘণ্টা live training বা working session।",
+            "business hours-এ WhatsApp-এ অগ্রাধিকার support।",
+            "মাস শেষে কী হলো আর পরের মাসে কী, তার ছোট report।"
+          ],
+          "links": [
+            {
+              "href": "/services/ai-360-managed-plan",
+              "label": "AI 360 Managed Plan দেখুন"
+            }
+          ]
+        },
+        {
+          "heading": "Website Care Plan-এ যা থাকে",
+          "paragraphs": [
+            "মাসে শুরু ৳1,990 থেকে। website-এর নিয়মিত দেখাশোনা।"
+          ],
+          "bullets": [
+            "নিয়মিত website check",
+            "সীমার মধ্যে ছোট লেখা বা তথ্য বদল",
+            "প্রযোজ্য হলে backup ও deployment check",
+            "মৌলিক uptime ও technical review",
+            "ছোট bug fix",
+            "মাসিক maintenance notes"
+          ],
+          "links": [
+            {
+              "href": "/services/website-care-plan",
+              "label": "Website Care Plan দেখুন"
+            }
+          ]
+        },
+        {
+          "heading": "যা plan-এ নেই",
+          "bullets": [
+            "AI subscription, API ব্যবহার আর অন্য third-party চার্জ, যা চলতি দামে আলাদা।",
+            "AI 360-এ মাসে একটার বেশি workflow বা বড় build: আলাদা quote।",
+            "Website Care-এ বড় redesign, নতুন feature, বড় content project বা জরুরি incident: আলাদা quote।",
+            "sales, lead বা খরচ কমার নিশ্চয়তা: AI-র output মানুষকে দেখে নিতে হয়।"
+          ]
+        },
+        {
+          "heading": "কাদের জন্য নয়",
+          "bullets": [
+            "আপনি শুধু একবার setup আর training চান: এককালীন AI Workspace Setup + Training বা Team Workshop দেখুন।",
+            "একটা বড় agent বা automation একবার বানাতে চান: সেটা project হিসেবে নিন।",
+            "এখনো কোনো AI tool বা website নেই: আগে মূল জিনিসটা দাঁড় করান।"
+          ],
+          "links": [
+            {
+              "href": "/blog/chatgpt-ai-training-office-team-bangladesh",
+              "label": "অফিস টিমের AI training"
+            },
+            {
+              "href": "/blog/ai-agent-cost-bangladesh",
+              "label": "Custom AI agent কী ও কত খরচ"
+            }
+          ]
+        },
+        {
+          "heading": "কীভাবে শুরু হয়",
+          "paragraphs": [
+            "প্রথমে একটা call-এ আপনার ব্যবসা, tool আর লক্ষ্য বোঝা হয়। তারপর প্রথম মাসের লিখিত plan, fee আর scope আপনি অনুমোদন দেন। কাজ হয় আপনার নিজের account-এ, আপনার উপস্থিতিতে। মাস শেষে report দেখে আপনি ঠিক করেন চালিয়ে যাবেন কিনা।"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "কি দীর্ঘ মেয়াদি চুক্তি করতে হয়?",
+          "a": "না। AI 360 Managed Plan যেকোনো paid মাসের শেষে বন্ধ করা যায়। Website Care Plan-ও মাসিক।"
+        },
+        {
+          "q": "AI subscription কি plan-এর মধ্যে?",
+          "a": "না। subscription, API আর third-party চার্জ চলতি দামে আলাদা। কোন tool রাখবেন, সেটা নিয়ে পরামর্শ plan-এর অংশ।"
+        },
+        {
+          "q": "দুটো plan একসাথে নেওয়া যায়?",
+          "a": "হ্যাঁ, যদি AI tool আর website দুটোরই নিয়মিত দেখাশোনা দরকার হয়। কোনটা লাগবে, শুরুর call-এ ঠিক করা যায়।"
+        },
+        {
+          "q": "support কখন পাব?",
+          "a": "AI 360 Managed Plan-এ business hours-এ WhatsApp-এ অগ্রাধিকার support থাকে।"
+        },
+        {
+          "q": "মাসে কাজ বেশি হলে?",
+          "a": "AI 360-এর মাসিক scope একটি workflow আর সর্বোচ্চ 2 ঘণ্টা training। এর বেশি হলে আগে লিখিত quote দেওয়া হয়।"
+        }
+      ]
     }
   ]
 }
