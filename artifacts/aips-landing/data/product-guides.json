@@ -1284,6 +1284,861 @@
           "url": "https://elements.envato.com/pricing"
         }
       ]
+    },
+    "midjourney-bangladesh": {
+      "provider": "Midjourney",
+      "providerSite": "https://www.midjourney.com",
+      "categoryLabel": "AI Image",
+      "sourceCheckedOn": "2026-12-10",
+      "seoTitle": "Midjourney Price in Bangladesh, Paid via bKash | AI Premium Shop",
+      "seoDescription": "Midjourney Basic, Standard, Pro and Mega in Bangladesh: plan prices in BDT, Fast GPU hours per plan, bKash or Nagad payment and FAQ.",
+      "h1": "Midjourney subscription in Bangladesh, paid via bKash",
+      "summary": "Midjourney is an AI image and video generator sold only as a monthly or yearly subscription. Its plans are Basic, Standard, Pro and Mega, and they differ mainly in Fast GPU hours, Relax Mode and Stealth Mode. AI Premium Shop sets the plan up on your own Midjourney account and you pay in Taka.",
+      "summaryBN": "Midjourney হলো এআই দিয়ে ছবি আর ভিডিও বানানোর টুল, যা শুধু মাসিক বা বাৎসরিক সাবস্ক্রিপশনে চলে। প্ল্যান চারটি: Basic, Standard, Pro আর Mega; পার্থক্য মূলত Fast GPU ঘণ্টা, Relax Mode আর Stealth Mode-এ। AI Premium Shop আপনার নিজের Midjourney অ্যাকাউন্টে প্ল্যান চালু করে দেয়, আর আপনি bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করেন। কোন প্ল্যান আপনার কাজের জন্য ঠিক, WhatsApp-এ জিজ্ঞেস করুন।",
+      "plans": [
+        {
+          "tier": "Basic",
+          "points": [
+            "3.3 hours (200 minutes) of Fast GPU time a month",
+            "SD video",
+            "General commercial terms, per Midjourney's plan page"
+          ],
+          "fit": "Students and hobbyists who make a few dozen images a month and want to learn prompting."
+        },
+        {
+          "tier": "Personal",
+          "points": [
+            "This is the Midjourney Standard plan on your own account",
+            "15 hours of Fast GPU time a month",
+            "Relax Mode for images, which does not use your Fast hours",
+            "SD and HD video"
+          ],
+          "fit": "Freelancers, designers and page owners who make images every week."
+        },
+        {
+          "tier": "Pro",
+          "points": [
+            "30 hours of Fast GPU time a month",
+            "Stealth Mode, so your images and videos stay private",
+            "Relax Mode for images and SD video"
+          ],
+          "fit": "Agencies and client work where designs must stay private."
+        },
+        {
+          "tier": "Mega",
+          "points": [
+            "60 hours of Fast GPU time a month",
+            "Stealth Mode",
+            "The highest concurrent job limits"
+          ],
+          "fit": "Studios that generate images or video all day."
+        }
+      ],
+      "planNote": "Plan contents are set by Midjourney and were read from Midjourney's plan comparison page on 10 Dec 2026. Midjourney can change them, so we reconfirm the plan with you before you pay.",
+      "sections": [
+        {
+          "heading": "Which Midjourney plan should you buy?",
+          "bullets": [
+            "Basic is enough to learn Midjourney and make a small number of images. When the 200 Fast minutes run out, you wait for next month or buy more time.",
+            "Standard is where most regular users land, because Relax Mode lets you keep making images after your Fast hours are used.",
+            "Pro adds Stealth Mode. If you make designs for clients and do not want them visible in the public gallery, choose Pro or Mega.",
+            "Midjourney's plan page also says companies above a set yearly revenue must use Pro or Mega. Check its terms if that applies to you."
+          ]
+        },
+        {
+          "heading": "Fast GPU time and Relax Mode, explained",
+          "paragraphs": [
+            "Every Midjourney job uses GPU time. Fast Mode starts your job straight away and counts against your monthly Fast hours. Relax Mode, available from the Standard plan up, queues your image jobs and does not use your Fast hours, so it suits bulk work that is not urgent.",
+            "Video takes much more GPU time than images. If you plan to make video regularly, Pro or Mega gives you Relax Mode for SD video as well."
+          ]
+        },
+        {
+          "heading": "Why the plan should be on your own account",
+          "paragraphs": [
+            "Your prompts, images and settings live in your Midjourney account. With your own account you keep your gallery, you control Stealth Mode on Pro and Mega, and you can cancel or change the plan yourself. AI Premium Shop lists Midjourney with personal access for that reason."
+          ]
+        },
+        {
+          "heading": "How to buy Midjourney in Bangladesh",
+          "steps": [
+            "Message AI Premium Shop on WhatsApp and say you want Midjourney.",
+            "We confirm the current plan, price, access model and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "We set up the plan on your own account and help you check that the paid features work."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the Midjourney price in Bangladesh?",
+          "a": "At AI Premium Shop: Basic BDT 1,990, Standard BDT 5,090, Pro BDT 10,090 and Mega BDT 20,190, each a month on your own account. We confirm the current price on WhatsApp before you pay."
+        },
+        {
+          "q": "Is there a free Midjourney plan?",
+          "a": "Midjourney's plan page lists four paid subscriptions: Basic, Standard, Pro and Mega. If you only want to try AI images first, ask us about free tools to start with."
+        },
+        {
+          "q": "How do I pay for Midjourney from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Exact payment details are shared after the order is confirmed, never before."
+        },
+        {
+          "q": "Which plan is best for freelancers?",
+          "a": "Most freelancers start with Standard, because Relax Mode lets them keep working after the Fast hours are used. Choose Pro if client designs must stay private with Stealth Mode."
+        },
+        {
+          "q": "Can I use Midjourney images commercially?",
+          "a": "Midjourney's plan page says subscribers may use their images and videos under its general commercial terms, with larger companies required to use Pro or Mega. Read Midjourney's terms of service for the full rules."
+        },
+        {
+          "q": "What is Stealth Mode?",
+          "a": "Stealth Mode keeps your images and videos out of Midjourney's public gallery. It is only available on the Pro and Mega plans."
+        },
+        {
+          "q": "How long does delivery take?",
+          "a": "It depends on the plan and on the provider's setup, so we confirm the delivery time on WhatsApp before you pay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Midjourney: comparing Midjourney plans",
+          "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "title": "Midjourney in Bangladesh: a beginner's guide",
+          "href": "/blog/midjourney-bangladesh-guide"
+        },
+        {
+          "title": "How to pay for AI tools with bKash",
+          "href": "/blog/pay-ai-tools-bkash-bangladesh"
+        }
+      ],
+      "alternatives": {
+        "heading": "Other AI image tools",
+        "intro": "If Midjourney does not fit your work, these tools are also listed.",
+        "items": [
+          {
+            "name": "Ideogram",
+            "href": "/ideogram-bangladesh",
+            "note": "Strong at putting readable text inside images, useful for posters and social posts."
+          },
+          {
+            "name": "Leonardo AI",
+            "href": "/leonardo-ai-bangladesh",
+            "note": "Image generation with a web editor and many style presets."
+          }
+        ]
+      }
+    },
+    "suno-ai-bangladesh": {
+      "provider": "Suno",
+      "providerSite": "https://suno.com",
+      "categoryLabel": "AI Music",
+      "sourceCheckedOn": "2026-12-10",
+      "seoTitle": "Suno AI Subscription in Bangladesh via bKash | AI Premium Shop",
+      "seoDescription": "Suno AI Pro and Premier in Bangladesh: prices in BDT, song credits and downloads per plan, commercial use rules and bKash or Nagad payment.",
+      "h1": "Suno AI subscription in Bangladesh, paid via bKash",
+      "summary": "Suno makes full songs, with vocals and music, from a text prompt. The free plan is for personal use only; the paid Pro and Premier plans add monthly song credits, downloads and commercial use rights. AI Premium Shop sets the plan up on your own Suno account and you pay in Taka.",
+      "summaryBN": "Suno দিয়ে লেখা প্রম্পট থেকে গানসহ পুরো মিউজিক বানানো যায়। ফ্রি প্ল্যান শুধু ব্যক্তিগত কাজের জন্য; পেইড Pro আর Premier প্ল্যানে মাসিক সং ক্রেডিট, ডাউনলোড আর বাণিজ্যিক ব্যবহারের অধিকার যোগ হয়। AI Premium Shop আপনার নিজের Suno অ্যাকাউন্টে প্ল্যান চালু করে দেয়, আর আপনি bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করেন।",
+      "plans": [
+        {
+          "tier": "Pro",
+          "points": [
+            "2,500 song credits a month",
+            "20 song downloads a month",
+            "Commercial use rights for songs made while subscribed",
+            "Access to Suno's best models and a priority queue"
+          ],
+          "fit": "YouTubers, Reels creators and small businesses who need original background music and jingles."
+        },
+        {
+          "tier": "Premier",
+          "points": [
+            "10,000 song credits a month",
+            "60 song downloads a month",
+            "Suno Studio access",
+            "Stem separation"
+          ],
+          "fit": "Music producers and agencies who make songs in volume or edit stems."
+        }
+      ],
+      "planNote": "Plan contents are set by Suno and were read from suno.com/pricing on 10 Dec 2026. Suno also lists a higher Platinum plan, which is not part of this listing. Suno can change plans, so we reconfirm with you before you pay.",
+      "sections": [
+        {
+          "heading": "Suno Free vs Pro: what changes",
+          "bullets": [
+            "Free gives 50 song credits a day on the free model, and Suno's pricing page says it carries no commercial rights.",
+            "Pro gives a monthly credit allowance, downloads, the best models and commercial use rights, so you can use the songs in monetised videos and client work.",
+            "Premier is for heavy users: four times the Pro credits, more downloads and Suno Studio."
+          ]
+        },
+        {
+          "heading": "Can I make a Bangla song with Suno?",
+          "paragraphs": [
+            "Yes, many users write Bangla lyrics and add a style such as folk, pop or band in the prompt. Results vary, so try a few prompts on the free plan first. If you will publish the song on a monetised channel, use a paid plan so the song has commercial rights."
+          ]
+        },
+        {
+          "heading": "Suno's rules you should know",
+          "paragraphs": [
+            "Suno's terms do not allow reselling or granting others access to the service, and they do not allow extra accounts to get more free credits. That is why AI Premium Shop sets up Suno only on your own account."
+          ]
+        },
+        {
+          "heading": "How to buy Suno in Bangladesh",
+          "steps": [
+            "Message AI Premium Shop on WhatsApp and say you want Suno Pro or Premier.",
+            "We confirm the current plan, price, access model and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "We set up the plan on your own account and help you check that the paid features work."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the Suno AI price in Bangladesh?",
+          "a": "At AI Premium Shop, Suno Pro is BDT 1,990 a month and Suno Premier is BDT 5,090 a month, on your own account. We confirm the current price on WhatsApp before you pay."
+        },
+        {
+          "q": "Can I use Suno songs on YouTube or Facebook?",
+          "a": "Suno's pricing page gives commercial use rights on the paid plans, not on Free. If you plan to monetise, make the song while you have a paid plan."
+        },
+        {
+          "q": "How do I pay for Suno from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Exact payment details are shared after the order is confirmed, never before."
+        },
+        {
+          "q": "Is Suno Pro or Premier better for me?",
+          "a": "Pro suits most creators. Choose Premier only if you need more than 2,500 credits a month, more downloads, Suno Studio or stem separation."
+        },
+        {
+          "q": "Does Suno have a free plan?",
+          "a": "Yes. Suno Free gives 50 song credits a day on the free model, without commercial rights."
+        },
+        {
+          "q": "How long does delivery take?",
+          "a": "It depends on the plan and on the provider's setup, so we confirm the delivery time on WhatsApp before you pay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Suno pricing",
+          "url": "https://suno.com/pricing"
+        },
+        {
+          "label": "Suno terms of service",
+          "url": "https://suno.com/terms"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "title": "AI voice and music tools in Bangladesh",
+          "href": "/blog/ai-voice-music-tools-bangladesh"
+        },
+        {
+          "title": "How to pay for AI tools with bKash",
+          "href": "/blog/pay-ai-tools-bkash-bangladesh"
+        }
+      ],
+      "alternatives": {
+        "heading": "Other AI audio tools",
+        "intro": "For voice rather than music, these tools are also listed.",
+        "items": [
+          {
+            "name": "ElevenLabs",
+            "href": "/elevenlabs-bangladesh",
+            "note": "Text to speech, voice cloning and dubbing."
+          }
+        ]
+      }
+    },
+    "github-copilot-bangladesh": {
+      "provider": "GitHub Copilot",
+      "providerSite": "https://github.com",
+      "categoryLabel": "AI Coding",
+      "sourceCheckedOn": "2026-12-10",
+      "seoTitle": "GitHub Copilot Price in Bangladesh via bKash | AI Premium Shop",
+      "seoDescription": "GitHub Copilot Pro, Pro+ and Max in Bangladesh: prices in BDT, monthly AI credits per plan, free options for students and bKash payment.",
+      "h1": "GitHub Copilot subscription in Bangladesh, paid via bKash",
+      "summary": "GitHub Copilot is GitHub's AI coding assistant for VS Code, JetBrains IDEs and github.com. GitHub lists Free, Pro, Pro+ and Max plans for individuals, and the paid plans differ mainly in monthly AI credits and model access. AI Premium Shop sets the plan up on your own GitHub account and you pay in Taka.",
+      "summaryBN": "GitHub Copilot হলো GitHub-এর এআই কোডিং অ্যাসিস্ট্যান্ট, যা VS Code, JetBrains আর github.com-এ কাজ করে। ব্যক্তিগত প্ল্যান Free, Pro, Pro+ আর Max; পেইড প্ল্যানে মূল পার্থক্য মাসিক AI ক্রেডিট আর মডেল অ্যাক্সেস। ছাত্র বা শিক্ষক হলে আগে GitHub-এর ফ্রি প্রোগ্রাম দেখে নিন। AI Premium Shop আপনার নিজের GitHub অ্যাকাউন্টে প্ল্যান চালু করে দেয়, আর আপনি bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করেন।",
+      "plans": [
+        {
+          "tier": "Pro",
+          "points": [
+            "1,500 AI credits a month in total, per GitHub's docs",
+            "Code completions and next edit suggestions",
+            "Choice of models"
+          ],
+          "fit": "Students, junior developers and freelancers who code most days."
+        },
+        {
+          "tier": "Pro+",
+          "points": [
+            "7,000 AI credits a month in total",
+            "Premium models",
+            "More included usage than Pro"
+          ],
+          "fit": "Full-time developers who use agent mode and premium models heavily."
+        },
+        {
+          "tier": "Max",
+          "points": [
+            "20,000 AI credits a month in total",
+            "Priority access to new models and features"
+          ],
+          "fit": "Developers running long agent tasks every day."
+        }
+      ],
+      "planNote": "Plan contents are set by GitHub and were read from GitHub's Copilot plans page and docs on 10 Dec 2026. GitHub changes credit amounts from time to time, so we reconfirm the plan with you before you pay.",
+      "sections": [
+        {
+          "heading": "Check the free options first",
+          "bullets": [
+            "Copilot Free gives a monthly allowance of completions and entry-level models. Try it before you pay.",
+            "GitHub has a Copilot Student plan, and its docs say verified teachers and popular open-source maintainers may get Copilot Pro for free. Apply on GitHub if you qualify.",
+            "If you do not qualify and you code every day, a paid plan on your own GitHub account is the next step."
+          ]
+        },
+        {
+          "heading": "Pro, Pro+ or Max?",
+          "paragraphs": [
+            "Start with Pro unless you already know you will run out. Pro+ makes sense when you use premium models or agent mode for most of your day. Max is for sustained, high-volume agent work. You can move up later, so there is no need to buy the largest plan first."
+          ]
+        },
+        {
+          "heading": "Why Copilot should be on your own GitHub account",
+          "paragraphs": [
+            "Copilot is tied to your GitHub account, your repositories and your editor sign-in. Keeping it on your own account means your code, settings and usage stay yours, and you can cancel or change the plan yourself."
+          ]
+        },
+        {
+          "heading": "How to buy GitHub Copilot in Bangladesh",
+          "steps": [
+            "Message AI Premium Shop on WhatsApp and say you want GitHub Copilot.",
+            "We confirm the current plan, price, access model and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "We set up the plan on your own account and help you check that the paid features work."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the GitHub Copilot price in Bangladesh?",
+          "a": "At AI Premium Shop: Copilot Pro BDT 1,990, Pro+ BDT 6,590 and Max BDT 17,240 a month, on your own GitHub account. We confirm the current price on WhatsApp before you pay."
+        },
+        {
+          "q": "Is GitHub Copilot free for students in Bangladesh?",
+          "a": "GitHub runs a Copilot Student plan and education benefits. Eligibility is decided by GitHub, so apply with your institution email first. If you are not eligible, a paid plan is the alternative."
+        },
+        {
+          "q": "How do I pay for GitHub Copilot from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Exact payment details are shared after the order is confirmed, never before."
+        },
+        {
+          "q": "Does Copilot work in VS Code?",
+          "a": "Yes. Copilot works in VS Code, JetBrains IDEs and other supported editors once you sign in with the GitHub account that has the plan."
+        },
+        {
+          "q": "What are AI credits?",
+          "a": "GitHub measures Copilot use in monthly AI credits. Bigger models and agent tasks use more credits. Pro has the smallest allowance and Max the largest."
+        },
+        {
+          "q": "How long does delivery take?",
+          "a": "It depends on the plan and on the provider's setup, so we confirm the delivery time on WhatsApp before you pay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "GitHub Copilot plans",
+          "url": "https://github.com/features/copilot/plans"
+        },
+        {
+          "label": "GitHub Docs: plans for GitHub Copilot",
+          "url": "https://docs.github.com/en/copilot/get-started/plans"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "title": "OpenAI Codex vs Claude Code in Bangladesh",
+          "href": "/blog/openai-codex-vs-claude-code-bangladesh-2026"
+        }
+      ],
+      "alternatives": {
+        "heading": "Other AI coding tools",
+        "intro": "These coding assistants are also listed.",
+        "items": [
+          {
+            "name": "Claude Pro",
+            "href": "/claude-pro-bangladesh",
+            "note": "Includes Claude Code for agentic coding in the terminal."
+          }
+        ]
+      }
+    },
+    "elevenlabs-bangladesh": {
+      "provider": "ElevenLabs",
+      "providerSite": "https://elevenlabs.io",
+      "categoryLabel": "AI Voice",
+      "sourceCheckedOn": "2026-12-10",
+      "seoTitle": "ElevenLabs Price in Bangladesh, Paid via bKash | AI Premium Shop",
+      "seoDescription": "ElevenLabs Starter, Creator and Pro in Bangladesh: prices in BDT, monthly credits, voice cloning per plan and bKash or Nagad payment.",
+      "h1": "ElevenLabs subscription in Bangladesh, paid via bKash",
+      "summary": "ElevenLabs turns text into natural speech and also does voice cloning, dubbing and sound effects. The free plan is for non-commercial use; the paid Starter, Creator and Pro plans add more monthly credits, a commercial licence and voice cloning. AI Premium Shop sets the plan up on your own ElevenLabs account and you pay in Taka.",
+      "summaryBN": "ElevenLabs দিয়ে লেখা থেকে স্বাভাবিক কণ্ঠস্বর, ভয়েস ক্লোনিং আর ডাবিং করা যায়। ফ্রি প্ল্যান অবাণিজ্যিক কাজের জন্য; পেইড Starter, Creator আর Pro প্ল্যানে বেশি মাসিক ক্রেডিট, বাণিজ্যিক লাইসেন্স আর ভয়েস ক্লোনিং আছে। AI Premium Shop আপনার নিজের ElevenLabs অ্যাকাউন্টে প্ল্যান চালু করে দেয়, আর আপনি bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করেন।",
+      "plans": [
+        {
+          "tier": "Starter",
+          "points": [
+            "30,000 credits a month",
+            "Commercial licence",
+            "Instant Voice Cloning",
+            "Dubbing Studio"
+          ],
+          "fit": "Creators who voice a few videos or ads a month."
+        },
+        {
+          "tier": "Creator",
+          "points": [
+            "121,000 credits a month",
+            "Professional Voice Cloning",
+            "Option to buy extra credits"
+          ],
+          "fit": "YouTubers, audiobook makers and freelancers doing regular voice-over work."
+        },
+        {
+          "tier": "Pro",
+          "points": [
+            "600,000 credits a month",
+            "44.1 kHz PCM audio output through the API",
+            "192 kbps audio quality"
+          ],
+          "fit": "Agencies and developers who generate voice in volume or through the API."
+        }
+      ],
+      "planNote": "Plan contents are set by ElevenLabs and were read from elevenlabs.io/pricing on 10 Dec 2026. Credits are shared across ElevenLabs products. ElevenLabs can change plans, so we reconfirm with you before you pay.",
+      "sections": [
+        {
+          "heading": "Starter, Creator or Pro?",
+          "bullets": [
+            "Free gives 10,000 credits a month, and ElevenLabs' terms limit free users to non-commercial use.",
+            "Starter is the first plan with a commercial licence, so it is the minimum for monetised videos and client work.",
+            "Creator adds Professional Voice Cloning, which makes a closer copy of a voice than the instant clone.",
+            "Pro is for high volume and for developers who need high-quality audio from the API."
+          ]
+        },
+        {
+          "heading": "Does ElevenLabs speak Bangla?",
+          "paragraphs": [
+            "ElevenLabs supports many languages and can read Bangla text. Pronunciation of names and mixed Bangla-English sentences varies, so test your own script on the free plan before buying. Our Bangla text to speech guide compares it with other tools."
+          ]
+        },
+        {
+          "heading": "Why the plan should be on your own account",
+          "paragraphs": [
+            "ElevenLabs' terms say you may not share or let others use your account credentials. Your cloned voices and projects also stay in your account. That is why AI Premium Shop sets ElevenLabs up only on your own account."
+          ]
+        },
+        {
+          "heading": "How to buy ElevenLabs in Bangladesh",
+          "steps": [
+            "Message AI Premium Shop on WhatsApp and say you want ElevenLabs.",
+            "We confirm the current plan, price, access model and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "We set up the plan on your own account and help you check that the paid features work."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the ElevenLabs price in Bangladesh?",
+          "a": "At AI Premium Shop: Starter BDT 1,390, Creator BDT 3,690 and Pro BDT 16,690 a month, on your own account. We confirm the current price on WhatsApp before you pay."
+        },
+        {
+          "q": "Can I use ElevenLabs voices on YouTube?",
+          "a": "Use a paid plan for monetised or client work. ElevenLabs' terms limit free users to non-commercial use, and Starter is the first plan with a commercial licence."
+        },
+        {
+          "q": "How do I pay for ElevenLabs from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Exact payment details are shared after the order is confirmed, never before."
+        },
+        {
+          "q": "Can ElevenLabs clone my voice?",
+          "a": "Yes. Starter includes Instant Voice Cloning and Creator adds Professional Voice Cloning. Only clone a voice you own or have permission to use."
+        },
+        {
+          "q": "What is a credit in ElevenLabs?",
+          "a": "Credits are ElevenLabs' usage unit, shared across its products such as text to speech and dubbing. Longer text and some features use more credits."
+        },
+        {
+          "q": "How long does delivery take?",
+          "a": "It depends on the plan and on the provider's setup, so we confirm the delivery time on WhatsApp before you pay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "ElevenLabs pricing",
+          "url": "https://elevenlabs.io/pricing"
+        },
+        {
+          "label": "ElevenLabs terms of use",
+          "url": "https://elevenlabs.io/terms-of-use"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "title": "Bangla text to speech AI tools",
+          "href": "/blog/bangla-text-to-speech-ai-tools"
+        },
+        {
+          "title": "Cartesia vs ElevenLabs in Bangladesh",
+          "href": "/blog/cartesia-vs-elevenlabs-bangladesh"
+        }
+      ],
+      "alternatives": {
+        "heading": "Other AI voice tools",
+        "intro": "These voice and audio tools are also listed.",
+        "items": [
+          {
+            "name": "Cartesia",
+            "href": "/product/cartesia-bangladesh",
+            "note": "Fast, natural text to speech with Bangla support."
+          },
+          {
+            "name": "Suno",
+            "href": "/suno-ai-bangladesh",
+            "note": "For songs and music rather than speech."
+          }
+        ]
+      }
+    },
+    "opus-clip-bangladesh": {
+      "provider": "OpusClip",
+      "providerSite": "https://www.opus.pro",
+      "categoryLabel": "AI Video",
+      "sourceCheckedOn": "2026-12-10",
+      "seoTitle": "OpusClip Price in Bangladesh, Paid via bKash | AI Premium Shop",
+      "seoDescription": "OpusClip Starter and Pro in Bangladesh: prices in BDT, what each plan adds, free plan limits and bKash or Nagad payment for Shorts and Reels.",
+      "h1": "OpusClip subscription in Bangladesh, paid via bKash",
+      "summary": "OpusClip cuts long videos, such as podcasts, lectures and live streams, into short clips for Reels, Shorts and TikTok, with captions added by AI. OpusClip lists Free, Starter, Pro and Business plans. AI Premium Shop sets the plan up on your own OpusClip account and you pay in Taka.",
+      "summaryBN": "OpusClip লম্বা ভিডিও, যেমন পডকাস্ট, ক্লাস বা লাইভ, থেকে এআই দিয়ে ছোট ক্লিপ বানায় আর ক্যাপশন যোগ করে, Reels, Shorts আর TikTok-এর জন্য। প্ল্যান Free, Starter, Pro আর Business। AI Premium Shop আপনার নিজের OpusClip অ্যাকাউন্টে প্ল্যান চালু করে দেয়, আর আপনি bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করেন।",
+      "plans": [
+        {
+          "tier": "Starter",
+          "points": [
+            "Exports without a watermark",
+            "Media stored for 29 days",
+            "One brand kit template"
+          ],
+          "fit": "Creators who clip one or two long videos a week."
+        },
+        {
+          "tier": "Pro",
+          "points": [
+            "100 GB of media storage",
+            "Up to 4 brand kit templates",
+            "More AI B-roll and export options"
+          ],
+          "fit": "Podcasters, coaches and agencies who clip several videos a week and keep a library."
+        }
+      ],
+      "planNote": "Plan contents are set by OpusClip and were read from opus.pro/pricing on 10 Dec 2026. OpusClip can change plans, so we reconfirm with you before you pay. The Business plan is sold by OpusClip directly.",
+      "sections": [
+        {
+          "heading": "Who OpusClip is for",
+          "bullets": [
+            "Podcasters and YouTubers who want Shorts and Reels from every long episode.",
+            "Teachers and coaches who turn recorded classes into short lessons.",
+            "Facebook page owners who repost live sessions as short clips."
+          ]
+        },
+        {
+          "heading": "Free, Starter or Pro?",
+          "paragraphs": [
+            "The free plan lets you test how OpusClip picks clips from your videos. Starter removes the watermark, which matters once you post for a brand or a client. Pro adds long-term storage and more brand templates, so it suits people who clip every day or manage several channels."
+          ]
+        },
+        {
+          "heading": "Why the plan should be on your own account",
+          "paragraphs": [
+            "OpusClip's terms say you will not share your account with anyone. Your uploaded videos, clips and brand kits also stay in your account. That is why AI Premium Shop sets OpusClip up only on your own account."
+          ]
+        },
+        {
+          "heading": "How to buy OpusClip in Bangladesh",
+          "steps": [
+            "Message AI Premium Shop on WhatsApp and say you want OpusClip.",
+            "We confirm the current plan, price, access model and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "We set up the plan on your own account and help you check that the paid features work."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the OpusClip price in Bangladesh?",
+          "a": "At AI Premium Shop, OpusClip Starter is BDT 2,740 a month and OpusClip Pro is BDT 4,990 a month, on your own account. We confirm the current price on WhatsApp before you pay."
+        },
+        {
+          "q": "Does OpusClip work with Bangla videos?",
+          "a": "OpusClip supports many languages for captions. Test one Bangla video on the free plan to check caption quality before you buy."
+        },
+        {
+          "q": "How do I pay for OpusClip from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Exact payment details are shared after the order is confirmed, never before."
+        },
+        {
+          "q": "Is there a free OpusClip plan?",
+          "a": "Yes. OpusClip has a free plan with limits. The paid plans remove the watermark and add storage and brand templates."
+        },
+        {
+          "q": "Starter or Pro: which should I buy?",
+          "a": "Starter is enough for one or two long videos a week. Choose Pro if you need to keep your media for longer than 29 days or use several brand templates."
+        },
+        {
+          "q": "How long does delivery take?",
+          "a": "It depends on the plan and on the provider's setup, so we confirm the delivery time on WhatsApp before you pay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpusClip pricing",
+          "url": "https://www.opus.pro/pricing"
+        },
+        {
+          "label": "OpusClip terms of service",
+          "url": "https://www.opus.pro/terms-of-service"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "title": "AI tools for freelancers in Bangladesh",
+          "href": "/blog/ai-tools-for-freelancers-bangladesh"
+        }
+      ],
+      "alternatives": {
+        "heading": "Other AI video tools",
+        "intro": "These video tools are also listed.",
+        "items": [
+          {
+            "name": "CapCut Pro",
+            "href": "/capcut-pro-bangladesh",
+            "note": "Full video editor with templates, for editing the clips you make."
+          }
+        ]
+      }
+    },
+    "grammarly-premium-bangladesh": {
+      "provider": "Grammarly",
+      "providerSite": "https://www.grammarly.com",
+      "categoryLabel": "AI Writing",
+      "sourceCheckedOn": "2026-12-10",
+      "seoTitle": "Grammarly Premium (Pro) in Bangladesh via bKash | AI Premium Shop",
+      "seoDescription": "Grammarly Premium, now called Grammarly Pro, in Bangladesh: Free vs Pro, the 14-day trial, price on WhatsApp and bKash or Nagad payment.",
+      "h1": "Grammarly Premium (Pro) in Bangladesh, paid via bKash",
+      "summary": "Grammarly checks grammar, spelling, tone and clarity as you write. Its plans page now lists Free and Pro for individuals; many buyers still search for the paid plan as \"Grammarly Premium\". AI Premium Shop sets the plan up on your own Grammarly account and confirms the current price on WhatsApp, because no fixed price is published right now.",
+      "summaryBN": "Grammarly লেখার সময় ব্যাকরণ, বানান, টোন আর স্পষ্টতা ঠিক করে। এর ব্যক্তিগত প্ল্যান এখন Free আর Pro; অনেকে পেইড প্ল্যানটাকে এখনো \"Grammarly Premium\" নামে খোঁজেন। সাইটে এখন নির্দিষ্ট দাম দেওয়া নেই, তাই WhatsApp-এ বর্তমান দাম জেনে তারপর bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে পেমেন্ট করুন। কেনার আগে Grammarly-র ১৪ দিনের ফ্রি ট্রায়াল চেষ্টা করে দেখতে পারেন।",
+      "sections": [
+        {
+          "heading": "Grammarly Premium or Grammarly Pro?",
+          "paragraphs": [
+            "Grammarly's plans page lists Free and Pro for individuals, plus Enterprise for large organisations. \"Grammarly Premium\" is the older name people still search for; the paid individual plan you buy today is Grammarly Pro."
+          ]
+        },
+        {
+          "heading": "What Pro adds over Free",
+          "bullets": [
+            "2,000 AI prompts a month instead of 100 on Free.",
+            "Full-sentence rewrites and tone adjustment.",
+            "AI-generated text detection and an accidental plagiarism check.",
+            "Priority support."
+          ]
+        },
+        {
+          "heading": "Try the free trial first",
+          "paragraphs": [
+            "Grammarly's plans page offers a 14-day free trial of Pro. If you write in English every day, for IELTS, university assignments, client emails or Upwork proposals, try the trial on your own account before you pay."
+          ]
+        },
+        {
+          "heading": "How to buy Grammarly Pro in Bangladesh",
+          "steps": [
+            "Message AI Premium Shop on WhatsApp and say you want Grammarly Pro.",
+            "We confirm the current plan, price, access model and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "We set up the plan on your own account and help you check that the paid features work."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the Grammarly Premium price in Bangladesh?",
+          "a": "AI Premium Shop does not publish a fixed Grammarly price right now. Message us on WhatsApp and we confirm the current price, access model and delivery time in writing before you pay."
+        },
+        {
+          "q": "Is Grammarly Premium the same as Grammarly Pro?",
+          "a": "Yes, in practice. Grammarly now calls its paid individual plan Pro. Premium is the older name many buyers still search for."
+        },
+        {
+          "q": "How do I pay for Grammarly from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Exact payment details are shared after the order is confirmed, never before."
+        },
+        {
+          "q": "Is there a free trial?",
+          "a": "Grammarly's plans page offers a 14-day free trial of Pro. Try it on your own account first."
+        },
+        {
+          "q": "Can I share one Grammarly account with friends?",
+          "a": "No. Grammarly's terms say your credentials are unique to you and must not be shared. Each person should use their own account."
+        },
+        {
+          "q": "How long does delivery take?",
+          "a": "It depends on the plan and on the provider's setup, so we confirm the delivery time on WhatsApp before you pay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Grammarly plans",
+          "url": "https://www.grammarly.com/plans"
+        },
+        {
+          "label": "Grammarly terms of service",
+          "url": "https://www.grammarly.com/terms"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "title": "AI tools for university students in Bangladesh",
+          "href": "/blog/ai-tools-university-students-bangladesh"
+        }
+      ],
+      "alternatives": {
+        "heading": "Other AI writing tools",
+        "intro": "These writing tools are also listed.",
+        "items": [
+          {
+            "name": "QuillBot Premium",
+            "href": "/quillbot-premium-bangladesh",
+            "note": "Paraphrasing and summarising, popular with students."
+          }
+        ]
+      }
+    },
+    "perplexity-pro-bangladesh": {
+      "provider": "Perplexity",
+      "providerSite": "https://www.perplexity.ai",
+      "categoryLabel": "AI Search",
+      "sourceCheckedOn": "2026-12-10",
+      "seoTitle": "Perplexity Pro Price in Bangladesh via bKash | AI Premium Shop",
+      "seoDescription": "Perplexity Pro and Max in Bangladesh: prices in BDT, what each plan is for, personal-use rules and bKash or Nagad payment.",
+      "h1": "Perplexity Pro subscription in Bangladesh, paid via bKash",
+      "summary": "Perplexity is an AI answer engine that searches the web and shows sources for every answer. Perplexity lists Free, Pro, Max and Enterprise plans; Pro adds in-depth research and a choice of AI models, and Max gives the highest usage. AI Premium Shop sets the plan up on your own account and you pay in Taka.",
+      "summaryBN": "Perplexity হলো এআই সার্চ ইঞ্জিন, যা ওয়েব ঘেঁটে প্রতিটি উত্তরের সাথে সোর্স দেখায়। প্ল্যান Free, Pro, Max আর Enterprise; Pro-তে গভীর রিসার্চ আর এআই মডেল বেছে নেওয়ার সুবিধা, Max-এ সবচেয়ে বেশি ব্যবহারসীমা। AI Premium Shop আপনার নিজের অ্যাকাউন্টে প্ল্যান চালু করে দেয়, আর আপনি bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করেন।",
+      "plans": [
+        {
+          "tier": "Personal",
+          "points": [
+            "This is Perplexity Pro on your own account",
+            "In-depth research",
+            "Choice of AI models from several labs"
+          ],
+          "fit": "Students, researchers, journalists and analysts who search every day."
+        },
+        {
+          "tier": "Max",
+          "points": [
+            "Everything in Pro",
+            "Perplexity's highest usage and top performance"
+          ],
+          "fit": "Heavy researchers who hit Pro limits."
+        }
+      ],
+      "planNote": "Plan contents are set by Perplexity and were read from perplexity.ai/pro on 10 Dec 2026. Perplexity says its plans are for personal use only. It can change plans, so we reconfirm with you before you pay.",
+      "sections": [
+        {
+          "heading": "Perplexity Free vs Pro",
+          "paragraphs": [
+            "The free plan is fine for quick questions. Pro is worth it when you do research every day: it adds in-depth research and lets you choose between AI models from different labs for each question. Every answer keeps its source links, so you can check the facts."
+          ]
+        },
+        {
+          "heading": "Who Perplexity Pro is for",
+          "bullets": [
+            "University students writing assignments and theses who need sources.",
+            "Journalists, marketers and analysts who check facts and markets daily.",
+            "Freelancers who research a client's industry before a proposal."
+          ]
+        },
+        {
+          "heading": "Why the plan should be on your own account",
+          "paragraphs": [
+            "Perplexity's terms give a personal, non-transferable licence, and its plans page says the plans are for personal use only. Your threads and saved research stay in your account. That is why AI Premium Shop sets Perplexity up only on your own account."
+          ]
+        },
+        {
+          "heading": "How to buy Perplexity Pro in Bangladesh",
+          "steps": [
+            "Message AI Premium Shop on WhatsApp and say you want Perplexity Pro.",
+            "We confirm the current plan, price, access model and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "We set up the plan on your own account and help you check that the paid features work."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the Perplexity Pro price in Bangladesh?",
+          "a": "At AI Premium Shop, Perplexity Pro is BDT 3,390 a month and Perplexity Max is BDT 33,590 a month, on your own account. We confirm the current price on WhatsApp before you pay."
+        },
+        {
+          "q": "Is Perplexity Pro better than ChatGPT?",
+          "a": "They do different jobs best. Perplexity is built for searching the web with sources; ChatGPT is stronger for writing and general tasks. Many people use both."
+        },
+        {
+          "q": "How do I pay for Perplexity Pro from Bangladesh?",
+          "a": "You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Exact payment details are shared after the order is confirmed, never before."
+        },
+        {
+          "q": "Can students get Perplexity Pro for free?",
+          "a": "Perplexity sometimes runs free trial promotions. Check Perplexity's own site for current offers before you buy."
+        },
+        {
+          "q": "Pro or Max: which should I buy?",
+          "a": "Start with Pro. Move to Max only if you keep hitting Pro's limits on research."
+        },
+        {
+          "q": "How long does delivery take?",
+          "a": "It depends on the plan and on the provider's setup, so we confirm the delivery time on WhatsApp before you pay."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Perplexity Pro plans",
+          "url": "https://www.perplexity.ai/pro"
+        },
+        {
+          "label": "Perplexity terms of service",
+          "url": "https://www.perplexity.ai/hub/legal/terms-of-service"
+        }
+      ],
+      "relatedGuides": [
+        {
+          "title": "Best AI tools in Bangladesh (2026)",
+          "href": "/blog/best-ai-tools-bangladesh-2026"
+        }
+      ],
+      "alternatives": {
+        "heading": "Other AI assistants",
+        "intro": "These assistants are also listed.",
+        "items": [
+          {
+            "name": "ChatGPT Plus",
+            "href": "/chatgpt-plus-bangladesh",
+            "note": "General AI assistant for writing, analysis and images."
+          }
+        ]
+      }
     }
   }
 }

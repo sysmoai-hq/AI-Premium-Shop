@@ -15,7 +15,11 @@ import { productPath } from "@/lib/productRoutes";
 import productsData from "../../data/catalog-pages.json";
 import chatgptMoneyData from "../../data/chatgpt-money-page-v2.json";
 import tierAMoneyData from "../../data/tier-a-money-page-v2.json";
+import tierASeoLinks from "../../data/tier-a-seo-links.json";
 import { NOT_AFFILIATED } from "@/lib/notAffiliated";
+
+// Tier-A SEO-layer routes already get their single Product node from TierASeoLayer.
+const TIER_A_SEO_PATHS = new Set(((tierASeoLinks as { routes?: Array<{ path: string }> }).routes ?? []).map((route) => route.path));
 
 const SITE = "https://aipremiumshop.com";
 const WHATSAPP = "https://wa.me/8801865385348";
@@ -136,7 +140,7 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
           </div>
         </section>}
 
-        {guide && <section className="mx-auto max-w-6xl px-4 py-12 md:px-8"><ProductGuide guide={guide} prices={guidePrices} whatsappLink={askUrl} canonical={canonical} showNotAffiliated={false} /></section>}
+        {guide && <section className="mx-auto max-w-6xl px-4 py-12 md:px-8"><ProductGuide guide={guide} prices={guidePrices} whatsappLink={askUrl} canonical={canonical} showNotAffiliated={false} showProductSchema={!TIER_A_SEO_PATHS.has(`/${brandSlug}`)} /></section>}
 
         <ChatGPTMoneyPageV2 brandSlug={brandSlug} products={products} />
         <TierAMoneyPageV2 brandSlug={brandSlug} products={products} />

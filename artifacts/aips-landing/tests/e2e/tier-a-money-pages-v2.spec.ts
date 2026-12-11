@@ -7,7 +7,7 @@ const BLOCKED = [
 ];
 
 const CLAUDE_DESCRIPTION = "Claude AI pricing in Bangladesh: compare the AI Premium Shop Claude Pro subscription, Anthropic's $20/month Pro reference, bKash/Nagad and buying checks.";
-const GOOGLE_DESCRIPTION = "Google AI Pro (Gemini) in Bangladesh: compare the current AI Premium Shop Personal listing, Google's $19.99/month reference, bKash/Nagad and key access checks.";
+const GOOGLE_DESCRIPTION = "Gemini Pro (Google AI Pro) price in Bangladesh: the current AI Premium Shop listing in BDT, bKash or Nagad payment, Google's plan facts and FAQ.";
 
 function assertBlockedAbsent(text: string) {
   const lower = text.toLowerCase();
@@ -35,7 +35,7 @@ test("Claude Pro V2 removes shared Anthropic commerce and separates provider ref
 
 test("Google AI Pro V2 keeps legacy canonical, offers no shared listing and keeps the family sharing caveat", async ({ page }) => {
   await page.goto("/gemini-advanced-bangladesh", { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { level: 1, name: "Google AI Pro (Gemini) Price in Bangladesh" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Gemini Pro (Google AI Pro) Price in Bangladesh" })).toBeVisible();
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", GOOGLE_DESCRIPTION);
   const main = page.getByRole("main");
   const text = await main.innerText();
@@ -77,7 +77,7 @@ test("Google AI Pro crawler artifact preserves exact canonical and sharing cavea
   expect(response.ok()).toBeTruthy();
   const html = await response.text();
   const lower = html.toLowerCase();
-  expect(html).toContain("<title>Google AI Pro (Gemini) Price in Bangladesh | AI Premium Shop</title>");
+  expect(html).toContain("<title>Gemini Pro (Google AI Pro) Price in Bangladesh | AI Premium Shop</title>");
   expect(html).toContain(`<meta name="description" content="${GOOGLE_DESCRIPTION}" />`);
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/gemini-advanced-bangladesh"');
   expect(html).toContain("$19.99/month on the current Google One plan page");
@@ -103,3 +103,15 @@ test("GO4 sitemap lastmod changes only the two material Tier-A routes", async ({
   expect(xml).not.toContain("<changefreq>");
   expect(xml).not.toContain("<priority>");
 });
+
+for (const [path, id, count] of [["/claude-pro-bangladesh", "claude-pro-faq", 8], ["/gemini-advanced-bangladesh", "google-ai-pro-faq", 7]] as const) {
+  test(`${path} answers buyer questions with the listed price and no shared wording`, async ({ page }) => {
+    await page.goto(path);
+    const section = page.locator(`section[aria-labelledby="${id}"]`);
+    await expect(section.locator("h3")).toHaveCount(count);
+    await expect(section).toContainText("bKash");
+    await expect(section).toContainText(/৳[0-9,]+\/month/);
+    await expect(section).not.toContainText("{price}");
+    await expect(section).not.toContainText(/shared/i);
+  });
+}
