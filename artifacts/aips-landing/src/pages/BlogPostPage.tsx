@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, CheckCircle2, ChevronRight, MessageCircle, Sh
 import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
+import { ServiceCrossSell } from "@/components/ServiceCrossSell";
 import { BrandIcon } from "@/components/BrandIcon";
 import { formatBDT } from "@/lib/format";
 import { productPath } from "@/lib/productRoutes";
@@ -259,6 +260,8 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
             </div>
           </section>
         )}
+
+        <ServiceCrossSell location="blog_service_crosssell" className="mb-12" />
 
         <section className="mb-12 grid gap-5 lg:grid-cols-[1fr_340px]">
           <div className="rounded-2xl border border-white/10 bg-[#151b3d]/70 p-6 md:p-8">
