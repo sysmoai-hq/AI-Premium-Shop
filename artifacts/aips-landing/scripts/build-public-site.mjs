@@ -105,6 +105,7 @@ try {
   run(process.execPath, ["scripts/apply-media-slots.mjs"]);
   run(process.execPath, ["scripts/audit-prerender.mjs"]);
   run(process.execPath, ["scripts/audit-structured-data-parity.mjs"]);
+  run(process.execPath, ["scripts/audit-structured-data-uniqueness.mjs"]);
   run(process.execPath, ["scripts/apply-commerce-quarantine.mjs"]);
   // The shipped llms.txt MUST follow the final governed commerce projection
   // and canonical/noindex sitemap, never the raw source-controlled catalog.
