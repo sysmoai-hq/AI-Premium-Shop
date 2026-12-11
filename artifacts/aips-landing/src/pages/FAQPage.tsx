@@ -3,10 +3,11 @@ import { ChevronDown, MessageCircle, ShieldCheck } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { Link } from "wouter";
 
 const WHATSAPP = "https://wa.me/8801865385348?text=Hi%2C%20I%20have%20a%20question%20about%20an%20AI%20Premium%20Shop%20order.%20Please%20confirm%20the%20current%20details%20for%20the%20exact%20plan.";
 
-const FAQS = [
+const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
     q: "What information on an AIPS product page should I rely on?",
     a: "Use the current product identity, published AIPS BDT price and stated access model as AIPS catalog information. Provider-controlled models, credits, quotas, storage, exports, integrations and licensing can change, so verify those details for the exact provider plan before buying.",
@@ -30,6 +31,11 @@ const FAQS = [
   {
     q: "Is every order covered by the same refund or replacement rule?",
     a: "No blanket coverage should be assumed. Review the current Refund & Resolution Policy and confirm any order-specific coverage or exclusions before payment. AIPS will review documented order issues against the terms that applied to that order.",
+  },
+  {
+    q: "Is there a referral offer?",
+    a: "Yes. After your order you get a referral code on WhatsApp. A friend who gives that code when ordering pays BDT 100 less on that order, and you pay BDT 100 less on your next order. It applies only to orders of BDT 1,000 or more, one per order, and does not combine with any other offer. See the referral page for the rules.",
+    link: { href: "/referral", label: "Read the referral rules" },
   },
   {
     q: "What should I send when I need support?",
@@ -58,7 +64,7 @@ export default function FAQPage() {
         <section className="space-y-3">
           {FAQS.map((item, index) => {
             const active = open === index;
-            return <article key={item.q} className="overflow-hidden rounded-2xl border border-white/10 bg-[#151b3d]"><button type="button" onClick={() => setOpen(active ? null : index)} aria-expanded={active} className="flex w-full min-h-14 items-center justify-between gap-4 px-5 py-4 text-left"><span className="font-semibold text-white">{item.q}</span><ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${active ? "rotate-180" : ""}`} /></button>{active && <div className="border-t border-white/10 px-5 py-4"><p className="text-sm leading-6 text-slate-300">{item.a}</p></div>}</article>;
+            return <article key={item.q} className="overflow-hidden rounded-2xl border border-white/10 bg-[#151b3d]"><button type="button" onClick={() => setOpen(active ? null : index)} aria-expanded={active} className="flex w-full min-h-14 items-center justify-between gap-4 px-5 py-4 text-left"><span className="font-semibold text-white">{item.q}</span><ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${active ? "rotate-180" : ""}`} /></button>{active && <div className="border-t border-white/10 px-5 py-4"><p className="text-sm leading-6 text-slate-300">{item.a}</p>{item.link && <Link href={item.link.href} className="mt-2 inline-block text-sm font-semibold text-[#f4b942] hover:underline">{item.link.label}</Link>}</div>}</article>;
           })}
         </section>
 

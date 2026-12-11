@@ -896,6 +896,7 @@ const INFO_PAGES = {
   "/faq": { file: "FAQPage.tsx" },
   "/support": { file: "SupportPage.tsx" },
   "/how-to-order": { file: "HowToOrderPage.tsx" },
+  "/referral": { file: "ReferralPage.tsx", lang: "bn-BD" },
   "/ai-setup-and-automation": { file: "GlobalServicesPage.tsx" },
   "/refund-policy": { file: "RefundPolicyPage.tsx" },
   "/terms": { file: "TermsPage.tsx" },
@@ -904,14 +905,14 @@ const INFO_PAGES = {
   "/pricing": { file: "PricingPage.tsx" },
   "/blog": { file: "BlogPage.tsx" },
 };
-for (const [route, { file }] of Object.entries(INFO_PAGES)) {
+for (const [route, { file, lang }] of Object.entries(INFO_PAGES)) {
   const src = fs.readFileSync(path.join(APP, "src/pages", file), "utf8");
   const { title: t, desc: d } = parseSeoHead(src, route);
   const title = t || "AI Premium Shop Bangladesh";
   const desc = d || "Premium AI tools in Bangladesh with BDT prices. Pay with bKash or Nagad.";
   writeRoute(route, title, desc,
     `<main><h1>${esc(title)}</h1><p>${esc(desc)}</p>
-<p><a href="/">Home</a> · <a href="/products">All AI tools</a></p></main>`);
+<p><a href="/">Home</a> · <a href="/products">All AI tools</a></p></main>`, [], lang ?? null);
 }
 
 // --- Blog posts: static slugs and titles from BlogPage.tsx's hardcoded posts array

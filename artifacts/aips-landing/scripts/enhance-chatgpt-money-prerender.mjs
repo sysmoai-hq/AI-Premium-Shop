@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { NOT_AFFILIATED } from "./lib/product-guides.mjs";
+import { trustBoxHtml } from "./lib/trust-box.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -87,6 +88,7 @@ ${personalTerms("Go", listing)}
 <section><h2>How ordering works with AI Premium Shop</h2><ol>${route.ordering_steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>
 <section><h2>Go or Plus?</h2><p>Go is positioned as a lower-cost individual plan with expanded access over Free. Compare the exact current provider limits before choosing.</p><p><a href="/chatgpt-plus-bangladesh">Open the ChatGPT Plus guide</a> · <a href="/chatgpt-plans-bangladesh">Compare all ChatGPT plans</a></p></section>
 <section><h2>ChatGPT Go in Bangladesh: questions and answers</h2>${route.faq.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a.replace("{price}", priceText))}</p>`).join("")}</section>
+${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
@@ -114,6 +116,7 @@ ${personalTerms("Plus", listing)}
 <section><h2>How ordering works with AI Premium Shop</h2><ol>${route.ordering_steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></section>
 <section><h2>Need to compare other ChatGPT plans?</h2><p><a href="/chatgpt-plans-bangladesh">Compare ChatGPT Go vs Plus vs Pro vs Business in Bangladesh</a>.</p></section>
 <section><h2>ChatGPT Plus in Bangladesh: questions and answers</h2>${route.faq.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a.replace("{price}", priceText))}</p>`).join("")}</section>
+${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
@@ -138,6 +141,7 @@ function businessBody(records) {
 ${businessTerms(listing)}
 <section><h2>Before ordering ChatGPT Business</h2><ul><li>Confirm exactly what AI Premium Shop is selling and who owns or administers the workspace.</li><li>Confirm the exact number and type of seats, if any, included in the order.</li><li>Reconfirm the current local price, availability and delivery ETA.</li><li>Check OpenAI's current Business billing, usage and workspace rules.</li><li>Confirm applicable order and support terms before payment.</li></ul></section>
 <section><h2>Need an individual ChatGPT plan instead?</h2><p>Business is a workspace product. If you are buying only for yourself, compare Go, Plus and Pro separately.</p><p><a href="/chatgpt-plans-bangladesh">Compare all ChatGPT plans</a></p></section>
+${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
@@ -166,6 +170,7 @@ function plansBody(records) {
 <section><h2>How to choose</h2><ul><li>Start with whether this is individual use or a team workspace.</li><li>Compare provider-controlled limits and tools for the exact plan.</li><li>Use the AI Premium Shop BDT price only as the current local seller reference.</li><li>Confirm access, availability, delivery ETA and applicable order terms before payment.</li></ul></section>
 <section><h2>Buying ChatGPT Plus specifically?</h2><p><a href="/chatgpt-plus-bangladesh">Open the dedicated ChatGPT Plus price and buying guide</a>.</p></section>
 ${safetySection()}
+${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;

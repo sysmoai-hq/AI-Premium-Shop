@@ -23,6 +23,7 @@ const BUYER_LINKS = [
   ["Decision guides", "/guides"],
   ["Editorial guides", "/blog"],
   ["How to order", "/how-to-order"],
+  ["Referral (বন্ধুকে পাঠান)", "/referral"],
   ["Support", "/support"],
   ["FAQ", "/faq"],
 ];

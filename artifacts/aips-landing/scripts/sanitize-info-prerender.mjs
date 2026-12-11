@@ -8,9 +8,19 @@ const DIST = path.join(APP, "dist/public");
 const SITE = "https://aipremiumshop.com";
 
 const GLOBAL = JSON.parse(fs.readFileSync(path.join(APP, "data/global-services.json"), "utf8"));
+const REFERRAL = JSON.parse(fs.readFileSync(path.join(APP, "data/referral-program.json"), "utf8"));
+const escText = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const referralWhatsApp = `https://wa.me/8801865385348?text=${encodeURIComponent(REFERRAL.whatsappText)}`;
 const globalBody = `<p>${GLOBAL.page.intro}</p>${GLOBAL.packages.map((item) => `<h2>${item.name}: ${item.price_note.startsWith("from") ? "from " : ""}$${item.price_usd} ${item.price_note.replace(/^from, /, "")}</h2><p>${item.summary}</p><ul>${item.includes.map((line) => `<li>${line}</li>`).join("")}</ul>`).join("")}<h2>How it works</h2><ol>${GLOBAL.steps.map((step) => `<li>${step}</li>`).join("")}</ol><h2>Your data</h2><p>${GLOBAL.data_note}</p><p>Payment terms and the exact scope are agreed in writing before work starts.</p><h2>What to know first</h2><ul>${GLOBAL.limits.map((line) => `<li>${line}</li>`).join("")}</ul>`;
 
 const ROUTES = {
+  [REFERRAL.path]: {
+    title: REFERRAL.title,
+    description: REFERRAL.description,
+    h1: REFERRAL.h1,
+    lang: "bn-BD",
+    body: `<p>${escText(REFERRAL.intro)}</p><h2>কীভাবে কাজ করে</h2><ol>${REFERRAL.steps.map((step) => `<li>${escText(step)}</li>`).join("")}</ol><h2>নিয়ম</h2><ul data-testid="referral-rules">${REFERRAL.rules.map((rule) => `<li>${escText(rule)}</li>`).join("")}</ul><h2>কোড পাবেন WhatsApp-এ, order-এর পরে</h2><p><a href="${referralWhatsApp}">WhatsApp-এ লিখুন</a></p>`,
+  },
   "/ai-setup-and-automation": {
     title: GLOBAL.page.title,
     description: GLOBAL.page.description,
@@ -27,7 +37,7 @@ const ROUTES = {
     title: "AI Premium Shop FAQ | Orders, Access & Support",
     description: "Answers about AIPS catalog prices, access models, delivery confirmation, payment instructions, provider limits, support and order resolution.",
     h1: "Frequently Asked Questions",
-    body: `<h2>What information on a product page should I rely on?</h2><p>Use current product identity, published AIPS BDT price and stated access model as AIPS catalog information. Provider-controlled features and limits can change.</p><h2>What do access labels mean?</h2><p>Personal, Team and Service are catalog labels. They do not by themselves guarantee a particular privacy, credential, ownership or simultaneous-use arrangement.</p><h2>How long will delivery take?</h2><p>Delivery depends on the exact product, access model and current availability. Confirm the current ETA for the order before payment.</p><h2>How do I pay?</h2><p>Payment instructions are confirmed for the exact order after the product, plan, duration, price and access model are agreed. Never share a PIN, OTP, password or unrelated financial credential.</p><h2>How are order issues resolved?</h2><p>Review the current Refund & Resolution Policy and the terms confirmed for the exact order. No blanket coverage period or outcome should be assumed.</p>`,
+    body: `<h2>What information on a product page should I rely on?</h2><p>Use current product identity, published AIPS BDT price and stated access model as AIPS catalog information. Provider-controlled features and limits can change.</p><h2>What do access labels mean?</h2><p>Personal, Team and Service are catalog labels. They do not by themselves guarantee a particular privacy, credential, ownership or simultaneous-use arrangement.</p><h2>How long will delivery take?</h2><p>Delivery depends on the exact product, access model and current availability. Confirm the current ETA for the order before payment.</p><h2>How do I pay?</h2><p>Payment instructions are confirmed for the exact order after the product, plan, duration, price and access model are agreed. Never share a PIN, OTP, password or unrelated financial credential.</p><h2>How are order issues resolved?</h2><p>Review the current Refund & Resolution Policy and the terms confirmed for the exact order. No blanket coverage period or outcome should be assumed.</p><h2>Is there a referral offer?</h2><p>Yes. After your order you get a referral code on WhatsApp. A friend who gives that code when ordering pays BDT 100 less on that order, and you pay BDT 100 less on your next order. It applies only to orders of BDT 1,000 or more, one per order, and does not combine with any other offer. <a href="/referral">Read the referral rules</a>.</p>`,
   },
   "/support": {
     title: "AI Premium Shop Support | Order & Access Help",
@@ -100,6 +110,7 @@ for (const [route, config] of Object.entries(ROUTES)) {
   const body = `<main><nav aria-label="breadcrumb"><a href="/">Home</a> › ${esc(config.h1)}</nav><h1>${esc(config.h1)}</h1>${config.body}<p><a href="/products">Current catalog</a> · <a href="/pricing">Current pricing</a> · <a href="/support">Support</a></p></main>`;
   let html = cleanJsonLd(fs.readFileSync(file, "utf8"));
   html = setMeta(html, config.title, config.description, canonical);
+  if (config.lang) html = html.replace(/<html lang="[^"]*"/, `<html lang="${config.lang}"`);
   html = replaceRoot(html, body);
   const lower = html.toLowerCase();
   for (const phrase of BLOCKED) if (lower.includes(phrase.toLowerCase())) throw new Error(`[info-truth] ${route} contains blocked phrase: ${phrase}`);

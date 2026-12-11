@@ -1,0 +1,33 @@
+{
+  "_note": "One source for the 'কেন AI Premium Shop' box. Rendered by src/components/WhyShopTrustBox.tsx in the app and by scripts/lib/trust-box.mjs in the prerendered HTML. Every line must stay true to ops/ssot/commercial.json and the /refund-policy page: no review counts, no fixed delivery time, no blanket warranty or refund period, no guaranteed outcome.",
+  "title": "কেন AI Premium Shop",
+  "items": [
+    {
+      "id": "own-account",
+      "heading": "Personal plan আপনার নিজের account-এ",
+      "text": "Personal plan চালু হয় আপনার নিজের account-এ। এটা shared plan নয়।"
+    },
+    {
+      "id": "payment",
+      "heading": "bKash বা Nagad-এ টাকায় পরিশোধ",
+      "text": "bKash, Nagad, Rocket, Upay বা bank transfer-এ টাকায় পরিশোধ করুন। পরিশোধের বিস্তারিত দেওয়া হয় order নিশ্চিত হওয়ার পরে।"
+    },
+    {
+      "id": "support",
+      "heading": "WhatsApp-এ বাংলায় সাহায্য",
+      "text": "Plan বাছাই থেকে চালু হওয়া পর্যন্ত WhatsApp-এ বাংলায় কথা বলুন। পুরো setup আর training আলাদা সেবা।"
+    },
+    {
+      "id": "resolution",
+      "heading": "সমস্যা হলে order দেখে সমাধান",
+      "text": "সমস্যা হলে আপনার order-এর নিশ্চিত শর্ত দেখে review করা হয়। ঘটনা অনুযায়ী সমাধান হতে পারে access ঠিক করা, সম্ভব হলে replacement, account বা order credit, অথবা refund। সব ক্ষেত্রে একই ফল নিশ্চিত নয়, আর সব product-এর জন্য একটাই মেয়াদ ধরে নেবেন না।",
+      "link": { "href": "/refund-policy", "label": "Refund ও সমাধান নীতি পড়ুন" }
+    },
+    {
+      "id": "price",
+      "heading": "দামে কী থাকে",
+      "text": "আমাদের দামে থাকে provider-এর subscription-এর দাম আর আমাদের সেবা (টাকায় পরিশোধ, চালু করে দেওয়া, WhatsApp-এ সাহায্য), তাই এটা provider-এর নিজের দামের চেয়ে বেশি হতে পারে।"
+    }
+  ],
+  "referral": { "href": "/referral", "label": "বন্ধুকে পাঠান: referral-এর নিয়ম" }
+}

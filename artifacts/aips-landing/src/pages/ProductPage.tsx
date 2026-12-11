@@ -18,6 +18,7 @@ import { categoryLabel } from "@/lib/categoryLabels";
 import { SEOHead } from "@/components/SEOHead";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { SetupHelpStrip } from "@/components/SetupHelpStrip";
+import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import { isTeamProduct } from "@/lib/services";
 import ProductMedia from "@/components/ProductMedia";
 import ProductGuide, { productGuideFor } from "@/components/ProductGuide";
@@ -452,6 +453,8 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
         </AnimatePresence>
 
         <SetupHelpStrip tool={displayName} team={isTeamProduct(product.slug, familyName, plans.map((plan) => plan.planName))} className="mb-14" />
+
+        <WhyShopTrustBox className="mb-14" />
 
         {guide && <ProductGuide guide={guide} prices={planPrices} whatsappLink={whatsappLink} canonical={canonical} />}
 

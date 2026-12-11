@@ -1,6 +1,7 @@
 import { CheckCircle2, ExternalLink, Info, MessageCircle, ShieldCheck } from "lucide-react";
 import { formatBDT } from "@/lib/format";
 import { SetupHelpStrip } from "@/components/SetupHelpStrip";
+import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import evidence from "../../data/tier-a-money-page-v2.json";
 
 type Product = {
@@ -158,6 +159,7 @@ function ClaudePage({ products }: { products: Product[] }) {
 
       <LocalListings products={products} provider="Claude" />
       <SetupHelpStrip tool="Claude Pro" />
+      <WhyShopTrustBox />
       <FaqSection id="claude-pro-faq" heading="Claude Pro in Bangladesh: questions and answers" items={route.faq} priceText={priceText} />
       <SourceLinks ids={route.source_ids} />
     </div>
@@ -208,6 +210,7 @@ function GooglePage({ products }: { products: Product[] }) {
 
       <LocalListings products={products} provider="Google" />
       <SetupHelpStrip tool="Google AI Pro" />
+      <WhyShopTrustBox />
       <FaqSection id="google-ai-pro-faq" heading="Gemini Pro (Google AI Pro) in Bangladesh: questions and answers" items={route.faq} priceText={priceText} />
       <SourceLinks ids={route.source_ids} />
     </div>

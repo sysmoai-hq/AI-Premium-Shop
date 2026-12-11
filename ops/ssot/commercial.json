@@ -157,6 +157,13 @@
       "evidence": "ops/ssot/provider-amendments-2026-09-07.json",
       "scope": "Anthropic accessType=shared source rows and matching shared nested plans only. Personal, Max and other non-shared Anthropic rows remain eligible subject to normal catalog truth controls. Google family-sharing evidence is not treated as proof of any AI Premium Shop shared mechanism or reseller authorization.",
       "relationship_to_2026_08_10": "This narrower current first-party evidence supersedes the broad historical shared-publication approval only for matching Anthropic shared records while the reviewed Terms apply."
+    },
+    {
+      "date": "2026-12-11",
+      "decision_by": "Emon Hossain (owner)",
+      "decision": "Run a customer referral program and publish its rules at /referral: a friend who gives an existing customer's referral code pays BDT 100 less on that order, and the referring customer pays BDT 100 less on their next order. The discount applies only to orders of BDT 1,000 or more, one discount per order, and does not combine with any other discount or offer. Codes are given to customers on WhatsApp after their order.",
+      "evidence": "Owner approval 2026-12-11 recorded in the AIPS referral SOP (revenue-sprint/command-center/AIPS-REFERRAL-SOP-BN-20261211.md, outside this repo). Public copy: artifacts/aips-landing/data/referral-program.json.",
+      "scope": "Referral discount only. It does not change any catalog price, does not create a blanket discount claim for any product, and never takes an order below cost (internal rule, not published)."
     }
   ],
   "rule": "Unknown protected facts remain unknown. Agents must not infer or backfill delivery SLAs, warranty/refund periods, ratings, review counts, vendor authorization, provider entitlements, discounts or other protected commercial claims from old pages, stale pull requests, historical docs or raw legacy fields. Explicit scoped owner decisions may authorize AI Premium Shop business actions, but they do not convert provider-controlled facts into verified provider facts. Current verified provider evidence, including governed amendments, may impose narrower publication constraints than an earlier broad owner approval."
