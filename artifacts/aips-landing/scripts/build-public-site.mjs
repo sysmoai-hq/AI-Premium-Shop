@@ -36,7 +36,10 @@ try {
   run(process.execPath, ["scripts/validate-tier-a-money-pages.mjs"]);
   runRepo(process.execPath, ["scripts/validate-provider-sources.mjs"]);
   run(process.execPath, ["scripts/audit-provider-coverage.mjs", "--strict"]);
+  run(process.execPath, ["--test", "scripts/profit-floor.test.mjs"]);
   run(process.execPath, ["scripts/generate-public-projection.mjs"]);
+  // D13: no public price may sit below cost + max(500, USD x 25), rounded up to ...90.
+  run(process.execPath, ["scripts/validate-profit-floor.mjs", "--require-projection"]);
   run(process.execPath, ["scripts/normalize-approved-access-models.mjs"]);
   // Guides are checked against the public projection, the same records the sanitizers render from.
   run(process.execPath, ["scripts/validate-product-guides.mjs"]);
