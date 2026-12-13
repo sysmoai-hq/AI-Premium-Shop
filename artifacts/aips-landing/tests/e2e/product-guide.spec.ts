@@ -65,13 +65,13 @@ test("guided product page shows plans, prices, guide sections and FAQ", async ({
   const guideRoot = page.getByTestId("product-guide");
   await expect(guideRoot).toBeVisible();
 
-  for (const price of ["৳990", "৳8,290", "৳50,190"]) await expect(guideRoot.getByText(price).first()).toBeVisible();
+  for (const price of ["৳1,290", "৳8,390", "৳50,990"]) await expect(guideRoot.getByText(price).first()).toBeVisible();
   for (const section of guide.sections) await expect(guideRoot.getByRole("heading", { level: 2, name: section.heading })).toBeVisible();
 
   // Plan comparison table: one row per registered feature, prices in the first row.
   const table = guideRoot.getByRole("table");
   await expect(table.locator("tbody tr")).toHaveCount(guide.comparison.rows.length);
-  await expect(table.locator("tbody tr").first()).toContainText("BDT 990");
+  await expect(table.locator("tbody tr").first()).toContainText("BDT 1,290");
   for (const item of guide.alternatives.items) await expect(guideRoot.locator(`a[href="${item.href}"]`)).toBeVisible();
 
   const first = guideRoot.locator("details").first();
@@ -95,7 +95,7 @@ test("guided product crawler HTML carries the guide, FAQ schema and no blocked c
   expect(raw).toContain(`<title>${guide.seoTitle}</title>`);
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/product/cartesia-bangladesh"');
   expect((raw.match(/<h1[\s>]/g) ?? []).length).toBe(1);
-  for (const price of ["bdt 990", "bdt 8,290", "bdt 50,190"]) expect(html).toContain(price);
+  for (const price of ["bdt 1,290", "bdt 8,390", "bdt 50,990"]) expect(html).toContain(price);
   expect(html).toContain("before payment");
 
   const blocks = [...raw.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
@@ -108,7 +108,7 @@ test("guided product crawler HTML carries the guide, FAQ schema and no blocked c
   const product = blocks.find((block) => block["@type"] === "Product");
   expect(product).toBeTruthy();
   expect(product.name).toBe("Cartesia");
-  expect(product.offers).toMatchObject({ "@type": "AggregateOffer", lowPrice: 990, highPrice: 50190, offerCount: 3, priceCurrency: "BDT" });
+  expect(product.offers).toMatchObject({ "@type": "AggregateOffer", lowPrice: 1290, highPrice: 50990, offerCount: 3, priceCurrency: "BDT" });
   expect(JSON.stringify(product)).not.toMatch(/"availability"|"shippingDetails"|"hasMerchantReturnPolicy"|"priceValidUntil"|"aggregateRating"|"review"|"image"/i);
 
   // Every related guide link points at a page that exists.

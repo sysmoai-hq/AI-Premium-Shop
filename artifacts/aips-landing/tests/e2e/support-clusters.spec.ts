@@ -48,9 +48,10 @@ test("student guide stays informational and routes users to current canonical pr
 });
 
 test("budget hub lists a real plan once one is published under the threshold", async ({ page }) => {
-  // Cartesia Pro (BDT 990) is the first published fixed-price plan under BDT 1,000.
-  await page.goto("/ai-under-1000");
-  await expect(page.getByRole("heading", { level: 1, name: "AI Tools Under BDT 1,000" })).toBeVisible();
+  // Cartesia Pro (BDT 1,290 since the 2026-12-11 net-profit floor) is a published fixed-price plan under BDT 3,000.
+  // Nothing is published under BDT 1,000 any more, so that hub now shows the empty state like the BDT 500 one.
+  await page.goto("/ai-under-3000");
+  await expect(page.getByRole("heading", { level: 1, name: "AI Tools Under BDT 3,000" })).toBeVisible();
   await expect(page.getByText("Current budget filter")).toBeVisible();
   await expect(page.getByText("No current fixed-price plans are published within this threshold.")).toHaveCount(0);
   await expect(page.locator('#main-content a[href="/product/cartesia-bangladesh"]').first()).toBeVisible();
