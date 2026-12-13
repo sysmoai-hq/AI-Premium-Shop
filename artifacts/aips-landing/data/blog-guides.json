@@ -673,9 +673,9 @@
             "Cartesia sells its plans in US dollars. AI Premium Shop publishes a monthly Taka price for the three paid self-serve plans:"
           ],
           "bullets": [
-            "Cartesia Pro: BDT 990 per month. 100K credits, a commercial use licence and instant voice cloning.",
-            "Cartesia Startup: BDT 8,290 per month. 1.25M credits, Pro voice cloning and team organizations.",
-            "Cartesia Scale: BDT 50,190 per month. 8M credits, priority support from Cartesia and high concurrency limits.",
+            "Cartesia Pro: BDT 1,290 per month. 100K credits, a commercial use licence and instant voice cloning.",
+            "Cartesia Startup: BDT 8,390 per month. 1.25M credits, Pro voice cloning and team organizations.",
+            "Cartesia Scale: BDT 50,990 per month. 8M credits, priority support from Cartesia and high concurrency limits.",
             "Cartesia also has a Free plan with 20K credits and no commercial use licence, which you can open yourself to test voices.",
             "Enterprise plans are arranged directly with Cartesia."
           ]
@@ -724,7 +724,7 @@
       "faq": [
         {
           "q": "What is the price of Cartesia Pro in Bangladesh?",
-          "a": "AI Premium Shop publishes Cartesia Pro at BDT 990 per month. The price and plan contents are reconfirmed on WhatsApp before you pay."
+          "a": "AI Premium Shop publishes Cartesia Pro at BDT 1,290 per month. The price and plan contents are reconfirmed on WhatsApp before you pay."
         },
         {
           "q": "Can I pay for Cartesia with bKash?",
@@ -799,7 +799,7 @@
         {
           "heading": "Price in Bangladesh",
           "paragraphs": [
-            "At AI Premium Shop, Cartesia Pro is BDT 990 per month, Cartesia Startup is BDT 8,290 and Cartesia Scale is BDT 50,190. ElevenLabs plans and prices are shown on the ElevenLabs page. In both cases you pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer, and we confirm the current plan and price before payment."
+            "At AI Premium Shop, Cartesia Pro is BDT 1,290 per month, Cartesia Startup is BDT 8,390 and Cartesia Scale is BDT 50,990. ElevenLabs plans and prices are shown on the ElevenLabs page. In both cases you pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer, and we confirm the current plan and price before payment."
           ]
         },
         {
@@ -812,7 +812,7 @@
       "faq": [
         {
           "q": "Is Cartesia cheaper than ElevenLabs?",
-          "a": "It depends on the plan and how you use it. Compare the monthly Taka price against the minutes you actually need on each side. Cartesia Pro is BDT 990 per month at AI Premium Shop."
+          "a": "It depends on the plan and how you use it. Compare the monthly Taka price against the minutes you actually need on each side. Cartesia Pro is BDT 1,290 per month at AI Premium Shop."
         },
         {
           "q": "Which one is better for Bangla voiceover?",
@@ -862,7 +862,7 @@
         {
           "heading": "A worked example: how far does Cartesia Pro go?",
           "paragraphs": [
-            "Cartesia states that text to speech uses roughly 750 to 800 credits per minute of audio. Cartesia Pro includes 100K credits a month and costs BDT 990 at AI Premium Shop. On those figures, as an estimate:"
+            "Cartesia states that text to speech uses roughly 750 to 800 credits per minute of audio. Cartesia Pro includes 100K credits a month and costs BDT 1,290 at AI Premium Shop. On those figures, as an estimate:"
           ],
           "bullets": [
             "A 1-minute social clip uses about 750 to 800 credits, so Pro covers roughly 125 to 133 of them.",
@@ -886,7 +886,7 @@
         {
           "heading": "When to move up to Startup",
           "paragraphs": [
-            "Move to Cartesia Startup at BDT 8,290 per month when you regularly run out of credits on Pro, when you need Pro voice cloning for a client's own approved voice, or when a team needs to share one organization. Until then, Pro is the sensible place to begin."
+            "Move to Cartesia Startup at BDT 8,390 per month when you regularly run out of credits on Pro, when you need Pro voice cloning for a client's own approved voice, or when a team needs to share one organization. Until then, Pro is the sensible place to begin."
           ]
         },
         {
@@ -985,7 +985,7 @@
         {
           "heading": "Plans and price in Taka",
           "paragraphs": [
-            "Commercial use needs Cartesia Pro or higher. At AI Premium Shop, Cartesia Pro is BDT 990 per month, Startup is BDT 8,290 and Scale is BDT 50,190. Pro includes 100K credits, which Cartesia's stated rate puts at roughly two hours of generated speech; Bangla text may use credits at a slightly different rate than English.",
+            "Commercial use needs Cartesia Pro or higher. At AI Premium Shop, Cartesia Pro is BDT 1,290 per month, Startup is BDT 8,390 and Scale is BDT 50,990. Pro includes 100K credits, which Cartesia's stated rate puts at roughly two hours of generated speech; Bangla text may use credits at a slightly different rate than English.",
             "You pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer and the plan is arranged on your own Cartesia account."
           ]
         }
@@ -1059,7 +1059,7 @@
         {
           "heading": "Which plan to start with",
           "paragraphs": [
-            "Cartesia Pro at BDT 990 per month is enough to build and test a prototype: it includes 100K credits and a small prepaid agent balance. Cartesia Startup at BDT 8,290 adds far more credits, team organizations and higher concurrency for a pilot with real users. Cartesia Scale at BDT 50,190 is for services already handling steady volume."
+            "Cartesia Pro at BDT 1,290 per month is enough to build and test a prototype: it includes 100K credits and a small prepaid agent balance. Cartesia Startup at BDT 8,390 adds far more credits, team organizations and higher concurrency for a pilot with real users. Cartesia Scale at BDT 50,990 is for services already handling steady volume."
           ]
         },
         {

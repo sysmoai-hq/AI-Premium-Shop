@@ -125,10 +125,22 @@ const matchingPricingRule = (text) => (pricing.rules ?? []).find((rule) => {
 
 const mustVerifyPrice = (text) => (pricing.verify_before_fixed_price ?? []).some((needle) => text.includes(String(needle).toLowerCase()));
 
+// D10 (2026-12-11): listings whose net-profit floor is more than double the listed
+// catalog price carry likely-wrong catalog data and are sold on request only.
+const profitFloorRequestIds = new Set((pricing.profit_floor?.request_price_products ?? []).map((item) => item?.id).filter(nonEmpty));
+const PROFIT_FLOOR_REQUEST_SOURCE = "profit-floor-request-price";
+
 const applyPricingToPlan = (plan, parent, rule) => {
   const safe = { ...plan };
   const text = searchable(parent?.name, parent?.tier, parent?.brand, parent?.provider, parent?.slug, plan?.planName, plan?.tier, plan?.deliveryType);
   const usd = numeric(plan?.officialUSD) ? plan.officialUSD : null;
+
+  if (profitFloorRequestIds.has(parent?.id)) {
+    safe.priceBDT = null;
+    safe.requestPrice = true;
+    safe.priceSource = PROFIT_FLOOR_REQUEST_SOURCE;
+    return safe;
+  }
 
   if (mustVerifyPrice(text)) {
     safe.priceBDT = null;
@@ -179,7 +191,11 @@ const applyApprovedPricing = (source) => {
   // Provider-supported named seats/workspaces remain eligible when represented as non-shared records.
   if (String(source?.accessType ?? "").toLowerCase() === "shared") return null;
 
-  if (mustVerifyPrice(text)) {
+  if (profitFloorRequestIds.has(source?.id)) {
+    safe.price = null;
+    safe.requestPrice = true;
+    safe.priceSource = PROFIT_FLOOR_REQUEST_SOURCE;
+  } else if (mustVerifyPrice(text)) {
     safe.price = null;
     safe.requestPrice = true;
     safe.priceSource = "verify-before-sale";

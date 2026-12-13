@@ -101,6 +101,15 @@ function expectedApprovedPricing(source) {
     return { excluded: true, reason: "shared-access" };
   }
 
+  if ((pricing.profit_floor?.request_price_products ?? []).some((item) => item?.id === source?.id)) {
+    return {
+      excluded: false,
+      price: null,
+      requestPrice: true,
+      priceSource: "profit-floor-request-price",
+    };
+  }
+
   if (mustVerifyPrice(text)) {
     return {
       excluded: false,
