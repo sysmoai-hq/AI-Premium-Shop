@@ -33,7 +33,7 @@
         "official_reference": "$100/month for Max 5x or $200/month for Max 20x",
         "positioning": "Anthropic positions Max as higher-usage individual access above Pro, with 5x or 20x Pro usage capacity depending on the selected Max tier.",
         "source_ids": [
-                    "anthropic-pricing"
+          "anthropic-pricing"
         ]
       },
       "team": {
@@ -165,7 +165,7 @@
       "suppress_generic_plan_grid": true,
       "source_ids": [
         "anthropic-pro",
-                "anthropic-team",
+        "anthropic-team",
         "anthropic-pricing",
         "anthropic-availability",
         "anthropic-consumer-terms"
