@@ -13,6 +13,7 @@ import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import { formatBDT } from "@/lib/format";
 import { readableAccent } from "@/lib/readableAccent";
 import { productPath } from "@/lib/productRoutes";
+import { metaDescriptionFor } from "@/lib/metaDescriptions";
 import productsData from "../../data/catalog-pages.json";
 import chatgptMoneyData from "../../data/chatgpt-money-page-v2.json";
 import tierAMoneyData from "../../data/tier-a-money-page-v2.json";
@@ -93,7 +94,7 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
   const guidePrices = new Map(priced.map((product) => [product.tier ?? baseName(product.name), Number(product.price)] as [string, number]));
   const guide = routeEditorial ? null : productGuideFor(brandSlug, guidePrices);
   const title = routeEditorial?.title ?? guide?.seoTitle ?? fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
-  const description = routeEditorial?.description ?? guide?.seoDescription ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
+  const description = metaDescriptionFor(`/${brandSlug}`) ?? routeEditorial?.description ?? guide?.seoDescription ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const h1 = routeEditorial?.h1 ?? guide?.h1 ?? `${name} in Bangladesh`;
   const heroPriceLabel = tierARouteEditorial?.hero_price_label ?? (fromPrice ? `Published plans from ${formatBDT(fromPrice)}/month` : "Current price on request");
   const heroIntro = tierARouteEditorial?.hero_intro ?? `Compare the current AI Premium Shop listings for ${name}. This page publishes AI Premium Shop catalog price and access information; provider-controlled models, quotas, credits, storage and feature limits can change independently.`;

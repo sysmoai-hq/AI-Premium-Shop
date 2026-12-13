@@ -43,6 +43,9 @@ try {
   run(process.execPath, ["scripts/normalize-approved-access-models.mjs"]);
   // Guides are checked against the public projection, the same records the sanitizers render from.
   run(process.execPath, ["scripts/validate-product-guides.mjs"]);
+  // Reviewed meta descriptions: every price and number must match the public catalog.
+  run(process.execPath, ["--test", "scripts/meta-descriptions.test.mjs"]);
+  run(process.execPath, ["scripts/validate-meta-descriptions.mjs"]);
   run(process.execPath, ["scripts/audit-provider-coverage.mjs", "--strict", "--projection"]);
   run(process.execPath, ["scripts/generate-publication-state.mjs"]);
 
@@ -109,6 +112,7 @@ try {
   run(process.execPath, ["scripts/audit-prerender.mjs"]);
   run(process.execPath, ["scripts/audit-structured-data-parity.mjs"]);
   run(process.execPath, ["scripts/audit-structured-data-uniqueness.mjs"]);
+  run(process.execPath, ["scripts/validate-meta-descriptions.mjs", "--dist"]);
   run(process.execPath, ["scripts/apply-commerce-quarantine.mjs"]);
   // The shipped llms.txt MUST follow the final governed commerce projection
   // and canonical/noindex sitemap, never the raw source-controlled catalog.
