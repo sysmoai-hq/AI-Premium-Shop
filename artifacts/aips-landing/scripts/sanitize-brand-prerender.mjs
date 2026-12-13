@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { faqSchema, guideHtml, loadGuides, productSchema, validateGuide } from "./lib/product-guides.mjs";
+import { trustBoxHtml } from "./lib/trust-box.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -100,7 +101,7 @@ for (const slug of brandSlugs) {
   const description = guide ? guide.seoDescription : fit(`${min ? `${displayName} AIPS plans currently start from ${money(min)}.` : `Check the current AIPS price for ${displayName}.`} Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`, 158);
   const h1 = guide?.h1 ?? `${displayName} in Bangladesh`;
   const rows = records.map((record) => `<li><strong>${esc(scopedTier(record.tier ?? nameOf(record.name)))}</strong> — ${record.requestPrice || typeof record.price !== "number" ? "Price on request" : money(record.price)} · ${esc(access(record.accessType))}</li>`).join("");
-  const body = `<main><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/${esc(first.category)}">${esc(first.category)}</a> › ${esc(displayName)}</nav><h1>${esc(h1)}</h1><p>Compare current public AIPS catalog records for ${esc(displayName)}. Published AIPS price and access information can be compared here; provider-controlled models, quotas, credits, storage and feature limits should be verified for the exact plan.</p><h2>Current public plans</h2><ul>${rows}</ul>${guide ? guideHtml(guide, records) : ""}<h2>Before payment</h2><ul><li>Confirm the exact access model.</li><li>Confirm current availability and delivery ETA.</li><li>Check provider-controlled limits for the exact plan.</li><li>Confirm applicable order and support terms.</li></ul><p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a></p></main>`;
+  const body = `<main><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/${esc(first.category)}">${esc(first.category)}</a> › ${esc(displayName)}</nav><h1>${esc(h1)}</h1><p>Compare current public AIPS catalog records for ${esc(displayName)}. Published AIPS price and access information can be compared here; provider-controlled models, quotas, credits, storage and feature limits should be verified for the exact plan.</p><h2>Current public plans</h2><ul>${rows}</ul>${guide ? guideHtml(guide, records) : ""}<h2>Before payment</h2><ul><li>Confirm the exact access model.</li><li>Confirm current availability and delivery ETA.</li><li>Check provider-controlled limits for the exact plan.</li><li>Confirm applicable order and support terms.</li></ul>${trustBoxHtml()}<p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a></p></main>`;
 
   let html = fs.readFileSync(file, "utf8");
   html = removeUnsafeJsonLd(setMeta(html, title, description, canonical));

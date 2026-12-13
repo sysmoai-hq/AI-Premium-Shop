@@ -122,6 +122,7 @@ contact: +8801865385348 (WhatsApp)
 - About: https://aipremiumshop.com/about
 - Contact: https://aipremiumshop.com/contact
 - How to Order: https://aipremiumshop.com/how-to-order
+- Referral program: https://aipremiumshop.com/referral
 - Refund Policy: https://aipremiumshop.com/refund-policy
 - Blog: https://aipremiumshop.com/blog
 - Sitemap: https://aipremiumshop.com/sitemap.xml

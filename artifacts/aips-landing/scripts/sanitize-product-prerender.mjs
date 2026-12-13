@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { faqSchema, guideHtml, loadGuides, productSchema, validateGuide } from "./lib/product-guides.mjs";
+import { trustBoxHtml } from "./lib/trust-box.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -194,6 +195,7 @@ ${guide ? guideHtml(guide, records) : ""}
 <p>Models, credits, quotas, storage, export quality, integrations, licensing and other provider-controlled entitlements can change by plan or account. Verify the exact current entitlements for the plan you intend to use instead of inferring them from the product name or price.</p>
 <h2>Before payment</h2>
 <ul><li>Confirm the exact access model.</li><li>Confirm current availability and delivery ETA.</li><li>Check provider-controlled credits, quotas, storage and usage limits for the exact plan.</li><li>Confirm applicable order, refund and replacement terms.</li></ul>
+${trustBoxHtml()}
 ${related ? `<h2>More ${esc(categoryName(main.category))} tools</h2><ul>${related}</ul>` : ""}
 <p><a href="/${esc(main.category)}">All ${esc(categoryName(main.category))} tools</a> · <a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;

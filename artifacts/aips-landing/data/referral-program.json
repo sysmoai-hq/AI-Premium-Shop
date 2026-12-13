@@ -1,0 +1,20 @@
+{
+  "_note": "Public copy of the referral program approved by the owner on 2026-12-11 (recorded in ops/ssot/commercial.json owner_decisions). Rendered by src/pages/ReferralPage.tsx and scripts/sanitize-info-prerender.mjs. Change the rules only with a new owner decision.",
+  "path": "/referral",
+  "title": "Referral: বন্ধুকে পাঠান, দুজনেই ৳১০০ কম | AI Premium Shop",
+  "description": "AI Premium Shop referral: আপনার কোডে বন্ধু ৳১০০ কম দেবেন, আপনিও পরের order-এ ৳১০০ কম দেবেন। শুধু ৳১,০০০ বা তার বেশি দামের order-এ। কোড WhatsApp-এ পাবেন।",
+  "h1": "বন্ধুকে পাঠান, দুজনেই ৳১০০ কম দিন",
+  "intro": "আপনার referral কোড দিয়ে বন্ধু order করলে বন্ধু সেই order-এ ৳১০০ কম দেবেন, আর আপনি আপনার পরের order-এ ৳১০০ কম দেবেন।",
+  "steps": [
+    "আপনি order করার পরে WhatsApp-এ আপনার নিজের referral কোড পাবেন।",
+    "বন্ধু AI Premium Shop-এ order করার সময় WhatsApp-এ কোডটা বলবেন।",
+    "বন্ধু সেই order-এ ৳১০০ কম দেবেন। আপনি আপনার পরের order-এ ৳১০০ কম দেবেন।"
+  ],
+  "rules": [
+    "ছাড় শুধু ৳১,০০০ বা তার বেশি দামের order-এ।",
+    "এক order-এ একটাই ছাড়।",
+    "অন্য কোনো ছাড় বা অফারের সাথে মিলবে না।",
+    "কোড দেওয়া হয় WhatsApp-এ, আপনার order-এর পরে।"
+  ],
+  "whatsappText": "Hi AI Premium Shop, I want to know about the referral program."
+}

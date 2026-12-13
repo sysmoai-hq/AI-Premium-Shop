@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { NOT_AFFILIATED } from "./lib/product-guides.mjs";
+import { trustBoxHtml } from "./lib/trust-box.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -70,6 +71,7 @@ function claudeBody(records) {
 ${localTable(records, "Claude")}
 <section><h2>Before ordering Claude Pro</h2><ul><li>Confirm the exact AI Premium Shop access model.</li><li>Reconfirm the current local price before payment.</li><li>Verify the provider tier and current usage limits.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
 ${faqSection("Claude Pro in Bangladesh: questions and answers", route.faq, personal)}
+${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
@@ -96,6 +98,7 @@ function googleBody(records) {
 ${localTable(records, "Google")}
 <section><h2>Before ordering Google AI Pro</h2><ul><li>Confirm the exact access mechanism before payment.</li><li>Reconfirm the current AI Premium Shop price.</li><li>Verify current Google limits and included benefits.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
 ${faqSection("Gemini Pro (Google AI Pro) in Bangladesh: questions and answers", route.faq, personal)}
+${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;

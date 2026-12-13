@@ -9,6 +9,7 @@ import { ChatGPTMoneyPageV2 } from "@/components/ChatGPTMoneyPageV2";
 import ProductGuide, { productGuideFor } from "@/components/ProductGuide";
 import { TierAMoneyPageV2 } from "@/components/TierAMoneyPageV2";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import { formatBDT } from "@/lib/format";
 import { readableAccent } from "@/lib/readableAccent";
 import { productPath } from "@/lib/productRoutes";
@@ -144,6 +145,9 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
 
         <ChatGPTMoneyPageV2 brandSlug={brandSlug} products={products} />
         <TierAMoneyPageV2 brandSlug={brandSlug} products={products} />
+
+        {/* The ChatGPT and Tier-A money pages place the box inside their own layout. */}
+        {!routeEditorial && <div className="mx-auto max-w-6xl px-4 pb-12 md:px-8"><WhyShopTrustBox /></div>}
 
         {capabilities.length > 0 && <section className="border-y border-white/10 bg-[#0d1230] py-10"><div className="mx-auto max-w-6xl px-4 md:px-8"><h2 className="text-xl font-bold text-white">Catalog discovery tags</h2><div className="mt-4 flex flex-wrap gap-2">{capabilities.map((capability) => <span key={capability} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm capitalize text-slate-300">{safeTag(capability)}</span>)}</div><p className="mt-4 text-xs leading-5 text-slate-400">Discovery tags help visitors narrow the catalog. They are not a guarantee that every provider feature is included in every plan.</p></div></section>}
 
