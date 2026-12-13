@@ -30,6 +30,8 @@ const fields = {
   concierge_daily_cap: 'cap: cap.cap',
   concierge_order_intent: 'hasProduct: !!choice.product, alerted',
   concierge_claude_usage: 'model, input: stream.usage.input, cacheRead: stream.usage.cacheRead, cacheWrite: stream.usage.cacheWrite, output: stream.usage.output',
+  // Output guards (2026-12-14 eval): which guard fired, never the reply text.
+  concierge_output_guard: 'model, guard: verdict.guard, questionLength: lastQuestion.length',
 };
 const LOG_LEVEL_EVENTS = ['concierge_credential_blocked', 'concierge_reply', 'concierge_claude_fallback', 'concierge_order_intent', 'concierge_claude_usage'];
 const normalize = (s) => s.replace(/\s+/g, '');

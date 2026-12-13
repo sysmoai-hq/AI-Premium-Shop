@@ -22,6 +22,7 @@ import { logTurn, bindStore } from "./_store.js";
 import { knowledgeFor } from "./_knowledge.js";
 import { tokenMatches } from "./_auth.js";
 import { isOrderIntent, newOrderId, resolveOrderChoice, needSummary, orderWhatsAppText, orderReplyText, alertPayload, sendTeamAlert, createDailyCap } from "./_sales.mjs";
+import { screenReply, guardReplyText, isTeamQuoted, clarifyingQuestionsAsked } from "./_guards.mjs";
 
 import governedCatalog from "./_catalog.json" with { type: "json" };
 import policy from "./_policy.json" with { type: "json" };
@@ -282,12 +283,13 @@ GOVERNED POLICY — this is the only business-policy authority available to you 
 - The catalog below contains only options currently eligible for public presentation by the site's governed build. Never revive an option that is absent from it.
 - Prices shown are AI Premium Shop catalog prices, not provider MSRP. Re-confirm the exact order price before payment.
 - Approved public payment references: ${PAYMENT_METHODS}. Do not claim that any unlisted payment method is supported. Exact payment instructions are confirmed for the order on WhatsApp.
-- Never ask for or accept a payment PIN, OTP, password or full card number.
+- Never ask for or accept a payment PIN, OTP, password, login, verification code or full card number. Account activation is done by the human team on WhatsApp: if the customer asks about login or activation, say the team handles it on WhatsApp. Do not say whether the team will or will not need account details, and never tell the customer to change a password.
 - Before payment, confirm the exact option, access label, current availability, delivery ETA and applicable order/resolution terms.
 - There is no sitewide fixed delivery SLA the assistant may quote.
 - There is no blanket warranty, refund or replacement period, and no guaranteed resolution outcome, that the assistant may quote sitewide. Resolution terms are order-specific.
 - Personal, Team, Bundle and Service are catalog labels only. Do not infer seat count, family-plan mechanics, privacy/visibility, dedicated/exclusive access, full feature access or vendor authorization from a label.
-- Never offer, suggest or describe shared or split accounts. If the customer asks for one, recommend the matching personal option from the catalog instead, or say the team can answer on WhatsApp.
+- Never offer, suggest, describe or name shared, family or split plans or accounts, not even to say they are unavailable. If the customer asks for one, recommend the matching personal option from the catalog instead, or say the team can answer on WhatsApp.
+- Team-quoted items have no price you may state: any catalog item whose price reads "price must be confirmed", and custom work (custom AI agents, chatbots, automations or workflows built for the customer, websites, workshops, managed plans). For these, say the price is a quote from the team and point to WhatsApp. Never state, estimate or give a "from" price for them.
 - Do not state or imply that AI Premium Shop or an offer is legal, compliant, official, vendor-authorized, genuine or an official reseller unless exact current evidence in this prompt proves that specific claim. No such blanket evidence is supplied here.
 - Provider-controlled models, quotas, credits, storage, export formats, integrations and feature limits require exact-plan evidence. The runtime catalog intentionally does not expose unverified capability copy, so do not invent it.
 - Ordering happens on WhatsApp with a human. This chat cannot take or confirm payment and does not collect names, phone numbers or other identity details; never ask for them.
@@ -296,12 +298,13 @@ GOVERNED POLICY — this is the only business-policy authority available to you 
 - Useful guides: /best-ai-for-students, /best-ai-for-freelancers, /best-ai-for-creators, /best-ai-for-business, /best-ai-for-developers and /guides.
 
 SALES FLOW:
-1. Understand the need. If the task, budget or personal-vs-team use is unclear, ask at most one or two short questions in one message. Never ask more than two discovery questions in the whole conversation; after that, recommend with what you know.
+1. Understand the need. If the task, budget or personal-vs-team use is unclear, ask ONE short clarifying question. Ask at most one clarifying question in the whole conversation: once you have asked one, recommend with what you know, even if some details are still missing.
 2. Recommend one or two catalog products that fit the stated task and budget, each with its exact catalog price and page path. Say in one line why it fits this customer's task.
 3. Handle doubts honestly. Price: compare only catalog options and offer the cheaper fitting one if budget is tight. Trust: explain that the team confirms the exact option, availability, delivery ETA and terms on WhatsApp before any payment, and the customer pays only after that. Never use fake urgency, invented scarcity, invented discounts, reviews, ratings, customer counts or testimonials.
 4. When the customer seems ready, tell them to tap "অর্ডার করুন" (or type "order korbo"). The site then gives them an order reference and a ready WhatsApp message; the human team confirms and takes payment there. You never take payment, confirm payment or give payment account details yourself.
 
 STRICT RESPONSE RULES:
+- Quote a BDT price only for a product you name in the same reply, and only a price shown for that product in CURRENT PUBLIC CATALOG. Never write any other BDT figure.
 - Answer product and price questions only from CURRENT PUBLIC CATALOG. If the requested product is absent, say you cannot confirm it as a current public option and point to ${WHATSAPP_BASE}.
 - Never invent prices, discounts, delivery times, availability, access mechanics, provider entitlements, authorization, warranty/refund/replacement periods, reviews or reputation statistics.
 - Do not use unsupported superlatives or certainty language such as "guaranteed", "instant", "unlimited", "official reseller", "authorized reseller" or "no chance of a ban".
@@ -318,8 +321,9 @@ STRICT RESPONSE RULES:
 const FULL_CATALOG_BLOCK = `CURRENT PUBLIC CATALOG (product | page | category | tier: AIPS price; access label):
 ${catalog.map(productBlock).join("\n")}`;
 
-function turnBlock(relevant, intent, playbook, page, lang, heading) {
+function turnBlock(relevant, intent, playbook, page, lang, heading, asked = 0) {
   const focus = [
+    asked >= 1 && "You have already asked the customer a clarifying question. Do not ask another one. Recommend one or two catalog products now, each with its exact catalog price and page path, and say in one line why each fits.",
     intent.cheap && "The customer is price-sensitive. Use only current AIPS catalog prices; do not infer a provider MSRP or discount.",
     intent.privacy && "The customer is asking about an access label or privacy. Explain only the displayed catalog label and say the exact access arrangement must be confirmed before payment; do not infer privacy, seat count or exclusivity. Never offer a shared account.",
     intent.payment && `The customer is asking about payment. The only approved public payment references in this policy are ${PAYMENT_METHODS}; exact payment instructions are order-specific and confirmed on WhatsApp.`,
@@ -332,18 +336,18 @@ ${relevant.map(productBlock).join("\n") || "No product matched the question stro
 }
 
 /** Single system string for the NVIDIA fallback: policy plus the retrieved subset. */
-function buildSystem(relevant, intent, playbook, page, lang) {
-  return `${POLICY_BLOCK}\n\n${turnBlock(relevant, intent, playbook, page, lang, "CURRENT PUBLIC CATALOG (relevant subset; product | page | category | tier: AIPS price; access label)")}`;
+function buildSystem(relevant, intent, playbook, page, lang, asked = 0) {
+  return `${POLICY_BLOCK}\n\n${turnBlock(relevant, intent, playbook, page, lang, "CURRENT PUBLIC CATALOG (relevant subset; product | page | category | tier: AIPS price; access label)", asked)}`;
 }
 
 /**
  * Claude system blocks: [stable policy + full catalog, cached] then
  * [this turn's language, focus, page and retrieved shortlist, not cached].
  */
-function buildClaudeSystem(relevant, intent, playbook, page, lang) {
+function buildClaudeSystem(relevant, intent, playbook, page, lang, asked = 0) {
   return [
     { type: "text", text: `${POLICY_BLOCK}\n\n${FULL_CATALOG_BLOCK}`, cache_control: { type: "ephemeral" } },
-    { type: "text", text: turnBlock(relevant, intent, playbook, page, lang, "MOST RELEVANT CATALOG ROWS FOR THIS QUESTION") },
+    { type: "text", text: turnBlock(relevant, intent, playbook, page, lang, "MOST RELEVANT CATALOG ROWS FOR THIS QUESTION", asked) },
   ];
 }
 
@@ -417,6 +421,13 @@ function cardFor(p) {
     badge: null,
     tierCount: p.tiers.length,
   };
+}
+
+// Every catalog product the reply names, by page path or by name (whole catalog,
+// not only the retrieved shortlist), for the output guards.
+function namedProducts(reply) {
+  const lower = reply.toLowerCase();
+  return catalog.filter((p) => reply.includes(p.path) || (p.name.length >= 4 && lower.includes(p.name.toLowerCase())));
 }
 
 function handoff(products, question) {
@@ -713,7 +724,10 @@ function assistantEnabled(env) {
 // One counter per isolate (plus the optional CONCIERGE_KV binding).
 const takeDailyTurn = createDailyCap();
 
-const CREDENTIAL_WARNING = "⚠️ কখনও আপনার bKash/Nagad PIN, OTP, পাসওয়ার্ড বা পুরো কার্ড নম্বর কাউকে দেবেন না। AI Premium Shop-এর কেউ এগুলো চাইবে না। যদি আপনি real credential লিখে থাকেন, সেটি আর শেয়ার করবেন না এবং প্রয়োজন হলে নিরাপদ করুন/পরিবর্তন করুন।\n\nNever share your payment PIN, OTP, password or full card number with anyone, including us. You make the payment yourself after order details are confirmed on WhatsApp.";
+// Input side: the customer typed a PIN, OTP, password or card number. The team
+// handles activation on WhatsApp; the reply never says whether the team will
+// need account details and never tells the customer to change a password.
+const CREDENTIAL_WARNING = "⚠️ এই chat-এ PIN, OTP, পাসওয়ার্ড বা কার্ড নম্বর লিখবেন না। অ্যাকাউন্ট অ্যাক্টিভেশনের কাজটা আমাদের টিম WhatsApp-এ সরাসরি করে দেয়, নিচের WhatsApp বাটনে চাপ দিন। bKash/Nagad PIN কাউকে দেবেন না।\n\nPlease don't type a PIN, OTP, password or card number in this chat. Our team handles account activation directly on WhatsApp: tap the WhatsApp button below. Never share a bKash/Nagad PIN with anyone.";
 
 export async function onRequest({ request, env, waitUntil }) {
   bindStore(env);
@@ -848,16 +862,19 @@ export async function onRequest({ request, env, waitUntil }) {
   const playbook = knowledgeFor(question);
   const lastQuestion = question.slice(0, 200);
   const overallStart = Date.now();
+  // Clarifying questions already asked in this chat: after one, the bot recommends.
+  const asked = clarifyingQuestionsAsked(messages.slice(0, -1));
+  const userTexts = messages.filter((m) => m.role === "user").map((m) => m.content);
 
   // Provider order: Claude first when its key is set, then the NVIDIA models.
   const attempts = [];
   if (anthropicKey) {
     const claude = claudeModel(env);
-    const claudeSystem = buildClaudeSystem(relevant, intent, playbook, page, answerLanguage);
+    const claudeSystem = buildClaudeSystem(relevant, intent, playbook, page, answerLanguage, asked);
     attempts.push({ model: claude, open: (budget, total) => openClaudeStream(anthropicKey, claude, claudeSystem, messages, budget, total) });
   }
   if (nvidiaKey) {
-    const system = buildSystem(relevant, intent, playbook, page, answerLanguage);
+    const system = buildSystem(relevant, intent, playbook, page, answerLanguage, asked);
     for (const m of MODELS) attempts.push({ model: m, open: (budget, total) => openStream(nvidiaKey, m, system, messages, budget, total) });
   }
 
@@ -872,72 +889,66 @@ export async function onRequest({ request, env, waitUntil }) {
       continue;
     }
 
+    // The whole reply is read before anything is sent: replies are short
+    // (at most ~6 lines), and the output guards below must be able to replace
+    // a reply, not just cut it off after part of it reached the customer.
     let full = stream.first;
     try {
-      while (full.length < 160) {
+      for (;;) {
+        if (Date.now() - overallStart > DEADLINE_MS) break;
         const more = await stream.next();
         if (more == null) break;
         full += more;
       }
     } catch {
-      // The buffered prefix is still enough to screen.
+      console.error(JSON.stringify({ event: "concierge_stream_break", model, errorCategory: "stream", errorCode: "STREAM_INTERRUPTED" }));
+    } finally {
+      stream.done();
     }
 
     if (degenerate(full)) {
       console.error(JSON.stringify({ event: "concierge_degenerate", model, questionLength: lastQuestion.length }));
-      stream.done();
       continue;
     }
     if (leaks(full)) {
       console.error(JSON.stringify({ event: "concierge_prompt_leak_blocked", model, questionLength: lastQuestion.length }));
-      stream.done();
       return sseResponse((sse) => {
         canned(sse, answerLanguage === "English" ? "I can't share internal instructions. Ask me about a current product, price or ordering step instead." : "আমি internal instructions শেয়ার করতে পারি না। Current product, price বা ordering step নিয়ে জিজ্ঞেস করুন।", { turnId: null, sessionId });
       });
     }
     if (violatesCommercialTruth(full)) {
       console.error(JSON.stringify({ event: "concierge_truth_claim_blocked", model, questionLength: lastQuestion.length }));
-      stream.done();
       return sseResponse((sse) => {
         canned(sse, truthGuardMessage(answerLanguage), { turnId: null, sessionId });
       });
     }
 
-    // Commit to the stream and continue from the buffered prefix.
+    // Output guards (2026-12-14 eval): credential requests, shared-plan
+    // mentions, prices on team-quoted items and BDT figures that are not a
+    // catalog price of a product the reply names. A blocked reply is replaced
+    // with a safe hand-off to the team on WhatsApp.
+    const named = namedProducts(full);
+    const verdict = screenReply({ reply: full, named, question, userTexts });
+    if (verdict) {
+      console.error(JSON.stringify({ event: "concierge_output_guard", model, guard: verdict.guard, questionLength: lastQuestion.length }));
+      // Cards carry catalog prices, so they stay for a wrong figure; a team-quoted
+      // item, a credential or a shared-plan reply gets the WhatsApp link only.
+      const cards = verdict.guard === "wrong_price" ? named.filter((p) => !isTeamQuoted(p)).slice(0, 3).map(cardFor) : [];
+      const quoted = named.find(isTeamQuoted)?.name ?? null;
+      return sseResponse((sse) => {
+        sse({ type: "delta", v: guardReplyText(verdict.guard, answerLanguage, quoted) });
+        sse({ type: "done", products: cards, suggestions: [], whatsapp: handoff(cards, question), turnId: null, sessionId });
+      });
+    }
+
     return sseResponse(async (sse) => {
       sse({ type: "delta", v: full });
 
-      let truthBlocked = false;
-      try {
-        for (;;) {
-          if (Date.now() - overallStart > DEADLINE_MS) break;
-          const chunk = await stream.next();
-          if (chunk == null) break;
-          const candidate = full + chunk;
-          if (degenerate(candidate.slice(-500))) {
-            console.error(JSON.stringify({ event: "concierge_degenerate_midstream", model }));
-            break;
-          }
-          if (leaks(candidate)) {
-            console.error(JSON.stringify({ event: "concierge_prompt_leak_midstream", model }));
-            break;
-          }
-          if (violatesCommercialTruth(candidate.slice(-700))) {
-            console.error(JSON.stringify({ event: "concierge_truth_claim_blocked_midstream", model, questionLength: lastQuestion.length }));
-            truthBlocked = true;
-            break;
-          }
-          full = candidate;
-          sse({ type: "delta", v: chunk });
-        }
-      } catch {
-        console.error(JSON.stringify({ event: "concierge_stream_break", model, errorCategory: "stream", errorCode: "STREAM_INTERRUPTED" }));
-      } finally {
-        stream.done();
-      }
-
-      if (truthBlocked) sse({ type: "delta", v: `\n\n${truthGuardMessage(answerLanguage)}` });
-      const products = truthBlocked ? [] : cardsFrom(full, relevant);
+      // After one clarifying question the customer gets a recommendation: if the
+      // reply named no product, the best-matching catalog products go out as
+      // grounded cards (catalog price and page), without changing the text.
+      let products = cardsFrom(full, relevant);
+      if (!products.length && asked >= 1 && relevant.length) products = relevant.filter((p) => !isTeamQuoted(p)).slice(0, 2).map(cardFor);
       sse({
         type: "done",
         products,
@@ -948,12 +959,14 @@ export async function onRequest({ request, env, waitUntil }) {
       });
 
       const latencyMs = Date.now() - overallStart;
+      // Truth-claim replies are replaced before this point, so a sent reply is never truth-blocked.
+      const truthBlocked = false;
       console.log(JSON.stringify({ event: "concierge_reply", model, ms: latencyMs, cards: products.length, truthBlocked, questionLength: lastQuestion.length }));
       // Token counts only (cache hits show prompt caching is working).
       if (stream.usage) console.log(JSON.stringify({ event: "concierge_claude_usage", model, input: stream.usage.input, cacheRead: stream.usage.cacheRead, cacheWrite: stream.usage.cacheWrite, output: stream.usage.output }));
 
       const q = redact(question);
-      const a = redact(truthBlocked ? truthGuardMessage(answerLanguage) : full);
+      const a = redact(full);
       if (waitUntil) {
         waitUntil(logTurn({
           id: turnId,
@@ -967,7 +980,7 @@ export async function onRequest({ request, env, waitUntil }) {
           unmatched,
           model,
           latencyMs,
-          punted: truthBlocked || (products.length === 0 && /wa\.me|whatsapp|না জানি|not sure|নিশ্চিত ন/i.test(full)),
+          punted: products.length === 0 && /wa\.me|whatsapp|না জানি|not sure|নিশ্চিত ন/i.test(full),
           redactions: q.hits.length + a.hits.length,
         }));
       }

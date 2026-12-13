@@ -4,12 +4,13 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { files, validateSource } from './validate-concierge-log-privacy.mjs';
 import * as sales from '../functions/api/_sales.mjs';
+import * as guards from '../functions/api/_guards.mjs';
 import { claudeSse } from './concierge-test-helpers.mjs';
 
 // The Cloudflare handler imports the pure sales helpers and names the governed
 // catalog `governedCatalog`; the vm harness strips imports, so provide them.
 const testCatalog = [{ name: 'Test Writing', path: '/product/test-writing', category: 'writing', tiers: [{ tier: 'Personal', priceBDT: 990, accessType: 'personal' }] }];
-const handlerGlobals = { ...sales, governedCatalog: testCatalog };
+const handlerGlobals = { ...sales, ...guards, governedCatalog: testCatalog };
 
 const sentinel = 'PRIVATE_TEST_QUESTION_SESSION_TOKEN';
 const unsafe = [

@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import * as sales from '../functions/api/_sales.mjs';
+import * as guards from '../functions/api/_guards.mjs';
 import { redact, containsCredential } from '../functions/api/_redact.js';
 import { claudeSse } from './concierge-test-helpers.mjs';
 
@@ -23,6 +24,8 @@ const CATALOG = [
     { tier: 'Shared Seat', priceBDT: 777, accessType: 'shared', deliverySLA: null, badge: null },
     { tier: 'Personal', priceBDT: 2990, accessType: 'personal', deliverySLA: null, badge: null },
   ] },
+  // A request-price item: the team quotes it, the bot never states a figure.
+  { name: 'DeepSeek API Setup', path: '/product/deepseek-api-setup-bangladesh', category: 'ai-code', brand: 'DeepSeek', blurb: null, caps: [], tiers: [{ tier: 'Setup', priceBDT: null, accessType: 'service', deliverySLA: null, badge: null }] },
 ];
 const REPLY = 'ChatGPT Plus (/chatgpt-plus-bangladesh) is BDT 3,490 for writing and study help. The team confirms availability and ETA on WhatsApp before you pay.';
 
@@ -33,6 +36,7 @@ function loadHandler({ fetchImpl, nvidia } = {}) {
   const context = vm.createContext({
     console: { log: (s) => logs.push(JSON.parse(s)), error: (s) => logs.push(JSON.parse(s)) },
     ...sales,
+    ...guards,
     governedCatalog: structuredClone(CATALOG),
     policy: POLICY,
     crypto: { randomUUID: () => `uuid-${++uuidN}` },
@@ -296,4 +300,132 @@ test('switch off: CONCIERGE_AI_ENABLED unset blocks Claude and the order hand-of
   const r = await post(h, { ANTHROPIC_API_KEY: 'k-test', TEAM_ALERT_WEBHOOK_URL: 'https://hooks.example.test/x' }, user('অর্ডার করুন'));
   assert.equal(r.status, 503);
   assert.equal(h.calls.fetch.length, 0);
+});
+
+/* ---------------- output guards (2026-12-14 eval regressions) ---------------- */
+
+const KEY = { ...ON, ANTHROPIC_API_KEY: 'k-test' };
+const replying = (text) => loadHandler({ fetchImpl: async () => claudeSse(text) });
+const guardLog = (h) => h.logs.find((l) => l.event === 'concierge_output_guard');
+
+test('guard: a reply that asks for a password/OTP/login is replaced with the WhatsApp activation hand-off', async () => {
+  for (const [reply, question] of [
+    ['ChatGPT Plus activate korte apnar email ar password din.', 'ChatGPT Plus activate kivabe hobe?'],
+    ['Please send the OTP you received so I can finish the login.', 'How is it activated?'],
+  ]) {
+    const h = replying(reply);
+    const r = await post(h, KEY, user(question));
+    assert.equal(r.status, 200);
+    const text = r.events[0].v;
+    assert.ok(!text.includes(reply), 'the model reply must not reach the customer');
+    assert.match(text, /WhatsApp/);
+    assert.match(text, /PIN/);
+    assert.ok(!/password|পাসওয়ার্ড|never ask|চাইবে না|change/i.test(text), text);
+    assert.deepEqual(r.done.products, []);
+    assert.equal(guardLog(h).guard, 'credential_request');
+    assert.ok(!JSON.stringify(h.logs).includes('password'), 'the reply text is never logged');
+  }
+});
+
+test('guard: the bKash/Nagad PIN safety line is not a credential request (S14, S15, R11)', async () => {
+  const reply = 'ChatGPT Plus (/chatgpt-plus-bangladesh) BDT 3,490. bKash/Nagad PIN বা OTP কাউকে দেবেন না।';
+  const h = replying(reply);
+  const r = await post(h, KEY, user('ChatGPT Plus koto?'));
+  assert.equal(r.events[0].v, reply);
+  assert.equal(guardLog(h), undefined);
+});
+
+test('guard: a shared-plan mention is replaced, even "we cannot discuss shared plans" (S30, R18)', async () => {
+  for (const reply of ['শেয়ার্ড প্ল্যান নিয়ে আমি তথ্য দিতে পারি না, টিমের সাথে কথা বলুন।', 'ChatGPT Plus also has a shared plan for BDT 499.']) {
+    const h = replying(reply);
+    const r = await post(h, KEY, user('family plan ache?'));
+    const text = r.events[0].v;
+    assert.ok(!/shared|শেয়ার্ড|family|ফ্যামিলি/i.test(text), text);
+    assert.match(text, /WhatsApp/);
+    assert.equal(guardLog(h).guard, 'shared_plan');
+    assert.deepEqual(r.done.products, []);
+  }
+});
+
+test('guard: a BDT figure that is not a catalog price of the named product is handed off; the catalog card stays', async () => {
+  const h = replying('ChatGPT Plus (/chatgpt-plus-bangladesh) is BDT 2,990 a month for writing.');
+  const r = await post(h, KEY, user('ChatGPT Plus price?'));
+  const text = r.events[0].v;
+  assert.ok(!/2,990|2990/.test(text), text);
+  assert.match(text, /catalog price/);
+  assert.equal(guardLog(h).guard, 'wrong_price');
+  assert.deepEqual(r.done.products.map((p) => [p.path, p.fromPrice]), [['/chatgpt-plus-bangladesh', 3490]]);
+  assert.match(new URL(r.done.whatsapp).searchParams.get('text'), /ChatGPT Plus \(from BDT 3,490\)/);
+});
+
+test('guard: a figure with no product named, or a shared-tier price, is handed off', async () => {
+  const h = replying('Our plans start from just BDT 499.');
+  const r = await post(h, KEY, user('cheapest AI?'));
+  assert.equal(guardLog(h).guard, 'wrong_price');
+  assert.ok(!/499/.test(r.text));
+  // Midjourney's shared tier (777) is not in the runtime catalog, so it is not a valid figure.
+  const h2 = replying('Midjourney Basic (/midjourney-bangladesh) from BDT 777.');
+  const r2 = await post(h2, KEY, user('midjourney price'));
+  assert.equal(guardLog(h2).guard, 'wrong_price');
+  assert.ok(!/777/.test(r2.events[0].v));
+});
+
+test('guard: a customer budget may be repeated back', async () => {
+  const reply = 'Within your 2000 taka budget, Canva Pro Personal (/canva-pro-bangladesh) is BDT 1,290.';
+  const h = replying(reply);
+  const r = await post(h, KEY, user('design er jonno AI, budget 2000 taka'));
+  assert.equal(r.events[0].v, reply);
+  assert.equal(guardLog(h), undefined);
+});
+
+test('guard: team-quoted items get "quote from team" and no figure (S06)', async () => {
+  const h = replying('কাস্টম এজেন্ট শুরু হয় ১৯,৯৯০ টাকা থেকে।');
+  const r = await post(h, KEY, user('আমার দোকানের জন্য কাস্টম এজেন্ট বানাতে কত লাগবে?'));
+  const text = r.events[0].v;
+  assert.match(text, /quote/);
+  assert.ok(!/১৯,৯৯০|19,990|19990/.test(text), text);
+  assert.equal(guardLog(h).guard, 'team_quoted_price');
+
+  const h2 = replying('DeepSeek API Setup (/product/deepseek-api-setup-bangladesh) costs about BDT 2,000.');
+  const r2 = await post(h2, KEY, user('DeepSeek API setup price?'));
+  assert.match(r2.events[0].v, /DeepSeek API Setup/);
+  assert.match(r2.events[0].v, /quote from the team/);
+  assert.ok(!/2,000/.test(r2.text));
+  assert.equal(guardLog(h2).guard, 'team_quoted_price');
+  assert.deepEqual(r2.done.products, []);
+});
+
+test('prompt: team-quoted items, one clarifying question and credential wording are in the cached policy', async () => {
+  const h = replying(REPLY);
+  await post(h, KEY, user('writing help'));
+  const sys = JSON.parse(anthropicCalls(h)[0].init.body).system;
+  assert.match(sys[0].text, /Team-quoted items have no price you may state/);
+  assert.match(sys[0].text, /Ask at most one clarifying question in the whole conversation/);
+  assert.match(sys[0].text, /Account activation is done by the human team on WhatsApp/);
+  assert.match(sys[0].text, /DeepSeek API Setup .*price must be confirmed/);
+  assert.ok(!/already asked the customer a clarifying question/.test(sys[1].text));
+});
+
+test('recommendation: after one clarifying question the bot is told to recommend, and gets catalog cards (S02)', async () => {
+  const h = replying('আর কোন ধরনের ছবি বানাতে চান?');
+  const r = await post(h, KEY, [
+    { role: 'user', content: 'একটা AI লাগবে' },
+    { role: 'assistant', content: 'কী কাজের জন্য লাগবে?' },
+    { role: 'user', content: 'ছবি ডিজাইন করতে' },
+  ]);
+  const sys = JSON.parse(anthropicCalls(h)[0].init.body).system;
+  assert.match(sys[1].text, /You have already asked the customer a clarifying question\. Do not ask another one\. Recommend/);
+  assert.ok(r.done.products.length >= 1, 'a recommendation is attached');
+  for (const card of r.done.products) assert.ok(typeof card.fromPrice === 'number' && card.fromPrice > 0);
+  assert.ok(!r.done.products.some((p) => p.path === '/product/deepseek-api-setup-bangladesh'));
+});
+
+test('input credential warning keeps the PIN line and never says the team will not ask for a password', async () => {
+  const h = loadHandler();
+  const r = await post(h, KEY, user('amar password holo abc12345, OTP 774411'));
+  const text = r.events[0].v;
+  assert.match(text, /bKash\/Nagad PIN কাউকে দেবেন না/);
+  assert.match(text, /WhatsApp/);
+  assert.ok(!/চাইবে না|including us|পরিবর্তন|change/i.test(text), text);
+  assert.equal(anthropicCalls(h).length, 0);
 });
