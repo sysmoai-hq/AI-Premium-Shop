@@ -34,7 +34,7 @@
         },
         {
           "id": "openai-chatgpt-plus-2026-09-03",
-          "url": "https://help.openai.com/en/articles/6950777-what",
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
           "source_type": "official-help-center",
           "fact_scope": "ChatGPT Plus provider price and entitlement variability",
           "finding": "OpenAI lists ChatGPT Plus at USD 20 per month and notes that model availability and usage limits can vary.",
