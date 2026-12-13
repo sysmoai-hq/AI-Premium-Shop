@@ -11,8 +11,8 @@ test("ChatGPT Business money page separates AIPS listing from OpenAI workspace r
   await expect(page.getByText(/API usage is separate from the Business workspace subscription/i)).toBeVisible();
   await expect(page.getByText(/not proof of an OpenAI Business workspace or seat configuration/i)).toBeVisible();
 
-  await expect(page.getByRole("link", { name: /ChatGPT Business: General FAQ/i })).toHaveAttribute("href", "https://help.openai.com/en/articles/8542115");
-  await expect(page.getByRole("link", { name: /ChatGPT Business Overview/i })).toHaveAttribute("href", "https://help.openai.com/en/articles/8792828");
+  await expect(page.getByRole("link", { name: /ChatGPT Business: General FAQ/i })).toHaveAttribute("href", "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq");
+  await expect(page.getByRole("link", { name: /ChatGPT Business Overview/i })).toHaveAttribute("href", "https://help.openai.com/en/articles/8792828-chatgpt-business-overview");
   await expect(page.getByRole("link", { name: /Compare all ChatGPT plans/i })).toHaveAttribute("href", "/chatgpt-plans-bangladesh");
 
   const whatsapp = page.getByRole("link", { name: "Confirm Business details" });
