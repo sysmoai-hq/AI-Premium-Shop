@@ -11,7 +11,7 @@ test("ChatGPT Go money page renders current evidence and governed buying guidanc
   await expect(page.getByRole("heading", { level: 2, name: "Account and access safety" })).toBeVisible();
 
   const source = page.getByRole("link", { name: /What is ChatGPT Go/i });
-  await expect(source).toHaveAttribute("href", "https://help.openai.com/en/articles/11989085");
+  await expect(source).toHaveAttribute("href", "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go");
 
   await expect(page.getByRole("link", { name: /Open the ChatGPT Plus guide/i })).toHaveAttribute("href", "/chatgpt-plus-bangladesh");
   await expect(page.getByRole("link", { name: /Compare all ChatGPT plans/i })).toHaveAttribute("href", "/chatgpt-plans-bangladesh");

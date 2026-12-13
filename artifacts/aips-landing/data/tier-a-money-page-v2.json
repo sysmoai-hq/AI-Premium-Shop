@@ -33,7 +33,6 @@
         "official_reference": "$100/month for Max 5x or $200/month for Max 20x",
         "positioning": "Anthropic positions Max as higher-usage individual access above Pro, with 5x or 20x Pro usage capacity depending on the selected Max tier.",
         "source_ids": [
-          "anthropic-plan-guide",
           "anthropic-pricing"
         ]
       },
@@ -86,13 +85,6 @@
       "provider": "Anthropic",
       "title": "Claude Help Center — What is the Pro plan?",
       "url": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
-      "checked_at": "2026-09-07"
-    },
-    {
-      "id": "anthropic-plan-guide",
-      "provider": "Anthropic",
-      "title": "Claude Help Center — Choose a Claude plan",
-      "url": "https://support.claude.com/en/articles/11049762-choose-a-claude-plan",
       "checked_at": "2026-09-07"
     },
     {
@@ -173,7 +165,6 @@
       "suppress_generic_plan_grid": true,
       "source_ids": [
         "anthropic-pro",
-        "anthropic-plan-guide",
         "anthropic-team",
         "anthropic-pricing",
         "anthropic-availability",

@@ -89,7 +89,7 @@
     {
       "id": "openai-plus",
       "title": "OpenAI Help Center — What is ChatGPT Plus?",
-      "url": "https://help.openai.com/en/articles/6950777-what",
+      "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
       "checked_at": "2026-09-04"
     },
     {
@@ -101,25 +101,25 @@
     {
       "id": "openai-go",
       "title": "OpenAI Help Center — What is ChatGPT Go?",
-      "url": "https://help.openai.com/en/articles/11989085",
+      "url": "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
       "checked_at": "2026-11-28"
     },
     {
       "id": "openai-pro",
       "title": "OpenAI Help Center — About ChatGPT Pro tiers",
-      "url": "https://help.openai.com/en/articles/9793128-what-is-c",
+      "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
       "checked_at": "2026-09-04"
     },
     {
       "id": "openai-business",
       "title": "OpenAI Help Center — ChatGPT Business: General FAQ",
-      "url": "https://help.openai.com/en/articles/8542115",
+      "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
       "checked_at": "2026-09-07"
     },
     {
       "id": "openai-business-overview",
       "title": "OpenAI Help Center — ChatGPT Business Overview",
-      "url": "https://help.openai.com/en/articles/8792828",
+      "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
       "checked_at": "2026-09-07"
     },
     {
