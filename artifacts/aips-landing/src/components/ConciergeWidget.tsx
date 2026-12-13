@@ -52,6 +52,8 @@ type Msg = {
   products?: Product[];
   turnId?: string;
   feedback?: 1 | -1;
+  /** Set when the server created an order reference for the WhatsApp hand-off. */
+  orderId?: string;
 };
 
 const OPENERS = [
@@ -351,6 +353,7 @@ export function ConciergeWidget() {
         let full = "";
         let products: Product[] = [];
         let turnId: string | undefined;
+        let orderId: string | undefined;
 
         for (;;) {
           const { done, value } = await reader.read();
@@ -361,7 +364,15 @@ export function ConciergeWidget() {
           for (const frame of frames) {
             const line = frame.split("\n").find((l) => l.startsWith("data:"));
             if (!line) continue;
-            let evt: { type?: string; v?: string; products?: Product[]; suggestions?: string[]; whatsapp?: string; turnId?: string };
+            let evt: {
+              type?: string;
+              v?: string;
+              products?: Product[];
+              suggestions?: string[];
+              whatsapp?: string;
+              turnId?: string;
+              orderIntent?: { orderId?: string; hasProduct?: boolean };
+            };
             try {
               evt = JSON.parse(line.slice(5).trim());
             } catch {
@@ -375,12 +386,21 @@ export function ConciergeWidget() {
               turnId = evt.turnId;
               setSuggestions(evt.suggestions ?? []);
               if (evt.whatsapp) setWhatsapp(evt.whatsapp);
+              if (evt.orderIntent?.orderId) {
+                orderId = evt.orderIntent.orderId;
+                // Count-only GA4 event (consent-gated like every track call):
+                // no order id, product name, price or message text.
+                track("concierge_order_intent", {
+                  has_product: evt.orderIntent.hasProduct ? 1 : 0,
+                  turn_number: next.filter((m) => m.role === "user").length,
+                });
+              }
             }
           }
         }
 
         if (!full.trim()) throw new Error("no reply");
-        setMsgs([...next, { role: "assistant", content: full.trim(), products, turnId }]);
+        setMsgs([...next, { role: "assistant", content: full.trim(), products, turnId, orderId }]);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         // reason is our own description, never the raw error/message text.
@@ -612,17 +632,17 @@ export function ConciergeWidget() {
             {/* Once something has been recommended, the WhatsApp link carries
                 those exact tools and prices — the customer arrives at sales
                 with context instead of retyping the conversation. */}
-            {!busy && msgs.some((m) => m.products?.length) && (
+            {!busy && msgs.some((m) => m.products?.length || m.orderId) && (
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track("chatbot_whatsapp_click", { location: "order_cta" })}
+                onClick={() => track("chatbot_whatsapp_click", { location: msgs.some((m) => m.orderId) ? "order_intent_cta" : "order_cta" })}
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold transition-transform hover:scale-[1.02]"
                 style={{ backgroundColor: "#008236", color: "#fff" }}
               >
                 <MessageCircle className="w-4 h-4" />
-                এগুলো নিয়ে WhatsApp-এ অর্ডার করুন
+                {msgs.some((m) => m.orderId) ? "WhatsApp-এ অর্ডার শেষ করুন" : "এগুলো নিয়ে WhatsApp-এ অর্ডার করুন"}
               </a>
             )}
 

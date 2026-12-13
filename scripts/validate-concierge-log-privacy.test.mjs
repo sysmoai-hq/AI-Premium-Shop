@@ -3,6 +3,13 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { files, validateSource } from './validate-concierge-log-privacy.mjs';
+import * as sales from '../functions/api/_sales.mjs';
+import { claudeSse } from './concierge-test-helpers.mjs';
+
+// The Cloudflare handler imports the pure sales helpers and names the governed
+// catalog `governedCatalog`; the vm harness strips imports, so provide them.
+const testCatalog = [{ name: 'Test Writing', path: '/product/test-writing', category: 'writing', tiers: [{ tier: 'Personal', priceBDT: 990, accessType: 'personal' }] }];
+const handlerGlobals = { ...sales, governedCatalog: testCatalog };
 
 const sentinel = 'PRIVATE_TEST_QUESTION_SESSION_TOKEN';
 const unsafe = [
@@ -42,14 +49,16 @@ for (const path of files) {
       const context = vm.createContext({
         console: { log: (s) => logs.push(JSON.parse(s)), error: (s) => logs.push(JSON.parse(s)) },
         // Synthetic public-safe catalog: no build output or provider required.
-        catalog: [{ name: 'Test Writing', path: '/product/test-writing', category: 'writing', tiers: [] }],
+        ...(path.startsWith('functions/') ? handlerGlobals : { catalog: testCatalog }),
         policy: JSON.parse(readFileSync('artifacts/aips-landing/api/_policy.json')),
         process: { env }, crypto: { randomUUID: () => 'test-turn' }, randomUUID: () => 'test-turn',
-        Response, Request, URL, ReadableStream, TextEncoder, AbortSignal,
+        Response, Request, URL, ReadableStream, TextEncoder, TextDecoder, AbortSignal, AbortController, setTimeout, clearTimeout,
         bindStore() {}, containsCredential: () => false,
         redact: (text) => ({ text, hits: [] }), logTurn: async () => {}, knowledgeFor: () => '', tokenMatches: () => false,
         fetch: async () => {
           if (mode !== 'claude-fallback') throw error;
+          // Cloudflare handler: Claude is the streamed primary. Vercel handler: non-streamed fallback.
+          if (path.startsWith('functions/')) return claudeSse(answer);
           return { ok: true, json: async () => ({ content: [{ text: answer }] }) };
         },
         mockStream: async () => {
@@ -79,11 +88,13 @@ for (const path of files) {
       }
       assert.equal(status, mode === 'all-failed' ? 502 : 200);
       assert.ok(!JSON.stringify(logs).includes(sentinel));
+      const cloudflare = path.startsWith('functions/');
       if (mode === 'all-failed') {
         assert.equal(attempts, vm.runInContext('MODELS.length', context));
         assert.match(output, /Concierge is busy/);
-        assert.equal(logs.filter((l) => l.errorCode === 'MODEL_FAILURE').length, attempts);
-        assert.ok(logs.some((l) => l.errorCode === 'FALLBACK_FAILURE'));
+        // Cloudflare: Claude (primary) fails first, then every NVIDIA model.
+        assert.equal(logs.filter((l) => l.errorCode === 'MODEL_FAILURE').length, attempts + (cloudflare ? 1 : 0));
+        if (!cloudflare) assert.ok(logs.some((l) => l.errorCode === 'FALLBACK_FAILURE'));
       } else {
         const events = output.trim().split('\n\n').map((s) => JSON.parse(s.replace(/^data: /, '')));
         assert.equal(events[0].type, 'delta');
@@ -91,7 +102,11 @@ for (const path of files) {
         assert.equal(events.at(-1).type, 'done');
         assert.equal(events.at(-1).sessionId, sentinel);
         if (mode === 'stream-break') assert.ok(logs.some((l) => l.errorCode === 'STREAM_INTERRUPTED'));
-        if (mode === 'claude-fallback') assert.ok(logs.some((l) => l.event === 'concierge_claude_fallback'));
+        if (mode === 'claude-fallback' && cloudflare) {
+          assert.equal(attempts, 0, 'NVIDIA is not called when Claude answers');
+          assert.ok(logs.some((l) => l.event === 'concierge_reply' && l.model === 'claude-haiku-5-5'));
+          assert.ok(logs.some((l) => l.event === 'concierge_claude_usage' && l.cacheRead === 900));
+        } else if (mode === 'claude-fallback') assert.ok(logs.some((l) => l.event === 'concierge_claude_fallback'));
         else assert.equal(closed, 1);
         if (mode === 'next-model') assert.equal(attempts, 2);
       }
@@ -111,7 +126,7 @@ for (const path of files) {
         if (flag !== undefined) env.CONCIERGE_AI_ENABLED = flag;
         const context = vm.createContext({
           console: { log() {}, error() {} },
-          catalog: [{ name: 'Test Writing', path: '/product/test-writing', category: 'writing', tiers: [] }],
+          ...(path.startsWith('functions/') ? handlerGlobals : { catalog: testCatalog }),
           policy: JSON.parse(readFileSync('artifacts/aips-landing/api/_policy.json')),
           process: { env }, crypto: { randomUUID: () => 'test-turn' }, randomUUID: () => 'test-turn',
           Response, Request, URL, ReadableStream, TextEncoder, AbortSignal,

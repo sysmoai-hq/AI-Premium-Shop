@@ -26,10 +26,15 @@ const fields = {
   concierge_claude_fallback: 'ms: Date.now() - overallStart, cards: products.length, questionLength: lastQuestion.length',
   concierge_truth_claim_blocked_fallback: 'questionLength: lastQuestion.length',
   concierge_all_failed: 'questionLength: lastQuestion.length',
+  // Claude primary + sales hand-off (2026-12-14): counts and flags only.
+  concierge_daily_cap: 'cap: cap.cap',
+  concierge_order_intent: 'hasProduct: !!choice.product, alerted',
+  concierge_claude_usage: 'model, input: stream.usage.input, cacheRead: stream.usage.cacheRead, cacheWrite: stream.usage.cacheWrite, output: stream.usage.output',
 };
+const LOG_LEVEL_EVENTS = ['concierge_credential_blocked', 'concierge_reply', 'concierge_claude_fallback', 'concierge_order_intent', 'concierge_claude_usage'];
 const normalize = (s) => s.replace(/\s+/g, '');
 const approved = new Set(Object.entries(fields).map(([event, metadata]) => {
-  const level = ['concierge_credential_blocked', 'concierge_reply', 'concierge_claude_fallback'].includes(event) ? 'log' : 'error';
+  const level = LOG_LEVEL_EVENTS.includes(event) ? 'log' : 'error';
   return normalize(`console.${level}(JSON.stringify({ event: "${event}", ${metadata} }));`);
 }));
 
