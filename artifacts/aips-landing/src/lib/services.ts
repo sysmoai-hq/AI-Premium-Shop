@@ -20,15 +20,17 @@ export const BUSINESS_SERVICES = SERVICES.filter((service) => service.group !== 
 
 export function servicePriceLabel(service: Service) {
   const amount = `BDT ${Number(service.priceBdt).toLocaleString("en-BD")}`;
-  if (service.priceSuffix === "from") return `${amount} থেকে`;
-  if (service.priceSuffix === "setup from") return `${amount} setup থেকে`;
-  if (service.priceSuffix === "per month from") return `${amount}/month থেকে`;
+  if (service.priceSuffix === "from") return `From ${amount}`;
+  if (service.priceSuffix === "setup from") return `From ${amount} setup`;
+  if (service.priceSuffix === "per month from") return `From ${amount}/month`;
   return amount;
 }
 
 export function serviceWhatsApp(service: Service) {
-  return `https://wa.me/8801865385348?text=${encodeURIComponent(`Hi AI Premium Shop, I want to know about the ${service.name} package.`)}`;
+  return `https://wa.me/8801865385348?text=${encodeURIComponent(`Hi AI Premium Shop, I want to know about the ${service.name} package.\nMy work/business: \nWhat I need: `)}`;
 }
+
+export const SERVICES_WHATSAPP = `https://wa.me/8801865385348?text=${encodeURIComponent("Hi AI Premium Shop, I want to know about your services.\nMy work/business: \nWhat I need: ")}`;
 
 export function serviceBySlug(slug: string): Service | undefined {
   return SERVICES.find((service) => service.slug === slug);

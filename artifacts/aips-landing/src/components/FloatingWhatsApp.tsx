@@ -4,15 +4,15 @@ import { MessageCircle } from "lucide-react";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { AIPS_QUALIFIED_HELP_HREF } from "@/lib/whatsapp";
 
-export function FloatingWhatsApp() {
+export function FloatingWhatsApp({ whatsapp }: { whatsapp?: { href: string; productName: string } }) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <WhatsAppLink
-      href={AIPS_QUALIFIED_HELP_HREF}
-      productName="general_assistance"
+      href={whatsapp?.href ?? AIPS_QUALIFIED_HELP_HREF}
+      productName={whatsapp?.productName ?? "general_assistance"}
       buttonLocation="floating_sitewide"
-      aria-label="Get help choosing an AI subscription on WhatsApp"
+      aria-label={whatsapp ? "Ask about this service on WhatsApp" : "Get help choosing an AI subscription on WhatsApp"}
       data-testid="floating-whatsapp"
       className="fixed z-50 flex items-center gap-3"
       style={{ bottom: "calc(84px + var(--cookie-banner-height, 0px))", right: 24 }}
@@ -29,7 +29,7 @@ export function FloatingWhatsApp() {
             className="px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap shadow-lg"
             style={{ backgroundColor: "#008236", color: "#fff" }}
           >
-            Find the right AI plan
+            {whatsapp ? "Ask about this service" : "Find the right AI plan"}
           </motion.div>
         )}
       </AnimatePresence>

@@ -36,7 +36,7 @@ for (const slug of SLUGS) {
     const href = new URL((await button.getAttribute("href")) as string);
     expect(href.hostname).toBe("wa.me");
     expect(href.pathname).toBe("/8801865385348");
-    expect(href.searchParams.get("text")).toBe(`Hi AI Premium Shop, I want to know about the ${service!.name} package.`);
+    expect(href.searchParams.get("text")).toBe(`Hi AI Premium Shop, I want to know about the ${service!.name} package.\nMy work/business: \nWhat I need: `);
   });
 }
 
