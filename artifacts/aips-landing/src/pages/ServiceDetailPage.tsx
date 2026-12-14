@@ -26,8 +26,8 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
   const related = SERVICES.filter((item) => item.group === service.group && item.slug !== service.slug).slice(0, 3);
 
   return (
-    <PageLayout>
-      <SEOHead title={service.name} description={service.summary} canonical={canonical} />
+    <PageLayout whatsapp={{ href: wa, productName: service.slug }}>
+      <SEOHead title={`${service.name} in Bangladesh`} description={service.summary} canonical={canonical} />
       <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: service.name }]} />
 
       <div id="main-content" className="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-14">
@@ -35,6 +35,18 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
           <div>
             <Link href="/services" className="text-sm font-semibold text-[#f4b942]">← All services</Link>
             <h1 className="mt-4 text-3xl md:text-5xl font-bold text-white">{service.name}</h1>
+            {/* On a phone the package box with its button comes after the whole page; give the first screen its own button. */}
+            <p className="mt-3 text-2xl font-bold text-[#f4b942] lg:hidden">{priceLabel(service)}</p>
+            <WhatsAppLink
+              href={wa}
+              productName={service.slug}
+              buttonLocation="service_detail_top"
+              data-testid="service-top-whatsapp"
+              className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white lg:hidden"
+            >
+              <MessageCircle className="h-4 w-4" /> Ask about this package on WhatsApp
+            </WhatsAppLink>
+
             <p className="mt-4 text-lg leading-8 text-[#c9ceda]">{service.summary}</p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -47,17 +59,6 @@ export default function ServiceDetailPage({ serviceSlug }: { serviceSlug: string
                 <div className="mt-2 text-sm leading-6 font-semibold text-white">{service.duration}</div>
               </div>
             </div>
-
-            {/* On a phone the package box with its button comes after the whole page; give the first screen its own button. */}
-            <WhatsAppLink
-              href={wa}
-              productName={service.slug}
-              buttonLocation="service_detail_top"
-              data-testid="service-top-whatsapp"
-              className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white lg:hidden"
-            >
-              <MessageCircle className="h-4 w-4" /> Ask about this package on WhatsApp
-            </WhatsAppLink>
 
             {service.audience && (
               <section className="mt-10">
