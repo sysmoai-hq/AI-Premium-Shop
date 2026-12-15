@@ -34,7 +34,7 @@ export const KNOWLEDGE = [
   {
     id: "credential-safety",
     triggers: /pin|পিন|otp|ওটিপি|password|পাসওয়ার্ড|card number|কার্ড নম্বর|credential|ক্রেডেনশিয়াল/i,
-    text: `CREDENTIAL SAFETY: never request or accept a customer's payment PIN, OTP, password or full card number. The customer performs their own payment. If they paste a real credential, tell them not to share it and to secure/change it as appropriate; do not store or repeat it.`,
+    text: `CREDENTIAL SAFETY: never request or accept a customer's payment PIN, OTP, password or full card number. The customer performs their own payment. If they paste a real credential, tell them not to type it in this chat and that the team handles activation on WhatsApp; never tell them to change it, and never store or repeat it.`,
   },
   {
     id: "segment-student",
@@ -59,7 +59,7 @@ export const KNOWLEDGE = [
   {
     id: "shared-vs-personal",
     triggers: /shared|শেয়ার|personal|পার্সোনাল|privacy|প্রাইভেসি|নিজের|alada|আলাদা|difference|পার্থক্য|kon ta/i,
-    text: `ACCESS-LABEL QUESTION: "Shared" and "Personal" are catalog access labels, not permission to invent the underlying account arrangement. Explain the displayed label only. Do not state a seat count, family-plan analogy, privacy guarantee, conversation visibility, dedicated/exclusive account promise, full-feature promise or vendor authorization unless exact current plan evidence explicitly supports it. Tell the customer to confirm the exact access arrangement before payment.`,
+    text: `ACCESS-LABEL QUESTION: catalog access labels such as "Personal" are not permission to invent the underlying account arrangement. Explain the displayed label only. Do not state a seat count, family-plan analogy, privacy guarantee, conversation visibility, dedicated/exclusive account promise, full-feature promise or vendor authorization unless exact current plan evidence explicitly supports it. Tell the customer to confirm the exact access arrangement before payment.`,
   },
   {
     id: "policy-question",

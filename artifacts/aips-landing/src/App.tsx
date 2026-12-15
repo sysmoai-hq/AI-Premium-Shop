@@ -6,7 +6,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CookieBanner } from "@/components/CookieBanner";
 import { BRAND_PAGE_SLUGS, productPath } from "@/lib/productRoutes";
-import { ConciergeWidget } from "@/components/ConciergeWidget";
+import { ConciergeGate } from "@/components/ConciergeGate";
+import LoadFailureBoundary from "@/components/LoadFailureBoundary";
 import { CONCIERGE_AI_ENABLED } from "@/lib/conciergeAvailability";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -269,7 +270,11 @@ function App() {
             <Router />
           </Suspense>
           <MobileOrderBar />
-          {CONCIERGE_AI_ENABLED && <ConciergeWidget />}
+          {CONCIERGE_AI_ENABLED && (
+            <LoadFailureBoundary optional>
+              <ConciergeGate />
+            </LoadFailureBoundary>
+          )}
           <CookieBanner onConsent={() => setCookieConsent(true)} />
         </WouterRouter>
         <GoogleAnalytics enabled={cookieConsent} />

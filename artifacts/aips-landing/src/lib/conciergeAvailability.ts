@@ -6,3 +6,6 @@
  * GET /api/concierge keyConfigured only proves that a secret exists.
  */
 export const CONCIERGE_AI_ENABLED: boolean = false;
+
+/** sessionStorage key for the last "can the assistant answer?" check (ConciergeGate). */
+export const CONCIERGE_READY_KEY = "aips.concierge.ready";
