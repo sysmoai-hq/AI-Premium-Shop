@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { faqSchema, guideHtml, loadGuides, productSchema, validateGuide } from "./lib/product-guides.mjs";
 import { trustBoxHtml } from "./lib/trust-box.mjs";
+import { loadMetaDescriptions } from "./lib/meta-descriptions.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -17,6 +18,8 @@ const retired = new Set(["replit-bangladesh"]);
 // A brand route with a validated guide (data/product-guides.json) gets its title, heading,
 // long-form sections and FAQ. Routes with their own money-page editorial keep that instead.
 const guides = loadGuides();
+// Reviewed meta descriptions (data/meta-descriptions.json), validated against the public catalog earlier in the build.
+const metaDescriptions = loadMetaDescriptions();
 const editorialRoutes = new Set([
   ...Object.keys(JSON.parse(fs.readFileSync(path.join(APP, "data/tier-a-money-page-v2.json"), "utf8")).routes ?? {}),
   ...Object.keys(JSON.parse(fs.readFileSync(path.join(APP, "data/chatgpt-money-page-v2.json"), "utf8")).routes ?? {}),
@@ -98,7 +101,7 @@ for (const slug of brandSlugs) {
   const guide = guideProblems && guideProblems.length === 0 ? guides[slug] : null;
   if (guideProblems?.length) throw new Error(`[brand-truth] ${slug}: guide does not match the public catalog: ${guideProblems.join("; ")}`);
   const title = guide ? guide.seoTitle : fit(`${displayName} Price in Bangladesh | AI Premium Shop`, 68);
-  const description = guide ? guide.seoDescription : fit(`${min ? `${displayName} AIPS plans currently start from ${money(min)}.` : `Check the current AIPS price for ${displayName}.`} Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`, 158);
+  const description = metaDescriptions[`/${slug}`] ?? (guide ? guide.seoDescription : fit(`${min ? `${displayName} AIPS plans currently start from ${money(min)}.` : `Check the current AIPS price for ${displayName}.`} Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`, 158));
   const h1 = guide?.h1 ?? `${displayName} in Bangladesh`;
   const rows = records.map((record) => `<li><strong>${esc(scopedTier(record.tier ?? nameOf(record.name)))}</strong> — ${record.requestPrice || typeof record.price !== "number" ? "Price on request" : money(record.price)} · ${esc(access(record.accessType))}</li>`).join("");
   const body = `<main><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/${esc(first.category)}">${esc(first.category)}</a> › ${esc(displayName)}</nav><h1>${esc(h1)}</h1><p>Compare current public AIPS catalog records for ${esc(displayName)}. Published AIPS price and access information can be compared here; provider-controlled models, quotas, credits, storage and feature limits should be verified for the exact plan.</p><h2>Current public plans</h2><ul>${rows}</ul>${guide ? guideHtml(guide, records) : ""}<h2>Before payment</h2><ul><li>Confirm the exact access model.</li><li>Confirm current availability and delivery ETA.</li><li>Check provider-controlled limits for the exact plan.</li><li>Confirm applicable order and support terms.</li></ul>${trustBoxHtml()}<p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a></p></main>`;

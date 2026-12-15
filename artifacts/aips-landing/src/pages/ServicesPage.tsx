@@ -4,8 +4,9 @@ import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HeroScene, HomeWhoBehind, StoryNote } from "@/components/homepage/HomepageStory";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { AI_SERVICES, BUSINESS_SERVICES, servicePriceLabel as priceLabel, serviceWhatsApp as whatsapp, type Service } from "@/lib/services";
+import { AI_SERVICES, BUSINESS_SERVICES, servicePriceLabel as priceLabel, serviceWhatsApp as whatsapp, SERVICES_WHATSAPP, type Service } from "@/lib/services";
 
 function ServiceCard({ service }: { service: Service }) {
   return (
@@ -30,15 +31,15 @@ function ServiceCard({ service }: { service: Service }) {
                 >
                   View details
                 </Link>
-                <a
+                <WhatsAppLink
                   href={whatsapp(service)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  productName={service.slug}
+                  buttonLocation="services_card"
                   className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Ask
-                </a>
+                  Ask on WhatsApp
+                </WhatsAppLink>
               </div>
             </article>
   );
@@ -47,7 +48,7 @@ function ServiceCard({ service }: { service: Service }) {
 export default function ServicesPage() {
   useScrollReveal();
   return (
-    <PageLayout>
+    <PageLayout whatsapp={{ href: SERVICES_WHATSAPP, productName: "services_overview" }}>
       <SEOHead
         title="AI Setup, Training, Agent Services in Bangladesh"
         description="AI Premium Shop services: AI workspace setup and training, team workshops, a monthly managed AI plan, custom AI agents, websites, SEO and content. Prices in BDT."

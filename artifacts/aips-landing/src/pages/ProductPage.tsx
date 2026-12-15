@@ -36,6 +36,7 @@ const REGISTERED_LOGO_SLUGS = new Set(
 );
 import { formatBDT } from "@/lib/format";
 import { productPath } from "@/lib/productRoutes";
+import { metaDescriptionFor } from "@/lib/metaDescriptions";
 import { breadcrumbSchema, schemaJson } from "@/utils/schemas";
 import { loadProductFamily } from "@/lib/productFamilies";
 // The light catalog (already in the main bundle) is enough for the "related products" cards.
@@ -291,7 +292,7 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
   const guide = productGuideFor(product.slug, planPrices);
   const familyName = product.familyName ?? product.name;
   const seoTitle = guide?.seoTitle ?? productTitle(familyName);
-  const seoDescription = guide?.seoDescription ?? fitDescription(`${priceText}. Compare current AIPS access options for ${familyName} and confirm availability, provider limits, delivery ETA and terms before payment.`);
+  const seoDescription = metaDescriptionFor(productPath(product.slug)) ?? guide?.seoDescription ?? fitDescription(`${priceText}. Compare current AIPS access options for ${familyName} and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const canonical = `${SITE}${productPath(product.slug)}`;
   // `name` feeds the BreadcrumbList structured data and stays exactly as before; `label` is what the visitor reads.
   const breadcrumbs: { name: string; label?: string; href?: string }[] = [

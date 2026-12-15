@@ -19693,6 +19693,2066 @@
       ],
       "priceBasis": "provider BDT 1,500 per month for Bangladesh, monthly billing, taxes not included (USD 12 at BDT 125) (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Should the AIPS session check the 33 unclear provider prices by hand in Chrome and add those it can confirm?', answered 'Yes, check them'): AIPS stricter September profit_rule price: BDT 2290",
       "familyName": "CapCut Pro"
+    },
+    {
+      "id": "3d-ai-studio-basic-personal",
+      "name": "3D AI Studio Basic",
+      "slug": "3d-ai-studio-bangladesh",
+      "brand": "3D AI Studio",
+      "brandSlug": "3d-ai-studio-bangladesh",
+      "provider": "3D AI Studio",
+      "brandColor": "#6D28D9",
+      "category": "ai-design",
+      "price": 3290,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "Generates 3D models from images or text and includes AI texturing and rigging tools. The Basic plan runs on your own 3D AI Studio account; features, limits and prices are set by 3D AI Studio and can change.",
+      "descriptionBN": "3D AI Studio Basic — আপনার নিজের অ্যাকাউন্টে। ছবি বা লেখা থেকে 3D মডেল তৈরি করে, সাথে আছে AI দিয়ে টেক্সচার ও রিগিং করার টুল।",
+      "capabilities": [
+        "3D models from images or text",
+        "AI texturing",
+        "AI rigging"
+      ],
+      "useCases": [
+        "Turn a product photo into a 3D model",
+        "Create draft game assets from a text description",
+        "Retexture an existing 3D model with AI"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want 3D AI Studio Basic (৳3290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.3daistudio.com/Pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 19,
+      "faq": [
+        {
+          "q": "What payment methods can I use for 3D AI Studio Basic?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for 3D AI Studio Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying 3D AI Studio Basic?",
+          "a": "Usage is limited by monthly credits. Generated models may need cleanup in a 3D editor before production use."
+        }
+      ],
+      "priceBasis": "provider USD 19 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3290",
+      "familyName": "3D AI Studio"
+    },
+    {
+      "id": "abacus-ai-chatllm-personal",
+      "name": "Abacus.AI ChatLLM",
+      "slug": "abacus-ai-bangladesh",
+      "brand": "Abacus.AI",
+      "brandSlug": "abacus-ai-bangladesh",
+      "provider": "Abacus.AI",
+      "brandColor": "#0E7C66",
+      "category": "ai-assistant",
+      "price": 1990,
+      "tier": "ChatLLM",
+      "accessType": "personal",
+      "description": "One subscription that gives chat access to many AI models plus an agent that builds apps, slides and reports. The ChatLLM plan runs on your own Abacus.AI account; features, limits and prices are set by Abacus.AI and can change.",
+      "descriptionBN": "Abacus.AI ChatLLM — আপনার নিজের অ্যাকাউন্টে। এক সাবস্ক্রিপশনে অনেকগুলো AI মডেলের সাথে চ্যাট, সাথে অ্যাপ, স্লাইড ও রিপোর্ট বানানোর একটি এজেন্ট।",
+      "capabilities": [
+        "Chat with many AI models",
+        "Agent for apps, slides and reports",
+        "Image and video generation"
+      ],
+      "useCases": [
+        "Switch between different AI models in one chat",
+        "Ask an agent to draft an app, slide deck or report",
+        "Generate images and video"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Abacus.AI ChatLLM (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://abacus.ai",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Abacus.AI ChatLLM?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Abacus.AI ChatLLM?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Abacus.AI ChatLLM?",
+          "a": "Heavy agent use depends on the plan's usage allowance. Abacus.AI is a layer over other providers' models."
+        }
+      ],
+      "priceBasis": "provider USD 10 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1990",
+      "familyName": "Abacus.AI"
+    },
+    {
+      "id": "aippt-plus-personal",
+      "name": "AiPPT Plus",
+      "slug": "aippt-bangladesh",
+      "brand": "AiPPT",
+      "brandSlug": "aippt-bangladesh",
+      "provider": "AiPPT",
+      "brandColor": "#0F766E",
+      "category": "ai-design",
+      "price": 1890,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "Turns a topic or document into a draft slide presentation. The Plus plan runs on your own AiPPT account; features, limits and prices are set by AiPPT and can change.",
+      "descriptionBN": "AiPPT Plus — আপনার নিজের অ্যাকাউন্টে। কোনো বিষয় বা ডকুমেন্ট থেকে স্লাইড প্রেজেন্টেশনের খসড়া তৈরি করে।",
+      "capabilities": [
+        "Slides from a topic",
+        "Slides from a document",
+        "Slide templates"
+      ],
+      "useCases": [
+        "Draft a class or office presentation from a topic",
+        "Convert a document into slides",
+        "Start from a ready slide template"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want AiPPT Plus (৳1890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.aippt.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9,
+      "faq": [
+        {
+          "q": "What payment methods can I use for AiPPT Plus?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for AiPPT Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying AiPPT Plus?",
+          "a": "Generated slides need a fact and design check before you present them."
+        }
+      ],
+      "priceBasis": "provider USD 9 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1890",
+      "familyName": "AiPPT"
+    },
+    {
+      "id": "alibaba-cloud-model-studio-token-plan-lite-personal",
+      "name": "Model Studio Token Plan Lite",
+      "slug": "alibaba-cloud-model-studio-bangladesh",
+      "brand": "Alibaba Cloud Model Studio",
+      "brandSlug": "alibaba-cloud-model-studio-bangladesh",
+      "provider": "Alibaba Cloud",
+      "brandColor": "#1D4ED8",
+      "category": "ai-code",
+      "price": 1390,
+      "tier": "Token Plan Lite",
+      "accessType": "personal",
+      "description": "Cloud platform to call, fine-tune and deploy Qwen and other models through an API. The Token Plan Lite plan runs on your own Alibaba Cloud account; features, limits and prices are set by Alibaba Cloud and can change.",
+      "descriptionBN": "Model Studio Token Plan Lite — আপনার নিজের অ্যাকাউন্টে। API দিয়ে Qwen ও অন্যান্য AI মডেল ব্যবহার, ফাইন-টিউন ও ডিপ্লয় করার ক্লাউড প্ল্যাটফর্ম।",
+      "capabilities": [
+        "Qwen models through an API",
+        "Model fine-tuning",
+        "Model deployment"
+      ],
+      "useCases": [
+        "Call Qwen models from an app",
+        "Fine-tune a model on company data",
+        "Deploy a dedicated model endpoint"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Model Studio Token Plan Lite (৳1390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.alibabacloud.com/en/product/modelstudio",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 6,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Model Studio Token Plan Lite?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Model Studio Token Plan Lite?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Model Studio Token Plan Lite?",
+          "a": "Needs an Alibaba Cloud account and developer skills. Usage beyond the plan can bill automatically, so check the quota before use."
+        }
+      ],
+      "priceBasis": "provider USD 6 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1390",
+      "familyName": "Alibaba Cloud Model Studio"
+    },
+    {
+      "id": "animoto-basic-personal",
+      "name": "Animoto Basic",
+      "slug": "animoto-bangladesh",
+      "brand": "Animoto",
+      "brandSlug": "animoto-bangladesh",
+      "provider": "Animoto",
+      "brandColor": "#6D28D9",
+      "category": "ai-video",
+      "price": 3290,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "Online video maker that combines photos, clips and music into short videos. The Basic plan runs on your own Animoto account; features, limits and prices are set by Animoto and can change.",
+      "descriptionBN": "Animoto Basic — আপনার নিজের অ্যাকাউন্টে। ছবি, ক্লিপ ও সংগীত জুড়ে ছোট ভিডিও বানানোর অনলাইন টুল।",
+      "capabilities": [
+        "Video from photos and clips",
+        "Music library",
+        "Video templates"
+      ],
+      "useCases": [
+        "Make a product promo video",
+        "Create a photo slideshow with music",
+        "Prepare social media videos from templates"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Animoto Basic (৳3290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://animoto.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 19,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Animoto Basic?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Animoto Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Animoto Basic?",
+          "a": "Template-based, with less control than a full video editor."
+        }
+      ],
+      "priceBasis": "provider USD 19 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3290",
+      "familyName": "Animoto"
+    },
+    {
+      "id": "answerthepublic-starter-personal",
+      "name": "AnswerThePublic Starter",
+      "slug": "answerthepublic-bangladesh",
+      "brand": "AnswerThePublic",
+      "brandSlug": "answerthepublic-bangladesh",
+      "provider": "AnswerThePublic",
+      "brandColor": "#0F766E",
+      "category": "ai-writing",
+      "price": 1990,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Shows the questions people search about a keyword and how AI tools describe it. The Starter plan runs on your own AnswerThePublic account; features, limits and prices are set by AnswerThePublic and can change.",
+      "descriptionBN": "AnswerThePublic Starter — আপনার নিজের অ্যাকাউন্টে। কোনো কিওয়ার্ড নিয়ে মানুষ কী কী প্রশ্ন খোঁজে এবং AI টুল তা কীভাবে বর্ণনা করে তা দেখায়।",
+      "capabilities": [
+        "Search questions for a keyword",
+        "Content and FAQ ideas",
+        "How AI tools describe a keyword"
+      ],
+      "useCases": [
+        "Find blog topics from real search questions",
+        "Plan FAQ pages",
+        "Check how AI answers describe a keyword"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want AnswerThePublic Starter (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://answerthepublic.com/en",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10,
+      "faq": [
+        {
+          "q": "What payment methods can I use for AnswerThePublic Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for AnswerThePublic Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying AnswerThePublic Starter?",
+          "a": "It gives ideas and search questions, not finished content."
+        }
+      ],
+      "priceBasis": "provider USD 10 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1990",
+      "familyName": "AnswerThePublic"
+    },
+    {
+      "id": "anyspeech-basic-personal",
+      "name": "AnySpeech Basic",
+      "slug": "anyspeech-bangladesh",
+      "brand": "AnySpeech",
+      "brandSlug": "anyspeech-bangladesh",
+      "provider": "AnySpeech",
+      "brandColor": "#B45309",
+      "category": "ai-voice-music",
+      "price": 1990,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "Turns written text into spoken audio with a choice of AI voices. The Basic plan runs on your own AnySpeech account; features, limits and prices are set by AnySpeech and can change.",
+      "descriptionBN": "AnySpeech Basic — আপনার নিজের অ্যাকাউন্টে। বহু কণ্ঠ ও ভাষা, ভয়েস ক্লোনিং এবং API-সহ লেখা থেকে কণ্ঠ তৈরির AI টুল।",
+      "capabilities": [
+        "Text to speech",
+        "Choice of AI voices",
+        "Voice-overs"
+      ],
+      "useCases": [
+        "Make a voice-over for a product video",
+        "Turn a notice into an audio message",
+        "Create narration for a training clip"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want AnySpeech Basic (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://anyspeech.io",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for AnySpeech Basic?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for AnySpeech Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying AnySpeech Basic?",
+          "a": "Usage is limited by credits, and premium voices use credits faster."
+        }
+      ],
+      "priceBasis": "provider USD 9.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1990",
+      "familyName": "AnySpeech"
+    },
+    {
+      "id": "anyword-starter-personal",
+      "name": "Anyword Starter",
+      "slug": "anyword-bangladesh",
+      "brand": "Anyword",
+      "brandSlug": "anyword-bangladesh",
+      "provider": "Anyword",
+      "brandColor": "#0F766E",
+      "category": "ai-writing",
+      "price": 8390,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "AI copywriting that predicts which marketing text will perform; CopyMonkey writes Amazon listings. The Starter plan runs on your own Anyword account; features, limits and prices are set by Anyword and can change.",
+      "descriptionBN": "Anyword Starter — আপনার নিজের অ্যাকাউন্টে। কোন মার্কেটিং লেখা ভালো ফল দেবে তার পূর্বাভাস দেয় ও Amazon পণ্য-তালিকা লেখে এমন AI টুল।",
+      "capabilities": [
+        "Marketing copy",
+        "Performance prediction for copy",
+        "Amazon listing copy"
+      ],
+      "useCases": [
+        "Write ad copy",
+        "Score headlines",
+        "Write Amazon product bullets"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Anyword Starter (৳8390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.anyword.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 49,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Anyword Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Anyword Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        }
+      ],
+      "priceBasis": "provider USD 49 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 8390",
+      "familyName": "Anyword"
+    },
+    {
+      "id": "artbreeder-starter-personal",
+      "name": "Artbreeder Starter",
+      "slug": "artbreeder-bangladesh",
+      "brand": "Artbreeder",
+      "brandSlug": "artbreeder-bangladesh",
+      "provider": "Artbreeder",
+      "brandColor": "#6D28D9",
+      "category": "ai-image",
+      "price": 1890,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Collaborative web tool for creating and remixing images with AI. The Starter plan runs on your own Artbreeder account; features, limits and prices are set by Artbreeder and can change.",
+      "descriptionBN": "Artbreeder Starter — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে ছবি তৈরি ও রিমিক্স করার একটি যৌথ ওয়েব টুল।",
+      "capabilities": [
+        "AI image creation",
+        "Image remixing",
+        "Character portraits"
+      ],
+      "useCases": [
+        "Create character portraits",
+        "Mix images to explore ideas",
+        "Make concept art"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Artbreeder Starter (৳1890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.artbreeder.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 8.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Artbreeder Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Artbreeder Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Artbreeder Starter?",
+          "a": "Better for exploring ideas than for precise commercial design work."
+        }
+      ],
+      "priceBasis": "provider USD 8.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1890",
+      "familyName": "Artbreeder"
+    },
+    {
+      "id": "arthize-pro-personal",
+      "name": "Arthize Pro",
+      "slug": "arthize-bangladesh",
+      "brand": "Arthize",
+      "brandSlug": "arthize-bangladesh",
+      "provider": "Arthize",
+      "brandColor": "#0F766E",
+      "category": "ai-workspace",
+      "price": 1390,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "A hosted private PDF workspace with tools to merge, split, compress, convert, OCR, redact and sign. The Pro plan runs on your own Arthize account; features, limits and prices are set by Arthize and can change.",
+      "descriptionBN": "Arthize Pro — আপনার নিজের অ্যাকাউন্টে। PDF জোড়া, ভাগ, ছোট করা, OCR, তথ্য ঢাকা ও সই করার টুলসহ একটি অনলাইন প্রাইভেট ওয়ার্কস্পেস।",
+      "capabilities": [
+        "Merge, split and compress PDFs",
+        "OCR for scanned files",
+        "Redact and sign PDFs"
+      ],
+      "useCases": [
+        "Merge, split and compress PDF files",
+        "Run OCR on scanned documents",
+        "Redact sensitive details before sharing"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Arthize Pro (৳1390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://arthize.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 6,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Arthize Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Arthize Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Arthize Pro?",
+          "a": "Files are processed in Arthize's hosted workspace, so they must be uploaded."
+        }
+      ],
+      "priceBasis": "provider USD 6 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1390",
+      "familyName": "Arthize"
+    },
+    {
+      "id": "arvow-solo-personal",
+      "name": "Arvow Solo",
+      "slug": "arvow-bangladesh",
+      "brand": "Arvow",
+      "brandSlug": "arvow-bangladesh",
+      "provider": "Arvow",
+      "brandColor": "#0F766E",
+      "category": "ai-writing",
+      "price": 11790,
+      "tier": "Solo",
+      "accessType": "personal",
+      "description": "Researches, writes and publishes SEO articles and helps with technical SEO and backlinks. The Solo plan runs on your own Arvow account; features, limits and prices are set by Arvow and can change.",
+      "descriptionBN": "Arvow Solo — আপনার নিজের অ্যাকাউন্টে। SEO আর্টিকেলের জন্য গবেষণা, লেখা ও প্রকাশ করে এবং টেকনিক্যাল SEO ও ব্যাকলিংকে সাহায্য করে।",
+      "capabilities": [
+        "SEO article research and writing",
+        "Auto-publishing to your blog",
+        "Technical SEO help"
+      ],
+      "useCases": [
+        "Draft and auto-publish blog articles",
+        "Fix technical SEO issues",
+        "Build content for search and AI answers"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Arvow Solo (৳11790/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://arvow.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 69,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Arvow Solo?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Arvow Solo?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Arvow Solo?",
+          "a": "Auto-written articles need fact checking before they go live. Arvow was formerly called Journalist AI."
+        }
+      ],
+      "priceBasis": "provider USD 69 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 11790",
+      "familyName": "Arvow"
+    },
+    {
+      "id": "auphonic-s-personal",
+      "name": "Auphonic S",
+      "slug": "auphonic-bangladesh",
+      "brand": "Auphonic",
+      "brandSlug": "auphonic-bangladesh",
+      "provider": "Auphonic",
+      "brandColor": "#B45309",
+      "category": "ai-voice-music",
+      "price": 2490,
+      "tier": "S",
+      "accessType": "personal",
+      "description": "Online service that automatically cleans, levels and finishes recorded audio. The S plan runs on your own Auphonic account; features, limits and prices are set by Auphonic and can change.",
+      "descriptionBN": "Auphonic S — আপনার নিজের অ্যাকাউন্টে। রেকর্ড করা অডিও স্বয়ংক্রিয়ভাবে পরিষ্কার, ভলিউম সমান ও চূড়ান্ত করার অনলাইন সেবা।",
+      "capabilities": [
+        "Automatic audio levelling",
+        "Noise reduction",
+        "Audio finishing for podcasts"
+      ],
+      "useCases": [
+        "Level loud and quiet speakers in a podcast",
+        "Reduce background noise",
+        "Prepare lecture or audiobook audio for publishing"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Auphonic S (৳2490/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://auphonic.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 13,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Auphonic S?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Auphonic S?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Auphonic S?",
+          "a": "It only processes recorded audio; it does not record or write content."
+        }
+      ],
+      "priceBasis": "provider USD 13 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2490",
+      "familyName": "Auphonic"
+    },
+    {
+      "id": "autogpt-pro-personal",
+      "name": "AutoGPT Pro",
+      "slug": "autogpt-bangladesh",
+      "brand": "AutoGPT",
+      "brandSlug": "autogpt-bangladesh",
+      "provider": "AutoGPT",
+      "brandColor": "#0E7C66",
+      "category": "ai-assistant",
+      "price": 8590,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Hosted team of AI agents for content, sales, research and recurring work. The Pro plan runs on your own AutoGPT account; features, limits and prices are set by AutoGPT and can change.",
+      "descriptionBN": "AutoGPT Pro — আপনার নিজের অ্যাকাউন্টে। কনটেন্ট, সেলস, গবেষণা ও নিয়মিত কাজের জন্য অনলাইনে চলা AI এজেন্টের একটি দল।",
+      "capabilities": [
+        "Hosted AI agents",
+        "Research and content tasks",
+        "Scheduled recurring work"
+      ],
+      "useCases": [
+        "Research a market or competitor",
+        "Draft recurring content",
+        "Run sales follow-up tasks on a schedule"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want AutoGPT Pro (৳8590/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://agpt.co/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 50,
+      "faq": [
+        {
+          "q": "What payment methods can I use for AutoGPT Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for AutoGPT Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying AutoGPT Pro?",
+          "a": "Agent runs use the plan's allowance, and agent output and actions need human review."
+        }
+      ],
+      "priceBasis": "provider USD 50 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 8590",
+      "familyName": "AutoGPT"
+    },
+    {
+      "id": "bardeen-basic-personal",
+      "name": "Bardeen Basic",
+      "slug": "bardeen-bangladesh",
+      "brand": "Bardeen",
+      "brandSlug": "bardeen-bangladesh",
+      "provider": "Bardeen",
+      "brandColor": "#0F766E",
+      "category": "ai-workspace",
+      "price": 1990,
+      "tier": "Basic",
+      "accessType": "personal",
+      "description": "AI web scraper that finds, qualifies and enriches sales leads. The Basic plan runs on your own Bardeen account; features, limits and prices are set by Bardeen and can change.",
+      "descriptionBN": "Bardeen Basic — আপনার নিজের অ্যাকাউন্টে। সম্ভাব্য ক্রেতা খুঁজে বের করা, যাচাই ও তাদের তথ্য সমৃদ্ধ করার AI ওয়েব স্ক্র্যাপার।",
+      "capabilities": [
+        "Lead lists from websites",
+        "AI lead research",
+        "Contact enrichment"
+      ],
+      "useCases": [
+        "Extract lead lists from websites",
+        "Research and qualify leads with AI",
+        "Enrich contacts with details"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Bardeen Basic (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.bardeen.ai/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 10,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Bardeen Basic?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Bardeen Basic?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Bardeen Basic?",
+          "a": "Scraping and outreach must respect each site's terms and privacy law."
+        }
+      ],
+      "priceBasis": "provider USD 10 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1990",
+      "familyName": "Bardeen"
+    },
+    {
+      "id": "base44-starter-personal",
+      "name": "Base44 Starter",
+      "slug": "base44-bangladesh",
+      "brand": "Base44",
+      "brandSlug": "base44-bangladesh",
+      "provider": "Base44",
+      "brandColor": "#1D4ED8",
+      "category": "ai-code",
+      "price": 3490,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Describe an app in words and it builds it with a database and logins included. The Starter plan runs on your own Base44 account; features, limits and prices are set by Base44 and can change.",
+      "descriptionBN": "Base44 Starter — আপনার নিজের অ্যাকাউন্টে। সাধারণ বর্ণনা থেকে ডেটাবেস ও লগইনসহ অ্যাপ তৈরির টুল।",
+      "capabilities": [
+        "Apps from a text description",
+        "Built-in database",
+        "Built-in user logins"
+      ],
+      "useCases": [
+        "Make a staff attendance app",
+        "Build a simple CRM",
+        "Create an order form with a database"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Base44 Starter (৳3490/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://base44.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 20,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Base44 Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Base44 Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Base44 Starter?",
+          "a": "Lower plans have a small message allowance, and you get less control than with hand-written code."
+        }
+      ],
+      "priceBasis": "provider USD 20 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3490",
+      "familyName": "Base44"
+    },
+    {
+      "id": "boomy-creator-personal",
+      "name": "Boomy Creator",
+      "slug": "boomy-bangladesh",
+      "brand": "Boomy",
+      "brandSlug": "boomy-bangladesh",
+      "provider": "Boomy",
+      "brandColor": "#B45309",
+      "category": "ai-voice-music",
+      "price": 1990,
+      "tier": "Creator",
+      "accessType": "personal",
+      "description": "Makes simple songs quickly that you can distribute. The Creator plan runs on your own Boomy account; features, limits and prices are set by Boomy and can change.",
+      "descriptionBN": "Boomy Creator — আপনার নিজের অ্যাকাউন্টে। পরিবেশন করা যায় এমন সাধারণ গান তৈরির টুল।",
+      "capabilities": [
+        "Quick AI songs",
+        "Background tracks",
+        "Song distribution"
+      ],
+      "useCases": [
+        "Create background tracks for reels",
+        "Release songs to streaming services",
+        "Experiment with music"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Boomy Creator (৳1990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://boomy.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 9.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Boomy Creator?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Boomy Creator?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Boomy Creator?",
+          "a": "Creative control is limited compared with a music editor."
+        }
+      ],
+      "priceBasis": "provider USD 9.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1990",
+      "familyName": "Boomy"
+    },
+    {
+      "id": "brain-fm-monthly-personal",
+      "name": "Brain.fm Monthly",
+      "slug": "brain-fm-bangladesh",
+      "brand": "Brain.fm",
+      "brandSlug": "brain-fm-bangladesh",
+      "provider": "Brain.fm",
+      "brandColor": "#B45309",
+      "category": "ai-voice-music",
+      "price": 2690,
+      "tier": "Monthly",
+      "accessType": "personal",
+      "description": "A music app with soundtracks for focus, sleep, relaxation and meditation. The Monthly plan runs on your own Brain.fm account; features, limits and prices are set by Brain.fm and can change.",
+      "descriptionBN": "Brain.fm Monthly — আপনার নিজের অ্যাকাউন্টে। মনোযোগ, ঘুম, প্রশান্তি ও ধ্যানের জন্য সংগীতসহ একটি মিউজিক অ্যাপ।",
+      "capabilities": [
+        "Focus music",
+        "Sleep and relaxation soundtracks",
+        "Timed sessions"
+      ],
+      "useCases": [
+        "Play focus music while studying or working",
+        "Use sleep soundtracks at night",
+        "Run a timed relaxation or meditation session"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Brain.fm Monthly (৳2690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.brain.fm/pricing",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 14.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Brain.fm Monthly?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Brain.fm Monthly?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Brain.fm Monthly?",
+          "a": "It is a listening app; it does not let you create or license music."
+        }
+      ],
+      "priceBasis": "provider USD 14.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2690",
+      "familyName": "Brain.fm"
+    },
+    {
+      "id": "cascadeur-indie-personal",
+      "name": "Cascadeur Indie",
+      "slug": "cascadeur-bangladesh",
+      "brand": "Cascadeur",
+      "brandSlug": "cascadeur-bangladesh",
+      "provider": "Cascadeur",
+      "brandColor": "#6D28D9",
+      "category": "ai-design",
+      "price": 3290,
+      "tier": "Indie",
+      "accessType": "personal",
+      "description": "Software for 3D character animation with physics-based posing, rigging and in-between frames. The Indie plan runs on your own Cascadeur account; features, limits and prices are set by Cascadeur and can change.",
+      "descriptionBN": "Cascadeur Indie — আপনার নিজের অ্যাকাউন্টে। পদার্থবিজ্ঞানভিত্তিক পোজ, রিগিং ও মাঝের ফ্রেম তৈরিসহ 3D ক্যারেক্টার অ্যানিমেশনের সফটওয়্যার।",
+      "capabilities": [
+        "3D character animation",
+        "Physics-based posing",
+        "AI in-between frames"
+      ],
+      "useCases": [
+        "Animate a game character with physics assistance",
+        "Fill in movement between key poses",
+        "Clean up motion-capture animation"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Cascadeur Indie (৳3290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://cascadeur.com/plans",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for Cascadeur Indie?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Cascadeur Indie?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Cascadeur Indie?",
+          "a": "Cascadeur bills Bangladesh in Taka; the plan price is confirmed again before payment."
+        }
+      ],
+      "priceBasis": "provider BDT price 2372 per month (Cascadeur bills Bangladesh in Taka; softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3290",
+      "familyName": "Cascadeur"
+    },
+    {
+      "id": "chathub-pro-personal",
+      "name": "ChatHub Pro",
+      "slug": "chathub-bangladesh",
+      "brand": "ChatHub",
+      "brandSlug": "chathub-bangladesh",
+      "provider": "ChatHub",
+      "brandColor": "#0E7C66",
+      "category": "ai-assistant",
+      "price": 3290,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Shows answers from several AI chatbots side by side. The Pro plan runs on your own ChatHub account; features, limits and prices are set by ChatHub and can change.",
+      "descriptionBN": "ChatHub Pro — আপনার নিজের অ্যাকাউন্টে। একাধিক AI চ্যাটবটের উত্তর পাশাপাশি দেখায়।",
+      "capabilities": [
+        "Several chatbots side by side",
+        "Answer comparison",
+        "One place for many models"
+      ],
+      "useCases": [
+        "Compare answers to the same question",
+        "Pick the best draft from several models",
+        "Keep one place for multiple chatbots"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want ChatHub Pro (৳3290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://chathub.gg/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 19,
+      "faq": [
+        {
+          "q": "What payment methods can I use for ChatHub Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for ChatHub Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying ChatHub Pro?",
+          "a": "Answers come from third-party AI models, so their limits apply."
+        }
+      ],
+      "priceBasis": "provider USD 19 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3290",
+      "familyName": "ChatHub"
+    },
+    {
+      "id": "choppity-starter-personal",
+      "name": "Choppity Starter",
+      "slug": "choppity-bangladesh",
+      "brand": "Choppity",
+      "brandSlug": "choppity-bangladesh",
+      "provider": "Choppity",
+      "brandColor": "#6D28D9",
+      "category": "ai-video",
+      "price": 4190,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Turns long videos and podcasts into short captioned clips. The Starter plan runs on your own Choppity account; features, limits and prices are set by Choppity and can change.",
+      "descriptionBN": "Choppity Starter — আপনার নিজের অ্যাকাউন্টে। লম্বা ভিডিও ও পডকাস্টকে ক্যাপশনসহ ছোট ক্লিপে রূপান্তর করে।",
+      "capabilities": [
+        "Short clips from long videos",
+        "Auto captions",
+        "Social post scheduling"
+      ],
+      "useCases": [
+        "Cut a podcast into short clips",
+        "Add captions to clips",
+        "Schedule social posts"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Choppity Starter (৳4190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.choppity.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 24,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Choppity Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Choppity Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Choppity Starter?",
+          "a": "Processing hours are capped by plan, and auto-picked clips need a review."
+        }
+      ],
+      "priceBasis": "provider USD 24 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 4190",
+      "familyName": "Choppity"
+    },
+    {
+      "id": "claid-ai-essentials-personal",
+      "name": "Claid.ai Essentials",
+      "slug": "claid-ai-bangladesh",
+      "brand": "Claid.ai",
+      "brandSlug": "claid-ai-bangladesh",
+      "provider": "Claid.ai",
+      "brandColor": "#6D28D9",
+      "category": "ai-image",
+      "price": 2690,
+      "tier": "Essentials",
+      "accessType": "personal",
+      "description": "Makes and enhances product photos, with an API. The Essentials plan runs on your own Claid.ai account; features, limits and prices are set by Claid.ai and can change.",
+      "descriptionBN": "Claid.ai Essentials — আপনার নিজের অ্যাকাউন্টে। পণ্যের ছবি তৈরি ও উন্নত করার টুল, API-সহ।",
+      "capabilities": [
+        "Product photo generation",
+        "Photo enhancement and upscaling",
+        "API access"
+      ],
+      "useCases": [
+        "Clean product backgrounds",
+        "Batch upscale catalogue"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Claid.ai Essentials (৳2690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://claid.ai",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 15,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Claid.ai Essentials?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Claid.ai Essentials?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Claid.ai Essentials?",
+          "a": "Usage is credit-based."
+        }
+      ],
+      "priceBasis": "provider USD 15 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2690",
+      "familyName": "Claid.ai"
+    },
+    {
+      "id": "cleanvoice-10-hours-personal",
+      "name": "Cleanvoice AI 10 Hours",
+      "slug": "cleanvoice-bangladesh",
+      "brand": "Cleanvoice AI",
+      "brandSlug": "cleanvoice-bangladesh",
+      "provider": "Cleanvoice",
+      "brandColor": "#B45309",
+      "category": "ai-voice-music",
+      "price": 2190,
+      "tier": "10 Hours",
+      "accessType": "personal",
+      "description": "Removes noise, filler words, mouth sounds and silences from recordings. The 10 Hours plan runs on your own Cleanvoice account; features, limits and prices are set by Cleanvoice and can change.",
+      "descriptionBN": "Cleanvoice AI 10 Hours — আপনার নিজের অ্যাকাউন্টে। রেকর্ডিং থেকে গোলমাল, অপ্রয়োজনীয় শব্দ, মুখের আওয়াজ ও নীরব অংশ সরায়।",
+      "capabilities": [
+        "Filler word removal",
+        "Noise and mouth sound removal",
+        "Silence trimming"
+      ],
+      "useCases": [
+        "Remove 'um' and long pauses from a podcast",
+        "Clean background noise",
+        "Get a transcript and summary"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Cleanvoice AI 10 Hours (৳2190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://cleanvoice.ai/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 11,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Cleanvoice AI 10 Hours?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Cleanvoice AI 10 Hours?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Cleanvoice AI 10 Hours?",
+          "a": "The plan includes 10 hours of audio processing."
+        }
+      ],
+      "priceBasis": "provider USD 11 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2190",
+      "familyName": "Cleanvoice AI"
+    },
+    {
+      "id": "copyleaks-personal",
+      "name": "Copyleaks Personal",
+      "slug": "copyleaks-bangladesh",
+      "brand": "Copyleaks",
+      "brandSlug": "copyleaks-bangladesh",
+      "provider": "Copyleaks",
+      "brandColor": "#0E7C66",
+      "category": "ai-writing",
+      "price": 2990,
+      "tier": "Personal",
+      "accessType": "personal",
+      "description": "Checks text for plagiarism and detects AI-generated content. The Personal plan runs on your own Copyleaks account; features, limits and prices are set by Copyleaks and can change.",
+      "descriptionBN": "Copyleaks Personal — আপনার নিজের অ্যাকাউন্টে। লেখায় নকল আছে কি না যাচাই করে এবং AI দিয়ে তৈরি কনটেন্ট শনাক্ত করে।",
+      "capabilities": [
+        "Plagiarism checks",
+        "AI content detection",
+        "Scan reports"
+      ],
+      "useCases": [
+        "Check an assignment for copied text",
+        "Screen articles for AI writing",
+        "Check images for AI generation"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Copyleaks Personal (৳2990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://copyleaks.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 16.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Copyleaks Personal?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Copyleaks Personal?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Copyleaks Personal?",
+          "a": "AI detection can be wrong and should not be the only evidence. Scan volume is limited by credits."
+        }
+      ],
+      "priceBasis": "provider USD 16.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2990",
+      "familyName": "Copyleaks"
+    },
+    {
+      "id": "deepmotion-starter-personal",
+      "name": "DeepMotion Starter",
+      "slug": "deepmotion-bangladesh",
+      "brand": "DeepMotion",
+      "brandSlug": "deepmotion-bangladesh",
+      "provider": "DeepMotion",
+      "brandColor": "#6D28D9",
+      "category": "ai-video",
+      "price": 2690,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Creates 3D character animation from video (Animate 3D) or from text prompts (SayMotion). The Starter plan runs on your own DeepMotion account; features, limits and prices are set by DeepMotion and can change.",
+      "descriptionBN": "DeepMotion Starter — আপনার নিজের অ্যাকাউন্টে। Animate 3D দিয়ে ভিডিও থেকে অথবা SayMotion দিয়ে লেখা থেকে 3D ক্যারেক্টার অ্যানিমেশন তৈরি করে।",
+      "capabilities": [
+        "3D animation from video",
+        "3D animation from text",
+        "Hand and face capture"
+      ],
+      "useCases": [
+        "Turn a recorded video into character animation",
+        "Generate an animation from a text description",
+        "Capture hand and face movement for a character"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want DeepMotion Starter (৳2690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.deepmotion.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 15,
+      "faq": [
+        {
+          "q": "What payment methods can I use for DeepMotion Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for DeepMotion Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying DeepMotion Starter?",
+          "a": "Monthly credits reset and do not carry over."
+        }
+      ],
+      "priceBasis": "provider USD 15 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2690",
+      "familyName": "DeepMotion"
+    },
+    {
+      "id": "docsbot-personal",
+      "name": "DocsBot AI Personal",
+      "slug": "docsbot-bangladesh",
+      "brand": "DocsBot AI",
+      "brandSlug": "docsbot-bangladesh",
+      "provider": "DocsBot AI",
+      "brandColor": "#0E7C66",
+      "category": "ai-workspace",
+      "price": 8390,
+      "tier": "Personal",
+      "accessType": "personal",
+      "description": "Builds AI agents that answer customers and staff from your own documents. The Personal plan runs on your own DocsBot AI account; features, limits and prices are set by DocsBot AI and can change.",
+      "descriptionBN": "DocsBot AI Personal — আপনার নিজের অ্যাকাউন্টে। নিজের ডকুমেন্ট থেকে ক্রেতা ও কর্মীদের প্রশ্নের উত্তর দেয় এমন AI এজেন্ট তৈরি করে।",
+      "capabilities": [
+        "AI agents trained on your documents",
+        "Website help chatbot",
+        "Internal answer bot"
+      ],
+      "useCases": [
+        "Add a help chatbot trained on website pages",
+        "Give staff an internal answer bot",
+        "Connect the bot to business tools"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want DocsBot AI Personal (৳8390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://docsbot.ai/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 49,
+      "faq": [
+        {
+          "q": "What payment methods can I use for DocsBot AI Personal?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for DocsBot AI Personal?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying DocsBot AI Personal?",
+          "a": "Source pages, bots and AI credits are capped by plan, and answers depend on the quality of your content."
+        }
+      ],
+      "priceBasis": "provider USD 49 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 8390",
+      "familyName": "DocsBot AI"
+    },
+    {
+      "id": "dubverse-pro-personal",
+      "name": "Dubverse Pro",
+      "slug": "dubverse-bangladesh",
+      "brand": "Dubverse",
+      "brandSlug": "dubverse-bangladesh",
+      "provider": "Dubverse",
+      "brandColor": "#B45309",
+      "category": "ai-voice-music",
+      "price": 3190,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Dubs videos, creates text-to-speech voices and makes subtitles. The Pro plan runs on your own Dubverse account; features, limits and prices are set by Dubverse and can change.",
+      "descriptionBN": "Dubverse Pro — আপনার নিজের অ্যাকাউন্টে। ভিডিও ডাবিং করে, লেখা থেকে কণ্ঠ তৈরি করে এবং সাবটাইটেল বানায়।",
+      "capabilities": [
+        "Video dubbing",
+        "Text to speech voices",
+        "Subtitles"
+      ],
+      "useCases": [
+        "Dub a video into another language",
+        "Create a narration voice",
+        "Generate subtitles"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Dubverse Pro (৳3190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://dubverse.ai/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 18,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Dubverse Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Dubverse Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Dubverse Pro?",
+          "a": "Usage is limited by credits, and translated dubbing needs a human review."
+        }
+      ],
+      "priceBasis": "provider USD 18 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3190",
+      "familyName": "Dubverse"
+    },
+    {
+      "id": "elai-io-creator-personal",
+      "name": "Elai.io Creator",
+      "slug": "elai-io-bangladesh",
+      "brand": "Elai.io",
+      "brandSlug": "elai-io-bangladesh",
+      "provider": "Elai.io",
+      "brandColor": "#6D28D9",
+      "category": "ai-video",
+      "price": 4990,
+      "tier": "Creator",
+      "accessType": "personal",
+      "description": "Creates presenter videos from text. The Creator plan runs on your own Elai.io account; features, limits and prices are set by Elai.io and can change.",
+      "descriptionBN": "Elai.io Creator — আপনার নিজের অ্যাকাউন্টে। লেখা থেকে উপস্থাপকসহ ভিডিও তৈরি করে।",
+      "capabilities": [
+        "Presenter videos from text",
+        "Slides to video",
+        "Lesson videos"
+      ],
+      "useCases": [
+        "Make lesson videos",
+        "Convert slides to video"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Elai.io Creator (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://elai.io",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 29,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Elai.io Creator?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Elai.io Creator?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Elai.io Creator?",
+          "a": "Each plan has a monthly video-minute allowance."
+        }
+      ],
+      "priceBasis": "provider USD 29 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 4990",
+      "familyName": "Elai.io"
+    },
+    {
+      "id": "fotor-pro-personal",
+      "name": "Fotor Pro",
+      "slug": "fotor-bangladesh",
+      "brand": "Fotor",
+      "brandSlug": "fotor-bangladesh",
+      "provider": "Fotor",
+      "brandColor": "#6D28D9",
+      "category": "ai-design",
+      "price": 1890,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Online photo editor and design tool with AI image and video generation. The Pro plan runs on your own Fotor account; features, limits and prices are set by Fotor and can change.",
+      "descriptionBN": "Fotor Pro — আপনার নিজের অ্যাকাউন্টে। ব্রাউজার, কম্পিউটার ও ফোনে ব্যবহারযোগ্য অনলাইন ফটো এডিটর ও AI ছবি টুল।",
+      "capabilities": [
+        "Online photo editing",
+        "Background removal",
+        "AI image generation"
+      ],
+      "useCases": [
+        "Edit product photos",
+        "Remove backgrounds",
+        "Design social posts and posters"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Fotor Pro (৳1890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.fotor.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 8.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Fotor Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Fotor Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Fotor Pro?",
+          "a": "AI features are limited by credits."
+        }
+      ],
+      "priceBasis": "provider USD 8.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1890",
+      "familyName": "Fotor"
+    },
+    {
+      "id": "kagi-starter-personal",
+      "name": "Kagi Starter",
+      "slug": "kagi-bangladesh",
+      "brand": "Kagi",
+      "brandSlug": "kagi-bangladesh",
+      "provider": "Kagi",
+      "brandColor": "#0E7C66",
+      "category": "ai-assistant",
+      "price": 1290,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "Paid, ad-free web search engine with a built-in AI assistant. The Starter plan runs on your own Kagi account; features, limits and prices are set by Kagi and can change.",
+      "descriptionBN": "Kagi Starter — আপনার নিজের অ্যাকাউন্টে। বিজ্ঞাপনমুক্ত পেইড সার্চ ইঞ্জিন, যাতে AI উত্তর ও কোন সাইট দেখাবে তা নিয়ন্ত্রণের সুবিধা আছে।",
+      "capabilities": [
+        "Ad-free web search",
+        "Block or boost websites",
+        "AI answers with sources"
+      ],
+      "useCases": [
+        "Search without ads",
+        "Block or boost chosen websites in results",
+        "Ask an AI assistant with sources"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Kagi Starter (৳1290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://kagi.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 5,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Kagi Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Kagi Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Kagi Starter?",
+          "a": "The Starter plan has a monthly search limit."
+        }
+      ],
+      "priceBasis": "provider USD 5 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1290",
+      "familyName": "Kagi"
+    },
+    {
+      "id": "kimi-plus-personal",
+      "name": "Kimi Plus",
+      "slug": "kimi-bangladesh",
+      "brand": "Kimi",
+      "brandSlug": "kimi-bangladesh",
+      "provider": "Kimi",
+      "brandColor": "#0E7C66",
+      "category": "ai-assistant",
+      "price": 3290,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "A Chinese assistant for long documents, research, slides and coding agents. The Plus plan runs on your own Kimi account; features, limits and prices are set by Kimi and can change.",
+      "descriptionBN": "Kimi Plus — আপনার নিজের অ্যাকাউন্টে। দীর্ঘ ডকুমেন্ট, গবেষণা, স্লাইড ও কোডিং এজেন্টের কাজে ব্যবহৃত চীনা AI সহকারী।",
+      "capabilities": [
+        "Long document reading",
+        "Research",
+        "Slides and coding agents"
+      ],
+      "useCases": [
+        "Read very long documents",
+        "Make slide decks",
+        "Research a topic"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Kimi Plus (৳3290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.kimi.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 19,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Kimi Plus?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Kimi Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Kimi Plus?",
+          "a": "Kimi is run by a China-based company, so check its data terms before uploading sensitive files."
+        }
+      ],
+      "priceBasis": "provider USD 19 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3290",
+      "familyName": "Kimi"
+    },
+    {
+      "id": "adobe-lightroom-personal",
+      "name": "Adobe Lightroom",
+      "slug": "adobe-lightroom-bangladesh",
+      "brand": "Adobe Lightroom",
+      "brandSlug": "adobe-lightroom-bangladesh",
+      "provider": "Adobe",
+      "brandColor": "#6D28D9",
+      "category": "ai-image",
+      "price": 2290,
+      "tier": "Lightroom",
+      "accessType": "personal",
+      "description": "Professional photo organising and editing with AI tools. The Lightroom plan runs on your own Adobe account; features, limits and prices are set by Adobe and can change.",
+      "descriptionBN": "Adobe Lightroom — আপনার নিজের অ্যাকাউন্টে। AI টুলসহ ছবি গোছানো ও সম্পাদনার Adobe সফটওয়্যার।",
+      "capabilities": [
+        "Photo organising",
+        "Photo editing with AI tools",
+        "Batch colour correction"
+      ],
+      "useCases": [
+        "Edit wedding photos",
+        "Batch colour correction",
+        "Remove objects"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Adobe Lightroom (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.adobe.com/products/photoshop-lightroom.html",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 11.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Adobe Lightroom?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Adobe Lightroom?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Adobe Lightroom?",
+          "a": "Lightroom is subscription-only."
+        }
+      ],
+      "priceBasis": "provider USD 11.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2290",
+      "familyName": "Adobe Lightroom"
+    },
+    {
+      "id": "lm-studio-bionic-plus-personal",
+      "name": "LM Studio Bionic+",
+      "slug": "lm-studio-bangladesh",
+      "brand": "LM Studio",
+      "brandSlug": "lm-studio-bangladesh",
+      "provider": "LM Studio",
+      "brandColor": "#1D4ED8",
+      "category": "ai-code",
+      "price": 3490,
+      "tier": "Bionic+",
+      "accessType": "personal",
+      "description": "Desktop app for downloading and running AI language models on your own computer. The Bionic+ plan runs on your own LM Studio account; features, limits and prices are set by LM Studio and can change.",
+      "descriptionBN": "LM Studio Bionic+ — আপনার নিজের অ্যাকাউন্টে। নিজের কম্পিউটারে ওপেন AI মডেল চালানোর অ্যাপ, সঙ্গে ডকুমেন্ট ও কোডের কাজের এজেন্ট।",
+      "capabilities": [
+        "Run AI models on your computer",
+        "Offline chat",
+        "Local model server for your apps"
+      ],
+      "useCases": [
+        "Chat with a model offline",
+        "Process private documents locally",
+        "Serve a local model to your own apps"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want LM Studio Bionic+ (৳3490/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://lmstudio.ai",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 20,
+      "faq": [
+        {
+          "q": "What payment methods can I use for LM Studio Bionic+?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for LM Studio Bionic+?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying LM Studio Bionic+?",
+          "a": "Local models need a reasonably powerful computer, and large model downloads use a lot of data."
+        }
+      ],
+      "priceBasis": "provider USD 20 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3490",
+      "familyName": "LM Studio"
+    },
+    {
+      "id": "meta-ai-meta-one-core-personal",
+      "name": "Meta One Core",
+      "slug": "meta-ai-bangladesh",
+      "brand": "Meta AI",
+      "brandSlug": "meta-ai-bangladesh",
+      "provider": "Meta",
+      "brandColor": "#0E7C66",
+      "category": "ai-assistant",
+      "price": 1690,
+      "tier": "Meta One Core",
+      "accessType": "personal",
+      "description": "Meta's free assistant that answers questions and makes images, available in its own app and Meta products. The Meta One Core plan runs on your own Meta account; features, limits and prices are set by Meta and can change.",
+      "descriptionBN": "Meta One Core — আপনার নিজের অ্যাকাউন্টে। Meta-র ফ্রি অ্যাসিস্ট্যান্ট, যা প্রশ্নের উত্তর দেয় ও ছবি বানায়; নিজস্ব অ্যাপ ও Meta-র অন্যান্য সেবায় পাওয়া যায়।",
+      "capabilities": [
+        "AI answers",
+        "Image creation and editing",
+        "Works across Meta apps"
+      ],
+      "useCases": [
+        "Ask quick questions on the phone",
+        "Create or edit an image",
+        "Draft a caption"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Meta One Core (৳1690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.meta.ai/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 7.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Meta One Core?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Meta One Core?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Meta One Core?",
+          "a": "Meta AI features vary by country and language."
+        }
+      ],
+      "priceBasis": "provider USD 7.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1690",
+      "familyName": "Meta AI"
+    },
+    {
+      "id": "ollama-pro-personal",
+      "name": "Ollama Pro",
+      "slug": "ollama-bangladesh",
+      "brand": "Ollama",
+      "brandSlug": "ollama-bangladesh",
+      "provider": "Ollama",
+      "brandColor": "#1D4ED8",
+      "category": "ai-code",
+      "price": 3490,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "A tool for running open AI models on your own computer, with optional paid cloud models. The Pro plan runs on your own Ollama account; features, limits and prices are set by Ollama and can change.",
+      "descriptionBN": "Ollama Pro — আপনার নিজের অ্যাকাউন্টে। নিজের কম্পিউটারে বা ক্লাউডে ওপেন AI মডেল চালানোর টুল।",
+      "capabilities": [
+        "Run open models on your computer",
+        "Cloud models",
+        "Model testing for apps"
+      ],
+      "useCases": [
+        "Run a chatbot offline",
+        "Keep sensitive text on your own machine",
+        "Test open models before building an app"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Ollama Pro (৳3490/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://ollama.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 20,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Ollama Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Ollama Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Ollama Pro?",
+          "a": "Local models need a capable computer, and cloud usage is metered."
+        }
+      ],
+      "priceBasis": "provider USD 20 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 3490",
+      "familyName": "Ollama"
+    },
+    {
+      "id": "pixlr-plus-personal",
+      "name": "Pixlr Plus",
+      "slug": "pixlr-bangladesh",
+      "brand": "Pixlr",
+      "brandSlug": "pixlr-bangladesh",
+      "provider": "Pixlr",
+      "brandColor": "#6D28D9",
+      "category": "ai-design",
+      "price": 890,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "An online photo editor and design tool with AI image features. The Plus plan runs on your own Pixlr account; features, limits and prices are set by Pixlr and can change.",
+      "descriptionBN": "Pixlr Plus — আপনার নিজের অ্যাকাউন্টে। ব্রাউজারে ফটো এডিটিং, ডিজাইন এবং AI ছবি, ভিডিও ও অডিও তৈরির টুলসমূহ।",
+      "capabilities": [
+        "Online photo editing",
+        "Background removal",
+        "AI image tools"
+      ],
+      "useCases": [
+        "Edit product photos",
+        "Remove backgrounds",
+        "Make social media graphics"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Pixlr Plus (৳890/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://pixlr.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 2.49,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Pixlr Plus?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Pixlr Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Pixlr Plus?",
+          "a": "AI credits are limited on each plan."
+        }
+      ],
+      "priceBasis": "provider USD 2.49 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 890",
+      "familyName": "Pixlr"
+    },
+    {
+      "id": "polymer-starter-personal",
+      "name": "Polymer Starter",
+      "slug": "polymer-bangladesh",
+      "brand": "Polymer",
+      "brandSlug": "polymer-bangladesh",
+      "provider": "Polymer",
+      "brandColor": "#0E7C66",
+      "category": "ai-workspace",
+      "price": 8590,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "A business intelligence tool that turns spreadsheets and connected data into dashboards with AI. The Starter plan runs on your own Polymer account; features, limits and prices are set by Polymer and can change.",
+      "descriptionBN": "Polymer Starter — আপনার নিজের অ্যাকাউন্টে। ডেভেলপারদের নিজেদের অ্যাপে AI ড্যাশবোর্ড, চার্ট ও ডেটা নিয়ে চ্যাট যোগ করার সেবা।",
+      "capabilities": [
+        "Dashboards from spreadsheets",
+        "Connected data sources",
+        "AI data chat"
+      ],
+      "useCases": [
+        "Build a sales dashboard from Google Sheets",
+        "Combine ad and store data",
+        "Share reports with viewers"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Polymer Starter (৳8590/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.polymersearch.com/",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 50,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Polymer Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Polymer Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Polymer Starter?",
+          "a": "Lower plans have capped AI chat and fewer editors."
+        }
+      ],
+      "priceBasis": "provider USD 50 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 8590",
+      "familyName": "Polymer"
+    },
+    {
+      "id": "quizlet-plus-personal",
+      "name": "Quizlet Plus",
+      "slug": "quizlet-bangladesh",
+      "brand": "Quizlet",
+      "brandSlug": "quizlet-bangladesh",
+      "provider": "Quizlet",
+      "brandColor": "#4D7C0F",
+      "category": "ai-workspace",
+      "price": 1690,
+      "tier": "Plus",
+      "accessType": "personal",
+      "description": "Flashcards and AI study tools. The Plus plan runs on your own Quizlet account; features, limits and prices are set by Quizlet and can change.",
+      "descriptionBN": "Quizlet Plus — আপনার নিজের অ্যাকাউন্টে। ফ্ল্যাশকার্ড ও AI-ভিত্তিক পড়াশোনার টুল।",
+      "capabilities": [
+        "Flashcards",
+        "Practice tests",
+        "AI study tools"
+      ],
+      "useCases": [
+        "Make flashcards from notes",
+        "Take practice tests",
+        "Memorise English vocabulary"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Quizlet Plus (৳1690/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://quizlet.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 7.99,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Quizlet Plus?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Quizlet Plus?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Quizlet Plus?",
+          "a": "Some Plus features have monthly limits."
+        }
+      ],
+      "priceBasis": "provider USD 7.99 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 1690",
+      "familyName": "Quizlet"
+    },
+    {
+      "id": "stable-audio-solo-personal",
+      "name": "Stable Audio Solo",
+      "slug": "stable-audio-bangladesh",
+      "brand": "Stable Audio",
+      "brandSlug": "stable-audio-bangladesh",
+      "provider": "Stability AI",
+      "brandColor": "#B45309",
+      "category": "ai-voice-music",
+      "price": 2290,
+      "tier": "Solo",
+      "accessType": "personal",
+      "description": "Generates instrumental music and sound effects from text. The Solo plan runs on your own Stability AI account; features, limits and prices are set by Stability AI and can change.",
+      "descriptionBN": "Stable Audio Solo — আপনার নিজের অ্যাকাউন্টে। লেখা থেকে যন্ত্রসংগীত ও সাউন্ড ইফেক্ট তৈরির টুল।",
+      "capabilities": [
+        "Instrumental music from text",
+        "Sound effects",
+        "Loops"
+      ],
+      "useCases": [
+        "Make background music for an ad",
+        "Create sound effects",
+        "Generate loops for a DAW project"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Stable Audio Solo (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://stableaudio.com",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 12,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Stable Audio Solo?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Stable Audio Solo?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Stable Audio Solo?",
+          "a": "Credits reset monthly; read the licence terms for your type of use."
+        }
+      ],
+      "priceBasis": "provider USD 12 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2290",
+      "familyName": "Stable Audio"
+    },
+    {
+      "id": "yoodli-pro-personal",
+      "name": "Yoodli Pro",
+      "slug": "yoodli-bangladesh",
+      "brand": "Yoodli",
+      "brandSlug": "yoodli-bangladesh",
+      "provider": "Yoodli",
+      "brandColor": "#0E7C66",
+      "category": "ai-assistant",
+      "price": 2190,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "An AI speaking coach for practising interviews, pitches and presentations with roleplay feedback. The Pro plan runs on your own Yoodli account; features, limits and prices are set by Yoodli and can change.",
+      "descriptionBN": "Yoodli Pro — আপনার নিজের অ্যাকাউন্টে। সেলস, কোচিংসহ কর্মক্ষেত্রের কথোপকথন অনুশীলনের AI রোল-প্লে টুল, যা নম্বরসহ মতামত দেয়।",
+      "capabilities": [
+        "Interview practice",
+        "Pitch and presentation roleplay",
+        "Speaking feedback"
+      ],
+      "useCases": [
+        "Rehearse a job interview in English",
+        "Practise a sales pitch",
+        "Get feedback on a recorded presentation"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Yoodli Pro (৳2190/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://yoodli.ai",
+      "lastVerifiedDate": "2026-12-04",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "officialUSD": 11,
+      "faq": [
+        {
+          "q": "What payment methods can I use for Yoodli Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Yoodli Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Yoodli Pro?",
+          "a": "Bangla coaching is not advertised by Yoodli."
+        }
+      ],
+      "priceBasis": "provider USD 11 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2190",
+      "familyName": "Yoodli"
     }
   ]
 }

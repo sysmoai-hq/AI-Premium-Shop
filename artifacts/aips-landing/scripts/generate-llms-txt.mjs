@@ -127,6 +127,9 @@ contact: +8801865385348 (WhatsApp)
 - Blog: https://aipremiumshop.com/blog
 - Sitemap: https://aipremiumshop.com/sitemap.xml
 
+## Services (done for you; starting fees)
+${JSON.parse(readFileSync(new URL("../data/services.json", import.meta.url), "utf8")).services.map((s) => `- ${s.name}: ${/from/.test(s.priceSuffix) ? "from " : ""}BDT ${s.priceBdt.toLocaleString("en-BD")}${s.priceSuffix.startsWith("per month") ? "/month" : ""} — https://aipremiumshop.com/services/${s.slug}`).join("\n")}
+
 ## Categories
 ${byCategory.join("\n")}
 

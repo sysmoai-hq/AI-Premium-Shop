@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { faqSchema, guideHtml, loadGuides, productSchema, validateGuide } from "./lib/product-guides.mjs";
 import { trustBoxHtml } from "./lib/trust-box.mjs";
+import { loadMetaDescriptions } from "./lib/meta-descriptions.mjs";
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
@@ -14,6 +15,8 @@ const SPECIAL_COMPLIANCE = new Set(["higgsfield-ai-bangladesh"]);
 const { products } = JSON.parse(fs.readFileSync(path.join(APP, "data/products.json"), "utf8"));
 // Slugs with a validated guide (data/product-guides.json) get long-form content and FAQ schema.
 const guides = loadGuides();
+// Reviewed meta descriptions (data/meta-descriptions.json), validated against the public catalog earlier in the build.
+const metaDescriptions = loadMetaDescriptions();
 // Approved provider logos come only from the media registry (validated by validate-media-registry.mjs).
 const media = JSON.parse(fs.readFileSync(path.join(APP, "data/media/manifest.json"), "utf8"));
 const approvedMedia = new Map((media.assets ?? []).filter((asset) => asset.publicationStatus === "APPROVED").map((asset) => [asset.id, asset]));
@@ -176,9 +179,9 @@ for (const entry of fs.readdirSync(PRODUCT_DIR, { withFileTypes: true })) {
   const guide = guides[slug] && fromPrice && validateGuide(slug, guides[slug], records).length === 0 ? guides[slug] : null;
   if (guides[slug] && !guide) console.warn(`[product-truth] ${slug}: guide skipped because it does not match the public catalog`);
   const title = guide ? guide.seoTitle : productTitle(name);
-  const description = guide ? guide.seoDescription : fitDescription(fromPrice
+  const description = metaDescriptions[`/product/${slug}`] ?? (guide ? guide.seoDescription : fitDescription(fromPrice
     ? `${name} AIPS plans start from ${fmtBDT(fromPrice)}. Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`
-    : `${name} current AIPS price is confirmed on request. Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`);
+    : `${name} current AIPS price is confirmed on request. Compare access and confirm availability, provider limits, delivery ETA and terms before payment.`));
   const safeDescription = sanitizeProse(main.description, `${name} is listed in the current AI Premium Shop catalog. Review current plan and access details before purchase.`);
 
   const related = relatedLinks(slug, main.category);

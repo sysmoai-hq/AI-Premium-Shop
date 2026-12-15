@@ -26,9 +26,9 @@ const esc = (s) => String(s ?? "")
 
 const priceLabel = (service) => {
   const amount = `BDT ${Number(service.priceBdt).toLocaleString("en-BD")}`;
-  if (service.priceSuffix === "from") return `${amount} থেকে`;
-  if (service.priceSuffix === "setup from") return `${amount} setup থেকে`;
-  if (service.priceSuffix === "per month from") return `${amount}/month থেকে`;
+  if (service.priceSuffix === "from") return `From ${amount}`;
+  if (service.priceSuffix === "setup from") return `From ${amount} setup`;
+  if (service.priceSuffix === "per month from") return `From ${amount}/month`;
   return amount;
 };
 

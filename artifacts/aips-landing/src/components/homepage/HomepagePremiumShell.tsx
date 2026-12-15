@@ -34,6 +34,7 @@ import { taka } from "@/lib/catalogStats";
 import { DIRECTORY_TOOL_COUNT } from "@/lib/directoryCount";
 import { computeTopBrands } from "@/lib/topBrands";
 import { productPath } from "@/lib/productRoutes";
+import { serviceBySlug, servicePriceLabel, trackServiceCrossSell } from "@/lib/services";
 import productsData from "../../../data/catalog-lite.json";
 
 const WHATSAPP_LINK = "https://wa.me/8801865385348";
@@ -571,6 +572,7 @@ function MobileMenu({ close }: { close: () => void }) {
     >
       <div className="max-h-[calc(100dvh-4.75rem)] overflow-y-auto overscroll-contain">
         <div className="mx-auto max-w-7xl px-4 py-4">
+          <div className="mb-3"><a href="/services" onClick={close} className="block rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-bold text-white">AI services (setup, training, workshops)</a></div>
           {sections.map((item) => (
             <div key={item.id} className="border-b border-white/8 last:border-0">
               <button type="button" onClick={() => setSection(section === item.id ? null : item.id)} className="flex w-full items-center justify-between py-3 text-left text-sm font-bold text-white" aria-expanded={section === item.id}>
@@ -663,7 +665,6 @@ function MobileMenu({ close }: { close: () => void }) {
             </div>
           ))}
           <a href="/ai-tools" onClick={close} className="mt-3 block rounded-xl border border-[#f4b942]/30 px-4 py-3 text-center text-sm font-bold text-[#f4b942]">AI Tools Directory</a>
-          <div className="mt-2"><a href="/services" onClick={close} className="block rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-bold text-white">AI services (setup, training, workshops)</a></div>
           <div className="mt-2 grid grid-cols-2 gap-2"><a href="/pricing" onClick={close} className="rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-bold text-white">Pricing</a><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onClick={close} className="rounded-xl bg-[#19a55a] px-4 py-3 text-center text-sm font-bold text-white">Ask on WhatsApp</a></div>
         </div>
       </div>
@@ -734,6 +735,7 @@ function PremiumNavigation() {
             <NavButton id="learn" label="Learn" openMenu={openMenu} setOpenMenu={setOpenMenu} />
             <a href="/ai-tools" onMouseEnter={() => setOpenMenu(null)} className="whitespace-nowrap rounded-xl px-2 py-2 xl:px-3.5 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">AI Directory</a>
             <a href="/pricing" onMouseEnter={() => setOpenMenu(null)} className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white">Pricing</a>
+            <a href="/services" onMouseEnter={() => setOpenMenu(null)} className="hidden rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.05] hover:text-white xl:block">Services</a>
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
             <button ref={searchButtonRef} type="button" onClick={openSearch} aria-label="Search AI tools" className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white"><Search className="h-4 w-4" /></button>
@@ -773,12 +775,31 @@ function PremiumNavigation() {
   );
 }
 
+const HOME_SERVICE_SLUGS = ["ai-workspace-setup-training", "team-ai-training-workshop", "landing-page-lead-funnel", "ai-customer-support-assistant"];
+
 function CategoryArchitecture() {
   const reduced = useReducedMotion();
   const topBrands = computeTopBrands().filter((brand) => !brand.href.includes("replit-bangladesh")).slice(0, 12);
 
   return (
     <div className="bg-[#050912] text-white">
+      <section aria-labelledby="home-services-title" data-testid="home-services" className="border-t border-white/10 px-4 py-14 md:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="home-services-title" className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Setup, training and websites, done for you</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Scope and fee are confirmed on WhatsApp before you pay.</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {HOME_SERVICE_SLUGS.map((slug) => serviceBySlug(slug)).map((service) => service && (
+              <li key={service.slug}>
+                <a href={`/services/${service.slug}`} onClick={() => trackServiceCrossSell(service.slug, "home_services")} className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-[#f4b942]/40">
+                  <span className="text-base font-semibold text-white">{service.name}</span>
+                  <span className="mt-auto pt-3 text-sm font-bold text-[#f4b942]">{servicePriceLabel(service)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/services" className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-[#f4b942]">See all services →</a>
+        </div>
+      </section>
       <section aria-labelledby="browse-categories-title" className="border-t border-white/10 px-4 py-16 md:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
