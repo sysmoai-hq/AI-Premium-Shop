@@ -7,13 +7,10 @@ import { CONCIERGE_AI_ENABLED } from "../../src/lib/conciergeAvailability";
 // unreachable.
 //
 // Deliberately does NOT exercise real model replies: `webServer` here is
-// `vite preview`, which serves only the static build and has no /api/*
-// serverless functions (those only run on Vercel). A POST to /api/concierge
-// resolves 404 under this server, which is exactly the "backend failed"
-// path this suite verifies — without spending real NVIDIA/Anthropic quota.
-// Live-model behavior (retrieval, grounding, compliance rules baked into
-// the system prompt) is verified separately against production; see
-// docs/agent/BACKLOG.md #30.
+// `vite preview`, which has no /api/*. The tests answer /api/concierge in the
+// browser (mockApi), so nothing spends real provider quota. Server behaviour is
+// covered by scripts/concierge-*.test.mjs. The "offered" group runs only in a
+// build with CONCIERGE_AI_ENABLED = true (see docs/concierge-claude-launch.md).
 
 function collectPageErrors(page: Page) {
   const errors: string[] = [];
@@ -24,10 +21,125 @@ function collectPageErrors(page: Page) {
   return errors;
 }
 
+type Done = Record<string, unknown>;
+const CHATGPT = { name: "ChatGPT Plus", path: "/chatgpt-plus-bangladesh", category: "ai-assistant", fromPrice: 3490, tierName: "Personal", accessType: "personal", deliverySLA: null, badge: null, tierCount: 1 };
+
+/** Answers /api/concierge in the browser: no server, no model, no cost. */
+async function mockApi(page: Page, { ready = true, done = {} as Done, deleteOk = true } = {}) {
+  const seen = { posts: [] as Record<string, unknown>[], deletes: [] as Record<string, unknown>[] };
+  await page.route("**/api/concierge", async (route) => {
+    const req = route.request();
+    if (req.method() === "GET") return route.fulfill({ json: { ok: true, ready } });
+    if (req.method() === "DELETE") {
+      seen.deletes.push(req.postDataJSON());
+      return route.fulfill({ status: deleteOk ? 200 : 502, json: { ok: deleteOk } });
+    }
+    seen.posts.push(req.postDataJSON());
+    const events = [
+      { type: "delta", v: "লেখালেখির জন্য ChatGPT Plus (/chatgpt-plus-bangladesh) মানাবে।" },
+      { type: "done", products: [CHATGPT], suggestions: ["অর্ডার করুন"], whatsapp: "https://wa.me/8801865385348?text=x", facts: { tasks: ["writing"], scope: "personal" }, turnId: null, ...done },
+    ];
+    return route.fulfill({ contentType: "text/event-stream", body: events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join("") });
+  });
+  return seen;
+}
+
+const launcherOf = (page: Page) => page.locator('[aria-controls="concierge-panel"]');
+async function ask(page: Page, text: string) {
+  await page.getByRole("textbox", { name: /ask the ai assistant/i }).fill(text);
+  await page.getByRole("button", { name: /^send$/i }).click();
+}
+
 test.describe("AI assistant offered", () => {
 test.skip(!CONCIERGE_AI_ENABLED, "AI assistant is switched off (WhatsApp only)");
 
+for (const [name, setup] of [
+  ["the server says it is not ready", (page: Page) => mockApi(page, { ready: false })],
+  ["there is no API", async () => {}],
+] as const) {
+  test(`stays quiet when ${name}: WhatsApp button only, chat code not downloaded`, async ({ page }) => {
+    const chunks: string[] = [];
+    page.on("request", (r) => { if (/ConciergeWidget/.test(r.url())) chunks.push(r.url()); });
+    await setup(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.waitForFunction(() => sessionStorage.getItem("aips.concierge.ready"));
+    await expect(page.getByTestId("floating-whatsapp")).toBeVisible();
+    await expect(launcherOf(page)).toHaveCount(0);
+    expect(chunks).toEqual([]);
+  });
+}
+
+test("says it is an AI and keeps a person one tap away, next to the normal WhatsApp button", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.getByTestId("floating-whatsapp")).toBeVisible();
+  await launcherOf(page).click();
+  await expect(page.getByText("আমি AI, মানুষ নই", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /মানুষের সাথে কথা বলুন/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/8801865385348/);
+});
+
+test("memory: nothing is kept or sent before a yes; after a yes only labels; delete clears everything", async ({ page }) => {
+  const seen = await mockApi(page);
+  const stored = () => page.evaluate(() => localStorage.getItem("aips.concierge.memory"));
+  await page.goto("/", { waitUntil: "networkidle" });
+  await launcherOf(page).click();
+  await ask(page, "আমার নাম রহিম, লেখালেখির জন্য AI লাগবে");
+  await expect(page.getByRole("group", { name: /remember for next time/i })).toBeVisible();
+  expect(await stored()).toBeNull();
+
+  await page.getByRole("button", { name: "মনে রাখুন" }).click();
+  expect(JSON.parse((await stored())!).facts).toEqual({ tasks: ["writing"], scope: "personal", products: ["/chatgpt-plus-bangladesh"] });
+  expect(await stored()).not.toContain("রহিম");
+  await ask(page, "আরেকটা প্রশ্ন");
+  await expect.poll(() => seen.posts.length).toBe(2);
+  expect(seen.posts[0].memory).toBeUndefined();
+  expect(seen.posts[1].memory).toEqual({ tasks: ["writing"], scope: "personal", products: ["/chatgpt-plus-bangladesh"] });
+
+  await page.getByRole("button", { name: /your data/i }).click();
+  await expect(page.getByTestId("concierge-remembered")).toContainText("লেখালেখি");
+  await page.getByRole("button", { name: /মুছুন/ }).click();
+  await expect(page.getByText(/মুছে ফেলা হয়েছে/)).toBeVisible();
+  expect(await stored()).toBeNull();
+  expect(seen.deletes).toEqual([{ sessionId: seen.posts[0].sessionId }]);
+  expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => /concierge\.(v2|sid)/.test(k)))).toEqual([]);
+});
+
+test("memory: a no is respected, and a failed delete is reported honestly", async ({ page }) => {
+  const seen = await mockApi(page, { deleteOk: false });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await launcherOf(page).click();
+  await ask(page, "লেখার জন্য AI");
+  await page.getByRole("button", { name: "না, দরকার নেই" }).click();
+  await ask(page, "আরেকটা");
+  await expect.poll(() => seen.posts.length).toBe(2);
+  expect(seen.posts[1].memory).toBeUndefined();
+  await expect(page.getByRole("group", { name: /remember for next time/i })).toHaveCount(0);
+  await page.getByRole("button", { name: /your data/i }).click();
+  await page.getByRole("button", { name: /মুছুন/ }).click();
+  await expect(page.getByText(/এখন মোছা গেল না/)).toBeVisible();
+});
+
+test("phone: the chat fills the screen, nothing overflows, every control is at least 44px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await mockApi(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await launcherOf(page).click();
+  await ask(page, "লেখার জন্য AI");
+  const dialog = page.getByRole("dialog", { name: /ai premium shop ai assistant/i });
+  await expect(dialog.getByRole("group", { name: /remember for next time/i })).toBeVisible();
+  const box = (await dialog.boundingBox())!;
+  expect([box.x, box.y, box.width, box.height].map(Math.round)).toEqual([0, 0, 360, 640]);
+  const small = await dialog.evaluate((el) =>
+    [...el.querySelectorAll<HTMLElement>("button, input, a")]
+      .map((c) => ({ name: c.getAttribute("aria-label") ?? c.textContent, inline: getComputedStyle(c).display === "inline" || !!c.closest(".whitespace-pre-wrap"), box: c.getBoundingClientRect() }))
+      .filter((c) => !c.inline && (c.box.height < 44 || c.box.width < 44 || c.box.right > 360))
+      .map((c) => `${c.name} ${c.box.width}x${c.box.height}`));
+  expect(small).toEqual([]);
+  expect(await page.getByRole("textbox", { name: /ask the ai assistant/i }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+});
+
 test("launcher is visible and closed by default, with an accessible name", async ({ page }) => {
+  await mockApi(page);
   const errors = collectPageErrors(page);
   await page.goto("/", { waitUntil: "networkidle" });
 
@@ -40,6 +152,7 @@ test("launcher is visible and closed by default, with an accessible name", async
 });
 
 test("opens as an accessible dialog, focuses the input, and Escape returns focus to the launcher", async ({ page }) => {
+  await mockApi(page);
   await page.goto("/", { waitUntil: "networkidle" });
 
   // aria-controls is stable across open/close; the accessible NAME is not
@@ -62,12 +175,15 @@ test("opens as an accessible dialog, focuses the input, and Escape returns focus
 });
 
 test("the PIN/OTP safety notice is always visible while the dialog is open", async ({ page }) => {
+  await mockApi(page);
   await page.goto("/", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /open ai assistant/i }).click();
   await expect(page.getByText(/never share a pin or otp/i)).toBeVisible();
 });
 
 test("a failed backend call degrades gracefully: no crash, a WhatsApp fallback appears, retry is offered", async ({ page }) => {
+  await page.route("**/api/concierge", (route) =>
+    route.request().method() === "GET" ? route.fulfill({ json: { ok: true, ready: true } }) : route.fulfill({ status: 404, body: "" }));
   const errors = collectPageErrors(page);
   await page.goto("/", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /open ai assistant/i }).click();
@@ -79,8 +195,7 @@ test("a failed backend call degrades gracefully: no crash, a WhatsApp fallback a
   // The user's own message still renders even though the reply will fail.
   await expect(page.getByText("Best AI for coding?")).toBeVisible();
 
-  // /api/concierge 404s under vite preview (no serverless functions locally)
-  // -> the client's own error path renders, not an unhandled exception.
+  // The mocked POST answers 404 -> the client's own error path renders, not an unhandled exception.
   const whatsappFallback = page.getByRole("link", { name: /whatsapp-এ মেসেজ করুন/i });
   await expect(whatsappFallback).toBeVisible({ timeout: 10_000 });
   await expect(whatsappFallback).toHaveAttribute("href", /^https:\/\/wa\.me\//);

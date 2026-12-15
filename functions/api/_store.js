@@ -16,6 +16,11 @@ let sqlPromise = null;
 let schemaReady = false;
 let envRef = null;
 
+// Chat logs are kept at most this long. Old rows are removed while writing new
+// ones, at most once a day per isolate, so no separate job is needed.
+export const CHAT_RETENTION_DAYS = 90;
+let lastPurgeAt = 0;
+
 /** Request-scoped bindings. Called by each handler at the top of onRequest. */
 export function bindStore(env) {
   if (env && typeof env === "object") envRef = env;
@@ -94,6 +99,10 @@ export async function logTurn(rec) {
          ${rec.retrieved ?? []}, ${rec.cards ?? []}, ${rec.unmatched ?? []}, ${rec.model},
          ${rec.latencyMs}, ${rec.punted ?? false}, ${rec.redactions ?? 0})
       ON CONFLICT (id) DO NOTHING`;
+    if (Date.now() - lastPurgeAt > 24 * 60 * 60 * 1000) {
+      lastPurgeAt = Date.now();
+      await sql`DELETE FROM chat_turns WHERE created_at < now() - ${`${CHAT_RETENTION_DAYS} days`}::interval`;
+    }
     return rec.id;
   } catch (e) {
     console.error(JSON.stringify({ event: "store_write_failed", error: String(e.message || e).slice(0, 150) }));
@@ -111,6 +120,25 @@ export async function saveFeedback(turnId, value) {
     return true;
   } catch (e) {
     console.error(JSON.stringify({ event: "store_feedback_failed", error: String(e.message || e).slice(0, 150) }));
+    return false;
+  }
+}
+
+/**
+ * Deletes one browser session's logged turns at the visitor's request.
+ * True when they are gone (or nothing is ever stored because no database is
+ * configured), false when the delete failed. Never throws.
+ */
+export async function forgetSession(sessionId) {
+  if (!storeEnabled()) return true;
+  try {
+    const sql = await getSql();
+    if (!sql) return false;
+    await ensureSchema(sql);
+    await sql`DELETE FROM chat_turns WHERE session_id = ${sessionId}`;
+    return true;
+  } catch {
+    console.error(JSON.stringify({ event: "store_delete_failed" }));
     return false;
   }
 }

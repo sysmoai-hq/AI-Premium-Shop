@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, copyFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildToolFacts } from "./concierge-tool-facts.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = join(REPO, "artifacts/aips-landing");
@@ -30,6 +31,14 @@ for (const f of ["_policy.json", "_catalog.json"]) {
   copyFileSync(src, join(FUNC_API, f));
   console.log(`[cloudflare-prep] copied ${f} -> functions/api/${f}`);
 }
+
+// Dated facts (what it does, honest limits, free version) about the tools in the
+// catalog, taken from the site's own public AI directory. No prices.
+const catalogPaths = new Set(JSON.parse(readFileSync(join(APP, "api/_catalog.json"), "utf8")).map((p) => p.path));
+const toolFacts = buildToolFacts(join(APP, "data/ai-directory"), catalogPaths);
+if (Object.keys(toolFacts).length < 20) fail("too few concierge tool facts; check data/ai-directory");
+writeFileSync(join(FUNC_API, "_tool-facts.json"), JSON.stringify(toolFacts), "utf8");
+console.log(`[cloudflare-prep] wrote _tool-facts.json (${Object.keys(toolFacts).length} products)`);
 
 // 2. Redirects: vercel.json parity. No SPA splat: not_found_handling =
 // "404-page" serves the static 404.html for unmatched routes, which keeps

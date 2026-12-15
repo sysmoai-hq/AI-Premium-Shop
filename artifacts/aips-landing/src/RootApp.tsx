@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Router as WouterRouter } from "wouter";
-import { ConciergeWidget } from "./components/ConciergeWidget";
+import { ConciergeGate } from "./components/ConciergeGate";
 import { CONCIERGE_AI_ENABLED } from "./lib/conciergeAvailability";
 import HomepageSkipLink from "./components/homepage/HomepageSkipLink";
 import SafeQuarantineApp from "./SafeQuarantineApp";
@@ -53,13 +53,12 @@ export default function RootApp() {
           </HomepagePremiumShell>
         </Suspense>
         <LoadFailureBoundary optional>
-          {CONCIERGE_AI_ENABLED ? (
-            <ConciergeWidget />
-          ) : (
-            <Suspense fallback={null}>
-              <FloatingWhatsApp />
-            </Suspense>
-          )}
+          <Suspense fallback={null}>
+            <FloatingWhatsApp />
+          </Suspense>
+        </LoadFailureBoundary>
+        <LoadFailureBoundary optional>
+          {CONCIERGE_AI_ENABLED && <ConciergeGate />}
         </LoadFailureBoundary>
       </WouterRouter>
     );

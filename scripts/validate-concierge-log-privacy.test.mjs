@@ -5,12 +5,13 @@ import vm from 'node:vm';
 import { files, validateSource } from './validate-concierge-log-privacy.mjs';
 import * as sales from '../functions/api/_sales.mjs';
 import * as guards from '../functions/api/_guards.mjs';
+import * as care from '../functions/api/_care.mjs';
 import { claudeSse } from './concierge-test-helpers.mjs';
 
 // The Cloudflare handler imports the pure sales helpers and names the governed
 // catalog `governedCatalog`; the vm harness strips imports, so provide them.
 const testCatalog = [{ name: 'Test Writing', path: '/product/test-writing', category: 'writing', tiers: [{ tier: 'Personal', priceBDT: 990, accessType: 'personal' }] }];
-const handlerGlobals = { ...sales, ...guards, governedCatalog: testCatalog };
+const handlerGlobals = { ...sales, ...guards, ...care, governedCatalog: testCatalog, toolFacts: {} };
 
 const sentinel = 'PRIVATE_TEST_QUESTION_SESSION_TOKEN';
 const unsafe = [
@@ -46,7 +47,7 @@ for (const path of files) {
       // Catch logging must not even read a hostile provider message getter.
       Object.defineProperty(error, 'message', { get() { throw new Error('message was read'); } });
       const answer = 'Please describe your writing and coding needs so I can help choose a current subscription. Confirm the available plan and price with our team before making a payment. Thank you for asking.';
-      const env = { NVIDIA_API_KEY: 'test-key', ANTHROPIC_API_KEY: 'test-fallback', CONCIERGE_AI_ENABLED: 'true' };
+      const env = { NVIDIA_API_KEY: 'test-key', ANTHROPIC_API_KEY: 'test-fallback', CONCIERGE_AI_ENABLED: 'true', CONCIERGE_DAILY_TURN_CAP: '300' };
       const context = vm.createContext({
         console: { log: (s) => logs.push(JSON.parse(s)), error: (s) => logs.push(JSON.parse(s)) },
         // Synthetic public-safe catalog: no build output or provider required.

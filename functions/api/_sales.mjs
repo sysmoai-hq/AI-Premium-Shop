@@ -132,6 +132,17 @@ const NEED_BUCKETS = [
   ["chat assistant", /chatgpt|gemini|claude|assistant|chat|চ্যাট/i],
 ];
 
+export const TASK_LABELS = NEED_BUCKETS.map(([label]) => label);
+
+/** What the customer said they need, as fixed labels only. */
+export function needFacts(userTexts) {
+  const all = (userTexts ?? []).filter((t) => typeof t === "string").join(" \n ");
+  const tasks = NEED_BUCKETS.filter(([, re]) => re.test(all)).map(([label]) => label).slice(0, 3);
+  const team = /\b(team|staff|employees|company|office)\b|টিম|কোম্পানি|অফিস|স্টাফ/i.test(all);
+  const personal = /\b(personal|private|nijer|amar\s*jonno)\b|নিজের|একার|পার্সোনাল/i.test(all);
+  return { tasks, scope: team ? "team" : personal ? "personal" : null };
+}
+
 /**
  * A short summary of the customer's need built only from fixed labels and the
  * catalog/budget numbers the server already trusts. No customer text is
@@ -139,14 +150,10 @@ const NEED_BUCKETS = [
  * alert.
  */
 export function needSummary(userTexts, { maxPrice = null } = {}) {
-  const all = (userTexts ?? []).filter((t) => typeof t === "string").join(" \n ");
-  const tasks = NEED_BUCKETS.filter(([, re]) => re.test(all)).map(([label]) => label);
-  const team = /\b(team|staff|employees|company|office)\b|টিম|কোম্পানি|অফিস|স্টাফ/i.test(all);
-  const personal = /\b(personal|private|nijer|amar\s*jonno)\b|নিজের|একার|পার্সোনাল/i.test(all);
-  const parts = [];
-  parts.push(`task: ${tasks.length ? tasks.slice(0, 3).join(", ") : "not stated"}`);
+  const { tasks, scope } = needFacts(userTexts);
+  const parts = [`task: ${tasks.length ? tasks.join(", ") : "not stated"}`];
   if (typeof maxPrice === "number" && Number.isFinite(maxPrice)) parts.push(`budget: up to BDT ${maxPrice.toLocaleString("en-US")}`);
-  parts.push(`for: ${team ? "team" : personal ? "personal" : "not stated"}`);
+  parts.push(`for: ${scope ?? "not stated"}`);
   return parts.join("; ");
 }
 
@@ -182,16 +189,16 @@ export function orderReplyText(orderId, choice, lang) {
   const item = choice.product ? `${choice.product.name}${choice.tier ? ` (${choice.tier})` : ""} — ${priceLine(choice)}` : null;
   if (bn) {
     return [
-      `দারুণ! আপনার অর্ডার রেফারেন্স: ${orderId}`,
+      `ঠিক আছে, আপনার অর্ডার রেফারেন্স: ${orderId}`,
       item ? `পছন্দ: ${item}` : "কোন প্রোডাক্ট নিতে চান, WhatsApp-এ জানিয়ে দিন।",
-      "নিচের WhatsApp বাটনে চাপ দিন — মেসেজটা তৈরি করা আছে। আমাদের টিম availability, delivery ETA আর পেমেন্টের নির্দেশনা confirm করবে।",
-      "টিম confirm করার পরেই পেমেন্ট করবেন। bKash/Nagad PIN বা OTP কাউকে দেবেন না।",
+      "নিচের WhatsApp বাটনে চাপ দিন, মেসেজটা লেখাই আছে। প্ল্যান, দাম, কবে চালু হবে আর কীভাবে পেমেন্ট করবেন, টিম সেখানে জানাবে।",
+      "সব মিলিয়ে দেখে তারপর পেমেন্ট করবেন। bKash/Nagad PIN বা OTP কাউকে দেবেন না।",
     ].join("\n");
   }
   return [
     `Great! Your order reference: ${orderId}`,
     item ? `Choice: ${item}` : "Tell us on WhatsApp which product you want.",
-    "Tap the WhatsApp button below — the message is ready. Our team will confirm availability, delivery ETA and the payment instruction.",
+    "Tap the WhatsApp button below; the message is already written. Our team will tell you the plan, price, when it can start and how to pay.",
     "Pay only after the team confirms. Never share a bKash/Nagad PIN or OTP with anyone.",
   ].join("\n");
 }
@@ -261,11 +268,13 @@ export async function sendTeamAlert(payload, env, fetchImpl) {
  * Daily turn cap
  * ------------------------------------------------------------------ */
 
-export const DEFAULT_DAILY_TURN_CAP = 300;
-
+/**
+ * The owner's daily limit, or null when it is missing or not a whole number.
+ * No limit set means the assistant stays off: it never spends without a budget.
+ */
 export function dailyCapOf(env) {
-  const n = Number.parseInt(String(env?.CONCIERGE_DAILY_TURN_CAP ?? ""), 10);
-  return Number.isFinite(n) && n >= 0 ? n : DEFAULT_DAILY_TURN_CAP;
+  const raw = String(env?.CONCIERGE_DAILY_TURN_CAP ?? "").trim();
+  return /^\d{1,6}$/.test(raw) ? Number(raw) : null;
 }
 
 /**
@@ -276,12 +285,15 @@ export function dailyCapOf(env) {
  * Neither is an exact global counter; the hard spending ceiling is the
  * Anthropic credit balance (no payment method on file).
  *
- * @returns {Promise<{ over: boolean, count: number, cap: number }>}
+ * With `peek` it only looks (used by the status check) and counts nothing.
+ *
+ * @returns {Promise<{ over: boolean, count: number, cap: number | null }>}
  */
 export function createDailyCap() {
   const memory = new Map();
-  return async function take(env, now = Date.now()) {
+  return async function take(env, now = Date.now(), { peek = false } = {}) {
     const cap = dailyCapOf(env);
+    if (cap === null) return { over: true, count: 0, cap };
     const day = dhakaDay(now);
     for (const k of memory.keys()) if (k !== day) memory.delete(k);
     let count = memory.get(day) ?? 0;
@@ -298,6 +310,7 @@ export function createDailyCap() {
     }
 
     if (count >= cap) return { over: true, count, cap };
+    if (peek) return { over: false, count, cap };
     count += 1;
     memory.set(day, count);
     if (kv && typeof kv.put === "function") {

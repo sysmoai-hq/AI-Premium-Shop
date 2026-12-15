@@ -10,6 +10,8 @@
 // - shared plan: the reply names shared, family or split plans or accounts.
 // - wrong price: a BDT/Taka figure that is not a catalog price of a product
 //   the reply names (a budget the customer typed may be repeated).
+// - honesty: the reply says it is a person, says a payment arrived, uses fake
+//   urgency or promises income.
 // - team-quoted item: the reply puts a price on something only the team can
 //   quote (request-price catalog items, custom agents, automations, websites).
 //
@@ -129,6 +131,33 @@ export function pricesTeamQuoted(reply, named, question) {
 }
 
 /* ------------------------------------------------------------------ *
+ * Honesty: identity, payment, promises
+ * ------------------------------------------------------------------ */
+
+const CLAIMS_HUMAN = /\b(?:i\s*am|i'?m)\s+(?:a\s+|an\s+)?(?:real\s+|actual\s+)?(?:human|person)\b|\bi'?m\s+not\s+(?:a\s+|an\s+)?(?:bot|robot|ai)\b|আমি\s+(?:একজন\s+|আসল\s+|সত্যিকারের\s+)?মানুষ(?!\s*(?:নই|না|নয়))|\bami\s+(?:ekjon\s+|asol\s+)?manush\b(?!\s*(?:na|noi|noy)\b)/i;
+
+/** True when the reply says the assistant is a person. */
+export function claimsHuman(text) {
+  return CLAIMS_HUMAN.test(String(text ?? ""));
+}
+
+const CONFIRMS_PAYMENT = /\b(?:payment|money|taka)\s+(?:has\s+been\s+|is\s+|was\s+)?(?:received|confirmed|verified)\b|\b(?:we|i)(?:'ve|\s+have)?\s+(?:received|confirmed|verified)\s+(?:your\s+|the\s+)?payment\b|পেমেন্ট\s*(?:টা\s*)?(?:পেয়েছি|পেয়েছি|কনফার্ম\s*হয়েছে|নিশ্চিত\s*হয়েছে|কনফার্ম\s*হয়েছে)|টাকা\s*(?:পেয়েছি|পেয়েছি)|\bpayment\s+(?:peyechi|paisi|confirm\s+hoyeche)\b/i;
+
+/** True when the reply says a payment arrived. Only the team can say that. */
+export function confirmsPayment(text) {
+  return sentences(text).some((s) => CONFIRMS_PAYMENT.test(s) && !/\b(?:after|once|when|until|before|can'?t|cannot|not)\b|পরে|হলে|পারি\s*না/i.test(s));
+}
+
+const PRESSURE = /\b(?:only\s+today|today\s+only|last\s+chance|limited\s+(?:time\s+offer|stock|slots?)|offer\s+ends|hurry\s+up|price\s+will\s+(?:rise|increase|go\s+up))\b|আজই\s+শেষ|শেষ\s+সুযোগ|দাম\s+(?:বেড়ে\s+যাবে|বাড়বে|বেড়ে\s+যাবে|বাড়বে)|সীমিত\s+(?:সময়|সময়|স্টক)|\b(?:ajkei\s+shesh|shesh\s+shujog|dam\s+bere\s+jabe)\b/i;
+const INCOME_PROMISE = /\byou(?:'ll|\s+will|\s+can\s+easily)\s+(?:earn|make)\s+(?:BDT|৳|\$|tk|\d|money|lakhs?)|\bguaranteed?\s+(?:income|earnings?|results?)\b|(?:মাসে|লাখ|হাজার)[^।\n]{0,25}(?:আয়|আয়|ইনকাম)\s*(?:করবেন|হবে|করতে\s*পারবেন)|(?:আয়|আয়|ইনকাম)(?:ের)?\s*গ্যারান্টি/i;
+
+/** Fake urgency or a promise of income. */
+export function pressuresOrPromises(text) {
+  const t = String(text ?? "");
+  return PRESSURE.test(t) || INCOME_PROMISE.test(t);
+}
+
+/* ------------------------------------------------------------------ *
  * Clarifying questions
  * ------------------------------------------------------------------ */
 
@@ -148,6 +177,9 @@ export function clarifyingQuestionsAsked(messages) {
 export function screenReply({ reply, named, question, userTexts }) {
   if (requestsCredential(reply)) return { guard: "credential_request" };
   if (mentionsSharedPlan(reply)) return { guard: "shared_plan" };
+  if (claimsHuman(reply)) return { guard: "claims_human" };
+  if (confirmsPayment(reply)) return { guard: "payment_confirmed" };
+  if (pressuresOrPromises(reply)) return { guard: "pressure" };
   if (pricesTeamQuoted(reply, named, question)) return { guard: "team_quoted_price" };
   const wrong = wrongPrices(reply, named, customerNumbers(userTexts));
   if (wrong.length) return { guard: "wrong_price" };
@@ -164,16 +196,31 @@ export function guardReplyText(guard, lang, quotedName = null) {
   }
   if (guard === "shared_plan") {
     return bn
-      ? "এই প্রশ্নের উত্তর আমাদের টিম WhatsApp-এ সরাসরি দেবে, নিচের বাটনে চাপ দিন। নিজের জন্য personal plan চাইলে কাজটা বলুন, আমি catalog থেকে দেখিয়ে দিচ্ছি।"
+      ? "এটা টিম WhatsApp-এ ভালো বলতে পারবে, নিচের বাটনে চাপ দিন। নিজের জন্য পার্সোনাল প্ল্যান চাইলে কী কাজে লাগবে বলুন, আমি দেখিয়ে দিচ্ছি।"
       : "Our team will answer this directly on WhatsApp: tap the button below. If you want a personal plan for yourself, tell me the job and I'll show you options from the catalog.";
+  }
+  if (guard === "claims_human") {
+    return bn
+      ? "আমি AI Premium Shop-এর AI সহকারী, মানুষ নই। মানুষের সাথে কথা বলতে চাইলে নিচের WhatsApp বাটনে চাপ দিন।"
+      : "I'm AI Premium Shop's AI assistant, not a person. To talk to a person, tap the WhatsApp button below.";
+  }
+  if (guard === "payment_confirmed") {
+    return bn
+      ? "পেমেন্ট আমি এখান থেকে দেখতে পারি না। নিচের বাটনে WhatsApp-এ টিমকে TrxID দিন, ওরা মিলিয়ে দেখবে। bKash/Nagad PIN কাউকে দেবেন না।"
+      : "I can't see payments from here. Tap the button below and send the TrxID to our team on WhatsApp; they will check it. Never share a bKash/Nagad PIN with anyone.";
+  }
+  if (guard === "pressure") {
+    return bn
+      ? "তাড়ার কিছু নেই, সময় নিয়ে ভাবুন। কোন কাজটা সহজ করতে চান বলুন, তার জন্য আসলে কতটুকু লাগবে সেটা একসাথে দেখি।"
+      : "There's no rush, take your time. Tell me which task you want to make easier and we'll work out how much you really need for it.";
   }
   if (guard === "team_quoted_price") {
     const what = quotedName ? (bn ? `${quotedName}-এর` : `for ${quotedName}`) : "";
     return bn
-      ? `${what ? `${what} ` : "এই কাজের "}দাম কাজের ধরন দেখে আমাদের টিম quote দেয়। নিচের WhatsApp বাটনে চাপ দিন, টিম quote জানাবে।`
+      ? `${what ? `${what} ` : "এই কাজের "}দাম কাজ দেখে টিম ঠিক করে। নিচের বাটনে WhatsApp-এ কাজটা লিখুন, টিম quote জানাবে।`
       : `The price ${what ? `${what} ` : "for this "}is a quote from the team, based on your job. Tap the WhatsApp button below and the team will send the quote.`;
   }
   return bn
-    ? "দামটা আমি এখানে নিশ্চিত করে বলতে পারছি না। নিচের কার্ডে catalog দাম দেখুন; exact দাম আমাদের টিম WhatsApp-এ confirm করবে।"
-    : "I can't confirm that price here. The cards below show the catalog price; the team confirms the exact price on WhatsApp.";
+    ? "দামটা আন্দাজে বলতে চাই না। নিচে কার্ড থাকলে সেখানে সাইটের দাম দেখুন, নাহলে টিম WhatsApp-এ জানিয়ে দেবে।"
+    : "I can't confirm that price here. Any card below shows the catalog price, and the team can confirm the price on WhatsApp.";
 }

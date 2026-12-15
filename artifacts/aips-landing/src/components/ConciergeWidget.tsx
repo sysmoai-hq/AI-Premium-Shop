@@ -1,10 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { MessageCircle, Send, X, Bot, RotateCcw, ArrowUpRight, ShieldCheck, ThumbsUp, ThumbsDown, Loader2 } from "lucide-react";
-import { useLocation } from "wouter";
+import { MessageCircle, Send, X, Bot, RotateCcw, ArrowUpRight, ShieldCheck, ThumbsUp, ThumbsDown, Loader2, Trash2 } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { CONCIERGE_READY_KEY } from "@/lib/conciergeAvailability";
+import { clearMemory, EMPTY_FACTS, hasFacts, mergeFacts, readMemory, TASK_LABEL_BN, writeMemory, type Facts } from "@/lib/conciergeMemory";
 
 const WHATSAPP_FALLBACK = "https://wa.me/8801865385348?text=Hi%2C%20I%20need%20help%20choosing%20an%20AI%20subscription";
 const STORE_KEY = "aips.concierge.v2";
 const SESSION_KEY = "aips.concierge.sid";
+// Small secondary text: 4.5:1 or better on the panel colours.
+const MUTED = "#a9b1c6";
+const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4b942]";
+const ICON_BTN = `rounded-lg hover:bg-white/10 transition-colors flex-shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center ${FOCUS}`;
+const PHONE = "(max-width: 639px)";
 
 // Same guarded window.gtag pattern as WhatsAppLink.tsx. Never sends message
 // content, question text, or anything the customer typed — only counts,
@@ -32,6 +39,9 @@ function sessionId() {
   }
 }
 
+const scrollMotion = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
 /** A card the server built from the catalog. Prices here are catalog truth —
  *  never a number the language model typed into its prose. */
 type Product = {
@@ -54,12 +64,14 @@ type Msg = {
   feedback?: 1 | -1;
   /** Set when the server created an order reference for the WhatsApp hand-off. */
   orderId?: string;
+  /** A fixed answer that points to a person: show the WhatsApp button under it. */
+  handoff?: boolean;
 };
 
 const OPENERS = [
-  "৫০০ টাকার মধ্যে কোন AI নিব?",
+  "পড়াশোনার জন্য কোন AI ভালো?",
   "Best AI for coding?",
-  "bKash diye kivabe kinbo?",
+  "ফ্রি ভার্সনে কি আমার কাজ চলবে?",
 ];
 
 const taka = (n: number) => `৳${n.toLocaleString("en-US")}`;
@@ -103,7 +115,7 @@ function renderBody(text: string, products: Product[] | undefined, onOpen: (path
       <button
         key={i}
         onClick={() => onOpen(hit.path)}
-        className="underline underline-offset-2 font-semibold hover:opacity-80 transition-opacity"
+        className={`underline underline-offset-2 font-semibold hover:opacity-80 ${FOCUS}`}
         style={{ color: "#f4b942" }}
       >
         {hit.name}
@@ -115,14 +127,16 @@ function renderBody(text: string, products: Product[] | undefined, onOpen: (path
 function ProductCard({ product, onOpen }: { product: Product; onOpen: (path: string) => void }) {
   const meta = [
     product.tierName,
-    product.accessType === "shared" ? "shared" : product.accessType === "personal" ? "personal" : null,
+    product.accessType === "personal" ? "personal" : null,
     product.deliverySLA,
-  ].filter(Boolean);
+  ].filter((v, i, all) => v && all.findIndex((x) => x?.toLowerCase() === v.toLowerCase()) === i);
+  // A one-time service or bundle has no monthly price.
+  const monthly = product.accessType !== "service" && product.accessType !== "bundle";
 
   return (
     <button
       onClick={() => onOpen(product.path)}
-      className="group w-full text-left rounded-xl border border-white/10 hover:border-[#f4b942]/50 transition-colors p-3"
+      className={`group w-full text-left rounded-xl border border-white/10 hover:border-[#f4b942]/50 transition-colors p-3 ${FOCUS}`}
       style={{ backgroundColor: "#11172f" }}
     >
       <div className="flex items-start justify-between gap-2">
@@ -131,14 +145,14 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (path: str
             <span className="text-[13px] font-semibold text-white truncate">{product.name}</span>
             {product.badge && (
               <span
-                className="text-[9px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap"
+                className="text-[11px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap"
                 style={{ backgroundColor: "rgba(244,185,66,0.16)", color: "#f4b942" }}
               >
                 {product.badge}
               </span>
             )}
           </div>
-          <div className="text-[11px] mt-0.5 truncate" style={{ color: "#8b93a7" }}>
+          <div className="text-xs mt-0.5 truncate" style={{ color: MUTED }}>
             {CATEGORY_LABEL[product.category] ?? product.category}
             {meta.length > 0 && ` · ${meta.join(" · ")}`}
           </div>
@@ -151,20 +165,19 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (path: str
       <div className="mt-2 flex items-baseline gap-1.5">
         {product.fromPrice != null ? (
           <>
-            <span className="text-[10px]" style={{ color: "#8b93a7" }}>from</span>
             <span className="text-sm font-bold" style={{ color: "#f4b942" }}>
               {taka(product.fromPrice)}
             </span>
-            <span className="text-[10px]" style={{ color: "#8b93a7" }}>/mo</span>
+            <span className="text-xs" style={{ color: MUTED }}>{monthly ? "/মাস থেকে" : "থেকে"}</span>
           </>
         ) : (
-          <span className="text-[11px]" style={{ color: "#8b93a7" }}>
-            price on WhatsApp
+          <span className="text-xs" style={{ color: MUTED }}>
+            দাম টিম WhatsApp-এ জানাবে
           </span>
         )}
         {product.tierCount > 1 && (
-          <span className="text-[10px] ml-auto" style={{ color: "#64748b" }}>
-            {product.tierCount} plans
+          <span className="text-xs ml-auto" style={{ color: MUTED }}>
+            {product.tierCount}টি প্ল্যান
           </span>
         )}
       </div>
@@ -183,9 +196,18 @@ export function ConciergeWidget() {
   const [lastFailedText, setLastFailedText] = useState<string | null>(null);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [whatsapp, setWhatsapp] = useState(WHATSAPP_FALLBACK);
+  // Opt-in memory (lib/conciergeMemory.ts). `facts` holds this chat's labels in
+  // memory only; they reach localStorage only after the visitor says yes.
+  const [choice, setChoice] = useState<"yes" | "no" | null>(() => readMemory()?.choice ?? null);
+  const [facts, setFacts] = useState<Facts>(() => readMemory()?.facts ?? EMPTY_FACTS);
+  const [showData, setShowData] = useState(false);
+  const [dataNote, setDataNote] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const lastQuestionRef = useRef<HTMLDivElement>(null);
+  const scrolledFor = useRef(0);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -217,14 +239,32 @@ export function ConciergeWidget() {
     }
   }, [msgs, suggestions, whatsapp]);
 
-  // Autoscroll: use smooth behavior during streaming so the user can read
-  // tokens naturally. Only scroll when near bottom (120px threshold).
+  // While waiting, follow the bottom (only when already near it). When the
+  // answer lands, put the question at the top, so it is read from its first line.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
+    const question = lastQuestionRef.current;
+    if (!busy && question && msgs[msgs.length - 1]?.role === "assistant") {
+      // Once per answer: rating it must not move the page.
+      if (scrolledFor.current === msgs.length) return;
+      scrolledFor.current = msgs.length;
+      el.scrollTo({ top: question.offsetTop - el.offsetTop - 12, behavior: scrollMotion() });
+      return;
+    }
     const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
-    if (nearBottom) endRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (nearBottom) endRef.current?.scrollIntoView({ behavior: scrollMotion(), block: "nearest" });
   }, [msgs, streaming, busy]);
+
+  // On a phone the chat covers the screen, so the page behind must not scroll.
+  useEffect(() => {
+    if (!open || !window.matchMedia(PHONE).matches) return undefined;
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = before;
+    };
+  }, [open]);
 
   // Skip on mount — only move focus on an actual open/close transition, never
   // steal focus from the page on first render (open starts false).
@@ -272,23 +312,19 @@ export function ConciergeWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // iOS visualViewport: when the keyboard opens, adjust the panel height so
-  // the input stays visible instead of getting pushed off-screen.
+  // On a phone the panel follows the visible area, so the input stays above
+  // the on-screen keyboard instead of being pushed off-screen.
   useEffect(() => {
     if (!open || typeof window === "undefined" || !window.visualViewport) return;
     const vv = window.visualViewport;
     const onResize = () => {
       const panel = panelRef.current;
       if (!panel) return;
-      const keyboardOpen = vv.height < window.innerHeight * 0.75;
-      if (keyboardOpen) {
-        panel.style.height = `${Math.min(560, vv.height - 120)}px`;
-        panel.style.bottom = `${vv.height - vv.height + 8}px`;
-      } else {
-        panel.style.height = "";
-        panel.style.bottom = "";
-      }
+      const phone = window.matchMedia(PHONE).matches;
+      panel.style.height = phone ? `${vv.height}px` : "";
+      panel.style.top = phone ? `${vv.offsetTop}px` : "";
     };
+    onResize();
     vv.addEventListener("resize", onResize);
     vv.addEventListener("scroll", onResize);
     return () => {
@@ -336,6 +372,8 @@ export function ConciergeWidget() {
             // without it a "koto taka?" on a product page got a generic answer.
             page: location,
             messages: next.slice(-10).map(({ role, content: c }) => ({ role, content: c })),
+            // Labels only, and only with the visitor's yes. The server keeps none of it.
+            ...(choice === "yes" && hasFacts(facts) ? { memory: facts } : {}),
           }),
           signal: ctrl.signal,
         });
@@ -344,6 +382,14 @@ export function ConciergeWidget() {
         // non-SSE content type here means the request never got a model.
         if (!r.ok || !r.body || !r.headers.get("content-type")?.includes("text/event-stream")) {
           const data = await r.json().catch(() => ({}));
+          // Switched off or out of budget: the next page load asks again.
+          if (r.status === 503) {
+            try {
+              sessionStorage.removeItem(CONCIERGE_READY_KEY);
+            } catch {
+              /* ignore */
+            }
+          }
           throw new Error(data.error || "no reply");
         }
 
@@ -354,6 +400,8 @@ export function ConciergeWidget() {
         let products: Product[] = [];
         let turnId: string | undefined;
         let orderId: string | undefined;
+        let handoff = false;
+        let fresh: Partial<Facts> | undefined;
 
         for (;;) {
           const { done, value } = await reader.read();
@@ -372,6 +420,8 @@ export function ConciergeWidget() {
               whatsapp?: string;
               turnId?: string;
               orderIntent?: { orderId?: string; hasProduct?: boolean };
+              handoff?: boolean;
+              facts?: Partial<Facts>;
             };
             try {
               evt = JSON.parse(line.slice(5).trim());
@@ -384,6 +434,8 @@ export function ConciergeWidget() {
             } else if (evt.type === "done") {
               products = evt.products ?? [];
               turnId = evt.turnId;
+              handoff = evt.handoff === true;
+              fresh = evt.facts;
               setSuggestions(evt.suggestions ?? []);
               if (evt.whatsapp) setWhatsapp(evt.whatsapp);
               if (evt.orderIntent?.orderId) {
@@ -400,7 +452,12 @@ export function ConciergeWidget() {
         }
 
         if (!full.trim()) throw new Error("no reply");
-        setMsgs([...next, { role: "assistant", content: full.trim(), products, turnId, orderId }]);
+        setMsgs([...next, { role: "assistant", content: full.trim(), products, turnId, orderId, handoff }]);
+        if (fresh) {
+          const merged = mergeFacts(facts, { ...fresh, products: products.map((p) => p.path) });
+          setFacts(merged);
+          if (choice === "yes") writeMemory("yes", merged);
+        }
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         // reason is our own description, never the raw error/message text.
@@ -413,13 +470,13 @@ export function ConciergeWidget() {
         abortRef.current = null;
       }
     },
-    [busy, msgs, location],
+    [busy, msgs, location, choice, facts],
   );
 
   function describeError(e: unknown) {
     const msg = e instanceof Error ? e.message : "";
     return msg === "Too many messages — please continue on WhatsApp"
-      ? "একটু বেশি প্রশ্ন হয়ে গেছে — সরাসরি WhatsApp-এ চালিয়ে যান।"
+      ? "একটু দ্রুত অনেকগুলো মেসেজ হয়ে গেছে, এক মিনিট পরে লিখুন"
       : "এই মুহূর্তে উত্তর দিতে পারছি না";
   }
 
@@ -455,27 +512,67 @@ export function ConciergeWidget() {
     inputRef.current?.focus();
   }
 
-  const chips = msgs.length === 0 ? OPENERS : suggestions;
-  // Panel: right-aligned above the launcher with safe-area padding.
-  // `max()` fallback for very short viewports; `100dvh` where supported.
-  const panelStyle = useMemo(
-    () => ({
-      backgroundColor: "#0f1430",
-      height: "min(560px, calc(100dvh - 248px))",
-      right: "max(16px, env(safe-area-inset-right, 16px))",
-      bottom: `calc(216px + env(safe-area-inset-bottom, 0px))`,
-      paddingBottom: "env(safe-area-inset-bottom, 0px)",
-    }),
-    [],
-  );
+  function decide(next: "yes" | "no") {
+    if (!writeMemory(next, facts) && next === "yes") {
+      setDataNote("এই ব্রাউজার কিছু সেভ করতে দিচ্ছে না, তাই মনে রাখা যাচ্ছে না।");
+      setShowData(true);
+      setChoice("no");
+      return;
+    }
+    setChoice(next);
+  }
 
+  // One tap: what this browser kept, this chat on the screen, and the copy of
+  // this chat in our log. Says so plainly if the log copy could not be removed.
+  async function deleteAll() {
+    setDeleting(true);
+    setDataNote(null);
+    abortRef.current?.abort();
+    clearMemory();
+    setChoice(null);
+    setFacts(EMPTY_FACTS);
+    setMsgs([]);
+    setSuggestions([]);
+    setErrorMsg(null);
+    setLastFailedText(null);
+    setWhatsapp(WHATSAPP_FALLBACK);
+    let id: string | null = null;
+    try {
+      sessionStorage.removeItem(STORE_KEY);
+      id = sessionStorage.getItem(SESSION_KEY);
+    } catch {
+      /* ignore */
+    }
+    let ok = true;
+    if (id) {
+      ok = await fetch("/api/concierge", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: id }),
+      }).then((res) => res.ok, () => false);
+      // Keep the id after a failure, so "try again" still finds the same chat.
+      if (ok) sessionStorage.removeItem(SESSION_KEY);
+    }
+    setDeleting(false);
+    setDataNote(ok
+      ? "মুছে ফেলা হয়েছে: এই চ্যাট আর এই ব্রাউজারে মনে রাখা তথ্য।"
+      : "এই ব্রাউজার থেকে মুছেছে, কিন্তু আমাদের সার্ভারের কপিটা এখন মোছা গেল না। একটু পরে আবার চাপ দিন।");
+  }
+
+  const lastMsg = msgs[msgs.length - 1];
+  const hasOrder = msgs.some((m) => m.orderId);
+  const showCta = !busy && msgs.some((m) => m.products?.length || m.orderId || m.handoff);
+  const askMemory = choice === null && !busy && lastMsg?.role === "assistant" && !lastMsg.handoff && hasFacts(facts);
+  const remembers = choice === "yes" && hasFacts(facts);
+
+  const chips = msgs.length === 0 ? OPENERS : suggestions;
   const launcherStyle = useMemo(
     () => ({
       backgroundColor: "#f4b942",
       width: 52,
       height: 52,
       right: "max(24px, env(safe-area-inset-right, 24px))",
-      bottom: `calc(152px + env(safe-area-inset-bottom, 0px))`,
+      bottom: "calc(152px + var(--cookie-banner-height, 0px) + env(safe-area-inset-bottom, 0px))",
     }),
     [],
   );
@@ -489,7 +586,7 @@ export function ConciergeWidget() {
         aria-label={open ? "Close AI assistant" : "Open AI assistant — press / to open"}
         aria-expanded={open}
         aria-controls="concierge-panel"
-        className="fixed z-50 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0e27] focus-visible:ring-[#f4b942]"
+        className="fixed z-50 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0e27] focus-visible:ring-[#f4b942]"
         style={launcherStyle}
       >
         {open ? <X className="w-6 h-6" style={{ color: "#0a0e27" }} /> : <Bot className="w-6 h-6" style={{ color: "#0a0e27" }} />}
@@ -501,16 +598,17 @@ export function ConciergeWidget() {
           id="concierge-panel"
           role="dialog"
           aria-modal="true"
-          aria-label="AIPS AI Assistant chat"
-          className="fixed z-50 w-[min(calc(100vw-2rem),384px)] rounded-2xl border border-white/10 shadow-2xl flex flex-col overflow-hidden"
-          style={panelStyle}
+          aria-label="AI Premium Shop AI Assistant chat"
+          // Phone: the whole screen. Larger screens: a panel beside the buttons.
+          className="fixed z-[70] inset-x-0 top-0 h-[100dvh] flex flex-col overflow-hidden border-white/10 shadow-2xl sm:left-auto sm:top-auto sm:right-24 sm:bottom-[84px] sm:h-[min(620px,calc(100dvh-108px))] sm:w-[400px] sm:rounded-2xl sm:border"
+          style={{ backgroundColor: "#0f1430", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
         >
-          <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2" style={{ backgroundColor: "#151b3d" }}>
+          <div className="pl-4 pr-2 py-2 border-b border-white/10 flex items-center gap-1" style={{ backgroundColor: "#151b3d" }}>
             <Bot className="w-5 h-5 flex-shrink-0" style={{ color: "#f4b942" }} />
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-bold text-white">AIPS AI Assistant</div>
-              <div className="text-[11px] truncate" style={{ color: "#8b93a7" }}>
-                Answers from our catalog · ordering on WhatsApp
+              <div className="text-sm font-bold text-white pl-1">AI Assistant</div>
+              <div className="text-xs pl-1" style={{ color: MUTED }}>
+                আমি AI, মানুষ নই
               </div>
             </div>
             {msgs.length > 0 && (
@@ -518,22 +616,83 @@ export function ConciergeWidget() {
                 onClick={reset}
                 aria-label="Start a new conversation"
                 title="New conversation"
-                className="p-2 rounded-lg hover:bg-white/10 transition-colors flex-shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4b942]"
+                className={ICON_BTN}
               >
-                <RotateCcw className="w-4 h-4" style={{ color: "#8b93a7" }} />
+                <RotateCcw className="w-4 h-4" style={{ color: MUTED }} />
               </button>
             )}
+            <button
+              onClick={() => {
+                setShowData((v) => !v);
+                setDataNote(null);
+              }}
+              aria-label="Your data: see or delete"
+              aria-expanded={showData}
+              title="Your data"
+              className={ICON_BTN}
+            >
+              <ShieldCheck className="w-5 h-5" style={{ color: showData ? "#f4b942" : MUTED }} />
+            </button>
+            <button onClick={() => setOpen(false)} aria-label="Close chat" title="Close" className={ICON_BTN}>
+              <X className="w-5 h-5" style={{ color: MUTED }} />
+            </button>
           </div>
 
-          <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 py-3 space-y-3" aria-live="polite" aria-atomic="false">
+          {/* A person is always one tap away. */}
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("chatbot_whatsapp_click", { location: "human_bar" })}
+            className={`flex items-center justify-center gap-2 min-h-[44px] px-4 text-sm font-semibold border-b border-white/10 hover:bg-white/5 ${FOCUS} focus-visible:ring-inset`}
+            style={{ color: "#4ade80" }}
+          >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" /> মানুষের সাথে কথা বলুন (WhatsApp)
+          </a>
+
+          {showData && (
+            <section aria-label="Your data" className="px-4 py-3 border-b border-white/10 text-sm space-y-2 max-h-[60%] overflow-y-auto flex-shrink-0" style={{ backgroundColor: "#11172f", color: "#e5e9f2" }}>
+              <p className="font-semibold">এই ব্রাউজারে যা মনে রাখা আছে</p>
+              {remembers ? (
+                <ul className="list-disc pl-5 space-y-0.5" data-testid="concierge-remembered">
+                  {facts.tasks.length > 0 && <li>কাজ: {facts.tasks.map((t) => TASK_LABEL_BN[t] ?? t).join(", ")}</li>}
+                  {facts.scope && <li>{facts.scope === "team" ? "টিমের জন্য" : "নিজের জন্য"}</li>}
+                  {facts.products.length > 0 && <li className="break-words">দেখা টুলের পেজ: {facts.products.join(", ")}</li>}
+                </ul>
+              ) : (
+                <p style={{ color: MUTED }}>কিছু মনে রাখা নেই।</p>
+              )}
+              <p className="text-xs leading-relaxed" style={{ color: MUTED }}>
+                উত্তর বানাতে আপনার লেখা একটা বাইরের AI সার্ভিসে যায়। সেবার মান দেখতে চ্যাটের কপি আমাদের কাছে প্রায় ৯০ দিন থাকতে পারে।{" "}
+                <Link href="/privacy-policy" onClick={() => setOpen(false)} className={`underline ${FOCUS}`}>
+                  প্রাইভেসি পলিসি
+                </Link>
+              </p>
+              <button
+                onClick={deleteAll}
+                disabled={deleting}
+                className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-white/20 font-semibold hover:bg-white/5 disabled:opacity-60 ${FOCUS}`}
+                style={{ color: "#fca5a5" }}
+              >
+                <Trash2 className="w-4 h-4" aria-hidden="true" /> {deleting ? "মোছা হচ্ছে…" : "এই চ্যাট ও মনে রাখা তথ্য মুছুন"}
+              </button>
+              <p role="status" className="text-xs">
+                {dataNote}
+              </p>
+            </section>
+          )}
+
+          <div ref={scrollRef} role="log" aria-label="Conversation" tabIndex={0} className={`flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-3 space-y-3 ${FOCUS} focus-visible:ring-inset`}>
             {msgs.length === 0 && (
               <div className="text-sm rounded-xl px-3 py-2 max-w-[90%]" style={{ backgroundColor: "#151b3d", color: "#c9ceda" }}>
-                👋 আসসালামু আলাইকুম! কোন AI টুল দরকার, বাজেট কত — বলুন, ক্যাটালগ থেকে মিলিয়ে দিচ্ছি।
+                {remembers
+                  ? "আবার দেখা হলো! আমি AI Premium Shop-এর AI সহকারী, মানুষ নই। আজ কী কাজে সাহায্য লাগবে বলুন।"
+                  : "আসসালামু আলাইকুম! আমি AI Premium Shop-এর AI সহকারী, মানুষ নই। কী কাজে AI লাগবে বলুন, একসাথে দেখি কোনটা আপনার জন্য ঠিক। কেনা টুল কীভাবে ব্যবহার করবেন, সেটাও জিজ্ঞেস করতে পারেন।"}
               </div>
             )}
 
             {msgs.map((m, i) => (
-              <div key={i} className="space-y-2">
+              <div key={i} ref={m.role === "user" ? lastQuestionRef : undefined} className="space-y-2">
                 <div className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                   <div
                     className="text-sm rounded-xl px-3 py-2 max-w-[90%] whitespace-pre-wrap leading-relaxed"
@@ -556,27 +715,27 @@ export function ConciergeWidget() {
                 {m.role === "assistant" && m.turnId && (
                   <div className="flex items-center gap-1 pl-1">
                     {m.feedback ? (
-                      <span className="text-[10px]" style={{ color: "#64748b" }}>
-                        {m.feedback === 1 ? "ধন্যবাদ! 🙏" : "দুঃখিত — WhatsApp-এ জিজ্ঞেস করলে মানুষ উত্তর দেবে।"}
+                      <span className="text-xs" style={{ color: MUTED }}>
+                        {m.feedback === 1 ? "ধন্যবাদ!" : "জানানোর জন্য ধন্যবাদ। WhatsApp-এ জিজ্ঞেস করলে মানুষ উত্তর দেবে।"}
                       </span>
                     ) : (
                       <>
-                        <span className="text-[10px] mr-1" style={{ color: "#64748b" }}>
+                        <span className="text-xs mr-1" style={{ color: MUTED }}>
                           সাহায্য হলো?
                         </span>
                         <button
                           onClick={() => rate(m.turnId!, 1)}
                           aria-label="This answer was helpful"
-                          className="p-1 rounded hover:bg-white/10 transition-colors"
+                          className={ICON_BTN}
                         >
-                          <ThumbsUp className="w-3 h-3" style={{ color: "#8b93a7" }} />
+                          <ThumbsUp className="w-4 h-4" style={{ color: MUTED }} />
                         </button>
                         <button
                           onClick={() => rate(m.turnId!, -1)}
                           aria-label="This answer was not helpful"
-                          className="p-1 rounded hover:bg-white/10 transition-colors"
+                          className={ICON_BTN}
                         >
-                          <ThumbsDown className="w-3 h-3" style={{ color: "#8b93a7" }} />
+                          <ThumbsDown className="w-4 h-4" style={{ color: MUTED }} />
                         </button>
                       </>
                     )}
@@ -592,29 +751,24 @@ export function ConciergeWidget() {
                   style={{ backgroundColor: "#151b3d", color: "#e5e9f2" }}
                 >
                   {streaming}
-                  <span className="inline-block w-1.5 h-3.5 ml-0.5 align-middle animate-pulse" style={{ backgroundColor: "#f4b942" }} />
+                  <span className="inline-block w-1.5 h-3.5 ml-0.5 align-middle animate-pulse motion-reduce:animate-none" style={{ backgroundColor: "#f4b942" }} />
                 </div>
               </div>
             )}
 
             {busy && !streaming && (
               <div className="flex justify-start">
-                <div className="text-sm rounded-xl px-3 py-2 inline-flex items-center gap-2 animate-pulse" style={{ backgroundColor: "#151b3d", color: "#8b93a7" }}>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>searching catalog…</span>
+                <div className="text-sm rounded-xl px-3 py-2 inline-flex items-center gap-2" style={{ backgroundColor: "#151b3d", color: MUTED }}>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                  <span>দেখে বলছি…</span>
                 </div>
-              </div>
-            )}
-            {busy && streaming && (
-              <div className="text-[10px] px-1" style={{ color: "#64748b" }}>
-                generating response…
               </div>
             )}
 
             {errorMsg && (
               <div className="text-sm rounded-xl px-3 py-2" style={{ backgroundColor: "rgba(239,68,68,0.12)", color: "#fca5a5" }}>
-                {errorMsg} —{" "}
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => track("chatbot_whatsapp_click", { location: "error_fallback" })} className="underline font-semibold" style={{ color: "#25d366" }}>
+                {errorMsg}।{" "}
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => track("chatbot_whatsapp_click", { location: "error_fallback" })} className={`underline font-semibold ${FOCUS}`} style={{ color: "#4ade80" }}>
                   WhatsApp-এ মেসেজ করুন
                 </a>
                 ।
@@ -632,18 +786,34 @@ export function ConciergeWidget() {
             {/* Once something has been recommended, the WhatsApp link carries
                 those exact tools and prices — the customer arrives at sales
                 with context instead of retyping the conversation. */}
-            {!busy && msgs.some((m) => m.products?.length || m.orderId) && (
+            {showCta && (
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track("chatbot_whatsapp_click", { location: msgs.some((m) => m.orderId) ? "order_intent_cta" : "order_cta" })}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold transition-transform hover:scale-[1.02]"
+                onClick={() => track("chatbot_whatsapp_click", { location: lastMsg?.handoff ? "human_cta" : hasOrder ? "order_intent_cta" : "order_cta" })}
+                className={`flex items-center justify-center gap-2 w-full min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-bold hover:opacity-90 ${FOCUS}`}
                 style={{ backgroundColor: "#008236", color: "#fff" }}
               >
                 <MessageCircle className="w-4 h-4" />
-                {msgs.some((m) => m.orderId) ? "WhatsApp-এ অর্ডার শেষ করুন" : "এগুলো নিয়ে WhatsApp-এ অর্ডার করুন"}
+                {lastMsg?.handoff ? "WhatsApp-এ টিমের সাথে কথা বলুন" : hasOrder ? "WhatsApp-এ অর্ডার শেষ করুন" : "এটা নিয়ে WhatsApp-এ কথা বলুন"}
               </a>
+            )}
+
+            {askMemory && (
+              <div role="group" aria-label="Remember for next time?" className="rounded-xl border border-white/15 px-3 py-3 text-sm space-y-2" style={{ color: "#e5e9f2" }}>
+                <p>
+                  পরেরবার আবার শুরু থেকে বলতে না হয়, তাই আপনার কাজের ধরন আর দেখা টুলগুলো মনে রাখব? শুধু এই ব্রাউজারে থাকবে, সর্বোচ্চ ৯০ দিন। নাম, নম্বর বা চ্যাটের লেখা এতে থাকে না। উপরের ঢাল চিহ্নে চেপে যেকোনো সময় মুছতে পারবেন।
+                </p>
+                <div className="flex gap-2">
+                  <button onClick={() => decide("yes")} className={`min-h-[44px] flex-1 rounded-xl border border-white/25 font-semibold hover:bg-white/5 ${FOCUS}`}>
+                    মনে রাখুন
+                  </button>
+                  <button onClick={() => decide("no")} className={`min-h-[44px] flex-1 rounded-xl border border-white/25 font-semibold hover:bg-white/5 ${FOCUS}`}>
+                    না, দরকার নেই
+                  </button>
+                </div>
+              </div>
             )}
 
             {!busy && chips.length > 0 && (
@@ -652,7 +822,7 @@ export function ConciergeWidget() {
                   <button
                     key={q}
                     onClick={() => send(q)}
-                    className="text-xs px-3 py-1.5 rounded-full border border-white/15 hover:border-white/40 hover:bg-white/5 transition-colors text-left"
+                    className={`text-sm min-h-[44px] px-4 py-2 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 text-left ${FOCUS}`}
                     style={{ color: "#f4b942" }}
                   >
                     {q}
@@ -670,37 +840,29 @@ export function ConciergeWidget() {
                 ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && send(input)}
+                // A Bangla keyboard uses Enter to accept a word; that must not send.
+                onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && send(input)}
+                maxLength={1500}
+                enterKeyHint="send"
+                autoComplete="off"
                 placeholder="আপনার প্রশ্ন…"
                 aria-label="Ask the AI assistant"
-                className="flex-1 text-sm rounded-xl px-3 py-2 border border-white/15 bg-transparent text-white placeholder:text-white/40 focus:outline-none focus:border-[#f4b942]/60 focus:ring-1 focus:ring-[#f4b942]/30"
+                className="flex-1 min-w-0 min-h-[44px] text-base rounded-xl px-3 py-2 border border-white/40 bg-transparent text-white placeholder:text-white/60 focus:border-[#f4b942]"
               />
               <button
                 onClick={() => send(input)}
                 disabled={busy || !input.trim()}
                 aria-label="Send"
-                className="px-3 rounded-xl disabled:opacity-40"
+                className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl disabled:opacity-40 ${FOCUS}`}
                 style={{ backgroundColor: "#f4b942" }}
               >
                 <Send className="w-4 h-4" style={{ color: "#0a0e27" }} />
               </button>
             </div>
-            <div className="mt-2 flex items-center justify-between gap-2">
-              <span className="text-[10px] flex items-center gap-1 min-w-0" style={{ color: "#64748b" }}>
-                <ShieldCheck className="w-3 h-3 flex-shrink-0" />
-                <span className="truncate">Never share a PIN or OTP. Prices on product pages are final.</span>
-              </span>
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track("chatbot_whatsapp_click", { location: "footer_human" })}
-                className="text-[11px] font-semibold flex items-center gap-1 flex-shrink-0"
-                style={{ color: "#25d366" }}
-              >
-                <MessageCircle className="w-3 h-3" /> Human
-              </a>
-            </div>
+            <p className="mt-2 text-xs flex items-start gap-1.5 leading-snug" style={{ color: MUTED }}>
+              <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0 mt-px" aria-hidden="true" />
+              <span>Never share a PIN or OTP. AI ভুল করতে পারে, দাম প্রোডাক্ট পেজে মিলিয়ে নিন।</span>
+            </p>
           </div>
         </div>
       )}

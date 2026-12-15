@@ -31,9 +31,11 @@ const fields = {
   concierge_order_intent: 'hasProduct: !!choice.product, alerted',
   concierge_claude_usage: 'model, input: stream.usage.input, cacheRead: stream.usage.cacheRead, cacheWrite: stream.usage.cacheWrite, output: stream.usage.output',
   // Output guards (2026-12-14 eval): which guard fired, never the reply text.
+  // Fixed answers (2026-12-16): one of four labels, never the customer's text.
+  concierge_fixed_reply: 'situation',
   concierge_output_guard: 'model, guard: verdict.guard, questionLength: lastQuestion.length',
 };
-const LOG_LEVEL_EVENTS = ['concierge_credential_blocked', 'concierge_reply', 'concierge_claude_fallback', 'concierge_order_intent', 'concierge_claude_usage'];
+const LOG_LEVEL_EVENTS = ['concierge_credential_blocked', 'concierge_reply', 'concierge_claude_fallback', 'concierge_order_intent', 'concierge_claude_usage', 'concierge_fixed_reply'];
 const normalize = (s) => s.replace(/\s+/g, '');
 const approved = new Set(Object.entries(fields).map(([event, metadata]) => {
   const level = LOG_LEVEL_EVENTS.includes(event) ? 'log' : 'error';
