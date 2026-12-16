@@ -271,6 +271,14 @@ function Router() {
       <Route path="/grammarly-premium-bangladesh-bn">{() => <ToolBN route="/grammarly-premium-bangladesh-bn" />}</Route>
       <Route path="/framer-bangladesh-bn">{() => <ToolBN route="/framer-bangladesh-bn" />}</Route>
       <Route path="/heygen-bangladesh-bn">{() => <ToolBN route="/heygen-bangladesh-bn" />}</Route>
+      <Route path="/supabase-bangladesh-bn">{() => <ToolBN route="/supabase-bangladesh-bn" />}</Route>
+      <Route path="/calendly-bangladesh-bn">{() => <ToolBN route="/calendly-bangladesh-bn" />}</Route>
+      <Route path="/membership-io-bangladesh-bn">{() => <ToolBN route="/membership-io-bangladesh-bn" />}</Route>
+      <Route path="/timeos-bangladesh-bn">{() => <ToolBN route="/timeos-bangladesh-bn" />}</Route>
+      <Route path="/superhuman-bangladesh-bn">{() => <ToolBN route="/superhuman-bangladesh-bn" />}</Route>
+      <Route path="/huru-ai-bangladesh-bn">{() => <ToolBN route="/huru-ai-bangladesh-bn" />}</Route>
+      <Route path="/jobcopilot-bangladesh-bn">{() => <ToolBN route="/jobcopilot-bangladesh-bn" />}</Route>
+      <Route path="/thoughtspot-bangladesh-bn">{() => <ToolBN route="/thoughtspot-bangladesh-bn" />}</Route>
 
       <Route component={NotFound} />
     </Switch>

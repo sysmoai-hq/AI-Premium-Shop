@@ -31,3 +31,9 @@ test("a route without -bn or an English page outside the sitemap fails", () => {
   const { errors } = buildPages(bad, [{ slug: "x-bangladesh", tier: "Pro", price: 1 }], sitemap);
   assert.equal(errors.length, 2);
 });
+
+test("titles fit the 68-character site limit", () => {
+  const long = { pages: [{ ...source.pages[0], tool: "Google Gemini (Google AI Pro)" }] };
+  const { pages } = buildPages(long, [{ slug: "x-bangladesh", tier: "Pro", price: 1 }], sitemap);
+  assert.ok(pages[0].title.length <= 68, pages[0].title);
+});

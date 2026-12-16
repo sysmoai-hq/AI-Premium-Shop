@@ -143,6 +143,28 @@
       ]
     },
     {
+      "slug": "claude-api-setup",
+      "name": "Claude API Setup",
+      "group": "ai",
+      "priceBdt": 2990,
+      "priceSuffix": "one-time",
+      "duration": "One-time setup",
+      "summary": "We set up an Anthropic Console account in your own name, create your API key with a spending limit, and connect Claude to one chatbot or automation you already use.",
+      "features": [
+        "Anthropic Console account in your name, with you as the owner",
+        "API key, workspace and monthly spending limit set up",
+        "Claude connected to one tool you use, such as a website chatbot, n8n, Make or Zapier",
+        "Short handover on usage, billing and keeping the key safe"
+      ],
+      "limitations": [
+        "API usage is billed by Anthropic to your own payment method and is not included in this fee.",
+        "You need a payment method Anthropic accepts, such as an international or dual-currency card.",
+        "AI Premium Shop never sells, shares or holds API keys or API credit.",
+        "Model availability, token prices and usage limits are set by Anthropic and can change.",
+        "A larger chatbot or a custom agent is quoted separately."
+      ]
+    },
+    {
       "slug": "developer-full-setup",
       "name": "Developer Full Setup",
       "group": "ai",

@@ -1,5 +1,5 @@
 {
-  "_comment": "Bangla buyer pages for the top-demand tools. Ranked by the UTSHO Master Database BD search index (2026-11-27). Copy (what/uses/limits) is the owner's UTSHO Bangla text. Prices are NOT stored here: scripts/generate-bn-tool-pages.mjs reads them from the governed data/public-products.json at build time.",
+  "_comment": "Bangla buyer pages for the top-demand tools (ranks 1-20) and the demanded UTSHO tools that had no AIPS page (21-28). Ranked by the UTSHO Master Database BD search index (2026-11-27). Copy (what/uses/limits) is the owner's UTSHO Bangla text. Prices are NOT stored here: scripts/generate-bn-tool-pages.mjs reads them from the governed data/public-products.json at build time.",
   "source": "UTSHO Master Database (2026-11-27), Tools tab",
   "pages": [
     {
@@ -380,6 +380,158 @@
       "limits": [
         "ফ্রি ভিডিওতে ওয়াটারমার্ক থাকে, আর ক্রেডিটের কারণে মোট ভিডিওর মিনিট সীমিত।",
         "কারও চেহারা অ্যাভাটার হিসেবে ব্যবহার করতে তাঁর সম্মতি প্রয়োজন।"
+      ]
+    },
+    {
+      "rank": 21,
+      "key": "supabase",
+      "tool": "Supabase Pro",
+      "productSlug": "supabase-bangladesh",
+      "enRoute": "/product/supabase-bangladesh",
+      "route": "/supabase-bangladesh-bn",
+      "utshoName": "Supabase Pro",
+      "what": "লগইন, ফাইল স্টোরেজ, সার্ভার ফাংশন ও লাইভ ডেটাসহ ওপেন সোর্স Postgres ডেভেলপমেন্ট প্ল্যাটফর্ম।",
+      "uses": [
+        "ওয়েব বা মোবাইল অ্যাপের ডেটাবেস তৈরি করা",
+        "অ্যাপে ইমেইল বা সোশ্যাল লগইন যোগ করা",
+        "ব্যবহারকারীদের আপলোড করা ফাইল সংরক্ষণ ও সরবরাহ করা"
+      ],
+      "limits": [
+        "ফ্রি প্ল্যানের প্রজেক্ট কিছুদিন কম ব্যবহার হলে সাময়িকভাবে বন্ধ হয়ে যায়।",
+        "এটি ডেভেলপমেন্ট জানা মানুষের জন্য।"
+      ]
+    },
+    {
+      "rank": 22,
+      "key": "calendly",
+      "tool": "Calendly",
+      "productSlug": "calendly-bangladesh",
+      "enRoute": "/product/calendly-bangladesh",
+      "route": "/calendly-bangladesh-bn",
+      "utshoName": "Calendly Pro",
+      "what": "AI ফিচারসহ মিটিং শিডিউলিং টুল, যার মাধ্যমে অন্যরা আপনার সময় বুক করতে পারেন।",
+      "uses": [
+        "ক্লায়েন্ট পরামর্শের জন্য বুকিং লিংক পাঠানো",
+        "স্বয়ংক্রিয়ভাবে মিটিংয়ের রিমাইন্ডার পাঠানো",
+        "ফর্মের মাধ্যমে জিজ্ঞাসাগুলো সঠিক ব্যক্তির কাছে পাঠানো"
+      ],
+      "limits": [
+        "এর AI অ্যাসিস্ট্যান্ট Callie এখনও বিটা পর্যায়ে।",
+        "পেমেন্ট নেওয়ার ওপর নির্ভর করার আগে দেখুন এর পেমেন্ট পদ্ধতি বাংলাদেশ থেকে আপনার কাজ করে কি না।"
+      ]
+    },
+    {
+      "rank": 23,
+      "key": "membership-io",
+      "tool": "Membership.io",
+      "productSlug": "membership-io-bangladesh",
+      "enRoute": "/product/membership-io-bangladesh",
+      "route": "/membership-io-bangladesh-bn",
+      "utshoName": "Membership.io",
+      "what": "নিজস্ব ব্র্যান্ডে পেইড মেম্বারশিপ, কোর্স, কোচিং ও কমিউনিটি পরিচালনার প্ল্যাটফর্ম।",
+      "uses": [
+        "শিক্ষার্থীদের জন্য পেইড অনলাইন কোর্স চালানো",
+        "শুধু সদস্যদের জন্য বিষয়ভিত্তিক আলোচনার কমিউনিটি রাখা",
+        "কনটেন্ট লাইব্রেরিতে পাঠ ও ফাইল গুছিয়ে রাখা"
+      ],
+      "limits": [
+        "মাসিক বা বার্ষিক বিলের পেইড প্ল্যান নিতে হয়।",
+        "চালুর আগে দেখুন এর পেমেন্ট পদ্ধতি বাংলাদেশে আপনার ও সদস্যদের জন্য কাজ করে কি না।"
+      ]
+    },
+    {
+      "rank": 24,
+      "key": "timeos",
+      "tool": "timeOS",
+      "productSlug": "timeos-bangladesh",
+      "enRoute": "/product/timeos-bangladesh",
+      "route": "/timeos-bangladesh-bn",
+      "utshoName": "timeOS",
+      "what": "মিটিং রেকর্ডার, যার সাইটে এখন Timeless নাম; এটি কথোপকথন লিখিত রূপে এনে সারসংক্ষেপ ও ডকুমেন্ট বানায়।",
+      "uses": [
+        "অনলাইন বা সরাসরি মিটিং রেকর্ড করে সারসংক্ষেপ করা",
+        "ক্লায়েন্ট বা প্রজেক্ট অনুযায়ী মিটিংয়ের ইতিহাস সাজানো",
+        "মিটিং নোট Google Docs বা Notion-এ এক্সপোর্ট করা"
+      ],
+      "limits": [
+        "ওয়েবসাইটে এখন timeOS-এর বদলে Timeless নাম, তাই সঠিক সেবাটি কিনছেন কি না নিশ্চিত হোন।",
+        "রেকর্ডিংয়ের আগে সম্মতি নিন; বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 25,
+      "key": "superhuman",
+      "tool": "Superhuman",
+      "productSlug": "superhuman-bangladesh",
+      "enRoute": "/product/superhuman-bangladesh",
+      "route": "/superhuman-bangladesh-bn",
+      "utshoName": "Superhuman",
+      "what": "AI দিয়ে লেখা ও ইনবক্স গোছানোর সুবিধাসহ ইমেইল অ্যাপ।",
+      "uses": [
+        "জমে থাকা ইনবক্স দ্রুত সামলানো",
+        "AI দিয়ে ইমেইলের উত্তরের খসড়া তৈরি করা",
+        "উত্তর না পাওয়া ইমেইলের ফলো-আপ করা"
+      ],
+      "limits": [
+        "অন্য সেবার সঙ্গে থাকা ইমেইলের তুলনায় এটি ব্যয়বহুল।",
+        "Free বা Pro স্যুট প্ল্যানে Mail অন্তর্ভুক্ত নয়।"
+      ]
+    },
+    {
+      "rank": 26,
+      "key": "huru-ai",
+      "tool": "Huru",
+      "productSlug": "huru-ai-bangladesh",
+      "enRoute": "/product/huru-ai-bangladesh",
+      "route": "/huru-ai-bangladesh-bn",
+      "utshoName": "Huru.ai",
+      "what": "চাকরিপ্রার্থীদের জন্য AI ইন্টারভিউ অনুশীলন টুল, যা অনুশীলনের উত্তরে নম্বর দেয়।",
+      "uses": [
+        "আসল ইন্টারভিউর আগে মুখে বলে ইন্টারভিউ অনুশীলন করা",
+        "নির্দিষ্ট চাকরির বিবরণ অনুযায়ী প্রশ্নের প্রস্তুতি নেওয়া",
+        "উত্তর কতটা পরিষ্কার ও প্রাসঙ্গিক তার মতামত নেওয়া"
+      ],
+      "limits": [
+        "এর নম্বর শুধু প্রস্তুতির ইঙ্গিত, চাকরি পাওয়ার নিশ্চয়তা নয়।",
+        "আমাদের দেখা পেজে বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 27,
+      "key": "jobcopilot",
+      "tool": "JobCopilot",
+      "productSlug": "jobcopilot-bangladesh",
+      "enRoute": "/product/jobcopilot-bangladesh",
+      "route": "/jobcopilot-bangladesh-bn",
+      "utshoName": "JobCopilot",
+      "what": "চাকরির বিজ্ঞপ্তি খুঁজে স্বয়ংক্রিয়ভাবে আবেদন ফর্ম পূরণ করে দেওয়ার টুল।",
+      "uses": [
+        "আপনার পছন্দের শর্ত অনুযায়ী নতুন চাকরি খুঁজে বের করা",
+        "নির্দিষ্ট চাকরির জন্য রিজিউমে সাজানো",
+        "আবেদনের হিসাব রাখা ও মক ইন্টারভিউ অনুশীলন করা"
+      ],
+      "limits": [
+        "এটি শুধু কোম্পানির অফিসিয়াল ক্যারিয়ার পেজের যাচাইকৃত চাকরিতে আবেদন করে।",
+        "স্বয়ংক্রিয় আবেদনে ভুল আছে কি না দেখুন, আর আপনার প্রয়োজনীয় নিয়োগকর্তারা এতে আছে কি না যাচাই করুন।"
+      ]
+    },
+    {
+      "rank": 28,
+      "key": "thoughtspot",
+      "tool": "ThoughtSpot",
+      "productSlug": "thoughtspot-bangladesh",
+      "enRoute": "/product/thoughtspot-bangladesh",
+      "route": "/thoughtspot-bangladesh-bn",
+      "utshoName": "ThoughtSpot",
+      "what": "ব্যবসায়িক অ্যানালিটিকস প্ল্যাটফর্ম, যেখানে প্রতিষ্ঠানের ডেটা নিয়ে সাধারণ ভাষায় প্রশ্ন করা যায়।",
+      "uses": [
+        "কোনো এলাকায় বিক্রি কেন বদলাল তা জানতে চাওয়া",
+        "ব্যবসার হিসাবে অস্বাভাবিক পরিবর্তন শনাক্ত করা",
+        "নিজের সফটওয়্যারের ভেতরে ড্যাশবোর্ড যুক্ত করা"
+      ],
+      "limits": [
+        "যাদের ডেটা আগে থেকেই গোছানো ও সংযুক্ত, সেসব প্রতিষ্ঠানের জন্য এটি উপযোগী।",
+        "AI-এর উত্তর মূল হিসাবের সঙ্গে মিলিয়ে দেখুন; বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
       ]
     }
   ]

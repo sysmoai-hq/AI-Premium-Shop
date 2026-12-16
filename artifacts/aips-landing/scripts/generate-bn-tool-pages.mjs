@@ -77,7 +77,11 @@ export function buildPages(source, products, sitemapXml) {
       tool,
       route: entry.route,
       enRoute: entry.enRoute,
-      title: `${tool} বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট | AI Premium Shop`,
+      // The build cuts titles over 68 characters (normalize-public-brand-name.mjs),
+      // so long tool names get the shorter form instead of a cut-off word.
+      title: [`${tool} বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট`, `${tool}: দাম টাকায়, bKash-এ পেমেন্ট`, `${tool} দাম, bKash পেমেন্ট`]
+        .map((t) => `${t} | AI Premium Shop`)
+        .find((t) => t.length <= 68) ?? `${tool} | AI Premium Shop`,
       description: `${tool} বাংলাদেশে টাকায় কিনুন, ${fromText}। ${PAYMENT}ে পেমেন্ট, অর্ডার WhatsApp-এ। কেনার আগে প্ল্যান আর অ্যাক্সেস নিশ্চিত করুন।`,
       h1: `${tool} বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট`,
       what: entry.what,
