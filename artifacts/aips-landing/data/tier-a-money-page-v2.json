@@ -65,9 +65,10 @@
     },
     "google": {
       "pro": {
-        "official_reference": "$19.99/month on the current Google One plan page",
+        "official_reference": "Billed by Google in Taka in Bangladesh; the current monthly price is on Google's own page, gemini.google/bd/subscriptions",
         "positioning": "Google AI Pro is a Google One AI plan with 5 TB storage and expanded access to Gemini and other Google AI features. Exact models, feature availability and usage limits remain provider-controlled and can change.",
         "source_ids": [
+          "google-bd-subscriptions",
           "google-one-plans",
           "google-ai-plans"
         ]
@@ -173,6 +174,13 @@
       "title": "Claude Help Center — Monthly API credits for Max, Ultra, and Team plans",
       "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
       "checked_at": "2026-12-16"
+    },
+    {
+      "id": "google-bd-subscriptions",
+      "provider": "Google",
+      "title": "Google — Gemini subscriptions for Bangladesh",
+      "url": "https://gemini.google/bd/subscriptions/",
+      "checked_at": "2026-12-16"
     }
   ],
   "routes": {
@@ -256,9 +264,10 @@
       "h1": "Gemini Pro (Google AI Pro) Price in Bangladesh",
       "kicker": "Google AI Pro buying guide",
       "hero_price_label": "Compare the current Personal listing below",
-      "hero_intro": "This established URL also serves legacy Gemini Advanced search intent. Google currently presents the paid Google One AI tier as Google AI Pro. Compare provider facts separately from AI Premium Shop local catalog listings and confirm the exact access mechanism before payment.",
+      "hero_intro": "This established URL also serves legacy Gemini Advanced search intent. Google currently presents the paid Google One AI tier as Google AI Pro. Compare provider facts separately from AI Premium Shop local catalog listings and confirm the exact access mechanism before payment. Google also sells these plans directly in Bangladesh in Taka; AI Premium Shop's price adds VAT planning, card charges and our service: payment by bKash, Nagad, Rocket or Upay, activation on your own Google account, and help if something goes wrong.",
       "suppress_generic_plan_grid": true,
       "source_ids": [
+        "google-bd-subscriptions",
         "google-one-plans",
         "google-ai-plans",
         "google-pro-benefits",
@@ -293,6 +302,10 @@
         {
           "q": "Google AI Pro or ChatGPT Plus: which should I buy?",
           "a": "Both are general AI assistants. Google AI Pro also brings Google One storage, so it suits people who already work in Google's apps; ChatGPT Plus suits people who mainly use ChatGPT. Compare them side by side on the ChatGPT vs Google AI Pro page before you decide."
+        },
+        {
+          "q": "Is it cheaper to buy Google AI Pro directly from Google?",
+          "a": "Usually yes, if you have a payment method Google accepts: Google bills Google AI Pro in Taka on gemini.google/bd/subscriptions. The AI Premium Shop listing of {price} adds VAT planning, card charges and our service: you pay by bKash, Nagad, Rocket or Upay, we activate the plan on your own Google account, and we help if something goes wrong."
         }
       ]
     }

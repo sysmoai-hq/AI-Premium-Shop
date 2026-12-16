@@ -39,7 +39,7 @@ test("Google AI Pro V2 keeps legacy canonical, offers no shared listing and keep
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", GOOGLE_DESCRIPTION);
   const main = page.getByRole("main");
   const text = await main.innerText();
-  expect(text).toContain("$19.99/month on the current Google One plan page");
+  expect(text).toContain("Billed by Google in Taka in Bangladesh");
   expect(text).toContain("bKash");
   expect(text).toContain("Nagad");
   expect(text).toMatch(/৳[0-9,]+\/month/);
@@ -80,7 +80,7 @@ test("Google AI Pro crawler artifact preserves exact canonical and sharing cavea
   expect(html).toContain("<title>Gemini Pro (Google AI Pro) Price in Bangladesh | AI Premium Shop</title>");
   expect(html).toContain(`<meta name="description" content="${GOOGLE_DESCRIPTION}" />`);
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/gemini-advanced-bangladesh"');
-  expect(html).toContain("$19.99/month on the current Google One plan page");
+  expect(html).toContain("Billed by Google in Taka in Bangladesh");
   expect(lower).toContain("legacy gemini advanced");
   expect(lower).toContain("must not be assumed");
   expect(lower).toContain("google family sharing");
@@ -104,7 +104,7 @@ test("GO4 sitemap lastmod changes only the two material Tier-A routes", async ({
   expect(xml).not.toContain("<priority>");
 });
 
-for (const [path, id, count] of [["/claude-pro-bangladesh", "claude-pro-faq", 12], ["/gemini-advanced-bangladesh", "google-ai-pro-faq", 7]] as const) {
+for (const [path, id, count] of [["/claude-pro-bangladesh", "claude-pro-faq", 12], ["/gemini-advanced-bangladesh", "google-ai-pro-faq", 8]] as const) {
   test(`${path} answers buyer questions with the listed price and no shared wording`, async ({ page }) => {
     await page.goto(path);
     const section = page.locator(`section[aria-labelledby="${id}"]`);
