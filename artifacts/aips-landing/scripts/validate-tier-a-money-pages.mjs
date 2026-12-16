@@ -15,7 +15,7 @@ const providers = loadEffectiveProviderEvidence(REPO);
 const failures = [];
 const fail = (message) => failures.push(message);
 const ROUTES = ["claude-pro-bangladesh", "gemini-advanced-bangladesh"];
-const ALLOWED_HOSTS = new Set(["support.claude.com", "claude.com", "www.anthropic.com", "one.google.com", "support.google.com"]);
+const ALLOWED_HOSTS = new Set(["support.claude.com", "claude.com", "www.anthropic.com", "one.google.com", "support.google.com", "gemini.google"]);
 const todayDhaka = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 if (evidence?.schema_version !== 1) fail("tier-a money-page evidence schema_version must be 1");
