@@ -46,9 +46,16 @@ function localTable(records, provider) {
   return `<section><h2>Current AI Premium Shop local listings</h2><p>These are AI Premium Shop-owned local catalog prices and labels, not provider MSRP or proof of a one-to-one provider seat or billing-tier mapping. Exact order price and access are reconfirmed before payment.</p><table><thead><tr><th>AI Premium Shop label</th><th>Current price</th><th>Catalog access</th><th>Before payment</th></tr></thead><tbody>${rows}</tbody></table></section>`;
 }
 
-function faqSection(heading, items, personal) {
+// "{price}" is the Personal listing; "{price:<tier>}" is that tier's current listing.
+// Mirrors faqAnswer() in src/components/TierAMoneyPageV2.tsx.
+function faqSection(heading, items, personal, records = []) {
   const priceText = personal ? `${money(personal.price)}/month` : "confirmed on WhatsApp";
-  return `<section><h2>${esc(heading)}</h2>${(items ?? []).map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a.replace("{price}", priceText))}</p>`).join("")}</section>`;
+  const answer = (text) => text.replace(/\{price(?::([^}]+))?\}/g, (_match, label) => {
+    if (!label) return priceText;
+    const listing = tier(records, label);
+    return listing ? `${money(listing.price)}/month` : "confirmed on WhatsApp";
+  });
+  return `<section><h2>${esc(heading)}</h2>${(items ?? []).map((item) => `<h3>${esc(item.q)}</h3><p>${esc(answer(item.a))}</p>`).join("")}</section>`;
 }
 
 function claudeBody(records) {
@@ -66,11 +73,11 @@ function claudeBody(records) {
 <li><strong>Bangladesh:</strong> ${esc(facts.availability.statement)}</li>
 <li><strong>AI Premium Shop payment references:</strong> ${evidence.local_payment.methods.map(esc).join(" and ")}. These do not describe payment methods accepted directly by Anthropic.</li>
 </ul></section>
-<section><h2>What Anthropic currently says about Pro, Max and Team</h2><p><strong>Pro — ${esc(facts.pro.official_reference)}.</strong> ${esc(facts.pro.positioning)}</p><p><strong>Max — ${esc(facts.max.official_reference)}.</strong> ${esc(facts.max.positioning)}</p><p><strong>Team — ${esc(facts.team.official_reference)}.</strong> ${esc(facts.team.positioning)}</p></section>
+<section><h2>What Anthropic currently says about Pro, Max, Ultra, Team and the API</h2><p><strong>Pro — ${esc(facts.pro.official_reference)}.</strong> ${esc(facts.pro.positioning)}</p><p><strong>Max — ${esc(facts.max.official_reference)}.</strong> ${esc(facts.max.positioning)}</p><p><strong>Team — ${esc(facts.team.official_reference)}.</strong> ${esc(facts.team.positioning)}</p><p><strong>Claude API — ${esc(facts.api.official_reference)}.</strong> ${esc(facts.api.positioning)}</p></section>
 <section><h2>Account and access safety</h2><p>${esc(facts.account_policy.statement)}</p><p>Under current effective AI Premium Shop provider governance, shared Anthropic account rows are not published on this money page. Historical raw rows remain audit evidence only.</p></section>
 ${localTable(records, "Claude")}
 <section><h2>Before ordering Claude Pro</h2><ul><li>Confirm the exact AI Premium Shop access model.</li><li>Reconfirm the current local price before payment.</li><li>Verify the provider tier and current usage limits.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
-${faqSection("Claude Pro in Bangladesh: questions and answers", route.faq, personal)}
+${faqSection("Claude Pro in Bangladesh: questions and answers", route.faq, personal, records)}
 ${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
@@ -97,7 +104,7 @@ function googleBody(records) {
 <section><h2>Family sharing is not a shortcut assumption</h2><p>${esc(facts.family.statement)}</p>${shared ? `<p>A current AI Premium Shop Shared catalog row exists at ${money(shared.price)}/month. Its exact access mechanism must be confirmed before payment; this page does not label it as Google family sharing or provider-authorized resale.</p>` : "<p>No Shared local row is currently present in the governed projection.</p>"}</section>
 ${localTable(records, "Google")}
 <section><h2>Before ordering Google AI Pro</h2><ul><li>Confirm the exact access mechanism before payment.</li><li>Reconfirm the current AI Premium Shop price.</li><li>Verify current Google limits and included benefits.</li><li>Confirm availability, delivery ETA and applicable order terms.</li></ul></section>
-${faqSection("Gemini Pro (Google AI Pro) in Bangladesh: questions and answers", route.faq, personal)}
+${faqSection("Gemini Pro (Google AI Pro) in Bangladesh: questions and answers", route.faq, personal, records)}
 ${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>

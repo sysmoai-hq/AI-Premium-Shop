@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.join(here, "..");
+const PRODUCT_HREFLANG_PAIRS = JSON.parse(fs.readFileSync(path.join(APP, "src/lib/hreflang-pairs.json"), "utf8"));
 const DIST = path.join(APP, "dist/public");
 const SITE = "https://aipremiumshop.com";
 
@@ -232,11 +233,21 @@ ${faqs.length ? `<section><h2>Frequently asked questions</h2>${faqs.map((f) => `
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
     .replace('<div id="root"></div>', `<div id="root">${shell(body)}</div>`);
-  // Strip index.html's static hreflang block, as writeRoute() does below. No
-  // /product/<slug> page has a Bangla equivalent, so it gets no hreflang at
-  // all — otherwise every product page claims the homepage pair (/ and /bn)
-  // as its own alternates (Semrush Site Audit, 28 Oct 2026: 40 conflicts).
+  // Strip index.html's static hreflang block, as writeRoute() does below —
+  // otherwise every product page claims the homepage pair (/ and /bn) as its
+  // own alternates (Semrush Site Audit, 28 Oct 2026: 40 conflicts). A
+  // /product/<slug> page that has a Bangla buyer page (/<slug>-bn, listed in
+  // src/lib/hreflang-pairs.json) gets that reciprocal pair instead, so the
+  // static HTML matches what SEOHead sets after hydration.
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>\n?/g, "");
+  const productRoute = `/product/${slug}`;
+  const productBnAlt = PRODUCT_HREFLANG_PAIRS[productRoute];
+  if (productBnAlt && canonical === `${SITE}${productRoute}`) {
+    html = html.replace("</head>", `<link rel="alternate" hreflang="en-BD" href="${SITE}${productRoute}" />
+<link rel="alternate" hreflang="bn-BD" href="${SITE}${productBnAlt}" />
+<link rel="alternate" hreflang="x-default" href="${SITE}${productRoute}" />
+</head>`);
+  }
   // canonical + og overrides appended to <head> (last one wins for crawlers
   // that respect a single canonical; SEOHead replaces them on hydration).
   const headExtra = `<link rel="canonical" href="${canonical}" />

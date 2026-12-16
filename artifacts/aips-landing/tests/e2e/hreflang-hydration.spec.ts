@@ -44,9 +44,9 @@ test("a Bangla page's x-default is its English pair, not the homepage", async ({
 });
 
 test("a page without a Bangla pair gets no hreflang after hydration", async ({ page }) => {
-  // /chatgpt-plus-bangladesh gained a Bangla pair (/chatgpt-plus-bangladesh-bn);
-  // Midjourney has none.
-  await page.goto("/midjourney-bangladesh", { waitUntil: "networkidle" });
+  // /chatgpt-plus-bangladesh and /midjourney-bangladesh gained Bangla pairs
+  // (/<slug>-bn); ChatGPT Go has none.
+  await page.goto("/chatgpt-go-bangladesh", { waitUntil: "networkidle" });
   expect(await alternates(page)).toEqual({});
 });
 

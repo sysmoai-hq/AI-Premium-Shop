@@ -42,12 +42,21 @@ function tierListing(products: Product[], tier: string) {
   return fixedListings(products).find((product) => String(product.tier ?? "").toLowerCase() === tier.toLowerCase()) ?? null;
 }
 
-function FaqSection({ id, heading, items, priceText }: { id: string; heading: string; items: readonly { q: string; a: string }[]; priceText: string }) {
+// "{price}" is the Personal listing; "{price:<tier>}" is that tier's current listing.
+function faqAnswer(answer: string, priceText: string, products: Product[]) {
+  return answer.replace(/\{price(?::([^}]+))?\}/g, (_match, tier?: string) => {
+    if (!tier) return priceText;
+    const listing = tierListing(products, tier);
+    return listing?.price ? `${formatBDT(Number(listing.price))}/month` : "confirmed on WhatsApp";
+  });
+}
+
+function FaqSection({ id, heading, items, priceText, products }: { id: string; heading: string; items: readonly { q: string; a: string }[]; priceText: string; products: Product[] }) {
   return (
     <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby={id}>
       <h2 id={id} className="text-xl font-bold text-white">{heading}</h2>
       <div className="mt-4 space-y-5">
-        {items.map((item) => <div key={item.q}><h3 className="text-sm font-bold text-white">{item.q}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{item.a.replace("{price}", priceText)}</p></div>)}
+        {items.map((item) => <div key={item.q}><h3 className="text-sm font-bold text-white">{item.q}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{faqAnswer(item.a, priceText, products)}</p></div>)}
       </div>
     </section>
   );
@@ -134,11 +143,12 @@ function ClaudePage({ products }: { products: Product[] }) {
       <section className="grid gap-5 lg:grid-cols-[1fr_360px]">
         <div className="rounded-2xl border border-white/10 bg-[#151b3d] p-6">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f4b942]">What Anthropic currently says</p>
-          <h2 className="mt-2 text-2xl font-bold text-white">Pro, Max and Team are different provider tiers</h2>
+          <h2 className="mt-2 text-2xl font-bold text-white">Pro, Max, Ultra, Team and the API are different provider tiers</h2>
           <div className="mt-5 space-y-4 text-sm leading-7 text-slate-300">
             <div><strong className="text-white">Pro — {facts.pro.official_reference}.</strong> {facts.pro.positioning}</div>
             <div><strong className="text-white">Max — {facts.max.official_reference}.</strong> {facts.max.positioning}</div>
             <div><strong className="text-white">Team — {facts.team.official_reference}.</strong> {facts.team.positioning}</div>
+            <div><strong className="text-white">Claude API — {facts.api.official_reference}.</strong> {facts.api.positioning}</div>
           </div>
           <p className="mt-4 text-xs leading-5 text-slate-400">Anthropic controls exact models, limits, features, taxes and plan changes. Verify the current provider pages for the exact tier you need.</p>
         </div>
@@ -160,7 +170,7 @@ function ClaudePage({ products }: { products: Product[] }) {
       <LocalListings products={products} provider="Claude" />
       <SetupHelpStrip tool="Claude Pro" />
       <WhyShopTrustBox />
-      <FaqSection id="claude-pro-faq" heading="Claude Pro in Bangladesh: questions and answers" items={route.faq} priceText={priceText} />
+      <FaqSection id="claude-pro-faq" heading="Claude Pro in Bangladesh: questions and answers" items={route.faq} priceText={priceText} products={products} />
       <SourceLinks ids={route.source_ids} />
     </div>
   );
@@ -211,7 +221,7 @@ function GooglePage({ products }: { products: Product[] }) {
       <LocalListings products={products} provider="Google" />
       <SetupHelpStrip tool="Google AI Pro" />
       <WhyShopTrustBox />
-      <FaqSection id="google-ai-pro-faq" heading="Gemini Pro (Google AI Pro) in Bangladesh: questions and answers" items={route.faq} priceText={priceText} />
+      <FaqSection id="google-ai-pro-faq" heading="Gemini Pro (Google AI Pro) in Bangladesh: questions and answers" items={route.faq} priceText={priceText} products={products} />
       <SourceLinks ids={route.source_ids} />
     </div>
   );
