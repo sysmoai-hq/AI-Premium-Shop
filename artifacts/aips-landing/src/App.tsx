@@ -56,6 +56,7 @@ const FreelancersBN = lazy(() => import("@/pages/FreelancersBN"));
 const CreatorsBN = lazy(() => import("@/pages/CreatorsBN"));
 const SMBBangla = lazy(() => import("@/pages/SMBBangla"));
 const EducatorsBangla = lazy(() => import("@/pages/EducatorsBangla"));
+const ToolBN = lazy(() => import("@/pages/ToolBN"));
 
 const INFORMATIONAL_PRODUCT_SLUGS = new Set(
   ((informationalProductsData as { products?: Array<{ slug?: string }> }).products ?? [])
@@ -248,6 +249,28 @@ function Router() {
       <Route path="/creators-bn" component={CreatorsBN} />
       <Route path="/smb-bn" component={SMBBangla} />
       <Route path="/educators-bn" component={EducatorsBangla} />
+      {/* Bangla buyer pages (src/generated/bnToolPages.json). Listed one by one so
+          scripts/validate-catalog.mjs can match every sitemap URL to a route. */}
+      <Route path="/chatgpt-plus-bangladesh-bn">{() => <ToolBN route="/chatgpt-plus-bangladesh-bn" />}</Route>
+      <Route path="/gemini-advanced-bangladesh-bn">{() => <ToolBN route="/gemini-advanced-bangladesh-bn" />}</Route>
+      <Route path="/claude-pro-bangladesh-bn">{() => <ToolBN route="/claude-pro-bangladesh-bn" />}</Route>
+      <Route path="/canva-pro-bangladesh-bn">{() => <ToolBN route="/canva-pro-bangladesh-bn" />}</Route>
+      <Route path="/capcut-pro-bangladesh-bn">{() => <ToolBN route="/capcut-pro-bangladesh-bn" />}</Route>
+      <Route path="/supergrok-bangladesh-bn">{() => <ToolBN route="/supergrok-bangladesh-bn" />}</Route>
+      <Route path="/deepseek-api-setup-bangladesh-bn">{() => <ToolBN route="/deepseek-api-setup-bangladesh-bn" />}</Route>
+      <Route path="/meta-ai-bangladesh-bn">{() => <ToolBN route="/meta-ai-bangladesh-bn" />}</Route>
+      <Route path="/figma-bangladesh-bn">{() => <ToolBN route="/figma-bangladesh-bn" />}</Route>
+      <Route path="/elevenlabs-bangladesh-bn">{() => <ToolBN route="/elevenlabs-bangladesh-bn" />}</Route>
+      <Route path="/notebooklm-bangladesh-bn">{() => <ToolBN route="/notebooklm-bangladesh-bn" />}</Route>
+      <Route path="/perplexity-pro-bangladesh-bn">{() => <ToolBN route="/perplexity-pro-bangladesh-bn" />}</Route>
+      <Route path="/quillbot-premium-bangladesh-bn">{() => <ToolBN route="/quillbot-premium-bangladesh-bn" />}</Route>
+      <Route path="/suno-ai-bangladesh-bn">{() => <ToolBN route="/suno-ai-bangladesh-bn" />}</Route>
+      <Route path="/notion-business-bangladesh-bn">{() => <ToolBN route="/notion-business-bangladesh-bn" />}</Route>
+      <Route path="/leonardo-ai-bangladesh-bn">{() => <ToolBN route="/leonardo-ai-bangladesh-bn" />}</Route>
+      <Route path="/n8n-cloud-bangladesh-bn">{() => <ToolBN route="/n8n-cloud-bangladesh-bn" />}</Route>
+      <Route path="/grammarly-premium-bangladesh-bn">{() => <ToolBN route="/grammarly-premium-bangladesh-bn" />}</Route>
+      <Route path="/framer-bangladesh-bn">{() => <ToolBN route="/framer-bangladesh-bn" />}</Route>
+      <Route path="/heygen-bangladesh-bn">{() => <ToolBN route="/heygen-bangladesh-bn" />}</Route>
 
       <Route component={NotFound} />
     </Switch>

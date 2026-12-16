@@ -38,6 +38,8 @@ try {
   run(process.execPath, ["scripts/audit-provider-coverage.mjs", "--strict"]);
   run(process.execPath, ["--test", "scripts/profit-floor.test.mjs"]);
   run(process.execPath, ["scripts/generate-public-projection.mjs"]);
+  run(process.execPath, ["--test", "scripts/bn-tool-pages.test.mjs"]);
+  run(process.execPath, ["scripts/generate-bn-tool-pages.mjs"]);
   // D13: no public price may sit below cost + max(500, USD x 25), rounded up to ...90.
   run(process.execPath, ["scripts/validate-profit-floor.mjs", "--require-projection"]);
   run(process.execPath, ["scripts/normalize-approved-access-models.mjs"]);
@@ -69,6 +71,8 @@ try {
   const viteBin = join(APP, "node_modules/vite/bin/vite.js");
   run(process.execPath, [viteBin, "build", "--config", "vite.config.ts"]);
   run(process.execPath, ["scripts/audit-bundle-budgets.mjs"]);
+  // Before every other prerender step: it needs the untouched Vite index.html as its template.
+  run(process.execPath, ["scripts/prerender-bn-tool-pages.mjs"]);
   run(process.execPath, ["scripts/prerender-informational-products.mjs"]);
   run(process.execPath, ["scripts/prerender-plans.mjs"]);
   run(process.execPath, ["scripts/prerender-products.mjs"]);
