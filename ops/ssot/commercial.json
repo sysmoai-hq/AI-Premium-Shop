@@ -110,11 +110,11 @@
     "quarantine_behavior": "Fail closed by stripping all protected commercial fields, prices and access models while retaining raw catalog identity records."
   },
   "catalog_snapshot": {
-    "as_of": "2026-12-16",
-    "record_count": 427,
+    "as_of": "2026-12-17",
+    "record_count": 429,
     "shared_access_records": 44,
-    "records_missing_commercialStatus": 427,
-    "records_missing_verificationDate": 427,
+    "records_missing_commercialStatus": 429,
+    "records_missing_verificationDate": 429,
     "records_missing_sourceUrl": 14,
     "records_missing_officialUSD": 93,
     "records_with_unverified_trust_rating_or_reviewCount": 9,

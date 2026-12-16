@@ -245,12 +245,12 @@
     {
       "key": "grok",
       "rank": 6,
-      "tool": "SuperGrok",
+      "tool": "Grok (SuperGrok)",
       "route": "/supergrok-bangladesh-bn",
       "enRoute": "/supergrok-bangladesh",
-      "title": "SuperGrok বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট | AI Premium Shop",
-      "description": "SuperGrok বাংলাদেশে টাকায় কিনুন, ৳৫,১৯০ থেকে। bKash, Nagad, Rocket বা ব্যাংক ট্রান্সফারে পেমেন্ট, অর্ডার WhatsApp-এ। কেনার আগে প্ল্যান আর অ্যাক্সেস নিশ্চিত করুন।",
-      "h1": "SuperGrok বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট",
+      "title": "Grok (SuperGrok): দাম টাকায়, bKash-এ পেমেন্ট | AI Premium Shop",
+      "description": "Grok (SuperGrok) বাংলাদেশে টাকায় কিনুন, ৳১,৬৯০ থেকে। bKash, Nagad, Rocket বা ব্যাংক ট্রান্সফারে পেমেন্ট, অর্ডার WhatsApp-এ। কেনার আগে প্ল্যান আর অ্যাক্সেস নিশ্চিত করুন।",
+      "h1": "Grok (SuperGrok) বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট",
       "what": "xAI-এর চ্যাট অ্যাসিস্ট্যান্ট, যা X-এর লাইভ পোস্ট ব্যবহার করে এবং এখন Cursor ও X Premium সুবিধার সঙ্গে বান্ডেল আকারে আসে।",
       "uses": [
         "কোনো বিষয়ে X-এ মানুষ কী বলছে তা দেখা",
@@ -263,21 +263,29 @@
       ],
       "plans": [
         {
-          "tier": "Lite",
-          "priceText": "দাম WhatsApp-এ"
+          "tier": "Plus",
+          "priceText": "৳১,৬৯০/মাস"
         },
         {
-          "tier": "Standard",
+          "tier": "Premium",
           "priceText": "৳৫,১৯০/মাস"
+        },
+        {
+          "tier": "Super",
+          "priceText": "৳১৭,০৯০/মাস"
+        },
+        {
+          "tier": "Ultra",
+          "priceText": "৳৩৪,১৯০/মাস"
         }
       ],
       "faq": [
         {
-          "q": "বাংলাদেশে SuperGrok-এর দাম কত?",
-          "a": "AI Premium Shop-এ এখন Standard ৳৫,১৯০/মাস। প্রোভাইডারের দাম আর ডলার রেট বদলালে দামও বদলাতে পারে, তাই পেমেন্টের আগে WhatsApp-এ চূড়ান্ত দাম নিশ্চিত করা হয়।"
+          "q": "বাংলাদেশে Grok (SuperGrok)-এর দাম কত?",
+          "a": "AI Premium Shop-এ এখন Plus ৳১,৬৯০/মাস, Premium ৳৫,১৯০/মাস, Super ৳১৭,০৯০/মাস, Ultra ৳৩৪,১৯০/মাস। প্রোভাইডারের দাম আর ডলার রেট বদলালে দামও বদলাতে পারে, তাই পেমেন্টের আগে WhatsApp-এ চূড়ান্ত দাম নিশ্চিত করা হয়।"
         },
         {
-          "q": "bKash দিয়ে কি SuperGrok কেনা যায়?",
+          "q": "bKash দিয়ে কি Grok (SuperGrok) কেনা যায়?",
           "a": "হ্যাঁ। bKash, Nagad, Rocket বা ব্যাংক ট্রান্সফারে পেমেন্ট করা যায়, আন্তর্জাতিক কার্ড লাগে না। প্ল্যান আর দাম WhatsApp-এ নিশ্চিত হওয়ার পরেই পেমেন্ট করবেন।"
         },
         {
@@ -289,7 +297,7 @@
           "a": "প্রোভাইডার আর প্ল্যানভেদে সময় আলাদা হয়, তাই পেমেন্টের আগে WhatsApp-এ সময় জানিয়ে দেওয়া হয়।"
         }
       ],
-      "whatsappText": "আমি SuperGrok নিতে চাই (AI Premium Shop)। বর্তমান প্ল্যান, দাম আর অ্যাক্সেস পদ্ধতি জানাবেন?"
+      "whatsappText": "আমি Grok (SuperGrok) নিতে চাই (AI Premium Shop)। বর্তমান প্ল্যান, দাম আর অ্যাক্সেস পদ্ধতি জানাবেন?"
     },
     {
       "key": "deepseek",
