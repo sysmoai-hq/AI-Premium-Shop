@@ -51,7 +51,12 @@ const claudeRows = products.filter((p) => p?.slug === "claude-pro-bangladesh");
 const claudePersonal = claudeRows.find((p) => String(p?.tier ?? "").toLowerCase() === "personal");
 if (!claudePersonal?.price || !claude.includes(`${money(claudePersonal.price)}/month`)) fail("Claude: current Personal catalog price missing");
 if (!claude.includes("$20/month or $200/year")) fail("Claude: Anthropic Pro provider reference missing");
-if (!claude.includes("$100/month for Max 5x or $200/month for Max 20x")) fail("Claude: Max provider reference missing");
+if (!claude.includes("$100/month for Max; $200/month for Ultra (formerly Max 20x)")) fail("Claude: Max and Ultra provider reference missing");
+if (!claude.includes("Claude API — Billed per million tokens")) fail("Claude: API provider reference missing");
+for (const label of ["Max", "Ultra"]) {
+  const row = claudeRows.find((p) => String(p?.tier ?? "") === label && typeof p?.price === "number");
+  if (!row || !claude.includes(`The AI Premium Shop Claude ${label} listing is ${money(row.price)}/month`)) fail(`Claude: ${label} FAQ does not quote the current catalog price`);
+}
 if (!claude.toLowerCase().includes("anthropic consumer terms")) fail("Claude: Consumer Terms source missing");
 if (claudeRows.some((p) => p?.accessType === "shared")) fail("Claude: shared Anthropic record survived public projection");
 if (claude.includes("Shared access") || claude.includes("Premium Shared") || claude.includes("Starter Shared")) fail("Claude: blocked shared-access commerce leaked into final artifact");

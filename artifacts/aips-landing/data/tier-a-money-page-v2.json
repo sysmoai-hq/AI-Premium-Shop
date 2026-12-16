@@ -30,10 +30,12 @@
         ]
       },
       "max": {
-        "official_reference": "$100/month for Max 5x or $200/month for Max 20x",
-        "positioning": "Anthropic positions Max as higher-usage individual access above Pro, with 5x or 20x Pro usage capacity depending on the selected Max tier.",
+        "official_reference": "$100/month for Max; $200/month for Ultra (formerly Max 20x)",
+        "positioning": "Anthropic renamed Max 20x to Ultra on 30 October 2026 at the same price. Max gives 5x Pro usage every five hours and every week. Ultra gives 10x Pro usage per week and has no five-hour limit for verified accounts. Both include Claude Code and a monthly Claude API credit: $100 on Max and $200 on Ultra.",
         "source_ids": [
-          "anthropic-pricing"
+          "anthropic-pricing",
+          "anthropic-ultra",
+          "anthropic-api-credits"
         ]
       },
       "team": {
@@ -51,6 +53,14 @@
       "account_policy": {
         "statement": "Anthropic Consumer Terms say users may not share account login information, API keys or account credentials with anyone else, may not make the account available to anyone else, and may not resell the Services.",
         "source_id": "anthropic-consumer-terms"
+      },
+      "api": {
+        "official_reference": "Billed per million tokens: Sonnet 5.5 $2 input and $10 output, Opus 5.5 $4 and $20, Haiku 5.5 from $0.10 and $0.50",
+        "positioning": "The Claude API is billed separately from the Free and Pro plans. Max and Ultra subscribers can claim their monthly API credit by linking their own Claude Console organization; the credit does not roll over and does not cover interactive Claude Code. Team plans pool up to $500 of API credit a month. AI Premium Shop's Claude API Setup service sets this up on the customer's own Anthropic account and does not resell API keys or credit.",
+        "source_ids": [
+          "anthropic-pricing",
+          "anthropic-api-credits"
+        ]
       }
     },
     "google": {
@@ -99,7 +109,7 @@
       "provider": "Anthropic",
       "title": "Claude — Plans & Pricing",
       "url": "https://claude.com/pricing",
-      "checked_at": "2026-09-07"
+      "checked_at": "2026-12-16"
     },
     {
       "id": "anthropic-availability",
@@ -149,6 +159,20 @@
       "title": "Gemini Apps Help — Limits and upgrades for Google AI subscribers",
       "url": "https://support.google.com/gemini/answer/16275805?hl=en",
       "checked_at": "2026-09-07"
+    },
+    {
+      "id": "anthropic-ultra",
+      "provider": "Anthropic",
+      "title": "Claude changelog — The Max 20x plan is now called Ultra",
+      "url": "https://claude.com/changelog/ultra-plan",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "anthropic-api-credits",
+      "provider": "Anthropic",
+      "title": "Claude Help Center — Monthly API credits for Max, Ultra, and Team plans",
+      "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
+      "checked_at": "2026-12-16"
     }
   ],
   "routes": {
@@ -156,17 +180,19 @@
       "path": "/claude-pro-bangladesh",
       "provider": "Anthropic",
       "page_type": "transactional",
-      "title": "Claude Pro Subscription in Bangladesh via bKash | AI Premium Shop",
-      "description": "Claude AI pricing in Bangladesh: compare the AI Premium Shop Claude Pro subscription, Anthropic's $20/month Pro reference, bKash/Nagad and buying checks.",
-      "h1": "Claude Pro subscription and pricing in Bangladesh, paid via bKash",
-      "kicker": "Claude Pro buying guide",
+      "title": "Claude Pro, Max & Ultra Price in Bangladesh | AI Premium Shop",
+      "description": "Claude Pro, Max and Ultra prices in Bangladesh, Anthropic's USD plan prices, Claude API prices and monthly API credits, paid via bKash or Nagad.",
+      "h1": "Claude Pro, Max and Ultra price in Bangladesh, paid via bKash",
+      "kicker": "Claude price guide",
       "hero_price_label": "Compare the current Personal listing below",
-      "hero_intro": "Compare the current governed AI Premium Shop Claude listings with Anthropic's first-party Pro, Max and Team references. Provider prices, limits and plan structures are separate facts from AI Premium Shop local catalog prices.",
+      "hero_intro": "Compare the current AI Premium Shop Claude listings with Anthropic's first-party Pro, Max, Ultra, Team and API references. Provider prices, limits and plan structures are separate facts from AI Premium Shop local catalog prices.",
       "suppress_generic_plan_grid": true,
       "source_ids": [
         "anthropic-pro",
         "anthropic-team",
         "anthropic-pricing",
+        "anthropic-ultra",
+        "anthropic-api-credits",
         "anthropic-availability",
         "anthropic-consumer-terms"
       ],
@@ -178,6 +204,22 @@
         {
           "q": "Claude Pro dam koto?",
           "a": "বাংলাদেশে AI Premium Shop-এ Claude Pro পার্সোনাল লিস্টিং এখন {price}। পেমেন্টের আগে WhatsApp-এ দাম, অ্যাক্সেস আর ডেলিভারির সময় লিখিতভাবে নিশ্চিত করা হয়।"
+        },
+        {
+          "q": "What is the Claude Max price in Bangladesh?",
+          "a": "The AI Premium Shop Claude Max listing is {price:Max}, on your own account. Anthropic charges $100 a month for Max, which gives 5x Pro usage and $100 of Claude API credit each month."
+        },
+        {
+          "q": "What is the Claude Ultra price in Bangladesh?",
+          "a": "The AI Premium Shop Claude Ultra listing is {price:Ultra}, on your own account. Ultra is the new name of Max 20x since 30 October 2026: Anthropic charges $200 a month for 10x Pro usage per week and $200 of Claude API credit each month."
+        },
+        {
+          "q": "What is the Claude API price in Bangladesh?",
+          "a": "Anthropic bills the API in US dollars per million tokens: Sonnet 5.5 costs $2 for input and $10 for output, Opus 5.5 $4 and $20, and Haiku 5.5 starts at $0.10 and $0.50. Usage is billed by Anthropic to your own account; AI Premium Shop charges only a one-time fee for the Claude API Setup service."
+        },
+        {
+          "q": "How can I get Claude API access from Bangladesh?",
+          "a": "Open a Claude Console account in your own name. Max and Ultra subscribers can link it to claim their monthly API credit without adding a card. Otherwise Anthropic needs an international or dual-currency card for API billing. Our Claude API Setup service helps you set this up on your own account; we never sell, share or hold API keys or credit."
         },
         {
           "q": "Can I pay for Claude Pro with bKash?",
@@ -192,12 +234,12 @@
           "a": "Yes. Anthropic says Claude Pro includes Claude Code and Cowork, along with more usage per session than the Free plan and early access to new features."
         },
         {
-          "q": "Claude Pro or Claude Max?",
-          "a": "Start with Pro. Anthropic positions Max above Pro with 5x or 20x the Pro usage capacity, so Max only makes sense if you regularly hit Pro's limits."
+          "q": "Claude Pro, Max or Ultra?",
+          "a": "Start with Pro. Move to Max if you regularly hit Pro's limits, and to Ultra only for very heavy daily use such as long Claude Code sessions. Max and Ultra also include monthly API credit, which helps if you build on the Claude API."
         },
         {
           "q": "Is the Claude API included in Claude Pro?",
-          "a": "No. Anthropic bills API usage separately from the Claude Pro subscription."
+          "a": "No. Anthropic bills API usage separately from Claude Pro. Max includes $100 and Ultra $200 of Claude API credit each month, claimed in your own Claude Console organization."
         },
         {
           "q": "Can one Claude account be used by several people?",

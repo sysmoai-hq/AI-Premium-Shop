@@ -1102,9 +1102,20 @@
       "categoryKey": "voice-music",
       "categoryLabel": "Voice & Music AI",
       "intro": "Voice, speech and music tools can serve very different workflows. Start with the output you need, then compare current AIPS access and price without assuming a provider feature is included in every plan.",
-      "checks": ["Define whether you need speech, dubbing, narration, music or audio editing.", "Check commercial-use and licensing rules for the exact provider plan.", "Verify current credits, export limits and language support before choosing."],
-      "categories": ["ai-voice-music"],
-      "focusSlugs": ["elevenlabs-bangladesh", "suno-ai-bangladesh", "murf-ai-bangladesh", "udio-bangladesh"]
+      "checks": [
+        "Define whether you need speech, dubbing, narration, music or audio editing.",
+        "Check commercial-use and licensing rules for the exact provider plan.",
+        "Verify current credits, export limits and language support before choosing."
+      ],
+      "categories": [
+        "ai-voice-music"
+      ],
+      "focusSlugs": [
+        "elevenlabs-bangladesh",
+        "suno-ai-bangladesh",
+        "murf-ai-bangladesh",
+        "udio-bangladesh"
+      ]
     },
     {
       "slug": "buy-higgsfield-ai-bangladesh",
@@ -1114,9 +1125,19 @@
       "categoryKey": "image-video",
       "categoryLabel": "Image & Video AI",
       "intro": "Higgsfield availability and entitlements require plan-level confirmation. Use the dedicated AIPS product page for the current inquiry status and compare alternative AI video families before deciding.",
-      "checks": ["Confirm the exact plan or offer before sending payment.", "Ask who owns and controls the account, renewal and cancellation.", "Verify credits, generation limits, exports and provider terms for the exact offer."],
-      "categories": ["ai-video"],
-      "focusSlugs": ["higgsfield-ai-bangladesh", "runway-bangladesh", "kling-ai-bangladesh"]
+      "checks": [
+        "Confirm the exact plan or offer before sending payment.",
+        "Ask who owns and controls the account, renewal and cancellation.",
+        "Verify credits, generation limits, exports and provider terms for the exact offer."
+      ],
+      "categories": [
+        "ai-video"
+      ],
+      "focusSlugs": [
+        "higgsfield-ai-bangladesh",
+        "runway-bangladesh",
+        "kling-ai-bangladesh"
+      ]
     },
     {
       "slug": "why-3-ai-tools-beat-1-bangladesh",
@@ -1126,8 +1147,18 @@
       "categoryKey": "strategy",
       "categoryLabel": "Strategy & Comparisons",
       "intro": "More subscriptions are not automatically better. A stack only makes sense when separate tools solve distinct jobs well enough to justify their combined cost, access model and operational complexity.",
-      "checks": ["List the distinct jobs you need to complete each month.", "Remove tools that duplicate the same workflow without a clear reason.", "Compare the combined current AIPS price with your actual budget and usage."],
-      "categories": ["ai-assistant", "ai-writing", "ai-design", "ai-code", "ai-workspace"],
+      "checks": [
+        "List the distinct jobs you need to complete each month.",
+        "Remove tools that duplicate the same workflow without a clear reason.",
+        "Compare the combined current AIPS price with your actual budget and usage."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-writing",
+        "ai-design",
+        "ai-code",
+        "ai-workspace"
+      ],
       "focusSlugs": []
     },
     {
@@ -1138,7 +1169,11 @@
       "categoryKey": "safety",
       "categoryLabel": "Safety & Scams",
       "intro": "Treat any AI subscription purchase as an access-control decision, not just a price comparison. A low price is not enough evidence that an offer is legitimate, durable or appropriate for sensitive work.",
-      "checks": ["Confirm exactly what access model you are buying and who controls the account.", "Do not disclose banking PINs, one-time passwords or unrelated account credentials.", "Ask for current price, availability, delivery process, support scope and applicable terms in writing."],
+      "checks": [
+        "Confirm exactly what access model you are buying and who controls the account.",
+        "Do not disclose banking PINs, one-time passwords or unrelated account credentials.",
+        "Ask for current price, availability, delivery process, support scope and applicable terms in writing."
+      ],
       "categories": [],
       "focusSlugs": []
     },
@@ -1150,8 +1185,16 @@
       "categoryKey": "payments",
       "categoryLabel": "Payments & Access",
       "intro": "Payment method and access model are separate decisions. Before choosing a local or direct payment route, confirm who controls the subscription, which terms apply and what happens if the provider changes pricing or access rules.",
-      "checks": ["Compare direct provider checkout with any local fulfillment option available to you.", "Confirm the exact amount, currency, access model and refund terms before payment.", "Use a payment method you can document and avoid sharing sensitive payment credentials."],
-      "categories": ["ai-assistant", "ai-image", "ai-code"],
+      "checks": [
+        "Compare direct provider checkout with any local fulfillment option available to you.",
+        "Confirm the exact amount, currency, access model and refund terms before payment.",
+        "Use a payment method you can document and avoid sharing sensitive payment credentials."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-image",
+        "ai-code"
+      ],
       "focusSlugs": []
     },
     {
@@ -1162,9 +1205,20 @@
       "categoryKey": "assistant",
       "categoryLabel": "AI Assistants",
       "intro": "Provider packaging and included features can change. Use the current AIPS catalog price and access model as commercial evidence, then verify Google-controlled entitlements for the exact plan before ordering.",
-      "checks": ["Confirm the exact AIPS plan and access model.", "Verify current provider features and limits on Google's current plan information.", "Confirm availability, delivery ETA and applicable order terms before payment."],
-      "categories": ["ai-assistant", "ai-workspace"],
-      "focusSlugs": ["gemini-advanced-bangladesh", "google-ai-ultra-bangladesh", "notebooklm-bangladesh"]
+      "checks": [
+        "Confirm the exact AIPS plan and access model.",
+        "Verify current provider features and limits on Google's current plan information.",
+        "Confirm availability, delivery ETA and applicable order terms before payment."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-workspace"
+      ],
+      "focusSlugs": [
+        "gemini-advanced-bangladesh",
+        "google-ai-ultra-bangladesh",
+        "notebooklm-bangladesh"
+      ]
     },
     {
       "slug": "manus-ai-price-bangladesh",
@@ -1174,21 +1228,173 @@
       "categoryKey": "agents",
       "categoryLabel": "AI Agents",
       "intro": "Agent products can have plan-specific credits and changing packaging. Compare the current AIPS catalog entries first, then verify provider-controlled credits and entitlements for the exact plan.",
-      "checks": ["Identify the Manus plan or access type you actually need.", "Verify current credit rules and provider limits for that plan.", "Confirm AIPS price, availability and delivery details before payment."],
-      "categories": ["ai-assistant", "ai-workspace"],
-      "focusSlugs": ["manus-ai-bangladesh", "manus-pro-bangladesh", "manus-team-bangladesh"]
+      "checks": [
+        "Identify the Manus plan or access type you actually need.",
+        "Verify current credit rules and provider limits for that plan.",
+        "Confirm AIPS price, availability and delivery details before payment."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-workspace"
+      ],
+      "focusSlugs": [
+        "manus-ai-bangladesh",
+        "manus-pro-bangladesh",
+        "manus-team-bangladesh"
+      ]
     },
     {
       "slug": "buy-claude-pro-bangladesh",
-      "title": "Claude Pro in Bangladesh: Current AIPS Guide",
-      "description": "Check current AIPS Claude Pro pricing and access in Bangladesh. Verify Anthropic-controlled models, limits, availability and terms for the exact plan.",
-      "h1": "Claude Pro in Bangladesh",
+      "title": "Claude Pro, Max, Ultra and API Price in Bangladesh (2026)",
+      "description": "Claude Pro, Max, Ultra and Team prices in Bangladesh in Taka, Anthropic's USD prices, Claude API token prices, monthly API credits and bKash payment.",
+      "h1": "Claude price in Bangladesh: Pro, Max, Ultra, Team and the API",
       "categoryKey": "assistant",
       "categoryLabel": "AI Assistants",
-      "intro": "Use the public AIPS catalog to compare current price and access type. Model availability, usage limits and other provider-controlled entitlements should be verified for the exact Claude plan before payment.",
-      "checks": ["Choose an access model appropriate for your data and workflow.", "Verify current model and usage limits on the provider's current plan information.", "Confirm AIPS availability, delivery ETA and order terms before payment."],
-      "categories": ["ai-assistant"],
-      "focusSlugs": ["claude-pro-bangladesh"]
+      "intro": "This guide puts the AI Premium Shop prices in Taka next to Anthropic's own USD prices, the Claude API token prices and the monthly API credit that comes with Max and Ultra. Anthropic's plan facts were checked on claude.com/pricing and the Claude Help Center on 16 December 2026. Anthropic can change them at any time, so we confirm the final price on WhatsApp before you pay.",
+      "checks": [
+        "Start with Pro unless you regularly hit its limits; most students, freelancers and office users never need more.",
+        "If you need the Claude API, the monthly credit on Max or Ultra may cover it with no separate billing.",
+        "Keep the account in your own name, and never share your password, one-time codes or API keys."
+      ],
+      "categories": [
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "claude-pro-bangladesh"
+      ],
+      "productSlug": "claude-pro-bangladesh",
+      "serviceSlugs": [
+        "claude-api-setup"
+      ],
+      "updatedOn": "2026-12-16",
+      "sections": [
+        {
+          "heading": "Claude prices in Taka at AI Premium Shop",
+          "paragraphs": [
+            "Every plan is activated on your own Claude account. Prices are per month, and we confirm the price, access and delivery time in writing on WhatsApp before you pay."
+          ],
+          "bullets": [
+            "Claude Pro: BDT 3,490 a month.",
+            "Claude Max: BDT 17,090 a month.",
+            "Claude Ultra (formerly Max 20x): BDT 34,190 a month.",
+            "Claude Team Standard seat: BDT 4,290 per seat a month.",
+            "Claude Team Premium seat: BDT 21,540 per seat a month.",
+            "Claude API Setup service: a one-time fee of BDT 2,990. Anthropic bills your API usage to you directly."
+          ]
+        },
+        {
+          "heading": "Anthropic's own prices in US dollars",
+          "bullets": [
+            "Free: $0, with limited usage.",
+            "Pro: $20 a month, or $200 a year paid upfront (about $17 a month).",
+            "Max: $100 a month, with 5x Pro usage every five hours and every week.",
+            "Ultra: $200 a month. Max 20x was renamed Ultra on 30 October 2026 at the same price; it gives 10x Pro usage per week and no five-hour limit for verified accounts.",
+            "Team Standard: $25 per seat a month, or $20 billed annually. Team Premium: $125 per seat a month, or $100 billed annually. Teams have 2 to 150 members."
+          ]
+        },
+        {
+          "heading": "Pro, Max or Ultra?",
+          "bullets": [
+            "Pro suits writing, translation, reports, assignments and moderate coding, and includes Claude Code and Cowork.",
+            "Max suits people who use Claude or Claude Code for hours every day and keep hitting Pro's limits. It also includes $100 of API credit a month.",
+            "Ultra suits developers who run Claude Code all day. It includes $200 of API credit a month.",
+            "Team suits offices that want central billing and admin controls for several people."
+          ]
+        },
+        {
+          "heading": "Monthly Claude API credit on Max and Ultra",
+          "paragraphs": [
+            "Max and Ultra include a monthly credit for the Claude API, which matters if you want to build an app, chatbot or automation and cannot easily pay Anthropic directly: you do not need to add a payment method to claim or use it."
+          ],
+          "bullets": [
+            "Max: $100 a month. Ultra: $200 a month. Team plans pool up to $500 a month.",
+            "You claim it by linking your own Claude Console organization; new subscribers wait seven days.",
+            "The credit does not roll over and ends with each billing cycle.",
+            "It works on the Claude API, the Console Playground and the Claude Agent SDK, not on interactive Claude Code usage.",
+            "Free and Pro do not include it."
+          ]
+        },
+        {
+          "heading": "Claude API prices per million tokens",
+          "bullets": [
+            "Sonnet 5.5: $2 input, $10 output. A balanced choice for most chatbots and writing tasks.",
+            "Opus 5.5: $4 input, $20 output. For hard analysis and coding.",
+            "Haiku 5.5: $0.10 input and $0.50 output up to 100K tokens, then $0.50 and $2.50. Fast and low cost.",
+            "Fable 5.2: $8 input, $40 output. The most capable model and the most expensive.",
+            "Batch processing costs about half, when you do not need the answer straight away. Bangla text uses more tokens than English, so budget a little more for Bangla chatbots."
+          ]
+        },
+        {
+          "heading": "How to get Claude API access from Bangladesh",
+          "bullets": [
+            "Open a Claude Console account in your own name, so the API keys stay with you.",
+            "If you have Max or Ultra, link the Console to use the monthly credit.",
+            "To pay Anthropic yourself, you need an international or dual-currency card.",
+            "The AI Premium Shop Claude API Setup service (BDT 2,990 one time) sets this up on your own account. We never sell, hold or share API keys or credit."
+          ],
+          "links": [
+            {
+              "href": "/services/claude-api-setup",
+              "label": "Claude API Setup service"
+            }
+          ]
+        },
+        {
+          "heading": "How to buy Claude with bKash",
+          "bullets": [
+            "Message AI Premium Shop on WhatsApp with the plan you want: Pro, Max, Ultra or Team.",
+            "We confirm the price, access and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "The plan is activated on your own Claude account, and we check together that the paid features work."
+          ],
+          "links": [
+            {
+              "href": "/blog/claude-pro-max-ultra-api-price-bangladesh",
+              "label": "এই গাইড বাংলায় পড়ুন"
+            },
+            {
+              "href": "/blog/chatgpt-vs-claude-bangladesh",
+              "label": "ChatGPT vs Claude in Bangladesh"
+            }
+          ]
+        },
+        {
+          "heading": "Why not a shared Claude account",
+          "paragraphs": [
+            "Anthropic's Consumer Terms say users may not share login details or API keys, make the account available to anyone else, or resell the service. A shared account can be closed without notice, taking your chats, projects and files with it, and others can read what you write. That is why AI Premium Shop activates Claude only on your own account."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the Claude Pro price in Bangladesh?",
+          "a": "Claude Pro is BDT 3,490 a month at AI Premium Shop, on your own account. Anthropic's own price is $20 a month. We confirm the final price on WhatsApp before you pay."
+        },
+        {
+          "q": "What is the Claude Max price in Bangladesh?",
+          "a": "Claude Max is BDT 17,090 a month at AI Premium Shop. Anthropic charges $100 a month, which gives 5x Pro usage and $100 of API credit each month."
+        },
+        {
+          "q": "What is Claude Ultra and how much is it?",
+          "a": "Ultra is the new name of Max 20x since 30 October 2026. It is BDT 34,190 a month at AI Premium Shop; Anthropic charges $200 a month for 10x Pro usage per week and $200 of API credit each month."
+        },
+        {
+          "q": "What is the Claude API price in Bangladesh?",
+          "a": "Anthropic bills the API in US dollars per million tokens: Sonnet 5.5 is $2 input and $10 output, Opus 5.5 $4 and $20, and Haiku 5.5 starts at $0.10 and $0.50. AI Premium Shop charges only the one-time BDT 2,990 setup fee; Anthropic bills API usage to you."
+        },
+        {
+          "q": "Does Claude Pro include the API?",
+          "a": "No. API usage is billed separately on Pro. Max and Ultra include $100 and $200 of API credit each month."
+        },
+        {
+          "q": "Can I pay for Claude with bKash?",
+          "a": "Yes. You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. These are AI Premium Shop payment methods; Anthropic does not accept them directly."
+        },
+        {
+          "q": "Is Claude available in Bangladesh?",
+          "a": "Yes. Anthropic lists Bangladesh among the locations where Claude can be used."
+        }
+      ]
     },
     {
       "slug": "earn-money-with-ai-bangladesh",
@@ -1198,8 +1404,18 @@
       "categoryKey": "freelancers",
       "categoryLabel": "For Freelancers",
       "intro": "AI can support paid work, but income depends on skill, demand, execution, pricing and client outcomes. Choose tools around a real service workflow rather than buying a subscription based on an earnings claim.",
-      "checks": ["Define a service a real customer is willing to pay for.", "Use AI to improve a specific step while keeping human review and responsibility.", "Track actual time saved, quality and client results before adding more tools."],
-      "categories": ["ai-writing", "ai-design", "ai-code", "ai-workspace", "ai-assistant"],
+      "checks": [
+        "Define a service a real customer is willing to pay for.",
+        "Use AI to improve a specific step while keeping human review and responsibility.",
+        "Track actual time saved, quality and client results before adding more tools."
+      ],
+      "categories": [
+        "ai-writing",
+        "ai-design",
+        "ai-code",
+        "ai-workspace",
+        "ai-assistant"
+      ],
       "focusSlugs": []
     },
     {
@@ -1210,9 +1426,23 @@
       "categoryKey": "students",
       "categoryLabel": "For Students",
       "intro": "For study and research, the right tool depends on the assignment, data sensitivity and university policy. Use AI as an aid, verify sources and do not assume generated citations or facts are correct.",
-      "checks": ["Follow your university's rules for AI-assisted coursework and research.", "Verify sources, quotations, calculations and citations independently.", "Use an access model appropriate for unpublished research or personal data."],
-      "categories": ["ai-assistant", "ai-writing", "ai-workspace"],
-      "focusSlugs": ["chatgpt-plus-bangladesh", "perplexity-pro-bangladesh", "claude-pro-bangladesh", "gemini-advanced-bangladesh", "notebooklm-bangladesh"]
+      "checks": [
+        "Follow your university's rules for AI-assisted coursework and research.",
+        "Verify sources, quotations, calculations and citations independently.",
+        "Use an access model appropriate for unpublished research or personal data."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-writing",
+        "ai-workspace"
+      ],
+      "focusSlugs": [
+        "chatgpt-plus-bangladesh",
+        "perplexity-pro-bangladesh",
+        "claude-pro-bangladesh",
+        "gemini-advanced-bangladesh",
+        "notebooklm-bangladesh"
+      ]
     },
     {
       "slug": "pay-ai-tools-bkash-bangladesh",
@@ -1222,9 +1452,22 @@
       "categoryKey": "payments",
       "categoryLabel": "Payments & Access",
       "intro": "A local payment option does not by itself prove the subscription's access model or delivery terms. Confirm the exact product record and order details before sending payment.",
-      "checks": ["Confirm the exact product, plan, duration and BDT amount.", "Confirm the access model and who controls the account.", "Keep payment evidence and confirm availability, delivery ETA and applicable terms before payment."],
-      "categories": ["ai-assistant", "ai-image", "ai-video", "ai-code"],
-      "focusSlugs": ["chatgpt-plus-bangladesh", "claude-pro-bangladesh", "midjourney-bangladesh"]
+      "checks": [
+        "Confirm the exact product, plan, duration and BDT amount.",
+        "Confirm the access model and who controls the account.",
+        "Keep payment evidence and confirm availability, delivery ETA and applicable terms before payment."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-image",
+        "ai-video",
+        "ai-code"
+      ],
+      "focusSlugs": [
+        "chatgpt-plus-bangladesh",
+        "claude-pro-bangladesh",
+        "midjourney-bangladesh"
+      ]
     },
     {
       "slug": "chatgpt-plus-vs-free-bangladesh",
@@ -1234,9 +1477,19 @@
       "categoryKey": "strategy",
       "categoryLabel": "Strategy & Comparisons",
       "intro": "The paid-versus-free decision depends on your workload and the current provider limits. AIPS can show current paid catalog options; free-tier entitlements and paid-plan features should be verified on OpenAI's current plan information.",
-      "checks": ["List the workflows where the free tier currently blocks or slows your work.", "Verify the current paid-plan entitlements directly with the provider.", "Compare the current AIPS paid price and access model before ordering."],
-      "categories": ["ai-assistant"],
-      "focusSlugs": ["chatgpt-plus-bangladesh", "chatgpt-go-bangladesh", "chatgpt-pro-bangladesh"]
+      "checks": [
+        "List the workflows where the free tier currently blocks or slows your work.",
+        "Verify the current paid-plan entitlements directly with the provider.",
+        "Compare the current AIPS paid price and access model before ordering."
+      ],
+      "categories": [
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "chatgpt-plus-bangladesh",
+        "chatgpt-go-bangladesh",
+        "chatgpt-pro-bangladesh"
+      ]
     },
     {
       "slug": "ai-freelancing-guide-bangladesh",
@@ -1246,8 +1499,18 @@
       "categoryKey": "freelancers",
       "categoryLabel": "For Freelancers",
       "intro": "A freelance business needs a sellable service before it needs a tool stack. Start from the client deliverable, add AI where it improves speed or quality, and keep human review for accuracy and accountability.",
-      "checks": ["Choose one clear service and define the deliverable before buying tools.", "Build a repeatable human-reviewed workflow for research, production and QA.", "Measure real project economics instead of assuming a subscription will create income."],
-      "categories": ["ai-assistant", "ai-writing", "ai-design", "ai-code", "ai-workspace"],
+      "checks": [
+        "Choose one clear service and define the deliverable before buying tools.",
+        "Build a repeatable human-reviewed workflow for research, production and QA.",
+        "Measure real project economics instead of assuming a subscription will create income."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-writing",
+        "ai-design",
+        "ai-code",
+        "ai-workspace"
+      ],
       "focusSlugs": []
     },
     {
@@ -1258,8 +1521,22 @@
       "categoryKey": "strategy",
       "categoryLabel": "Strategy & Comparisons",
       "intro": "There is no universal number-one AI tool. The right choice depends on the task, data sensitivity, budget, access model and provider-controlled limits that apply to the exact plan today.",
-      "checks": ["Start with the job: assistant, writing, design, video, coding, workspace or another workflow.", "Choose an access model appropriate for your data and operational needs.", "Compare current published AIPS prices, then verify provider features for the exact plan."],
-      "categories": ["ai-assistant", "ai-image", "ai-video", "ai-voice-music", "ai-code", "ai-workspace", "ai-writing", "ai-design", "bundles"],
+      "checks": [
+        "Start with the job: assistant, writing, design, video, coding, workspace or another workflow.",
+        "Choose an access model appropriate for your data and operational needs.",
+        "Compare current published AIPS prices, then verify provider features for the exact plan."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-image",
+        "ai-video",
+        "ai-voice-music",
+        "ai-code",
+        "ai-workspace",
+        "ai-writing",
+        "ai-design",
+        "bundles"
+      ],
       "focusSlugs": []
     },
     {
@@ -1270,9 +1547,18 @@
       "categoryKey": "strategy",
       "categoryLabel": "Strategy & Comparisons",
       "intro": "A comparison is only useful if it reflects the exact plans you can access now. Use current AIPS commercial data for price and access, and check provider documentation for model availability, quotas and feature changes.",
-      "checks": ["Compare the exact paid plans rather than the provider brands in general.", "Verify current model access and limits on each provider's current plan information.", "Choose an access model appropriate for any private or client data you will process."],
-      "categories": ["ai-assistant"],
-      "focusSlugs": ["chatgpt-plus-bangladesh", "claude-pro-bangladesh"]
+      "checks": [
+        "Compare the exact paid plans rather than the provider brands in general.",
+        "Verify current model access and limits on each provider's current plan information.",
+        "Choose an access model appropriate for any private or client data you will process."
+      ],
+      "categories": [
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "chatgpt-plus-bangladesh",
+        "claude-pro-bangladesh"
+      ]
     },
     {
       "slug": "how-to-get-chatgpt-plus-bangladesh",
@@ -1282,9 +1568,17 @@
       "categoryKey": "payments",
       "categoryLabel": "Payments & Access",
       "intro": "If you are considering ChatGPT Plus through AIPS, use the current catalog record for price and access type and verify provider-controlled features for the exact plan before you order.",
-      "checks": ["Confirm the current published AIPS price and access model.", "Verify current OpenAI plan features and limits on the provider's current plan information.", "Confirm AIPS availability, delivery ETA and order terms before payment."],
-      "categories": ["ai-assistant"],
-      "focusSlugs": ["chatgpt-plus-bangladesh"]
+      "checks": [
+        "Confirm the current published AIPS price and access model.",
+        "Verify current OpenAI plan features and limits on the provider's current plan information.",
+        "Confirm AIPS availability, delivery ETA and order terms before payment."
+      ],
+      "categories": [
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "chatgpt-plus-bangladesh"
+      ]
     },
     {
       "slug": "ai-tools-for-freelancers-bangladesh",
@@ -1294,8 +1588,18 @@
       "categoryKey": "freelancers",
       "categoryLabel": "For Freelancers",
       "intro": "Different freelance services need different tools. Choose around the work you deliver, the data you handle, and the amount of human review required—not around a generic list of winners or income promises.",
-      "checks": ["Map each tool to a real client workflow and remove duplicates.", "Keep human review for accuracy, originality, licensing and client requirements.", "Track actual utilization before expanding your tool stack."],
-      "categories": ["ai-assistant", "ai-writing", "ai-design", "ai-code", "ai-workspace"],
+      "checks": [
+        "Map each tool to a real client workflow and remove duplicates.",
+        "Keep human review for accuracy, originality, licensing and client requirements.",
+        "Track actual utilization before expanding your tool stack."
+      ],
+      "categories": [
+        "ai-assistant",
+        "ai-writing",
+        "ai-design",
+        "ai-code",
+        "ai-workspace"
+      ],
       "focusSlugs": []
     },
     {
@@ -1306,9 +1610,20 @@
       "categoryKey": "image-video",
       "categoryLabel": "Image & Video AI",
       "intro": "Midjourney pricing and provider entitlements can differ by plan. Compare the current AIPS records and access models first, then verify current generation limits and usage rights for the exact provider plan.",
-      "checks": ["Compare the current AIPS Midjourney plan records and access types.", "Verify provider-controlled generation limits and usage rights for the exact plan.", "Confirm current availability, delivery ETA and terms before payment."],
-      "categories": ["ai-image", "ai-design"],
-      "focusSlugs": ["midjourney-bangladesh", "ideogram-bangladesh", "leonardo-ai-bangladesh"]
+      "checks": [
+        "Compare the current AIPS Midjourney plan records and access types.",
+        "Verify provider-controlled generation limits and usage rights for the exact plan.",
+        "Confirm current availability, delivery ETA and terms before payment."
+      ],
+      "categories": [
+        "ai-image",
+        "ai-design"
+      ],
+      "focusSlugs": [
+        "midjourney-bangladesh",
+        "ideogram-bangladesh",
+        "leonardo-ai-bangladesh"
+      ]
     },
     {
       "slug": "openai-codex-vs-claude-code-bangladesh-2026",
@@ -1318,9 +1633,21 @@
       "categoryKey": "coding",
       "categoryLabel": "AI for Developers",
       "intro": "Coding-agent products change quickly, so a dated feature matrix becomes misleading fast. Compare the workflow you need and current AIPS related catalog options, then verify provider packaging and limits directly before committing.",
-      "checks": ["Decide whether you need editor assistance, terminal workflows, asynchronous tasks or another development pattern.", "Verify current provider packaging, model access, quotas and repository/privacy behavior from the provider's current documentation.", "Treat AIPS price and access records as commercial data, not proof that a specific provider feature is included."],
-      "categories": ["ai-code", "ai-assistant"],
-      "focusSlugs": ["chatgpt-pro-bangladesh", "claude-pro-bangladesh", "cursor-bangladesh", "github-copilot-bangladesh"]
+      "checks": [
+        "Decide whether you need editor assistance, terminal workflows, asynchronous tasks or another development pattern.",
+        "Verify current provider packaging, model access, quotas and repository/privacy behavior from the provider's current documentation.",
+        "Treat AIPS price and access records as commercial data, not proof that a specific provider feature is included."
+      ],
+      "categories": [
+        "ai-code",
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "chatgpt-pro-bangladesh",
+        "claude-pro-bangladesh",
+        "cursor-bangladesh",
+        "github-copilot-bangladesh"
+      ]
     },
     {
       "slug": "chatgpt-premium-mod-apk-bangladesh",
@@ -2397,6 +2724,166 @@
         {
           "q": "মাসে কাজ বেশি হলে?",
           "a": "AI 360-এর মাসিক scope একটি workflow আর সর্বোচ্চ 2 ঘণ্টা training। এর বেশি হলে আগে লিখিত quote দেওয়া হয়।"
+        }
+      ]
+    },
+    {
+      "slug": "claude-pro-max-ultra-api-price-bangladesh",
+      "lang": "bn-BD",
+      "title": "Claude Pro, Max, Ultra ও API-এর দাম বাংলাদেশে (২০২৬)",
+      "description": "বাংলাদেশে Claude Pro, Max, Ultra আর Team-এর দাম টাকায়, Anthropic-এর ডলার দাম, Claude API-এর টোকেন খরচ, Max ও Ultra-তে মাসিক API ক্রেডিট আর bKash-এ পেমেন্ট।",
+      "h1": "Claude-এর দাম বাংলাদেশে: Pro, Max, Ultra, Team আর API এক পাতায়",
+      "categoryKey": "assistant",
+      "categoryLabel": "AI Assistants",
+      "intro": "Claude কিনতে চাইলে প্রথম প্রশ্ন দুটো: কোন প্ল্যান লাগবে, আর টাকায় কত পড়বে। এই পাতায় AI Premium Shop-এর টাকার দাম, Anthropic-এর নিজের ডলারের দাম, Claude API-এর টোকেন খরচ আর Max ও Ultra-তে থাকা মাসিক API ক্রেডিট এক জায়গায় দেওয়া হলো। Anthropic-এর দাম আর প্ল্যানের তথ্য ১৬ ডিসেম্বর ২০২৬-এ claude.com/pricing আর Claude Help Center থেকে মিলিয়ে নেওয়া। Anthropic যেকোনো সময় এগুলো বদলাতে পারে, তাই পেমেন্টের আগে WhatsApp-এ চূড়ান্ত দাম নিশ্চিত করা হয়।",
+      "checks": [
+        "আপনার কাজে Pro যথেষ্ট কিনা আগে ভাবুন। বেশিরভাগ ছাত্র, ফ্রিল্যান্সার আর অফিসের কাজে Pro-ই যথেষ্ট।",
+        "Claude API লাগলে Max বা Ultra-র মাসিক API ক্রেডিট কাজে লাগাতে পারেন, আলাদা খরচ নাও লাগতে পারে।",
+        "অ্যাকাউন্ট আপনার নিজের নামে হবে। পাসওয়ার্ড, OTP বা API key কাউকে দেবেন না।"
+      ],
+      "categories": [
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "claude-pro-bangladesh"
+      ],
+      "productSlug": "claude-pro-bangladesh",
+      "serviceSlugs": [
+        "claude-api-setup"
+      ],
+      "updatedOn": "2026-12-16",
+      "sections": [
+        {
+          "heading": "টাকায় Claude-এর দাম (AI Premium Shop)",
+          "paragraphs": [
+            "সব প্ল্যান চালু হয় আপনার নিজের Claude অ্যাকাউন্টে। নিচের দাম মাসিক, আর পেমেন্টের আগে WhatsApp-এ দাম, অ্যাক্সেস আর ডেলিভারির সময় লিখিতভাবে নিশ্চিত করা হয়।"
+          ],
+          "bullets": [
+            "Claude Pro: ৳৩,৪৯০ প্রতি মাস।",
+            "Claude Max: ৳১৭,০৯০ প্রতি মাস।",
+            "Claude Ultra (আগের নাম Max 20x): ৳৩৪,১৯০ প্রতি মাস।",
+            "Claude Team Standard seat: ৳৪,২৯০ প্রতি seat, প্রতি মাস।",
+            "Claude Team Premium seat: ৳২১,৫৪০ প্রতি seat, প্রতি মাস।",
+            "Claude API সেটআপ সার্ভিস: একবারের ফি ৳২,৯৯০। API ব্যবহারের বিল Anthropic সরাসরি আপনাকে করে।"
+          ]
+        },
+        {
+          "heading": "Anthropic-এর নিজের দাম (ডলারে)",
+          "paragraphs": [
+            "টাকার দামের সাথে তুলনা করতে Anthropic-এর ডলারের দামটাও জানা দরকার। ডলার রেট, ব্যাংক চার্জ আর সার্ভিস খরচের কারণে টাকার দাম ডলারের সরাসরি হিসাবের চেয়ে বেশি হয়।"
+          ],
+          "bullets": [
+            "Free: $0, সীমিত ব্যবহার।",
+            "Pro: মাসে $20, বা বছরে $200 একসাথে দিলে মাসে $17-এর মতো পড়ে।",
+            "Max: মাসে $100। Pro-র চেয়ে ৫ গুণ ব্যবহার, প্রতি ৫ ঘণ্টা আর প্রতি সপ্তাহে।",
+            "Ultra: মাসে $200। ৩০ অক্টোবর ২০২৬ থেকে Max 20x-এর নতুন নাম Ultra, দাম একই। সপ্তাহে Pro-র ১০ গুণ ব্যবহার, আর যাচাই করা অ্যাকাউন্টে ৫ ঘণ্টার সীমা নেই।",
+            "Team Standard: প্রতি seat মাসে $25, বার্ষিক বিলে $20। Team Premium: প্রতি seat মাসে $125, বার্ষিক বিলে $100। Team-এ ২ থেকে ১৫০ জন থাকতে পারেন।"
+          ]
+        },
+        {
+          "heading": "Pro, Max না Ultra: কোনটা আপনার জন্য",
+          "bullets": [
+            "Pro: লেখা, অনুবাদ, রিপোর্ট, অ্যাসাইনমেন্ট আর মাঝারি কোডিংয়ের জন্য। Claude Code আর Cowork-ও আছে। শুরু করার জন্য এটাই ভালো।",
+            "Max: প্রতিদিন অনেক সময় Claude বা Claude Code ব্যবহার করলে, বারবার Pro-র সীমায় আটকে গেলে। মাসে $100-এর API ক্রেডিটও পাবেন।",
+            "Ultra: সারাদিন Claude Code চালানো ডেভেলপার বা টিমের ভারী কাজের জন্য। মাসে $200-এর API ক্রেডিট থাকে।",
+            "Team: অফিসের কয়েকজন একসাথে কাজ করলে, কেন্দ্রীয় বিল আর অ্যাডমিন নিয়ন্ত্রণ চাইলে।"
+          ]
+        },
+        {
+          "heading": "Max আর Ultra-তে প্রতি মাসে API ক্রেডিট",
+          "paragraphs": [
+            "Max আর Ultra প্ল্যানে প্রতি মাসে Claude API ব্যবহারের ক্রেডিট থাকে। যারা নিজের অ্যাপ, চ্যাটবট বা অটোমেশন বানাতে চান, তাদের জন্য এটা বড় সুবিধা, কারণ এই ক্রেডিট দিয়ে API চালাতে আলাদা পেমেন্ট মেথড যোগ করতে হয় না।"
+          ],
+          "bullets": [
+            "Max: প্রতি মাসে $100 API ক্রেডিট। Ultra: প্রতি মাসে $200। Team প্ল্যানে পুরো টিম মিলিয়ে মাসে সর্বোচ্চ $500।",
+            "ক্রেডিট নিতে নিজের Claude Console অর্গানাইজেশন প্ল্যানের সাথে লিংক করতে হয়। নতুন গ্রাহককে ৭ দিন অপেক্ষা করতে হয়।",
+            "ক্রেডিট পরের মাসে যায় না, প্রতি বিলিং মাসের শেষে শেষ হয়ে যায়।",
+            "এটা Claude API, Console Playground আর Claude Agent SDK-তে চলে, কিন্তু সাধারণ Claude Code চ্যাটের বাড়তি ব্যবহারে নয়।",
+            "Free আর Pro প্ল্যানে এই ক্রেডিট নেই।"
+          ]
+        },
+        {
+          "heading": "Claude API-এর দাম (প্রতি ১০ লাখ টোকেনে, ডলারে)",
+          "paragraphs": [
+            "Claude API-এর বিল হয় টোকেন হিসাবে। ইনপুট মানে আপনি যা পাঠান, আউটপুট মানে Claude যা লিখে দেয়। বাংলা লেখায় ইংরেজির চেয়ে বেশি টোকেন লাগে, তাই বাংলা চ্যাটবটের খরচ একটু বেশি ধরুন।"
+          ],
+          "bullets": [
+            "Sonnet 5.5: ইনপুট $2, আউটপুট $10। বেশিরভাগ চ্যাটবট আর লেখার কাজে ভারসাম্যপূর্ণ।",
+            "Opus 5.5: ইনপুট $4, আউটপুট $20। কঠিন বিশ্লেষণ আর কোডিংয়ের জন্য।",
+            "Haiku 5.5: ১ লাখ টোকেন পর্যন্ত ইনপুট $0.10, আউটপুট $0.50; এর বেশি হলে $0.50 আর $2.50। দ্রুত আর কম খরচের কাজে।",
+            "Fable 5.2: ইনপুট $8, আউটপুট $40। সবচেয়ে সক্ষম মডেল, খরচও সবচেয়ে বেশি।",
+            "Batch processing-এ প্রায় অর্ধেক খরচ পড়ে, যদি উত্তর সাথে সাথে না লাগে।"
+          ]
+        },
+        {
+          "heading": "বাংলাদেশ থেকে Claude API অ্যাক্সেস কীভাবে নেবেন",
+          "bullets": [
+            "নিজের নামে একটি Claude Console অ্যাকাউন্ট খুলুন। API key সবসময় আপনার নিজের অ্যাকাউন্টে থাকবে।",
+            "Max বা Ultra থাকলে Console লিংক করে মাসিক ক্রেডিট দিয়েই API চালান।",
+            "নিজে বিল দিতে চাইলে Anthropic-কে পেমেন্টের জন্য আন্তর্জাতিক বা ডুয়েল-কারেন্সি কার্ড লাগবে।",
+            "AI Premium Shop-এর Claude API সেটআপ সার্ভিস (একবারে ৳২,৯৯০) আপনার নিজের অ্যাকাউন্টে এই পুরো কাজটা গুছিয়ে দেয়। আমরা কখনো API key বা ক্রেডিট বিক্রি করি না, রাখি না বা শেয়ার করি না।"
+          ],
+          "links": [
+            {
+              "href": "/services/claude-api-setup",
+              "label": "Claude API সেটআপ সার্ভিস"
+            }
+          ]
+        },
+        {
+          "heading": "bKash-এ Claude কীভাবে কিনবেন",
+          "bullets": [
+            "AI Premium Shop-কে WhatsApp-এ জানান কোন প্ল্যান চান: Pro, Max, Ultra বা Team।",
+            "আমরা পেমেন্টের আগে দাম, অ্যাক্সেস আর ডেলিভারির সময় লিখিতভাবে নিশ্চিত করি।",
+            "bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করুন। পেমেন্টের তথ্য অর্ডার নিশ্চিত হওয়ার পরেই দেওয়া হয়।",
+            "প্ল্যান আপনার নিজের Claude অ্যাকাউন্টে চালু হয়, আর পেইড ফিচার কাজ করছে কিনা আমরা একসাথে দেখে নিই।"
+          ],
+          "links": [
+            {
+              "href": "/blog/chatgpt-vs-claude-bangladesh",
+              "label": "ChatGPT না Claude: কোনটা নেবেন"
+            }
+          ]
+        },
+        {
+          "heading": "শেয়ার্ড Claude অ্যাকাউন্ট কেন নেবেন না",
+          "paragraphs": [
+            "Anthropic-এর Consumer Terms অনুযায়ী অ্যাকাউন্টের লগইন বা API key অন্য কাউকে দেওয়া, অ্যাকাউন্ট অন্যকে ব্যবহার করতে দেওয়া বা সার্ভিস পুনরায় বিক্রি করা নিষেধ। শেয়ার্ড অ্যাকাউন্ট হঠাৎ বন্ধ হলে আপনার চ্যাট, প্রজেক্ট আর ফাইল হারাতে পারেন, আর আপনার লেখা অন্যরাও দেখতে পারে। তাই AI Premium Shop Claude শুধু আপনার নিজের অ্যাকাউন্টে চালু করে।"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "বাংলাদেশে Claude Pro-এর দাম কত?",
+          "a": "AI Premium Shop-এ Claude Pro এখন ৳৩,৪৯০ প্রতি মাস, আপনার নিজের অ্যাকাউন্টে। Anthropic-এর নিজের দাম মাসে $20। পেমেন্টের আগে WhatsApp-এ চূড়ান্ত দাম নিশ্চিত করা হয়।"
+        },
+        {
+          "q": "Claude Max-এর দাম কত?",
+          "a": "AI Premium Shop-এ Claude Max ৳১৭,০৯০ প্রতি মাস। Anthropic-এর দাম মাসে $100, এতে Pro-র ৫ গুণ ব্যবহার আর প্রতি মাসে $100 API ক্রেডিট থাকে।"
+        },
+        {
+          "q": "Claude Ultra কী, আর দাম কত?",
+          "a": "৩০ অক্টোবর ২০২৬ থেকে Max 20x-এর নতুন নাম Ultra। AI Premium Shop-এ ৳৩৪,১৯০ প্রতি মাস, Anthropic-এর দাম মাসে $200। সপ্তাহে Pro-র ১০ গুণ ব্যবহার আর মাসে $200 API ক্রেডিট পাওয়া যায়।"
+        },
+        {
+          "q": "Claude API-এর দাম বাংলাদেশে কত?",
+          "a": "Anthropic ডলারে প্রতি ১০ লাখ টোকেন হিসাবে বিল করে: Sonnet 5.5 ইনপুট $2 আর আউটপুট $10, Opus 5.5 $4 আর $20, Haiku 5.5 $0.10 আর $0.50 থেকে শুরু। AI Premium Shop শুধু একবারের সেটআপ ফি ৳২,৯৯০ নেয়, API ব্যবহারের বিল Anthropic আপনাকে করে।"
+        },
+        {
+          "q": "Claude Pro-তে কি API আছে?",
+          "a": "না। Pro-তে API আলাদা বিলে চলে। Max আর Ultra প্ল্যানে প্রতি মাসে যথাক্রমে $100 আর $200 API ক্রেডিট থাকে।"
+        },
+        {
+          "q": "bKash দিয়ে কি Claude কেনা যায়?",
+          "a": "হ্যাঁ। AI Premium Shop-এ bKash, Nagad, Rocket, Upay বা ব্যাংক ট্রান্সফারে টাকায় পেমেন্ট করা যায়। এগুলো AI Premium Shop-এর পেমেন্ট পদ্ধতি, Anthropic সরাসরি এগুলো নেয় না।"
+        },
+        {
+          "q": "বাংলাদেশে কি Claude চলে?",
+          "a": "হ্যাঁ। Anthropic যেসব দেশে Claude ব্যবহার করা যায় তার তালিকায় বাংলাদেশ রেখেছে।"
+        },
+        {
+          "q": "Claude Pro আর ChatGPT Plus-এর মধ্যে কোনটা নেব?",
+          "a": "লম্বা লেখা, বিশ্লেষণ আর কোডিংয়ে অনেকে Claude পছন্দ করেন, আর ছবি বানানো ও ভয়েস চ্যাটে ChatGPT এগিয়ে। আমাদের ChatGPT বনাম Claude গাইডে বিস্তারিত তুলনা আছে।"
         }
       ]
     }

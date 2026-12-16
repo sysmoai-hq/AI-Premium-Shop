@@ -1050,13 +1050,10 @@
           "billingCycle": "monthly",
           "deliveryType": "personal",
           "whatsIncluded": [
-            "Your own Anthropic account",
-            "Claude Opus 5",
-            "200K context",
-            "Full Claude Code",
-            "MCP integrations",
-            "Extended thinking",
-            "Priority support"
+            "Your own Claude account",
+            "More usage than Free",
+            "Claude Code and Cowork",
+            "Priority access in busy periods"
           ],
           "features": [
             "text",
@@ -1075,18 +1072,17 @@
           "inStock": true
         },
         {
-          "planName": "Max 5x",
+          "planName": "Max",
           "tierLevel": 4,
           "priceBDT": 17090,
           "officialUSD": 100,
           "billingCycle": "monthly",
           "deliveryType": "personal",
           "whatsIncluded": [
-            "5× Pro limits",
-            "1M token context",
-            "Persistent memory",
-            "Highest Claude Code access",
-            "Priority support"
+            "5x Pro usage every five hours and every week",
+            "Claude Code",
+            "USD 100 of Claude API credit each month",
+            "Priority access to new models"
           ],
           "features": [
             "text",
@@ -1106,18 +1102,17 @@
           "inStock": true
         },
         {
-          "planName": "Max 20x",
+          "planName": "Ultra",
           "tierLevel": 5,
           "priceBDT": 34190,
           "officialUSD": 200,
           "billingCycle": "monthly",
           "deliveryType": "personal",
           "whatsIncluded": [
-            "20× Pro limits",
-            "1M token context",
-            "Highest Claude Code",
-            "Persistent memory",
-            "Early feature access"
+            "10x Pro usage per week",
+            "No five-hour limit for verified accounts",
+            "Claude Code",
+            "USD 200 of Claude API credit each month"
           ],
           "features": [
             "text",
@@ -1140,16 +1135,15 @@
         {
           "planName": "Team",
           "tierLevel": 3,
-          "priceBDT": 5190,
-          "officialUSD": 30,
+          "priceBDT": 4290,
+          "officialUSD": 25,
           "billingCycle": "monthly",
           "deliveryType": "team",
           "whatsIncluded": [
             "Admin controls",
-            "Collaboration features",
             "Shared projects",
             "Central billing",
-            "Claude Opus 5"
+            "Pooled Claude API credit"
           ],
           "features": [
             "text",
@@ -1309,7 +1303,7 @@
       "officialUSD": 20,
       "tier": "Personal",
       "accessType": "personal",
-      "description": "Full personal Claude Pro. All models incl. Opus 5, extended thinking, Claude Code, 200K context.",
+      "description": "Claude Pro on your own account: more usage than Free, Claude Code and Cowork, priority access in busy periods and early access to new features. API usage is billed separately.",
       "capabilities": [
         "text",
         "code",
@@ -1321,7 +1315,7 @@
       "featured": true,
       "whatsappMsg": "Hi, I want Claude Pro Personal (৳3490/mo)",
       "status": "Active",
-      "descriptionBN": "Claude Pro — Opus 5 সহ সেরা রাইটিং ও কোডিং AI। Claude Code, ২০০K কনটেক্সট, MCP ইন্টিগ্রেশন।",
+      "descriptionBN": "Anthropic-এর Claude: লেখা, বিশ্লেষণ, গবেষণা আর কোডিংয়ের AI, সঙ্গে Claude Code। প্ল্যান চালু হয় আপনার নিজের Claude অ্যাকাউন্টে।",
       "useCases": [
         "বড় ডকুমেন্ট/রিপোর্ট বিশ্লেষণ (২০০K টোকেন কনটেক্সট)",
         "Claude Code দিয়ে ফুল-স্ট্যাক ডেভেলপমেন্ট",
@@ -1331,13 +1325,12 @@
       "whyBuyFromAIPS": "Anthropic সরাসরি বাংলাদেশি কার্ড নেয় না — AIPS-এ bKash/Nagad দিয়েই Claude Pro। ৩০ দিনের রিপ্লেসমেন্ট গ্যারান্টি।",
       "sourceUrl": "https://claude.com/pricing",
       "higherPlanUpsell": {
-        "targetPlan": "Claude Max 5x",
+        "targetPlan": "Claude Max",
         "whatYouUnlock": [
-          "5× usage limits",
-          "1M token context",
-          "Persistent memory",
-          "Highest Claude Code hours",
-          "Priority feature access"
+          "5x Pro usage every five hours and every week",
+          "USD 100 of Claude API credit each month",
+          "More Claude Code headroom",
+          "Priority access to new models and features"
         ]
       },
       "faq": [
@@ -1419,7 +1412,7 @@
       ],
       "estimatedDeliveryTime": "5-30 min",
       "deliveryMethod": "account-credentials",
-      "lastVerifiedDate": "2026-07-09",
+      "lastVerifiedDate": "2026-12-16",
       "seo": {
         "title": "Claude Pro price in Bangladesh — from ৳350/mo | AI Premium Shop",
         "metaDescription": "Claude Pro price in Bangladesh is from ৳599/month at AI Premium Shop. Pay with bKash or Nagad. Instant delivery 5-15 min. 30-day warranty.",
@@ -1460,7 +1453,7 @@
     },
     {
       "id": "claude-max-5x",
-      "name": "Claude Max 5x — Personal",
+      "name": "Claude Max — Personal",
       "slug": "claude-pro-bangladesh",
       "brand": "Claude",
       "brandSlug": "claude-pro-bangladesh",
@@ -1469,9 +1462,9 @@
       "category": "ai-assistant",
       "price": 17090,
       "officialUSD": 100,
-      "tier": "Max 5x",
+      "tier": "Max",
       "accessType": "personal",
-      "description": "Claude Max 5x. 5x Pro limits, 1M token context, persistent memory, priority access.",
+      "description": "Claude Max on your own account: 5x Pro usage every five hours and every week, Claude Code, priority access, and USD 100 of Claude API credit each month.",
       "capabilities": [
         "text",
         "code",
@@ -1481,9 +1474,9 @@
       ],
       "deliverySLA": "2-4 hours",
       "featured": false,
-      "whatsappMsg": "Hi, I want Claude Max 5x (৳17090/mo)",
+      "whatsappMsg": "Hi, I want Claude Max (৳17090/mo)",
       "status": "Active",
-      "descriptionBN": "Claude Pro — Opus 5 সহ সেরা রাইটিং ও কোডিং AI। Claude Code, ২০০K কনটেক্সট, MCP ইন্টিগ্রেশন।",
+      "descriptionBN": "Anthropic-এর Claude: লেখা, বিশ্লেষণ, গবেষণা আর কোডিংয়ের AI, সঙ্গে Claude Code। প্ল্যান চালু হয় আপনার নিজের Claude অ্যাকাউন্টে।",
       "useCases": [
         "বড় ডকুমেন্ট/রিপোর্ট বিশ্লেষণ (২০০K টোকেন কনটেক্সট)",
         "Claude Code দিয়ে ফুল-স্ট্যাক ডেভেলপমেন্ট",
@@ -1493,13 +1486,12 @@
       "whyBuyFromAIPS": "Anthropic সরাসরি বাংলাদেশি কার্ড নেয় না — AIPS-এ bKash/Nagad দিয়েই Claude Pro। ৩০ দিনের রিপ্লেসমেন্ট গ্যারান্টি।",
       "sourceUrl": "https://claude.com/pricing",
       "higherPlanUpsell": {
-        "targetPlan": "Claude Max 5x",
+        "targetPlan": "Claude Max",
         "whatYouUnlock": [
-          "5× usage limits",
-          "1M token context",
-          "Persistent memory",
-          "Highest Claude Code hours",
-          "Priority feature access"
+          "5x Pro usage every five hours and every week",
+          "USD 100 of Claude API credit each month",
+          "More Claude Code headroom",
+          "Priority access to new models and features"
         ]
       },
       "faq": [
@@ -1581,7 +1573,7 @@
       ],
       "estimatedDeliveryTime": "5-30 min",
       "deliveryMethod": "account-credentials",
-      "lastVerifiedDate": "2026-07-09",
+      "lastVerifiedDate": "2026-12-16",
       "seo": {
         "title": "Claude Pro price in Bangladesh — from ৳350/mo | AI Premium Shop",
         "metaDescription": "Claude Pro price in Bangladesh is from ৳599/month at AI Premium Shop. Pay with bKash or Nagad. Instant delivery 5-15 min. 30-day warranty.",
@@ -1622,7 +1614,7 @@
     },
     {
       "id": "claude-max-20x",
-      "name": "Claude Max 20x — Personal",
+      "name": "Claude Ultra — Personal",
       "slug": "claude-pro-bangladesh",
       "brand": "Claude",
       "brandSlug": "claude-pro-bangladesh",
@@ -1631,9 +1623,9 @@
       "category": "ai-assistant",
       "price": 34190,
       "officialUSD": 200,
-      "tier": "Max 20x",
+      "tier": "Ultra",
       "accessType": "personal",
-      "description": "Claude Max 20x. 20x Pro limits, highest Claude Code limits, priority access, early features.",
+      "description": "Claude Ultra (formerly Max 20x) on your own account: 10x Pro usage per week, no five-hour limit for verified accounts, Claude Code, and USD 200 of Claude API credit each month.",
       "capabilities": [
         "text",
         "code",
@@ -1643,9 +1635,9 @@
       ],
       "deliverySLA": "2-4 hours",
       "featured": false,
-      "whatsappMsg": "Hi, I want Claude Max 20x (৳34190/mo)",
+      "whatsappMsg": "Hi, I want Claude Ultra (৳34190/mo)",
       "status": "Active",
-      "descriptionBN": "Claude Pro — Opus 5 সহ সেরা রাইটিং ও কোডিং AI। Claude Code, ২০০K কনটেক্সট, MCP ইন্টিগ্রেশন।",
+      "descriptionBN": "Anthropic-এর Claude: লেখা, বিশ্লেষণ, গবেষণা আর কোডিংয়ের AI, সঙ্গে Claude Code। প্ল্যান চালু হয় আপনার নিজের Claude অ্যাকাউন্টে।",
       "useCases": [
         "বড় ডকুমেন্ট/রিপোর্ট বিশ্লেষণ (২০০K টোকেন কনটেক্সট)",
         "Claude Code দিয়ে ফুল-স্ট্যাক ডেভেলপমেন্ট",
@@ -1655,13 +1647,12 @@
       "whyBuyFromAIPS": "Anthropic সরাসরি বাংলাদেশি কার্ড নেয় না — AIPS-এ bKash/Nagad দিয়েই Claude Pro। ৩০ দিনের রিপ্লেসমেন্ট গ্যারান্টি।",
       "sourceUrl": "https://claude.com/pricing",
       "higherPlanUpsell": {
-        "targetPlan": "Claude Max 5x",
+        "targetPlan": "Claude Max",
         "whatYouUnlock": [
-          "5× usage limits",
-          "1M token context",
-          "Persistent memory",
-          "Highest Claude Code hours",
-          "Priority feature access"
+          "5x Pro usage every five hours and every week",
+          "USD 100 of Claude API credit each month",
+          "More Claude Code headroom",
+          "Priority access to new models and features"
         ]
       },
       "faq": [
@@ -1743,7 +1734,7 @@
       ],
       "estimatedDeliveryTime": "5-30 min",
       "deliveryMethod": "account-credentials",
-      "lastVerifiedDate": "2026-07-09",
+      "lastVerifiedDate": "2026-12-16",
       "seo": {
         "title": "Claude Pro price in Bangladesh — from ৳350/mo | AI Premium Shop",
         "metaDescription": "Claude Pro price in Bangladesh is from ৳599/month at AI Premium Shop. Pay with bKash or Nagad. Instant delivery 5-15 min. 30-day warranty.",
@@ -1791,8 +1782,8 @@
       "provider": "Anthropic",
       "brandColor": "#d97706",
       "category": "ai-assistant",
-      "price": 5190,
-      "officialUSD": 30,
+      "price": 4290,
+      "officialUSD": 25,
       "tier": "Team",
       "accessType": "personal",
       "description": "Claude Team seat. All Pro features + admin controls, collaboration, shared projects, central billing.",
@@ -1805,9 +1796,9 @@
       ],
       "deliverySLA": "2-12 hours",
       "featured": false,
-      "whatsappMsg": "Hi, I want Claude Team (৳5190/seat/mo)",
+      "whatsappMsg": "Hi, I want Claude Team (৳4290/seat/mo)",
       "status": "Active",
-      "descriptionBN": "Claude Pro — Opus 5 সহ সেরা রাইটিং ও কোডিং AI। Claude Code, ২০০K কনটেক্সট, MCP ইন্টিগ্রেশন।",
+      "descriptionBN": "Anthropic-এর Claude: লেখা, বিশ্লেষণ, গবেষণা আর কোডিংয়ের AI, সঙ্গে Claude Code। প্ল্যান চালু হয় আপনার নিজের Claude অ্যাকাউন্টে।",
       "useCases": [
         "বড় ডকুমেন্ট/রিপোর্ট বিশ্লেষণ (২০০K টোকেন কনটেক্সট)",
         "Claude Code দিয়ে ফুল-স্ট্যাক ডেভেলপমেন্ট",
@@ -1817,13 +1808,12 @@
       "whyBuyFromAIPS": "Anthropic সরাসরি বাংলাদেশি কার্ড নেয় না — AIPS-এ bKash/Nagad দিয়েই Claude Pro। ৩০ দিনের রিপ্লেসমেন্ট গ্যারান্টি।",
       "sourceUrl": "https://claude.com/pricing",
       "higherPlanUpsell": {
-        "targetPlan": "Claude Max 5x",
+        "targetPlan": "Claude Max",
         "whatYouUnlock": [
-          "5× usage limits",
-          "1M token context",
-          "Persistent memory",
-          "Highest Claude Code hours",
-          "Priority feature access"
+          "5x Pro usage every five hours and every week",
+          "USD 100 of Claude API credit each month",
+          "More Claude Code headroom",
+          "Priority access to new models and features"
         ]
       },
       "faq": [
@@ -1905,7 +1895,7 @@
       ],
       "estimatedDeliveryTime": "5-30 min",
       "deliveryMethod": "account-credentials",
-      "lastVerifiedDate": "2026-07-09",
+      "lastVerifiedDate": "2026-12-16",
       "seo": {
         "title": "Claude Pro price in Bangladesh — from ৳350/mo | AI Premium Shop",
         "metaDescription": "Claude Pro price in Bangladesh is from ৳599/month at AI Premium Shop. Pay with bKash or Nagad. Instant delivery 5-15 min. 30-day warranty.",
@@ -18898,7 +18888,16 @@
         }
       ],
       "priceBasis": "provider USD 125 per month, monthly billing (read 2026-12-04); Owner price decision, Emon Hossain in chat on 2026-12-04 (asked 'Add the 88 missing approved products to AIPS at its stricter price rule?', answered 'Yes, add them'): AIPS stricter September profit_rule price: BDT 21540",
-      "familyName": "Claude"
+      "familyName": "Claude",
+      "higherPlanUpsell": {
+        "targetPlan": "Claude Max",
+        "whatYouUnlock": [
+          "5x Pro usage every five hours and every week",
+          "USD 100 of Claude API credit each month",
+          "More Claude Code headroom",
+          "Priority access to new models and features"
+        ]
+      }
     },
     {
       "id": "opusclip-starter-personal",

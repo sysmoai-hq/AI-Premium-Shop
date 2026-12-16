@@ -21,7 +21,7 @@ test("Claude Pro V2 removes shared Anthropic commerce and separates provider ref
   const main = page.getByRole("main");
   const text = await main.innerText();
   expect(text).toContain("$20/month or $200/year");
-  expect(text).toContain("$100/month for Max 5x or $200/month for Max 20x");
+  expect(text).toContain("$100/month for Max; $200/month for Ultra (formerly Max 20x)");
   expect(text).toContain("bKash");
   expect(text).toContain("Nagad");
   expect(text).toMatch(/৳[0-9,]+\/month/);
@@ -104,7 +104,7 @@ test("GO4 sitemap lastmod changes only the two material Tier-A routes", async ({
   expect(xml).not.toContain("<priority>");
 });
 
-for (const [path, id, count] of [["/claude-pro-bangladesh", "claude-pro-faq", 8], ["/gemini-advanced-bangladesh", "google-ai-pro-faq", 7]] as const) {
+for (const [path, id, count] of [["/claude-pro-bangladesh", "claude-pro-faq", 12], ["/gemini-advanced-bangladesh", "google-ai-pro-faq", 7]] as const) {
   test(`${path} answers buyer questions with the listed price and no shared wording`, async ({ page }) => {
     await page.goto(path);
     const section = page.locator(`section[aria-labelledby="${id}"]`);
