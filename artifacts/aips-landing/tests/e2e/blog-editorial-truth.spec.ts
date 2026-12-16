@@ -41,9 +41,10 @@ test("all governed blog definitions are unique, concise and free of legacy claim
   // 19 short decision guides + 5 long-form Cartesia articles (2026-11-27) + the student Google AI Plus guide (2026-12-02)
   // + the ChatGPT mod APK safety guide and the Bangla text to speech guide (2026-12-04)
   // + three Bangla tutorials: ChatGPT, Gemini, Canva background remover (2026-12-04)
-  // + eight Bangla AI-service guides that lead to /services packages (2026-12-11).
-  expect(definitions.posts).toHaveLength(38);
-  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(38);
+  // + eight Bangla AI-service guides that lead to /services packages (2026-12-11)
+  // + the Bangla Claude Pro/Max/Ultra/API price guide (2026-12-16).
+  expect(definitions.posts).toHaveLength(39);
+  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(39);
   for (const post of definitions.posts) {
     expect(post.title.length, `${post.slug} title length`).toBeLessThanOrEqual(70);
     expect(post.description.length, `${post.slug} description length`).toBeLessThanOrEqual(170);
@@ -56,7 +57,8 @@ test("all governed blog definitions are unique, concise and free of legacy claim
 test("service guides point their call to action at a real service package", async ({ page, request }) => {
   const services = JSON.parse(fs.readFileSync(path.join(APP, "data/services.json"), "utf8")).services as { slug: string; name: string }[];
   const guides = definitions.posts.filter((post: { serviceSlugs?: string[] }) => post.serviceSlugs?.length);
-  expect(guides).toHaveLength(8);
+  // 8 service guides plus the English and Bangla Claude price guides (Claude API Setup).
+  expect(guides).toHaveLength(10);
   for (const guide of guides) {
     for (const slug of guide.serviceSlugs) expect(services.some((service) => service.slug === slug), `${guide.slug}: ${slug}`).toBe(true);
     const html = await (await request.get(`/blog/${guide.slug}/index.html`)).text();

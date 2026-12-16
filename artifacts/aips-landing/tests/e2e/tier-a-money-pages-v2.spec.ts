@@ -6,7 +6,7 @@ const BLOCKED = [
   "lifetime support", "guaranteed activation", "guaranteed delivery",
 ];
 
-const CLAUDE_DESCRIPTION = "Claude AI pricing in Bangladesh: compare the AI Premium Shop Claude Pro subscription, Anthropic's $20/month Pro reference, bKash/Nagad and buying checks.";
+const CLAUDE_DESCRIPTION = "Claude Pro, Max and Ultra prices in Bangladesh, Anthropic's USD plan prices, Claude API prices and monthly API credits, paid via bKash or Nagad.";
 const GOOGLE_DESCRIPTION = "Gemini Pro (Google AI Pro) price in Bangladesh: the current AI Premium Shop listing in BDT, bKash or Nagad payment, Google's plan facts and FAQ.";
 
 function assertBlockedAbsent(text: string) {
@@ -16,7 +16,7 @@ function assertBlockedAbsent(text: string) {
 
 test("Claude Pro V2 removes shared Anthropic commerce and separates provider references", async ({ page }) => {
   await page.goto("/claude-pro-bangladesh", { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { level: 1, name: "Claude Pro subscription and pricing in Bangladesh, paid via bKash" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Claude Pro, Max and Ultra price in Bangladesh, paid via bKash" })).toBeVisible();
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", CLAUDE_DESCRIPTION);
   const main = page.getByRole("main");
   const text = await main.innerText();
@@ -59,7 +59,7 @@ test("Claude crawler artifact matches V2 evidence and contains no shared offer",
   expect(response.ok()).toBeTruthy();
   const html = await response.text();
   const lower = html.toLowerCase();
-  expect(html).toContain("<title>Claude Pro Subscription in Bangladesh via bKash | AI Premium Shop</title>");
+  expect(html).toContain("<title>Claude Pro, Max &amp; Ultra Price in Bangladesh | AI Premium Shop</title>");
   expect(html).toContain(`<meta name="description" content="${CLAUDE_DESCRIPTION}" />`);
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/claude-pro-bangladesh"');
   expect(html).toContain("$20/month or $200/year");
