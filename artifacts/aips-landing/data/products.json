@@ -2000,18 +2000,18 @@
     },
     {
       "id": "supergrok-lite-personal",
-      "name": "SuperGrok Lite — Personal",
+      "name": "Grok Plus — Personal",
       "slug": "supergrok-bangladesh",
       "brand": "Grok",
       "brandSlug": "supergrok-bangladesh",
       "provider": "xAI",
       "brandColor": "#000000",
       "category": "ai-assistant",
-      "price": 1699,
-      "officialUSD": 10,
-      "tier": "Lite",
+      "price": 1690,
+      "officialUSD": 8,
+      "tier": "Plus",
       "accessType": "personal",
-      "description": "SuperGrok Lite. Grok 4, AI image & video gen, 2x longer chat, AI agent.",
+      "description": "Grok Plus on your own account: a shared usage pool across Grok Chat, Grok Build and the Grok API, plus X Premium benefits such as the checkmark and fewer ads.",
       "capabilities": [
         "text",
         "code",
@@ -2023,7 +2023,7 @@
       ],
       "deliverySLA": "2-4 hours",
       "featured": false,
-      "whatsappMsg": "Hi, I want SuperGrok Lite (৳1699/mo)",
+      "whatsappMsg": "Hi, I want Grok Plus (৳1690/mo)",
       "status": "Active",
       "descriptionBN": "SuperGrok — Grok 4.0 সম্পূর্ণ মডেল সহ রিয়ল-টাইম X/Twitter ডেটা। আধুনিক ট্লিংড এনালাসিস এবং ডীপ রিসার্চ সহ পান। bKash দিয়ে পে করুন।",
       "useCases": [
@@ -2034,7 +2034,7 @@
         "ভারত এবং বাংলাদেশ নিউস এবং সার্বে"
       ],
       "whyBuyFromAIPS": "International card ছাড়াই bKash/Nagad দিয়ে পে করুন। তাত্ক্ষণিক সময়ে ডেলিভারি এবং সাপোর্ট।",
-      "sourceUrl": "https://x.com/i/grok",
+      "sourceUrl": "https://grok.com/pricing",
       "faq": [
         {
           "q": "Is SuperGrok Lite — Personal safe to buy through AI Premium Shop?",
@@ -2058,11 +2058,12 @@
         "Delivery in 2-4 hours",
         "30-day replacement guarantee",
         "Real human WhatsApp support, not a bot"
-      ]
+      ],
+      "lastVerifiedDate": "2026-12-17"
     },
     {
       "id": "supergrok-personal",
-      "name": "SuperGrok — Personal",
+      "name": "Grok Premium (SuperGrok) — Personal",
       "slug": "supergrok-bangladesh",
       "brand": "Grok",
       "brandSlug": "supergrok-bangladesh",
@@ -2071,9 +2072,9 @@
       "category": "ai-assistant",
       "price": 5190,
       "officialUSD": 30,
-      "tier": "Standard",
+      "tier": "Premium",
       "accessType": "personal",
-      "description": "Full SuperGrok. Grok 4.1 unlimited, DeepSearch, HD images & 30s video, 4x AI agents, real-time X data.",
+      "description": "Grok Premium, the plan many buyers know as SuperGrok, on your own account: 4x Plus usage, the latest Grok models, image and video generation, Grok Bot and cloud agents.",
       "capabilities": [
         "text",
         "code",
@@ -2085,7 +2086,7 @@
       ],
       "deliverySLA": "2-4 hours",
       "featured": true,
-      "whatsappMsg": "Hi, I want SuperGrok (৳5190/mo)",
+      "whatsappMsg": "Hi, I want Grok Premium / SuperGrok (৳5190/mo)",
       "status": "Active",
       "descriptionBN": "SuperGrok — Grok 4.0 সম্পূর্ণ মডেল সহ রিয়ল-টাইম X/Twitter ডেটা। আধুনিক ট্লিংড এনালাসিস এবং ডীপ রিসার্চ সহ পান। bKash দিয়ে পে করুন।",
       "useCases": [
@@ -2096,7 +2097,86 @@
         "ভারত এবং বাংলাদেশ নিউস এবং সার্বে"
       ],
       "whyBuyFromAIPS": "International card ছাড়াই bKash/Nagad দিয়ে পে করুন। তাত্ক্ষণিক সময়ে ডেলিভারি এবং সাপোর্ট।",
-      "sourceUrl": "https://x.com/i/grok"
+      "sourceUrl": "https://grok.com/pricing",
+      "lastVerifiedDate": "2026-12-17"
+    },
+    {
+      "id": "supergrok-super-personal",
+      "name": "Grok Super — Personal",
+      "slug": "supergrok-bangladesh",
+      "brand": "Grok",
+      "brandSlug": "supergrok-bangladesh",
+      "provider": "xAI",
+      "brandColor": "#000000",
+      "category": "ai-assistant",
+      "price": 17090,
+      "officialUSD": 100,
+      "tier": "Super",
+      "accessType": "personal",
+      "description": "Grok Super on your own account: 15x Plus usage, higher limits, early access to new features and faster responses at busy times.",
+      "capabilities": [
+        "text",
+        "code",
+        "vision",
+        "search",
+        "image-gen",
+        "video-gen",
+        "agents"
+      ],
+      "deliverySLA": "2-4 hours",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Grok Super (৳17090/mo)",
+      "status": "Active",
+      "descriptionBN": "SuperGrok — Grok 4.0 সম্পূর্ণ মডেল সহ রিয়ল-টাইম X/Twitter ডেটা। আধুনিক ট্লিংড এনালাসিস এবং ডীপ রিসার্চ সহ পান। bKash দিয়ে পে করুন।",
+      "useCases": [
+        "X/Twitter তথ্য এনালাসিস এবং ট্রেন্ড এলার্ট",
+        "রিয়ল-টাইম নিউস সামারি এবং সিংথেসিস",
+        "বিদ্যুত প্রেসারেশন এবং সোশ্যাল মেডিয়া",
+        "সিভিলার নাকামুলার এবং পালিটিক্যাল এনালাসিস",
+        "ভারত এবং বাংলাদেশ নিউস এবং সার্বে"
+      ],
+      "whyBuyFromAIPS": "International card ছাড়াই bKash/Nagad দিয়ে পে করুন। তাত্ক্ষণিক সময়ে ডেলিভারি এবং সাপোর্ট।",
+      "sourceUrl": "https://grok.com/pricing",
+      "lastVerifiedDate": "2026-12-17"
+    },
+    {
+      "id": "supergrok-ultra-personal",
+      "name": "Grok Ultra — Personal",
+      "slug": "supergrok-bangladesh",
+      "brand": "Grok",
+      "brandSlug": "supergrok-bangladesh",
+      "provider": "xAI",
+      "brandColor": "#000000",
+      "category": "ai-assistant",
+      "price": 34190,
+      "officialUSD": 200,
+      "tier": "Ultra",
+      "accessType": "personal",
+      "description": "Grok Ultra on your own account: 50x Plus usage, the highest limits, earliest feature access, priority at busy times and a team of experts for hard questions.",
+      "capabilities": [
+        "text",
+        "code",
+        "vision",
+        "search",
+        "image-gen",
+        "video-gen",
+        "agents"
+      ],
+      "deliverySLA": "2-4 hours",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Grok Ultra (৳34190/mo)",
+      "status": "Active",
+      "descriptionBN": "SuperGrok — Grok 4.0 সম্পূর্ণ মডেল সহ রিয়ল-টাইম X/Twitter ডেটা। আধুনিক ট্লিংড এনালাসিস এবং ডীপ রিসার্চ সহ পান। bKash দিয়ে পে করুন।",
+      "useCases": [
+        "X/Twitter তথ্য এনালাসিস এবং ট্রেন্ড এলার্ট",
+        "রিয়ল-টাইম নিউস সামারি এবং সিংথেসিস",
+        "বিদ্যুত প্রেসারেশন এবং সোশ্যাল মেডিয়া",
+        "সিভিলার নাকামুলার এবং পালিটিক্যাল এনালাসিস",
+        "ভারত এবং বাংলাদেশ নিউস এবং সার্বে"
+      ],
+      "whyBuyFromAIPS": "International card ছাড়াই bKash/Nagad দিয়ে পে করুন। তাত্ক্ষণিক সময়ে ডেলিভারি এবং সাপোর্ট।",
+      "sourceUrl": "https://grok.com/pricing",
+      "lastVerifiedDate": "2026-12-17"
     },
     {
       "id": "perplexity-pro-shared",

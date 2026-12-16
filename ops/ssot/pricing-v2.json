@@ -277,7 +277,7 @@
     {"id":"google-ai-pro","pattern":"google ai pro|gemini advanced","allowed_usd":[19.99,20]},
     {"id":"google-ai-ultra","pattern":"google ai ultra","allowed_usd":[100,200]},
     {"id":"perplexity","pattern":"perplexity","allowed_usd":[20,40,200,325]},
-    {"id":"supergrok","pattern":"supergrok","allowed_usd":[30,100]},
+    {"id":"supergrok","pattern":"supergrok","allowed_usd":[8,30,100,200],"approval_note":"xAI plans on grok.com/pricing (checked 2026-12-17): Plus USD 8, Premium USD 30, Super USD 100, Ultra USD 200 a month. Owner direction, Emon Hossain on 2026-12-16 and 2026-12-17 (set prices from cost and market; AIPS profit-floor method)."},
     {"id":"microsoft-365","pattern":"microsoft 365","allowed_usd":[9.99,12.99,19.99,25.2,28.2,38.4]},
     {"id":"github-copilot","pattern":"github copilot","allowed_usd":[10,19,39,100]},
     {"id":"cursor","pattern":"cursor","allowed_usd":[20,40,60,120,200]},

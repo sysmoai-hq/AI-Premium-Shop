@@ -100,7 +100,7 @@
     {
       "rank": 6,
       "key": "grok",
-      "tool": "SuperGrok",
+      "tool": "Grok (SuperGrok)",
       "productSlug": "supergrok-bangladesh",
       "enRoute": "/supergrok-bangladesh",
       "route": "/supergrok-bangladesh-bn",
