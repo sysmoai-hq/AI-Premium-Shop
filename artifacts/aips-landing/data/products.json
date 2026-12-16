@@ -21753,6 +21753,426 @@
       ],
       "priceBasis": "provider USD 11 per month (softsuper/UTSHO catalog record, checked 2026-12-04); Owner price decision, Emon Hossain on 2026-12-14 (AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor; 39-tool catalog addition): BDT 2190",
       "familyName": "Yoodli"
+    },
+    {
+      "id": "supabase-pro-personal",
+      "name": "Supabase Pro",
+      "slug": "supabase-bangladesh",
+      "brand": "Supabase",
+      "brandSlug": "supabase-bangladesh",
+      "provider": "Supabase",
+      "brandColor": "#3ECF8E",
+      "category": "ai-code",
+      "price": 4290,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "Hosted Postgres database with authentication, file storage and APIs for building apps. The Pro plan runs on your own Supabase account; features, limits and prices are set by Supabase and can change.",
+      "descriptionBN": "Supabase Pro — আপনার নিজের অ্যাকাউন্টে। লগইন, ফাইল স্টোরেজ, সার্ভার ফাংশন ও লাইভ ডেটাসহ ওপেন সোর্স Postgres ডেভেলপমেন্ট প্ল্যাটফর্ম।",
+      "capabilities": [
+        "Store orders and customers for a small web shop",
+        "Add email or social login to an app",
+        "Keep product images and user uploads"
+      ],
+      "useCases": [
+        "Store orders and customers for a small web shop",
+        "Add email or social login to an app",
+        "Keep product images and user uploads"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Supabase Pro (৳4290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://supabase.com",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for Supabase Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Supabase Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Supabase Pro?",
+          "a": "Free projects pause after a week without activity."
+        }
+      ],
+      "familyName": "Supabase",
+      "officialUSD": 25,
+      "priceBasis": "provider USD 25 per month (official pricing page, checked 2026-12-16); Owner direction, Emon Hossain on 2026-12-16 (complete the missing UTSHO demand tools; AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor): BDT 4290"
+    },
+    {
+      "id": "calendly-standard-personal",
+      "name": "Calendly Standard",
+      "slug": "calendly-bangladesh",
+      "brand": "Calendly",
+      "brandSlug": "calendly-bangladesh",
+      "provider": "Calendly",
+      "brandColor": "#006BFF",
+      "category": "ai-workspace",
+      "price": 2290,
+      "tier": "Standard",
+      "accessType": "personal",
+      "description": "Lets people book meetings from a shared link based on your free calendar times. The Standard plan runs on your own Calendly account; features, limits and prices are set by Calendly and can change.",
+      "descriptionBN": "Calendly Standard — আপনার নিজের অ্যাকাউন্টে। AI ফিচারসহ মিটিং শিডিউলিং টুল, যার মাধ্যমে অন্যরা আপনার সময় বুক করতে পারেন।",
+      "capabilities": [
+        "Share a booking link for client consultations",
+        "Collect payment when a session is booked",
+        "Send automatic meeting reminders"
+      ],
+      "useCases": [
+        "Share a booking link for client consultations",
+        "Collect payment when a session is booked",
+        "Send automatic meeting reminders"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Calendly Standard (৳2290/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://calendly.com",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for Calendly Standard?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Calendly Standard?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Calendly Standard?",
+          "a": "Free plan allows only one event type."
+        }
+      ],
+      "familyName": "Calendly",
+      "officialUSD": 12,
+      "priceBasis": "provider USD 12 per month (UTSHO Master Database record verified against the official pricing page 2026-11-27, rechecked 2026-12-16); Owner direction, Emon Hossain on 2026-12-16 (complete the missing UTSHO demand tools; AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor): BDT 2290"
+    },
+    {
+      "id": "membership-io-start-personal",
+      "name": "Membership.io Start",
+      "slug": "membership-io-bangladesh",
+      "brand": "Membership.io",
+      "brandSlug": "membership-io-bangladesh",
+      "provider": "Membership.io",
+      "brandColor": "#111827",
+      "category": "ai-workspace",
+      "price": 8390,
+      "tier": "Start",
+      "accessType": "personal",
+      "description": "Platform for running paid memberships and communities with a searchable content library. The Start plan runs on your own Membership.io account; features, limits and prices are set by Membership.io and can change.",
+      "descriptionBN": "Membership.io Start — আপনার নিজের অ্যাকাউন্টে। নিজস্ব ব্র্যান্ডে পেইড মেম্বারশিপ, কোর্স, কোচিং ও কমিউনিটি পরিচালনার প্ল্যাটফর্ম।",
+      "capabilities": [
+        "Sell a members-only content library",
+        "Organize recorded classes",
+        "Run a paid community"
+      ],
+      "useCases": [
+        "Sell a members-only content library",
+        "Organize recorded classes",
+        "Run a paid community"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Membership.io Start (৳8390/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://membership.io",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for Membership.io Start?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Membership.io Start?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Membership.io Start?",
+          "a": "Monthly cost is high for a new creator."
+        }
+      ],
+      "familyName": "Membership.io",
+      "officialUSD": 49,
+      "priceBasis": "provider USD 49 per month (UTSHO Master Database record verified against the official pricing page 2026-11-27, rechecked 2026-12-16); Owner direction, Emon Hossain on 2026-12-16 (complete the missing UTSHO demand tools; AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor): BDT 8390"
+    },
+    {
+      "id": "timeos-pro-personal",
+      "name": "timeOS Pro",
+      "slug": "timeos-bangladesh",
+      "brand": "timeOS",
+      "brandSlug": "timeos-bangladesh",
+      "provider": "timeOS",
+      "brandColor": "#111827",
+      "category": "ai-workspace",
+      "price": 4990,
+      "tier": "Pro",
+      "accessType": "personal",
+      "description": "An AI meeting notetaker that records meetings, writes notes in 60+ languages and drafts follow-ups. The Pro plan runs on your own timeOS account; features, limits and prices are set by timeOS and can change.",
+      "descriptionBN": "timeOS Pro — আপনার নিজের অ্যাকাউন্টে। মিটিং রেকর্ডার, যার সাইটে এখন Timeless নাম; এটি কথোপকথন লিখিত রূপে এনে সারসংক্ষেপ ও ডকুমেন্ট বানায়।",
+      "capabilities": [
+        "Capture notes from client calls",
+        "Draft follow-up emails after meetings",
+        "Search past conversations"
+      ],
+      "useCases": [
+        "Capture notes from client calls",
+        "Draft follow-up emails after meetings",
+        "Search past conversations"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want timeOS Pro (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.timeless.day",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for timeOS Pro?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for timeOS Pro?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying timeOS Pro?",
+          "a": "Free plan stops at five meetings."
+        }
+      ],
+      "familyName": "timeOS",
+      "officialUSD": 29,
+      "priceBasis": "provider USD 29 per month (UTSHO Master Database record verified against the official pricing page 2026-11-27, rechecked 2026-12-16); Owner direction, Emon Hossain on 2026-12-16 (complete the missing UTSHO demand tools; AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor): BDT 4990"
+    },
+    {
+      "id": "superhuman-starter-personal",
+      "name": "Superhuman Starter",
+      "slug": "superhuman-bangladesh",
+      "brand": "Superhuman",
+      "brandSlug": "superhuman-bangladesh",
+      "provider": "Superhuman",
+      "brandColor": "#111827",
+      "category": "ai-workspace",
+      "price": null,
+      "tier": "Starter",
+      "accessType": "personal",
+      "description": "A fast email app with AI writing and triage. The Starter plan runs on your own Superhuman account; features, limits and prices are set by Superhuman and can change.",
+      "descriptionBN": "Superhuman Starter — আপনার নিজের অ্যাকাউন্টে। AI দিয়ে লেখা ও ইনবক্স গোছানোর সুবিধাসহ ইমেইল অ্যাপ।",
+      "capabilities": [
+        "Clear a busy inbox faster",
+        "Draft replies with AI",
+        "Follow up on unanswered emails"
+      ],
+      "useCases": [
+        "Clear a busy inbox faster",
+        "Draft replies with AI",
+        "Follow up on unanswered emails"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Superhuman Starter from AI Premium Shop. Please confirm the current price, plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://superhuman.com",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for Superhuman Starter?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Superhuman Starter?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Superhuman Starter?",
+          "a": "Expensive compared with built-in email."
+        }
+      ],
+      "familyName": "Superhuman",
+      "requestPrice": true
+    },
+    {
+      "id": "huru-ai-personal",
+      "name": "Huru Personal",
+      "slug": "huru-ai-bangladesh",
+      "brand": "Huru",
+      "brandSlug": "huru-ai-bangladesh",
+      "provider": "Huru",
+      "brandColor": "#111827",
+      "category": "ai-assistant",
+      "price": null,
+      "tier": "Personal",
+      "accessType": "personal",
+      "description": "An AI mock interview tool that asks role-specific questions and scores your answers. The plan runs on your own Huru account; features, limits and prices are set by Huru and can change.",
+      "descriptionBN": "Huru Personal — আপনার নিজের অ্যাকাউন্টে। চাকরিপ্রার্থীদের জন্য AI ইন্টারভিউ অনুশীলন টুল, যা অনুশীলনের উত্তরে নম্বর দেয়।",
+      "capabilities": [
+        "Practise interviews before applying",
+        "Get scored feedback on each answer",
+        "Prepare role-specific questions"
+      ],
+      "useCases": [
+        "Practise interviews before applying",
+        "Get scored feedback on each answer",
+        "Prepare role-specific questions"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want Huru Personal from AI Premium Shop. Please confirm the current price, plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://huru.ai",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for Huru Personal?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for Huru Personal?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying Huru Personal?",
+          "a": "Listed interview languages are English, Spanish, Portuguese, German and French, not Bangla."
+        }
+      ],
+      "familyName": "Huru",
+      "requestPrice": true
+    },
+    {
+      "id": "jobcopilot-personal",
+      "name": "JobCopilot Personal",
+      "slug": "jobcopilot-bangladesh",
+      "brand": "JobCopilot",
+      "brandSlug": "jobcopilot-bangladesh",
+      "provider": "JobCopilot",
+      "brandColor": "#111827",
+      "category": "ai-assistant",
+      "price": null,
+      "tier": "Personal",
+      "accessType": "personal",
+      "description": "Searches for matching jobs and fills in applications automatically. The plan runs on your own JobCopilot account; features, limits and prices are set by JobCopilot and can change.",
+      "descriptionBN": "JobCopilot Personal — আপনার নিজের অ্যাকাউন্টে। চাকরির বিজ্ঞপ্তি খুঁজে স্বয়ংক্রিয়ভাবে আবেদন ফর্ম পূরণ করে দেওয়ার টুল।",
+      "capabilities": [
+        "Apply to many remote jobs with one profile",
+        "Tailor a resume for each application",
+        "Track applications in one place"
+      ],
+      "useCases": [
+        "Apply to many remote jobs with one profile",
+        "Tailor a resume for each application",
+        "Track applications in one place"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want JobCopilot Personal from AI Premium Shop. Please confirm the current price, plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://jobcopilot.com",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for JobCopilot Personal?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for JobCopilot Personal?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying JobCopilot Personal?",
+          "a": "Actual billed amounts are visible only after signing up."
+        }
+      ],
+      "familyName": "JobCopilot",
+      "requestPrice": true
+    },
+    {
+      "id": "thoughtspot-essentials-personal",
+      "name": "ThoughtSpot Essentials",
+      "slug": "thoughtspot-bangladesh",
+      "brand": "ThoughtSpot",
+      "brandSlug": "thoughtspot-bangladesh",
+      "provider": "ThoughtSpot",
+      "brandColor": "#111827",
+      "category": "ai-workspace",
+      "price": null,
+      "tier": "Essentials",
+      "accessType": "personal",
+      "description": "Business analytics platform where users ask questions of company data in plain language. The Essentials plan runs on your own ThoughtSpot account; features, limits and prices are set by ThoughtSpot and can change.",
+      "descriptionBN": "ThoughtSpot Essentials — আপনার নিজের অ্যাকাউন্টে। ব্যবসায়িক অ্যানালিটিকস প্ল্যাটফর্ম, যেখানে প্রতিষ্ঠানের ডেটা নিয়ে সাধারণ ভাষায় প্রশ্ন করা যায়।",
+      "capabilities": [
+        "Ask sales questions in natural language",
+        "Build dashboards on warehouse data",
+        "Set alerts on key numbers"
+      ],
+      "useCases": [
+        "Ask sales questions in natural language",
+        "Build dashboards on warehouse data",
+        "Set alerts on key numbers"
+      ],
+      "deliverySLA": "Confirmed on WhatsApp",
+      "featured": false,
+      "whatsappMsg": "Hi, I want ThoughtSpot Essentials from AI Premium Shop. Please confirm the current price, plan, availability and next steps.",
+      "status": "Active",
+      "sourceUrl": "https://www.thoughtspot.com",
+      "lastVerifiedDate": "2026-12-16",
+      "uniqueSellingPoints": [
+        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
+        "Delivery timing confirmed on WhatsApp before you pay",
+        "Real human WhatsApp support, not a bot"
+      ],
+      "faq": [
+        {
+          "q": "What payment methods can I use for ThoughtSpot Essentials?",
+          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
+        },
+        {
+          "q": "How long does delivery take for ThoughtSpot Essentials?",
+          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
+        },
+        {
+          "q": "What should I know before buying ThoughtSpot Essentials?",
+          "a": "Per-user plans are billed annually."
+        }
+      ],
+      "familyName": "ThoughtSpot",
+      "requestPrice": true
     }
   ]
 }
