@@ -21914,59 +21914,6 @@
       "priceBasis": "provider USD 49 per month (UTSHO Master Database record verified against the official pricing page 2026-11-27, rechecked 2026-12-16); Owner direction, Emon Hossain on 2026-12-16 (complete the missing UTSHO demand tools; AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor): BDT 8390"
     },
     {
-      "id": "timeos-pro-personal",
-      "name": "timeOS Pro",
-      "slug": "timeos-bangladesh",
-      "brand": "timeOS",
-      "brandSlug": "timeos-bangladesh",
-      "provider": "timeOS",
-      "brandColor": "#111827",
-      "category": "ai-workspace",
-      "price": 4990,
-      "tier": "Pro",
-      "accessType": "personal",
-      "description": "An AI meeting notetaker that records meetings, writes notes in 60+ languages and drafts follow-ups. The Pro plan runs on your own timeOS account; features, limits and prices are set by timeOS and can change.",
-      "descriptionBN": "timeOS Pro — আপনার নিজের অ্যাকাউন্টে। মিটিং রেকর্ডার, যার সাইটে এখন Timeless নাম; এটি কথোপকথন লিখিত রূপে এনে সারসংক্ষেপ ও ডকুমেন্ট বানায়।",
-      "capabilities": [
-        "Capture notes from client calls",
-        "Draft follow-up emails after meetings",
-        "Search past conversations"
-      ],
-      "useCases": [
-        "Capture notes from client calls",
-        "Draft follow-up emails after meetings",
-        "Search past conversations"
-      ],
-      "deliverySLA": "Confirmed on WhatsApp",
-      "featured": false,
-      "whatsappMsg": "Hi, I want timeOS Pro (৳4990/mo) from AI Premium Shop. Please confirm the current plan, availability and next steps.",
-      "status": "Active",
-      "sourceUrl": "https://www.timeless.day",
-      "lastVerifiedDate": "2026-12-16",
-      "uniqueSellingPoints": [
-        "Pay in Taka with bKash, Nagad, Rocket, Upay or bank transfer",
-        "Delivery timing confirmed on WhatsApp before you pay",
-        "Real human WhatsApp support, not a bot"
-      ],
-      "faq": [
-        {
-          "q": "What payment methods can I use for timeOS Pro?",
-          "a": "bKash, Nagad, Rocket, Upay or bank transfer, in Taka."
-        },
-        {
-          "q": "How long does delivery take for timeOS Pro?",
-          "a": "Delivery timing is confirmed on WhatsApp before payment, because provider setup time varies by plan."
-        },
-        {
-          "q": "What should I know before buying timeOS Pro?",
-          "a": "Free plan stops at five meetings."
-        }
-      ],
-      "familyName": "timeOS",
-      "officialUSD": 29,
-      "priceBasis": "provider USD 29 per month (UTSHO Master Database record verified against the official pricing page 2026-11-27, rechecked 2026-12-16); Owner direction, Emon Hossain on 2026-12-16 (complete the missing UTSHO demand tools; AIPS profit-floor method, ops/ssot/pricing-v2.json profit_floor): BDT 4990"
-    },
-    {
       "id": "superhuman-starter-personal",
       "name": "Superhuman Starter",
       "slug": "superhuman-bangladesh",

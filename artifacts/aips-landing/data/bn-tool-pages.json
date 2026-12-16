@@ -442,9 +442,9 @@
     {
       "rank": 24,
       "key": "timeos",
-      "tool": "timeOS",
-      "productSlug": "timeos-bangladesh",
-      "enRoute": "/product/timeos-bangladesh",
+      "tool": "timeOS (এখন Timeless)",
+      "productSlug": "timeless-bangladesh",
+      "enRoute": "/product/timeless-bangladesh",
       "route": "/timeos-bangladesh-bn",
       "utshoName": "timeOS",
       "what": "মিটিং রেকর্ডার, যার সাইটে এখন Timeless নাম; এটি কথোপকথন লিখিত রূপে এনে সারসংক্ষেপ ও ডকুমেন্ট বানায়।",
@@ -532,6 +532,1507 @@
       "limits": [
         "যাদের ডেটা আগে থেকেই গোছানো ও সংযুক্ত, সেসব প্রতিষ্ঠানের জন্য এটি উপযোগী।",
         "AI-এর উত্তর মূল হিসাবের সঙ্গে মিলিয়ে দেখুন; বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 25,
+      "key": "replit",
+      "tool": "Replit",
+      "productSlug": "replit-bangladesh",
+      "enRoute": "/replit-bangladesh",
+      "route": "/replit-bangladesh-bn",
+      "utshoName": "Replit",
+      "what": "ব্রাউজারভিত্তিক কোডিং ওয়ার্কস্পেস, যেখানে AI এজেন্ট আপনার অ্যাপ বানায়, চালায় ও হোস্ট করে।",
+      "uses": [
+        "কোনো সফটওয়্যার ইনস্টল না করে ওয়েব অ্যাপ বানিয়ে হোস্ট করা",
+        "ব্রাউজারেই প্রোগ্রামিং শেখা",
+        "অফিসের অভ্যন্তরীণ কাজের টুল তৈরি করা"
+      ],
+      "limits": [
+        "নতুন ব্যবহারকারীদের জন্য চলমান কোনো ফ্রি প্ল্যান নেই।",
+        "এজেন্ট বেশি ব্যবহার ও অ্যাপ প্রকাশে অতিরিক্ত ক্রেডিট খরচ হয়।"
+      ]
+    },
+    {
+      "rank": 26,
+      "key": "adobe-firefly",
+      "tool": "Adobe Firefly",
+      "productSlug": "adobe-firefly-bangladesh",
+      "enRoute": "/adobe-firefly-bangladesh",
+      "route": "/adobe-firefly-bangladesh-bn",
+      "utshoName": "Adobe Firefly",
+      "what": "Adobe ও সহযোগী মডেল ব্যবহার করে ছবি, ভিডিও ও অডিও তৈরি ও সম্পাদনার Adobe-এর AI স্টুডিও।",
+      "uses": [
+        "পণ্যের বিজ্ঞাপনের ব্যাকগ্রাউন্ড তৈরি করা",
+        "ছবির কোনো অংশ বাড়ানো বা পূরণ করা",
+        "মূল ভিডিওর সঙ্গে ব্যবহারের ছোট ক্লিপ তৈরি করা"
+      ],
+      "limits": [
+        "ভিডিও তৈরিতে ক্রেডিট দ্রুত খরচ হয়।",
+        "অফারের দাম পরে পূর্ণ দামে ফিরে যায়, আর আনলিমিটেড অফার নির্দিষ্ট মডেল ও সময়ে সীমিত।"
+      ]
+    },
+    {
+      "rank": 27,
+      "key": "midjourney",
+      "tool": "Midjourney",
+      "productSlug": "midjourney-bangladesh",
+      "enRoute": "/midjourney-bangladesh",
+      "route": "/midjourney-bangladesh-bn",
+      "utshoName": "Midjourney",
+      "what": "লিখিত বর্ণনা থেকে শৈল্পিক ছবি ও ছোট ভিডিও তৈরির টুল।",
+      "uses": [
+        "বিজ্ঞাপন ক্যাম্পেইনের জন্য কনসেপ্ট আর্ট তৈরি করা",
+        "সোশ্যাল মিডিয়া পোস্টের জন্য ভিজ্যুয়াল বানানো",
+        "স্থির ছবিকে ছোট ভিডিও ক্লিপে রূপান্তর করা"
+      ],
+      "limits": [
+        "কোনো ফ্রি প্ল্যান তালিকায় নেই।",
+        "Pro বা Mega প্ল্যান ব্যবহার না করলে আপনার কাজ সবার জন্য উন্মুক্ত থাকে।"
+      ]
+    },
+    {
+      "rank": 28,
+      "key": "manus-ai",
+      "tool": "Manus",
+      "productSlug": "manus-ai-bangladesh",
+      "enRoute": "/manus-ai-bangladesh",
+      "route": "/manus-ai-bangladesh-bn",
+      "utshoName": "Manus",
+      "what": "একটি AI এজেন্ট, যা গবেষণা, স্লাইড ও সাধারণ ওয়েবসাইটের মতো কয়েক ধাপের কাজ করে দেয়।",
+      "uses": [
+        "প্রতিযোগীদের নিয়ে বাজার গবেষণা রিপোর্ট তৈরি করা",
+        "কোনো পণ্যের ল্যান্ডিং পেজ বানানো",
+        "প্রেজেন্টেশনের জন্য স্লাইড তৈরি করা"
+      ],
+      "limits": [
+        "প্রতিটি কাজে কত ক্রেডিট লাগবে তা আগে থেকে বলা কঠিন।",
+        "ব্যবহারের আগে এজেন্টের তৈরি ফলাফল যাচাই করুন।"
+      ]
+    },
+    {
+      "rank": 29,
+      "key": "semrush-ai-writing-assist",
+      "tool": "Semrush",
+      "productSlug": "semrush-ai-writing-assist-bangladesh",
+      "enRoute": "/product/semrush-ai-writing-assist-bangladesh",
+      "route": "/semrush-ai-writing-assist-bangladesh-bn",
+      "utshoName": "Semrush",
+      "what": "সার্চ ইঞ্জিন ও AI উত্তরে ব্র্যান্ডের উপস্থিতি অনুসরণ ও বাড়ানোর মার্কেটিং প্ল্যাটফর্ম।",
+      "uses": [
+        "ওয়েবসাইট বা অনলাইন শপের জন্য কিওয়ার্ড অনুসন্ধান করা",
+        "সার্চে প্রতিযোগীদের কার্যক্রম বিশ্লেষণ করা",
+        "সাইট অডিট করে ক্লায়েন্ট রিপোর্ট তৈরি করা"
+      ],
+      "limits": [
+        "প্রতিষ্ঠানটি Adobe অধিগ্রহণ করেছে, তাই কেনার আগে বর্তমান প্ল্যান দেখে নিন।",
+        "সার্চের তথ্য অনুমানভিত্তিক, তাই নিজের অ্যানালিটিকসের সঙ্গে মিলিয়ে দেখা উচিত।"
+      ]
+    },
+    {
+      "rank": 30,
+      "key": "microsoft-copilot-pro",
+      "tool": "Microsoft Copilot",
+      "productSlug": "microsoft-copilot-pro-bangladesh",
+      "enRoute": "/microsoft-copilot-pro-bangladesh",
+      "route": "/microsoft-copilot-pro-bangladesh-bn",
+      "utshoName": "Microsoft Copilot",
+      "what": "Microsoft-এর AI অ্যাসিস্ট্যান্ট, যা Windows-এ এবং পেইড প্ল্যানে Word, Excel, PowerPoint ও Outlook-এ যুক্ত থাকে।",
+      "uses": [
+        "Word-এর ভেতরেই অফিস রিপোর্টের খসড়া তৈরি করা",
+        "হিসাবের কাজে Excel-এ ফর্মুলা ও চার্ট তৈরি করা",
+        "দীর্ঘ ইমেইল থ্রেডের সারসংক্ষেপ করা"
+      ],
+      "limits": [
+        "Office অ্যাপের ভেতরের ফিচার ব্যবহারে পেইড Microsoft 365 প্ল্যান লাগে।",
+        "ভয়েসের ভাষা তালিকায় বাংলা আছে, কিন্তু লেখার ভাষা তালিকায় দেখা যায়নি।"
+      ]
+    },
+    {
+      "rank": 31,
+      "key": "clickup-ai",
+      "tool": "ClickUp Brain",
+      "productSlug": "clickup-ai-bangladesh",
+      "enRoute": "/product/clickup-ai-bangladesh",
+      "route": "/clickup-ai-bangladesh-bn",
+      "utshoName": "ClickUp (Brain)",
+      "what": "ডকুমেন্ট, ড্যাশবোর্ড ও AI অ্যাসিস্ট্যান্টসহ প্রজেক্ট ও টাস্ক ম্যানেজমেন্ট টুল।",
+      "uses": [
+        "এজেন্সির ক্লায়েন্ট প্রজেক্টগুলোর অগ্রগতি অনুসরণ করা",
+        "টিমের সদস্যদের স্বয়ংক্রিয়ভাবে কাজ বণ্টন করা",
+        "কনটেন্ট তৈরির ধাপগুলো পরিচালনা করা"
+      ],
+      "limits": [
+        "AI ব্যবহার ক্রেডিটে সীমিত, আর ফ্রি স্টোরেজ খুব কম।",
+        "অনেক ফিচার থাকায় শিখতে সময় লাগে।"
+      ]
+    },
+    {
+      "rank": 32,
+      "key": "cartesia",
+      "tool": "Cartesia",
+      "productSlug": "cartesia-bangladesh",
+      "enRoute": "/product/cartesia-bangladesh",
+      "route": "/cartesia-bangladesh-bn",
+      "utshoName": "Cartesia",
+      "what": "অ্যাপ ও ভয়েস এজেন্টে কণ্ঠ যোগ করতে ডেভেলপারদের ব্যবহারের ভয়েস API।",
+      "uses": [
+        "তাৎক্ষণিকভাবে কথা বলতে পারে এমন ফোন ভয়েস এজেন্ট তৈরি করা",
+        "অ্যাপে কথায় উত্তর দেওয়ার সুবিধা যোগ করা",
+        "গ্রাহক কলের জন্য ভয়েস বটের প্রোটোটাইপ বানানো"
+      ],
+      "limits": [
+        "এটি ডেভেলপারদের পণ্য, ক্লিক করে ব্যবহারযোগ্য স্টুডিও নয়।",
+        "দামের পেজে বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 33,
+      "key": "wondershare-filmora",
+      "tool": "Filmora",
+      "productSlug": "wondershare-filmora-bangladesh",
+      "enRoute": "/product/wondershare-filmora-bangladesh",
+      "route": "/wondershare-filmora-bangladesh-bn",
+      "utshoName": "Filmora AI",
+      "what": "AI ফিচারসহ ডেস্কটপ ভিডিও এডিটর, যা নতুনদের জন্য তৈরি।",
+      "uses": [
+        "YouTube চ্যানেলের ভিডিও এডিট করা",
+        "ভিডিওতে ইফেক্ট ও ক্যাপশন যোগ করা",
+        "কোচিং সেন্টার বা পারিবারিক অনুষ্ঠানের ভিডিও তৈরি করা"
+      ],
+      "limits": [
+        "ফ্রি সংস্করণে ওয়াটারমার্ক যোগ হয়।",
+        "আজীবন লাইসেন্স শুধু একটি প্রধান সংস্করণের জন্য প্রযোজ্য।"
+      ]
+    },
+    {
+      "rank": 34,
+      "key": "cursor",
+      "tool": "Cursor",
+      "productSlug": "cursor-bangladesh",
+      "enRoute": "/cursor-bangladesh",
+      "route": "/cursor-bangladesh-bn",
+      "utshoName": "Cursor",
+      "what": "বিল্ট-ইন AI এজেন্টসহ একটি কোড এডিটর, যা আপনার নির্দেশ অনুযায়ী কোড লেখে ও পরিবর্তন করে।",
+      "uses": [
+        "স্থানীয় কোনো ব্যবসার জন্য React দিয়ে ল্যান্ডিং পেজ তৈরি করা",
+        "ফ্রিল্যান্স প্রজেক্টের অনেকগুলো ফাইলে ছড়িয়ে থাকা বাগ ঠিক করা",
+        "পরিবর্তন করার আগে অপরিচিত কোডবেস বুঝে নেওয়া"
+      ],
+      "limits": [
+        "Claude, GPT বা Gemini মডেল ব্যবহারের খরচ প্ল্যানের দামে ধরা নেই, এর জন্য আলাদা টাকা দিতে হয়।",
+        "অক্টোবর ২০২৬-এ প্ল্যান বদলেছে, আর দেখানো দামে কর ধরা নেই।"
+      ]
+    },
+    {
+      "rank": 35,
+      "key": "github-copilot",
+      "tool": "GitHub Copilot",
+      "productSlug": "github-copilot-bangladesh",
+      "enRoute": "/github-copilot-bangladesh",
+      "route": "/github-copilot-bangladesh-bn",
+      "utshoName": "GitHub Copilot",
+      "what": "কোড এডিটর ও GitHub-এ থাকা একটি AI সহকারী, যা কোড সাজেস্ট করে, প্রশ্নের উত্তর দেয় ও কোডিংয়ের কাজ করে।",
+      "uses": [
+        "ওয়েবসাইট বানানোর সময় কোড সাজেশন পাওয়া",
+        "অচেনা কোনো বাগ বুঝে ঠিক করা",
+        "ক্লায়েন্ট প্রজেক্টের জন্য ইউনিট টেস্ট লেখা"
+      ],
+      "limits": [
+        "চ্যাট ও এজেন্টের ব্যবহার AI ক্রেডিটে হিসাব হয়, তাই বেশি ব্যবহারে বাড়তি খরচ হয়।",
+        "ব্যক্তিগত পেইড সাইন-আপ এপ্রিল ২০২৬-এ স্থগিত হয়েছিল এবং খবর অনুযায়ী জুন ২০২৬ থেকে আবার চালু, তাই সাবস্ক্রাইব করা যাচ্ছে কি না নিশ্চিত হোন।"
+      ]
+    },
+    {
+      "rank": 36,
+      "key": "hailuo-ai-minimax",
+      "tool": "Hailuo AI (MiniMax)",
+      "productSlug": "hailuo-ai-minimax-bangladesh",
+      "enRoute": "/product/hailuo-ai-minimax-bangladesh",
+      "route": "/hailuo-ai-minimax-bangladesh-bn",
+      "utshoName": "Hailuo (MiniMax)",
+      "what": "MiniMax মডেল ব্যবহার করে AI ভিডিও ও ছবি তৈরির টুল।",
+      "uses": [
+        "পণ্যের ছবিকে ভিডিওতে রূপান্তর করা",
+        "সোশ্যাল মিডিয়ার জন্য ছোট বিজ্ঞাপন ক্লিপ বানানো",
+        "ক্যারেক্টার আর্ট ও অ্যানিমেশন তৈরি করা"
+      ],
+      "limits": [
+        "এটি ক্রেডিটভিত্তিক, ব্যবহার করলে ক্রেডিট খরচ হয়।",
+        "বর্তমান দামে ছাড় চলছে, পরে দাম বাড়তে পারে।"
+      ]
+    },
+    {
+      "rank": 37,
+      "key": "lovable",
+      "tool": "Lovable",
+      "productSlug": "lovable-bangladesh",
+      "enRoute": "/product/lovable-bangladesh",
+      "route": "/lovable-bangladesh-bn",
+      "utshoName": "Lovable",
+      "what": "সহজ ভাষায় বর্ণনা দিলে প্রকাশযোগ্য, কার্যকর অ্যাপ বা ওয়েবসাইট বানিয়ে দেওয়ার টুল।",
+      "uses": [
+        "স্থানীয় দোকানের জন্য বুকিং ওয়েবসাইট তৈরি করা",
+        "ছোট ব্যবসার জন্য গ্রাহক ডেটাবেস অ্যাপ বানানো",
+        "কোনো স্টার্টআপ আইডিয়ার প্রোটোটাইপ তৈরি করা"
+      ],
+      "limits": [
+        "ডিবাগিংয়ের সময় ক্রেডিট দ্রুত শেষ হতে পারে, আর মাসিক ক্রেডিটের মেয়াদ দুই মাস পর শেষ হয়।",
+        "জটিল অ্যাপের জন্য এখনও ডেভেলপার প্রয়োজন।"
+      ]
+    },
+    {
+      "rank": 38,
+      "key": "ahrefs",
+      "tool": "Ahrefs",
+      "productSlug": "ahrefs-bangladesh",
+      "enRoute": "/product/ahrefs-bangladesh",
+      "route": "/ahrefs-bangladesh-bn",
+      "utshoName": "Ahrefs",
+      "what": "কিওয়ার্ড ও প্রতিযোগী অনুসন্ধান, সাইট অডিট ও র‍্যাঙ্ক ট্র্যাকিংয়ের SEO এবং AI মার্কেটিং প্ল্যাটফর্ম।",
+      "uses": [
+        "ব্যবসার ওয়েবসাইটের জন্য সার্চ কিওয়ার্ড খুঁজে বের করা",
+        "প্রতিযোগীরা কোন পেজ ও কিওয়ার্ড থেকে ভিজিটর পায় তা দেখা",
+        "ক্লায়েন্টের ওয়েবসাইটের SEO সমস্যা নিরীক্ষা করা"
+      ],
+      "limits": [
+        "API ব্যবহার ও সিঙ্গেল সাইন-অনের জন্য Enterprise প্ল্যান লাগে।",
+        "সার্চ ও ভিজিটরের সংখ্যা অনুমানভিত্তিক, তাই নিজের অ্যানালিটিকসের সঙ্গে মিলিয়ে দেখুন।"
+      ]
+    },
+    {
+      "rank": 39,
+      "key": "adobe-express-premium",
+      "tool": "Adobe Express",
+      "productSlug": "adobe-express-premium-bangladesh",
+      "enRoute": "/product/adobe-express-premium-bangladesh",
+      "route": "/adobe-express-premium-bangladesh-bn",
+      "utshoName": "Adobe Express",
+      "what": "টেমপ্লেটের সাহায্যে ডিজাইন ও ছোট ভিডিও তৈরির Adobe-এর টুল।",
+      "uses": [
+        "সোশ্যাল মিডিয়া পোস্ট ডিজাইন করা",
+        "দোকান বা কোচিং সেন্টারের জন্য ফ্লায়ার বানানো",
+        "ছোট ভিডিওতে দ্রুত সম্পাদনা করা"
+      ],
+      "limits": [
+        "Photoshop-এর তুলনায় এতে ফিচার কম।",
+        "আপনার ডিজাইন যেন অন্যদের মতো না দেখায়, সে জন্য টেমপ্লেট যত্ন করে বদলাতে হতে পারে।"
+      ]
+    },
+    {
+      "rank": 40,
+      "key": "adobe-creative-cloud",
+      "tool": "Adobe Creative Cloud",
+      "productSlug": "adobe-creative-cloud-bangladesh",
+      "enRoute": "/product/adobe-creative-cloud-bangladesh",
+      "route": "/adobe-creative-cloud-bangladesh-bn",
+      "utshoName": "Adobe Creative Cloud",
+      "what": "ছবি, ডিজাইন, ভিডিও ও PDF-এর কাজের পেশাদার সফটওয়্যার স্যুট, এতে Firefly AI যুক্ত আছে।",
+      "uses": [
+        "অনলাইন স্টোরের পণ্যের ছবি রিটাচ করা",
+        "কোনো কোম্পানির প্রিন্ট ব্রোশিওর ডিজাইন করা",
+        "বাণিজ্যিক ভিডিও এডিট করা বা মোশন গ্রাফিক্স তৈরি করা"
+      ],
+      "limits": [
+        "তালিকাভুক্ত মাসিক দাম পেতে এক বছরের চুক্তি করতে হয়, আর টাকার হিসাবে এটি ব্যয়বহুল।",
+        "এটি শিখতে অনেক সময় লাগে।"
+      ]
+    },
+    {
+      "rank": 41,
+      "key": "envato-elements",
+      "tool": "Envato Elements",
+      "productSlug": "envato-elements-bangladesh",
+      "enRoute": "/product/envato-elements-bangladesh",
+      "route": "/envato-elements-bangladesh-bn",
+      "utshoName": "Envato Elements",
+      "what": "আনলিমিটেড স্টক ভিডিও, মিউজিক, টেমপ্লেট, ফন্ট ও গ্রাফিক্সের সাবস্ক্রিপশন, সঙ্গে AI ক্রেডিটও থাকে।",
+      "uses": [
+        "ভিডিও এডিটিংয়ের জন্য Premiere বা After Effects টেমপ্লেট ডাউনলোড করা",
+        "ক্লায়েন্টের ভিডিওর জন্য ব্যাকগ্রাউন্ড মিউজিকের লাইসেন্স নেওয়া",
+        "ডিজাইনের কাজের জন্য ফন্ট ও মকআপ ডাউনলোড করা"
+      ],
+      "limits": [
+        "Core প্ল্যানে AI ক্রেডিট খুব কম, আর ন্যায্য ব্যবহার নীতি প্রযোজ্য।",
+        "দামে কর ধরা নেই এবং ১২ মাস পর দাম বাড়ে।"
+      ]
+    },
+    {
+      "rank": 42,
+      "key": "zapier-ai-automation",
+      "tool": "Zapier",
+      "productSlug": "zapier-ai-automation-bangladesh",
+      "enRoute": "/product/zapier-ai-automation-bangladesh",
+      "route": "/zapier-ai-automation-bangladesh-bn",
+      "utshoName": "Zapier (AI + Agents)",
+      "what": "হাজার হাজার অ্যাপ যুক্ত করে তাদের মধ্যে কাজ স্বয়ংক্রিয়ভাবে সম্পন্ন করার টুল, চাইলে AI ধাপও যোগ করা যায়।",
+      "uses": [
+        "Facebook লিড ফর্মের তথ্য Google Sheet-এ সংরক্ষণ করা",
+        "নতুন জিজ্ঞাসার স্বয়ংক্রিয় উত্তর পাঠানো",
+        "AI দিয়ে আসা ইমেইলের সারসংক্ষেপ করা"
+      ],
+      "limits": [
+        "কাজের পরিমাণ বাড়লে খরচ দ্রুত বাড়ে, আর ফ্রি প্ল্যানে শুধু দুই ধাপের সাধারণ ফ্লো করা যায়।",
+        "কিছু বাংলাদেশি পেমেন্ট বা কুরিয়ার অ্যাপের সংযোগ নাও থাকতে পারে; এটি যাচাই করা হয়নি।"
+      ]
+    },
+    {
+      "rank": 43,
+      "key": "consensus",
+      "tool": "Consensus",
+      "productSlug": "consensus-bangladesh",
+      "enRoute": "/product/consensus-bangladesh",
+      "route": "/consensus-bangladesh-bn",
+      "utshoName": "Consensus",
+      "what": "পিয়ার-রিভিউড গবেষণাপত্র খুঁজে গবেষণার ফলাফল সংক্ষেপে জানানোর সার্চ টুল।",
+      "uses": [
+        "কোনো স্বাস্থ্য-দাবির পেছনে গবেষণার প্রমাণ আছে কি না দেখা",
+        "বিশ্ববিদ্যালয়ের থিসিসের জন্য গবেষণাপত্র খোঁজা",
+        "রিপোর্ট লেখার আগে বিষয়টির গবেষণা সম্পর্কে ধারণা নেওয়া"
+      ],
+      "limits": [
+        "এতে মূলত ইংরেজি ভাষার গবেষণাই পাওয়া যায়।",
+        "বর্তমান দাম নিশ্চিত করা যায়নি, তাই কেনার আগে দেখে নিন।"
+      ]
+    },
+    {
+      "rank": 44,
+      "key": "veed-pro",
+      "tool": "VEED",
+      "productSlug": "veed-pro-bangladesh",
+      "enRoute": "/product/veed-pro-bangladesh",
+      "route": "/veed-pro-bangladesh-bn",
+      "utshoName": "Veed.io",
+      "what": "সাবটাইটেল ও AI টুলসহ ব্রাউজারভিত্তিক ভিডিও এডিটর।",
+      "uses": [
+        "ভিডিওতে সাবটাইটেল যোগ করা",
+        "ব্রাউজারেই প্রচারমূলক ভিডিও এডিট করা",
+        "অন্য ভাষার দর্শকদের জন্য ভিডিওর ক্যাপশন অনুবাদ করা"
+      ],
+      "limits": [
+        "দাম ব্যবহারকারী প্রতি ধরা হয়।",
+        "ফ্রি প্ল্যানে সীমাবদ্ধতা আছে।"
+      ]
+    },
+    {
+      "rank": 45,
+      "key": "deepl-pro",
+      "tool": "DeepL",
+      "productSlug": "deepl-pro-bangladesh",
+      "enRoute": "/product/deepl-pro-bangladesh",
+      "route": "/deepl-pro-bangladesh-bn",
+      "utshoName": "DeepL",
+      "what": "লেখা ও ডকুমেন্ট অনুবাদের টুল, এতে ভয়েস অনুবাদ ও লেখায় সহায়তাও আছে।",
+      "uses": [
+        "পর্যালোচনার জন্য ইংরেজি চুক্তির খসড়া বাংলায় অনুবাদ করা",
+        "গ্রাহকের বাংলা বার্তা ইংরেজিতে অনুবাদ করা",
+        "লেআউট ঠিক রেখে পণ্যের ডকুমেন্ট অনুবাদ করা"
+      ],
+      "limits": [
+        "আইনি লেখার যান্ত্রিক অনুবাদ অবশ্যই মানুষের পর্যালোচনা করা উচিত।",
+        "প্রধান ইউরোপীয় ভাষাগুলোর তুলনায় বাংলার ভয়েস ফিচার বেশি সীমিত।"
+      ]
+    },
+    {
+      "rank": 47,
+      "key": "runway",
+      "tool": "Runway",
+      "productSlug": "runway-bangladesh",
+      "enRoute": "/runway-bangladesh",
+      "route": "/runway-bangladesh-bn",
+      "utshoName": "Runway",
+      "what": "AI ভিডিও, ছবি ও শব্দ তৈরি এবং সম্পাদনার সৃজনশীল টুলসেট।",
+      "uses": [
+        "বিজ্ঞাপনের জন্য পণ্যের ভিডিও ফুটেজ তৈরি করা",
+        "ভিডিওর ব্যাকগ্রাউন্ড বদলানো",
+        "ক্লায়েন্টের জন্য ভিডিওর রেজোলিউশন 4K-তে উন্নীত করা"
+      ],
+      "limits": [
+        "ভিডিও তৈরিতে ক্রেডিট দ্রুত শেষ হয়।",
+        "ফ্রি ক্রেডিট একবারই দেওয়া হয়, আর Standard ও Pro-এর অব্যবহৃত ক্রেডিট পরের মাসে যায় না।"
+      ]
+    },
+    {
+      "rank": 48,
+      "key": "linkedin-premium-career",
+      "tool": "LinkedIn Premium",
+      "productSlug": "linkedin-premium-career-bangladesh",
+      "enRoute": "/product/linkedin-premium-career-bangladesh",
+      "route": "/linkedin-premium-career-bangladesh-bn",
+      "utshoName": "LinkedIn Premium",
+      "what": "LinkedIn-এর পেইড প্ল্যান, যাতে চাকরি ও ব্যবসার টুল, বাড়তি মেসেজ ক্রেডিট ও ভিডিও কোর্স আছে।",
+      "uses": [
+        "InMail দিয়ে নিয়োগকারী ম্যানেজারকে বার্তা পাঠানো",
+        "কারা আপনার প্রোফাইল দেখেছেন তা জানা",
+        "সম্ভাব্য ক্লায়েন্ট কোম্পানি সম্পর্কে খোঁজ নেওয়া"
+      ],
+      "limits": [
+        "দেশ ও কর অনুযায়ী দাম ভিন্ন হয়।",
+        "কিছু AI কোচিং শুধু ইংরেজি ও যুক্তরাষ্ট্রে সীমিত, আর InMail ক্রেডিট অল্প।"
+      ]
+    },
+    {
+      "rank": 49,
+      "key": "opus-clip",
+      "tool": "OpusClip",
+      "productSlug": "opus-clip-bangladesh",
+      "enRoute": "/opus-clip-bangladesh",
+      "route": "/opus-clip-bangladesh-bn",
+      "utshoName": "OpusClip",
+      "what": "দীর্ঘ ভিডিও থেকে স্বয়ংক্রিয়ভাবে সোশ্যাল মিডিয়ার ছোট ক্লিপ কেটে দেওয়ার টুল।",
+      "uses": [
+        "রেকর্ড করা ওয়েবিনার থেকে Shorts বানানো",
+        "ছোট ক্লিপে স্বয়ংক্রিয় ক্যাপশন যোগ করা",
+        "দীর্ঘ সাক্ষাৎকার বা ক্লাসের ভিডিও থেকে বাছাই অংশ কেটে নেওয়া"
+      ],
+      "limits": [
+        "এটি কোন ক্লিপ বেছে নিচ্ছে তা মানুষের যাচাই করা দরকার।",
+        "ফ্রি প্ল্যানে এক্সপোর্ট করা ফাইলের মেয়াদ শেষ হয়ে যায়।"
+      ]
+    },
+    {
+      "rank": 51,
+      "key": "descript-pro",
+      "tool": "Descript",
+      "productSlug": "descript-pro-bangladesh",
+      "enRoute": "/descript-pro-bangladesh",
+      "route": "/descript-pro-bangladesh-bn",
+      "utshoName": "Descript",
+      "what": "একটি এডিটর, যাতে লিখিত ট্রান্সক্রিপ্ট সম্পাদনা করেই অডিও ও ভিডিও পরিবর্তন করা যায়।",
+      "uses": [
+        "ট্রান্সক্রিপ্ট থেকে শব্দ মুছে পডকাস্ট কাটছাঁট করা",
+        "শিক্ষার্থী বা কর্মীদের জন্য স্ক্রিন টিউটোরিয়াল রেকর্ড করা",
+        "ভিডিও থেকে অপ্রয়োজনীয় শব্দ বাদ দিয়ে ক্যাপশন যোগ করা"
+      ],
+      "limits": [
+        "মিডিয়া ব্যবহারের ঘণ্টা সীমিত।",
+        "বাংলা ট্রান্সক্রিপশন আছে কি না নিশ্চিত নয়।"
+      ]
+    },
+    {
+      "rank": 52,
+      "key": "fliki",
+      "tool": "Fliki",
+      "productSlug": "fliki-bangladesh",
+      "enRoute": "/product/fliki-bangladesh",
+      "route": "/fliki-bangladesh-bn",
+      "utshoName": "Fliki",
+      "what": "AI কণ্ঠসহ লেখা থেকে ভিডিও তৈরির টুল।",
+      "uses": [
+        "বর্ণনাসহ ব্যাখ্যামূলক ভিডিও বানানো",
+        "লিখিত লেখা থেকে ভয়েসওভার ক্লিপ তৈরি করা",
+        "পণ্যের বিবরণ থেকে ছোট প্রচারমূলক ভিডিও বানানো"
+      ],
+      "limits": [
+        "এটি ক্রেডিটভিত্তিক, ব্যবহার করলে ক্রেডিট খরচ হয়।",
+        "বাংলা কণ্ঠের মান যাচাই করা হয়নি।"
+      ]
+    },
+    {
+      "rank": 53,
+      "key": "synthesia",
+      "tool": "Synthesia",
+      "productSlug": "synthesia-bangladesh",
+      "enRoute": "/synthesia-bangladesh",
+      "route": "/synthesia-bangladesh-bn",
+      "utshoName": "Synthesia",
+      "what": "AI অ্যাভাটার দিয়ে স্ক্রিপ্ট থেকে উপস্থাপকসহ প্রশিক্ষণ ও ব্যবসায়িক ভিডিও তৈরির টুল।",
+      "uses": [
+        "কর্মীদের জন্য প্রশিক্ষণ ভিডিও বানানো",
+        "নতুন কর্মীদের পরিচিতিমূলক পাঠ তৈরি করা",
+        "কোম্পানির ঘোষণামূলক ভিডিও তৈরি করা"
+      ],
+      "limits": [
+        "নিচের প্ল্যানগুলোতে ভিডিওর মিনিট সীমিত।",
+        "সিনেমাটিক কনটেন্টের জন্য এটি উপযোগী নয়, আর অঞ্চলভেদে দাম আলাদা।"
+      ]
+    },
+    {
+      "rank": 55,
+      "key": "dify-ai",
+      "tool": "Dify",
+      "productSlug": "dify-ai-bangladesh",
+      "enRoute": "/product/dify-ai-bangladesh",
+      "route": "/dify-ai-bangladesh-bn",
+      "utshoName": "Dify AI",
+      "what": "AI এজেন্ট, ওয়ার্কফ্লো ও নলেজ বেস তৈরি, প্রকাশ ও নজরদারির প্ল্যাটফর্ম।",
+      "uses": [
+        "কোম্পানির ডকুমেন্ট থেকে উত্তর দেয় এমন বট তৈরি করা",
+        "অফিসের কাজের জন্য ভিজ্যুয়াল AI ওয়ার্কফ্লো সাজানো",
+        "AI অ্যাপকে API হিসেবে প্রকাশ করা"
+      ],
+      "limits": [
+        "ফ্রি Community Edition নিজে চালাতে Docker লাগে।",
+        "সিঙ্গেল সাইন-অন ও অডিট লগের মতো ফিচার Enterprise স্তরে থাকে।"
+      ]
+    },
+    {
+      "rank": 56,
+      "key": "bolt",
+      "tool": "Bolt",
+      "productSlug": "bolt-bangladesh",
+      "enRoute": "/product/bolt-bangladesh",
+      "route": "/bolt-bangladesh-bn",
+      "utshoName": "Bolt (bolt.new)",
+      "what": "ব্রাউজারভিত্তিক টুল, যা চ্যাটে দেওয়া নির্দেশ থেকে ওয়েবসাইট ও অ্যাপ বানায় এবং হোস্ট করে।",
+      "uses": [
+        "ফ্রিল্যান্সিংয়ের জন্য পোর্টফোলিও ওয়েবসাইট তৈরি করা",
+        "ছোট অনলাইন ব্যবসার জন্য অর্ডার ট্র্যাকার বানানো",
+        "কোনো অফারের জন্য ক্যাম্পেইন পেজ প্রকাশ করা"
+      ],
+      "limits": [
+        "বড় প্রজেক্টে টোকেন দ্রুত খরচ হয়, আর নিজস্ব ডোমেইনের জন্য Pro প্ল্যান লাগে।",
+        "তৈরি হওয়া কোডের ওপর নির্ভর করার আগে তা যাচাই করে নিন।"
+      ]
+    },
+    {
+      "rank": 57,
+      "key": "captions",
+      "tool": "Captions",
+      "productSlug": "captions-bangladesh",
+      "enRoute": "/product/captions-bangladesh",
+      "route": "/captions-bangladesh-bn",
+      "utshoName": "Captions (app)",
+      "what": "কথা বলার ভিডিও, ক্যাপশন ও AI অভিনেতার জন্য মূলত মোবাইলে ব্যবহারের উপযোগী অ্যাপ।",
+      "uses": [
+        "ক্যামেরার সামনে কথা বলার ভিডিওতে ক্যাপশন যোগ করা",
+        "AI অভিনেতা দিয়ে পণ্যের বিজ্ঞাপন বানানো",
+        "সোশ্যাল মিডিয়ার জন্য ফোনেই ছোট কথা বলার ভিডিও তৈরি করা"
+      ],
+      "limits": [
+        "AI ফিচার ব্যবহারে পেইড প্ল্যান লাগে।",
+        "দেখা দামগুলো iOS-এর, অন্য প্ল্যাটফর্মে ভিন্ন হতে পারে।"
+      ]
+    },
+    {
+      "rank": 58,
+      "key": "coursera-plus",
+      "tool": "Coursera Plus",
+      "productSlug": "coursera-plus-bangladesh",
+      "enRoute": "/product/coursera-plus-bangladesh",
+      "route": "/coursera-plus-bangladesh-bn",
+      "utshoName": "Coursera Plus",
+      "what": "একটি সাবস্ক্রিপশন, যাতে হাজার হাজার অনলাইন কোর্স ও প্রফেশনাল সার্টিফিকেট পাওয়া যায়।",
+      "uses": [
+        "চাকরির আবেদনের জন্য Google বা IBM-এর প্রফেশনাল সার্টিফিকেট অর্জন করা",
+        "ফ্রিল্যান্সিং শুরু করতে ডিজিটাল মার্কেটিং শেখা",
+        "নতুন কর্মীকে প্রয়োজনীয় দক্ষতায় প্রশিক্ষণ দেওয়া"
+      ],
+      "limits": [
+        "সব কোর্স এর অন্তর্ভুক্ত নয়, আর কোর্সগুলো বেশির ভাগই ইংরেজিতে।",
+        "দাম দেশভেদে ভিন্ন, তাই পেমেন্টের সময় নিশ্চিত হয়ে নিন।"
+      ]
+    },
+    {
+      "rank": 59,
+      "key": "jasper-ai",
+      "tool": "Jasper",
+      "productSlug": "jasper-ai-bangladesh",
+      "enRoute": "/jasper-ai-bangladesh",
+      "route": "/jasper-ai-bangladesh-bn",
+      "utshoName": "Jasper",
+      "what": "আপনার ব্র্যান্ডের ভাষাভঙ্গিতে মার্কেটিং কনটেন্ট লেখার AI প্ল্যাটফর্ম।",
+      "uses": [
+        "ব্র্যান্ডের ভাষাভঙ্গিতে বিজ্ঞাপনের লেখা তৈরি করা",
+        "কোম্পানির ওয়েবসাইটের জন্য ব্লগ পোস্টের খসড়া লেখা",
+        "মার্কেটিং ক্যাম্পেইনের পরিকল্পনা করা"
+      ],
+      "limits": [
+        "ব্যক্তিগত ব্যবহারকারীদের জন্য এটি ব্যয়বহুল।",
+        "বাংলা লেখার মান যাচাই করা হয়নি।"
+      ]
+    },
+    {
+      "rank": 60,
+      "key": "make-pro",
+      "tool": "Make",
+      "productSlug": "make-pro-bangladesh",
+      "enRoute": "/product/make-pro-bangladesh",
+      "route": "/make-pro-bangladesh-bn",
+      "utshoName": "Make",
+      "what": "ড্র্যাগ-অ্যান্ড-ড্রপ পদ্ধতিতে বিভিন্ন অ্যাপের মধ্যে কাজ স্বয়ংক্রিয় করার টুল।",
+      "uses": [
+        "অনলাইন শপের অর্ডার স্বয়ংক্রিয়ভাবে স্প্রেডশিটে পাঠানো",
+        "নির্ধারিত সময়ে সোশ্যাল মিডিয়ায় কনটেন্ট পোস্ট করা",
+        "গ্রাহকদের কাছে স্বয়ংক্রিয়ভাবে ইনভয়েস পাঠানো"
+      ],
+      "limits": [
+        "ওয়ার্কফ্লোর প্রতিটি ধাপে ক্রেডিট খরচ হয়, আর অতিরিক্ত ক্রেডিটের দাম বেশি।",
+        "জটিল অটোমেশন শিখতে সময় লাগে।"
+      ]
+    },
+    {
+      "rank": 61,
+      "key": "monica",
+      "tool": "Monica",
+      "productSlug": "monica-bangladesh",
+      "enRoute": "/product/monica-bangladesh",
+      "route": "/monica-bangladesh-bn",
+      "utshoName": "Monica",
+      "what": "চ্যাট, সার্চ, লেখা, অনুবাদ ও ছবি তৈরির জন্য একাধিক মডেলসহ একটি AI অ্যাসিস্ট্যান্ট।",
+      "uses": [
+        "ওয়েব পেজ বা YouTube ভিডিওর সারসংক্ষেপ করা",
+        "ইমেইলের খসড়া নতুনভাবে লেখা",
+        "ব্রাউজ করার সময় ওয়েব পেজ অনুবাদ করা"
+      ],
+      "limits": [
+        "ফ্রি ব্যবহারকারীদের দৈনিক ব্যবহারের সীমা আছে।",
+        "উন্নত ফিচারের জন্য পেইড প্ল্যান লাগতে পারে।"
+      ]
+    },
+    {
+      "rank": 62,
+      "key": "murf-ai",
+      "tool": "Murf AI",
+      "productSlug": "murf-ai-bangladesh",
+      "enRoute": "/murf-ai-bangladesh",
+      "route": "/murf-ai-bangladesh-bn",
+      "utshoName": "Murf AI",
+      "what": "ওয়েবভিত্তিক স্টুডিও, যা স্ক্রিপ্ট থেকে ভিডিও, কোর্স ও বিজ্ঞাপনের ভয়েসওভার তৈরি করে।",
+      "uses": [
+        "ব্যাখ্যামূলক ভিডিওর জন্য বাংলা (ভারতীয় উচ্চারণ) বর্ণনা তৈরি করা",
+        "প্রশিক্ষণের স্লাইডে ভয়েসওভার যোগ করা",
+        "একটি বিজ্ঞাপনের কয়েকটি ভয়েস সংস্করণ বানানো"
+      ],
+      "limits": [
+        "বাংলা ভয়েসগুলো বাংলা (ভারত) হিসেবে তালিকাভুক্ত, বাংলাদেশি উচ্চারণে নয়।",
+        "ফ্রি প্ল্যান শুধু স্বল্প পরিমাণের ট্রায়াল, আর Creator ও Business প্ল্যানে মাত্র একজন এডিটরের সিট থাকে।"
+      ]
+    },
+    {
+      "rank": 63,
+      "key": "fireflies",
+      "tool": "Fireflies.ai",
+      "productSlug": "fireflies-bangladesh",
+      "enRoute": "/product/fireflies-bangladesh",
+      "route": "/fireflies-bangladesh-bn",
+      "utshoName": "Fireflies.ai",
+      "what": "একটি বট যা আপনার মিটিংয়ে যোগ দিয়ে ট্রান্সক্রিপ্ট, সারসংক্ষেপ ও করণীয় তালিকা তৈরি করে।",
+      "uses": [
+        "বাংলায় হওয়া টিম মিটিংয়ের ট্রান্সক্রিপ্ট তৈরি করা",
+        "সেলস কলের নোট CRM-এ সংরক্ষণ করা",
+        "ক্লায়েন্টের কোনো অনুরোধ খুঁজতে আগের কলগুলো সার্চ করা"
+      ],
+      "limits": [
+        "বট কলে যোগ দেয়, তাই অংশগ্রহণকারীদের আগেই জানাতে হবে।",
+        "বাংলা-ইংরেজি মিশ্র মোডের জন্য Business প্ল্যান লাগে এবং এটি বিটা পর্যায়ে, আর বাংলার নির্ভুলতা স্বাধীনভাবে যাচাই হয়নি।"
+      ]
+    },
+    {
+      "rank": 64,
+      "key": "otter-ai",
+      "tool": "Otter.ai",
+      "productSlug": "otter-ai-bangladesh",
+      "enRoute": "/otter-ai-bangladesh",
+      "route": "/otter-ai-bangladesh-bn",
+      "utshoName": "Otter.ai",
+      "what": "মিটিং রেকর্ড করে ট্রান্সক্রিপ্ট ও সারসংক্ষেপ লিখে দেওয়ার টুল।",
+      "uses": [
+        "Zoom বা Meet-এ ইংরেজি ক্লায়েন্ট কলের নোট পাওয়া",
+        "রেকর্ড করা ইংরেজি লেকচারের ট্রান্সক্রিপ্ট তৈরি করা",
+        "কোনো সিদ্ধান্ত খুঁজতে আগের মিটিংগুলো সার্চ করা"
+      ],
+      "limits": [
+        "বাংলা ট্রান্সক্রিপশন পাওয়া যায়নি, সীমিত কয়েকটি ভাষাই কেবল সমর্থিত।",
+        "ফ্রি প্ল্যানে সব মিলিয়ে মাত্র তিনটি ফাইল ইমপোর্ট করা যায়, আর মিটিং বট ব্যবহারে অংশগ্রহণকারীদের সম্মতি দরকার।"
+      ]
+    },
+    {
+      "rank": 65,
+      "key": "surfer-seo-ai",
+      "tool": "Surfer SEO",
+      "productSlug": "surfer-seo-ai-bangladesh",
+      "enRoute": "/product/surfer-seo-ai-bangladesh",
+      "route": "/surfer-seo-ai-bangladesh-bn",
+      "utshoName": "Surfer SEO",
+      "what": "Google-এ ভালো অবস্থান ও AI উত্তরে জায়গা পাওয়ার উপযোগী ওয়েব পেজ লিখতে সহায়তাকারী টুল।",
+      "uses": [
+        "সার্চ ফলাফলের জন্য ব্লগ লেখা উন্নত করা",
+        "ব্যবসার ওয়েবসাইটের কিওয়ার্ড পরিকল্পনা করা",
+        "AI সার্চে একটি ওয়েবসাইট কীভাবে দেখা যাচ্ছে তা নজরে রাখা"
+      ],
+      "limits": [
+        "শুধু বার্ষিক বিলিংয়ের দাম দেখানো হয়।",
+        "ছোট ওয়েবসাইটের জন্য এটি ব্যয়বহুল।"
+      ]
+    },
+    {
+      "rank": 67,
+      "key": "writesonic",
+      "tool": "Writesonic",
+      "productSlug": "writesonic-bangladesh",
+      "enRoute": "/writesonic-bangladesh",
+      "route": "/writesonic-bangladesh-bn",
+      "utshoName": "Writesonic",
+      "what": "AI সার্চে আপনার ব্র্যান্ড কীভাবে আসছে তা অনুসরণ করে এবং SEO আর্টিকেল লিখে দেয় এমন টুল।",
+      "uses": [
+        "ChatGPT-র উত্তরে আপনার ব্র্যান্ডের উল্লেখ আসে কি না দেখা",
+        "ওয়েবসাইটের জন্য সার্চ-উপযোগী আর্টিকেল লেখা",
+        "সার্চ সংক্রান্ত সমস্যা খুঁজতে ওয়েবসাইট অডিট করা"
+      ],
+      "limits": [
+        "এর দাম আগের চেয়ে অনেক বেড়েছে।",
+        "আর্টিকেলের সংখ্যা সীমিত, আর মাসিক দাম দেখানো হয় না।"
+      ]
+    },
+    {
+      "rank": 68,
+      "key": "adcreative",
+      "tool": "AdCreative.ai",
+      "productSlug": "adcreative-bangladesh",
+      "enRoute": "/product/adcreative-bangladesh",
+      "route": "/adcreative-bangladesh-bn",
+      "utshoName": "AdCreative.ai",
+      "what": "সোশ্যাল মিডিয়া ও ডিসপ্লে বিজ্ঞাপনের ছবি ও লেখা তৈরির টুল।",
+      "uses": [
+        "Facebook বিজ্ঞাপনের ব্যানার বানানো",
+        "পরীক্ষা করার জন্য বিজ্ঞাপনের কয়েকটি সংস্করণ তৈরি করা",
+        "পণ্যের বিজ্ঞাপন ভিডিও বানানো"
+      ],
+      "limits": [
+        "Starter প্ল্যানে ক্রেডিট কম।",
+        "ছাড় পেতে বার্ষিক পেমেন্ট করতে হয়।"
+      ]
+    },
+    {
+      "rank": 69,
+      "key": "d-id",
+      "tool": "D-ID",
+      "productSlug": "d-id-bangladesh",
+      "enRoute": "/product/d-id-bangladesh",
+      "route": "/d-id-bangladesh-bn",
+      "utshoName": "D-ID",
+      "what": "ছবি ও স্ক্রিপ্ট থেকে কথা বলা অ্যাভাটার ভিডিও তৈরির টুল, এর API-ও আছে।",
+      "uses": [
+        "ছবিকে দিয়ে ছোট শুভেচ্ছা বার্তা বলানো",
+        "প্রশিক্ষণ পাঠের জন্য ভূমিকামূলক ভিডিও তৈরি করা",
+        "অ্যাভাটারের মাধ্যমে উত্তর দেয় এমন ভিডিও এজেন্ট বানানো"
+      ],
+      "limits": [
+        "Trial ও Lite প্ল্যানের ভিডিওতে ওয়াটারমার্ক থাকে।",
+        "বরাদ্দ ভিডিওর মিনিট কম।"
+      ]
+    },
+    {
+      "rank": 70,
+      "key": "deepgram",
+      "tool": "Deepgram",
+      "productSlug": "deepgram-bangladesh",
+      "enRoute": "/product/deepgram-bangladesh",
+      "route": "/deepgram-bangladesh-bn",
+      "utshoName": "Deepgram",
+      "what": "ডেভেলপারদের জন্য কথা থেকে লেখা (speech-to-text) ও ভয়েস API।",
+      "uses": [
+        "কল সেন্টারের বাংলা রেকর্ডিং লিখিত রূপে আনা",
+        "অ্যাপের ভেতরে লাইভ ক্যাপশন দেখানো",
+        "গ্রাহকের কল সামলানো ভয়েস এজেন্ট চালানো"
+      ],
+      "limits": [
+        "এটি শুধু API, তাই ডেভেলপার না হলে এর ওপর তৈরি কোনো টুল লাগবে।",
+        "নিজের অডিও দিয়ে বাংলার নির্ভুলতা পরীক্ষা করুন, আর মনে রাখুন দেখানো স্ট্রিমিং দাম অফারকালীন।"
+      ]
+    },
+    {
+      "rank": 71,
+      "key": "elicit-pro",
+      "tool": "Elicit",
+      "productSlug": "elicit-pro-bangladesh",
+      "enRoute": "/product/elicit-pro-bangladesh",
+      "route": "/elicit-pro-bangladesh-bn",
+      "utshoName": "Elicit",
+      "what": "একটি গবেষণা সহকারী, যা গবেষণাপত্র খুঁজে সেগুলোর তথ্য টেবিলে সাজিয়ে দেয়।",
+      "uses": [
+        "থিসিসের জন্য সাহিত্য পর্যালোচনা করা",
+        "গবেষণাপত্র থেকে তথ্য নিয়ে টেবিল তৈরি করা",
+        "গবেষণা প্রকল্পের জন্য প্রাসঙ্গিক গবেষণা বাছাই করা"
+      ],
+      "limits": [
+        "শিক্ষার্থীদের জন্য Pro প্ল্যান ব্যয়বহুল।",
+        "বের করা তথ্য মূল গবেষণাপত্রের সঙ্গে মিলিয়ে দেখুন।"
+      ]
+    },
+    {
+      "rank": 72,
+      "key": "fathom",
+      "tool": "Fathom",
+      "productSlug": "fathom-bangladesh",
+      "enRoute": "/product/fathom-bangladesh",
+      "route": "/fathom-bangladesh-bn",
+      "utshoName": "Fathom",
+      "what": "ফ্রি সুবিধাসহ মিটিং রেকর্ডার, যা সারসংক্ষেপ ও পরবর্তী করণীয় লিখে দেয়।",
+      "uses": [
+        "ক্লায়েন্টের সঙ্গে ইংরেজি কল রেকর্ড করা",
+        "পণ্য প্রদর্শনের পর ফলো-আপ সারসংক্ষেপ পাঠানো",
+        "কলের নোট CRM-এ যুক্ত করা"
+      ],
+      "limits": [
+        "ট্রান্সক্রিপ্টের সমর্থিত ভাষার মধ্যে বাংলা নেই।",
+        "ফ্রি ব্যবহারে কয়েকটি AI ফিচার সীমিত, আর Superhuman অধিগ্রহণের পর প্ল্যান বদলাতে পারে।"
+      ]
+    },
+    {
+      "rank": 73,
+      "key": "aiva",
+      "tool": "AIVA",
+      "productSlug": "aiva-bangladesh",
+      "enRoute": "/product/aiva-bangladesh",
+      "route": "/aiva-bangladesh-bn",
+      "utshoName": "AIVA",
+      "what": "যন্ত্রসংগীত রচনার টুল, বিশেষ করে সিনেমাটিক ও ক্লাসিক্যাল ধারায়।",
+      "uses": [
+        "স্বল্পদৈর্ঘ্য চলচ্চিত্রের সংগীত তৈরি করা",
+        "গেমের ব্যাকগ্রাউন্ড মিউজিক বানানো",
+        "অন্য মিউজিক সফটওয়্যারে সম্পাদনার জন্য MIDI ফাইল এক্সপোর্ট করা"
+      ],
+      "limits": [
+        "শুধু Pro প্ল্যানেই কপিরাইটের মালিকানা পাওয়া যায়।",
+        "এটি মূলত যন্ত্রসংগীতকেন্দ্রিক, আর দাম ইউরোতে, সঙ্গে VAT যোগ হয়।"
+      ]
+    },
+    {
+      "rank": 74,
+      "key": "assemblyai",
+      "tool": "AssemblyAI",
+      "productSlug": "assemblyai-bangladesh",
+      "enRoute": "/product/assemblyai-bangladesh",
+      "route": "/assemblyai-bangladesh-bn",
+      "utshoName": "AssemblyAI",
+      "what": "অ্যাপে কথা লিখিত রূপে আনা ও বোঝার জন্য ডেভেলপারদের ব্যবহারের ভয়েস AI সেবা।",
+      "uses": [
+        "API দিয়ে রেকর্ড করা কল বা সাক্ষাৎকার লিখিত রূপে আনা",
+        "অ্যাপে লাইভ কথা থেকে লেখার সুবিধা যোগ করা",
+        "কলের ট্রান্সক্রিপ্ট থেকে ব্যক্তিগত তথ্য আড়াল করা"
+      ],
+      "limits": [
+        "এটি ডেভেলপারদের জন্য, ক্লিক করে সরাসরি ব্যবহারের টুল নয়।",
+        "আমাদের দেখা পেজে বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 75,
+      "key": "copy-ai-pro",
+      "tool": "Copy.ai",
+      "productSlug": "copy-ai-pro-bangladesh",
+      "enRoute": "/product/copy-ai-pro-bangladesh",
+      "route": "/copy-ai-pro-bangladesh-bn",
+      "utshoName": "Copy.ai",
+      "what": "সেলস ও মার্কেটিংয়ের লেখা ও কাজের ধাপ পরিচালনার AI টুল।",
+      "uses": [
+        "সম্ভাব্য ক্লায়েন্টদের কাছে যোগাযোগের ইমেইল লেখা",
+        "অনলাইন শপের পণ্যের বিবরণ লেখা",
+        "সম্ভাব্য ক্রেতাদের নিয়ে অনুসন্ধান স্বয়ংক্রিয় করা"
+      ],
+      "limits": [
+        "ওয়ার্কফ্লো প্ল্যানগুলো অনেক ব্যয়বহুল।",
+        "কোনো ফ্রি প্ল্যান তালিকায় নেই।"
+      ]
+    },
+    {
+      "rank": 76,
+      "key": "magnific-ai",
+      "tool": "Magnific (Freepik)",
+      "productSlug": "magnific-ai-bangladesh",
+      "enRoute": "/product/magnific-ai-bangladesh",
+      "route": "/magnific-ai-bangladesh-bn",
+      "utshoName": "Freepik (now Magnific)",
+      "what": "স্টক ছবি, ভেক্টর ও টেমপ্লেটের সাবস্ক্রিপশন, সঙ্গে AI ছবি, ভিডিও, অডিও ও আপস্কেলিং টুল।",
+      "uses": [
+        "বিজ্ঞাপনের জন্য গ্রাফিক্স ডাউনলোড করা",
+        "AI দিয়ে পণ্যের ছবি তৈরি করা",
+        "প্রিন্টের আগে কম রেজোলিউশনের ছবি বড় ও পরিষ্কার করা"
+      ],
+      "limits": [
+        "AI ফিচারে ক্রেডিট খরচ হয়, আর ছাড়ের দাম সাময়িক।",
+        "দাম ইউরোতে দেখানো হয়েছিল, মার্কিন ডলারের দাম নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 77,
+      "key": "genspark",
+      "tool": "Genspark",
+      "productSlug": "genspark-bangladesh",
+      "enRoute": "/product/genspark-bangladesh",
+      "route": "/genspark-bangladesh-bn",
+      "utshoName": "Genspark",
+      "what": "একটি AI এজেন্ট, যা একটিমাত্র অনুরোধ থেকে অনুসন্ধান করে ডকুমেন্ট, স্লাইড ও মিডিয়া তৈরি করে।",
+      "uses": [
+        "একটি বিষয় থেকে প্রেজেন্টেশন স্লাইড তৈরি করা",
+        "বাজার অনুসন্ধান করে রিপোর্ট তৈরি করা",
+        "কোনো অফারের জন্য সাধারণ ওয়েব পেজ বানানো"
+      ],
+      "limits": [
+        "মিডিয়া ও অন্যান্য ভারী কাজে ক্রেডিট দ্রুত শেষ হয়।",
+        "ফ্রি অবস্থায় তৈরি ফাইল এক্সপোর্ট করা যায় না, আর ফ্রি বরাদ্দের মোট সীমা একবারের জন্যই।"
+      ]
+    },
+    {
+      "rank": 79,
+      "key": "granola",
+      "tool": "Granola",
+      "productSlug": "granola-bangladesh",
+      "enRoute": "/product/granola-bangladesh",
+      "route": "/granola-bangladesh-bn",
+      "utshoName": "Granola",
+      "what": "কোনো বট না পাঠিয়েই মিটিং শুনে আপনার নোট গুছিয়ে দেওয়ার নোটপ্যাড।",
+      "uses": [
+        "ক্লায়েন্ট কলের পরিচ্ছন্ন নোট তৈরি করা",
+        "আগের মিটিং নিয়ে প্রশ্ন করা",
+        "মিটিংয়ের পর ফলো-আপ ইমেইলের খসড়া লেখা"
+      ],
+      "limits": [
+        "ফ্রি অবস্থায় ইতিহাস ৩০ দিনে সীমিত, আর বাংলা সাপোর্ট নিশ্চিত নয়।",
+        "এটি ডিভাইসের অডিও রেকর্ড করে, তাই সম্মতি নেওয়ার দায়িত্ব আপনার।"
+      ]
+    },
+    {
+      "rank": 80,
+      "key": "higgsfield-ai",
+      "tool": "Higgsfield",
+      "productSlug": "higgsfield-ai-bangladesh",
+      "enRoute": "/product/higgsfield-ai-bangladesh",
+      "route": "/higgsfield-ai-bangladesh-bn",
+      "utshoName": "Higgsfield",
+      "what": "সিনেমাটিক ক্যামেরা মুভমেন্ট ও বিভিন্ন কোম্পানির বহু মডেলসহ AI ভিডিও ও ছবির স্টুডিও।",
+      "uses": [
+        "পণ্যের সিনেমাটিক শট তৈরি করা",
+        "সাধারণ ক্রেতার বানানো ভিডিওর মতো বিজ্ঞাপন তৈরি করা",
+        "স্থির ছবিতে ক্যামেরার নড়াচড়ার ইফেক্ট যোগ করা"
+      ],
+      "limits": [
+        "দাম ও অফার প্রায়ই বদলায়, কর আলাদা, আর আনলিমিটেড অফার নির্দিষ্ট মডেল ও সময়ে সীমিত।",
+        "সাবস্ক্রিপশনের ক্রেডিট প্রতিটি বিলিং মেয়াদ শেষে বাতিল হয়ে যায়।"
+      ]
+    },
+    {
+      "rank": 83,
+      "key": "ideogram",
+      "tool": "Ideogram",
+      "productSlug": "ideogram-bangladesh",
+      "enRoute": "/ideogram-bangladesh",
+      "route": "/ideogram-bangladesh-bn",
+      "utshoName": "Ideogram",
+      "what": "পোস্টার, লোগো ও ব্যানারের মতো পড়া যায় এমন লেখাসহ ছবি তৈরির টুল।",
+      "uses": [
+        "শিরোনামসহ বিক্রয় অফারের পোস্টার ডিজাইন করা",
+        "নতুন ব্যবসার জন্য লোগোর ধারণা তৈরি করা",
+        "পণ্যের ব্যানার ও ভিডিও থাম্বনেইল বানানো"
+      ],
+      "limits": [
+        "বিনামূল্যে তৈরি ছবি সবার জন্য উন্মুক্ত থাকে।",
+        "বাংলার মতো অ-লাতিন লিপির লেখার মান যাচাই করা হয়নি।"
+      ]
+    },
+    {
+      "rank": 85,
+      "key": "julius-ai",
+      "tool": "Julius AI",
+      "productSlug": "julius-ai-bangladesh",
+      "enRoute": "/product/julius-ai-bangladesh",
+      "route": "/julius-ai-bangladesh-bn",
+      "utshoName": "Julius AI",
+      "what": "AI ডেটা বিশ্লেষণ টুল, যেখানে নিজের ডেটা নিয়ে প্রশ্ন করা যায়।",
+      "uses": [
+        "স্প্রেডশিট থেকে মাসিক বিক্রি বিশ্লেষণ করা",
+        "ব্যবসায়িক রিপোর্টের জন্য চার্ট তৈরি করা",
+        "গবেষণা প্রকল্পের জরিপের ফলাফল সংক্ষেপ করা"
+      ],
+      "limits": [
+        "এর ওয়েবসাইট খোলা যায়নি, তাই কেনার আগে সেখানে ফিচার ও দাম নিশ্চিত করুন।",
+        "সিদ্ধান্ত নেওয়ার আগে হিসাব ও উপসংহার যাচাই করুন।"
+      ]
+    },
+    {
+      "rank": 86,
+      "key": "krea-ai",
+      "tool": "Krea",
+      "productSlug": "krea-ai-bangladesh",
+      "enRoute": "/product/krea-ai-bangladesh",
+      "route": "/krea-ai-bangladesh-bn",
+      "utshoName": "Krea",
+      "what": "তাৎক্ষণিক ছবি তৈরি, ভিডিও মডেল ও আপস্কেলিংয়ের স্টুডিও।",
+      "uses": [
+        "আঁকতে আঁকতেই খসড়া স্কেচকে ছবিতে রূপ দেওয়া",
+        "পুরোনো বা ছোট ছবি বড় ও পরিষ্কার করা",
+        "ছোট বিজ্ঞাপন বানাতে বিভিন্ন ভিডিও মডেল তুলনা করা"
+      ],
+      "limits": [
+        "ভিডিও তৈরিতে কম্পিউট ইউনিট দ্রুত খরচ হয়।",
+        "ছাড় সাময়িক হতে পারে, তাই নবায়নের দাম দেখে নিন।"
+      ]
+    },
+    {
+      "rank": 87,
+      "key": "krisp",
+      "tool": "Krisp",
+      "productSlug": "krisp-bangladesh",
+      "enRoute": "/product/krisp-bangladesh",
+      "route": "/krisp-bangladesh-bn",
+      "utshoName": "Krisp",
+      "what": "কলের পেছনের শব্দ দূর করা ও মিটিং নোট লেখার টুল।",
+      "uses": [
+        "ক্লায়েন্ট কলের সময় রাস্তার যানবাহনের শব্দ দূর করা",
+        "ইংরেজি কলের নোট নেওয়া",
+        "বিদেশি ক্লায়েন্টের সঙ্গে কলে উচ্চারণের টান কোমল করা"
+      ],
+      "limits": [
+        "ট্রান্সক্রিপ্টের ভাষা তালিকায় বাংলা নেই।",
+        "দামের পেজে স্থায়ী ফ্রি প্ল্যানের বদলে ট্রায়াল দেখানো হয়েছে।"
+      ]
+    },
+    {
+      "rank": 88,
+      "key": "lindy-ai",
+      "tool": "Lindy",
+      "productSlug": "lindy-ai-bangladesh",
+      "enRoute": "/product/lindy-ai-bangladesh",
+      "route": "/lindy-ai-bangladesh-bn",
+      "utshoName": "Lindy",
+      "what": "ইমেইল, মিটিং ও অফিসের নিয়মিত কাজ সামলানোর AI অ্যাসিস্ট্যান্ট।",
+      "uses": [
+        "ইমেইল গোছানো ও উত্তরের খসড়া তৈরি করা",
+        "ক্লায়েন্টের সঙ্গে মিটিংয়ের সময় ঠিক করা",
+        "সম্ভাব্য ক্রেতাদের সঙ্গে ফলো-আপ করা"
+      ],
+      "limits": [
+        "ব্যবহার ক্রেডিটে হিসাব করা হয়।",
+        "কোম্পানির বিভিন্ন পেজে আলাদা প্ল্যান দেখা যায়, তাই সাইন-আপের সময় নিশ্চিত হোন।"
+      ]
+    },
+    {
+      "rank": 89,
+      "key": "linkedin-learning",
+      "tool": "LinkedIn Learning",
+      "productSlug": "linkedin-learning-bangladesh",
+      "enRoute": "/product/linkedin-learning-bangladesh",
+      "route": "/linkedin-learning-bangladesh-bn",
+      "utshoName": "LinkedIn Learning",
+      "what": "LinkedIn-এর অনলাইন কোর্স প্ল্যাটফর্ম, যাতে বিশেষজ্ঞদের পড়ানো কোর্স ও শেখার ধারাবাহিক পথ আছে।",
+      "uses": [
+        "নতুন চাকরির জন্য অফিস বা সফটওয়্যারের দক্ষতা শেখা",
+        "কাঙ্ক্ষিত পদের লক্ষ্যে ধাপে ধাপে শেখার পথ অনুসরণ করা",
+        "কুইজ ও দক্ষতা মূল্যায়নে নিজেকে যাচাই করা"
+      ],
+      "limits": [
+        "ফ্রি ট্রায়ালের পর ব্যবহারে সাবস্ক্রিপশন লাগে বলে মনে হয়।",
+        "বাংলা সাবটাইটেল আছে কি না নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 90,
+      "key": "luma-dream-machine",
+      "tool": "Luma Dream Machine",
+      "productSlug": "luma-dream-machine-bangladesh",
+      "enRoute": "/product/luma-dream-machine-bangladesh",
+      "route": "/luma-dream-machine-bangladesh-bn",
+      "utshoName": "Luma Dream Machine",
+      "what": "সৃজনশীল কাজের জন্য AI ভিডিও ও ছবি তৈরি ও সম্পাদনার টুল।",
+      "uses": [
+        "বিজ্ঞাপনের জন্য সিনেমাটিক ক্লিপ তৈরি করা",
+        "আগে ধারণ করা ফুটেজ পরিবর্তন করা",
+        "শুটিংয়ের আগে বিজ্ঞাপনের স্টোরিবোর্ড তৈরি করা"
+      ],
+      "limits": [
+        "শুরুর দামই এখন বেশি, ফ্রি সুবিধা তালিকায় নেই এবং ব্যবহার ক্রেডিটভিত্তিক।",
+        "পুরোনো Genie 3D ফিচারের আর উল্লেখ নেই, তাই এটি পাওয়া নাও যেতে পারে।"
+      ]
+    },
+    {
+      "rank": 91,
+      "key": "meetgeek",
+      "tool": "MeetGeek",
+      "productSlug": "meetgeek-bangladesh",
+      "enRoute": "/product/meetgeek-bangladesh",
+      "route": "/meetgeek-bangladesh-bn",
+      "utshoName": "MeetGeek",
+      "what": "মিটিং রেকর্ড, ট্রান্সক্রিপ্ট, সারসংক্ষেপ ও বিশ্লেষণ করার AI টুল।",
+      "uses": [
+        "Zoom বা Google Meet-এর ক্লায়েন্ট কল রেকর্ড করে সারসংক্ষেপ করা",
+        "টিম মিটিংয়ের পর করণীয় কাজগুলো আলাদা করা",
+        "HubSpot, Slack বা Notion-এর মতো টুলে মিটিং নোট পাঠানো"
+      ],
+      "limits": [
+        "ফ্রি প্ল্যানে মাসিক রেকর্ডিং সময় সীমিত, আর রেকর্ডিং বট শুধু Zoom, Meet ও Teams-এ কাজ করে।",
+        "রেকর্ডিংয়ের আগে অংশগ্রহণকারীদের জানান; বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 93,
+      "key": "motion-array",
+      "tool": "Motion Array",
+      "productSlug": "motion-array-bangladesh",
+      "enRoute": "/product/motion-array-bangladesh",
+      "route": "/motion-array-bangladesh-bn",
+      "utshoName": "Motion Array",
+      "what": "ভিডিও নির্মাতা ও এডিটরদের জন্য একটি ভিডিও কনটেন্ট সেবা।",
+      "uses": [
+        "স্থানীয় ব্যবসার প্রচারমূলক ভিডিও তৈরি করা",
+        "সোশ্যাল মিডিয়ার জন্য ভিডিও কনটেন্ট বানানো",
+        "ক্লায়েন্টের অনুষ্ঠানের ভিডিও চূড়ান্ত করা"
+      ],
+      "limits": [
+        "এর ওয়েবসাইট খোলা যায়নি, তাই কেনার আগে সেখানে ফিচার ও দাম নিশ্চিত করুন।",
+        "ক্লায়েন্টের কাজে কোনো উপকরণ ব্যবহারের আগে লাইসেন্সের শর্ত দেখে নিন।"
+      ]
+    },
+    {
+      "rank": 94,
+      "key": "musicgpt",
+      "tool": "MusicGPT",
+      "productSlug": "musicgpt-bangladesh",
+      "enRoute": "/product/musicgpt-bangladesh",
+      "route": "/musicgpt-bangladesh-bn",
+      "utshoName": "MusicGPT",
+      "what": "লিখিত নির্দেশ থেকে গান ও সাউন্ড ইফেক্ট তৈরির টুল।",
+      "uses": [
+        "ব্যবসার প্রচারণামূলক গান তৈরি করা",
+        "ভিডিওর জন্য সাউন্ড ইফেক্ট বানানো",
+        "সোশ্যাল মিডিয়া ভিডিওর জন্য মিউজিক তৈরি করা"
+      ],
+      "limits": [
+        "ফ্রি ব্যবহার শুধু অবাণিজ্যিক কাজের জন্য।",
+        "প্রশিক্ষণ ডেটার লাইসেন্স সংক্রান্ত দাবি যাচাই করা হয়নি।"
+      ]
+    },
+    {
+      "rank": 95,
+      "key": "paperguide",
+      "tool": "Paperguide",
+      "productSlug": "paperguide-bangladesh",
+      "enRoute": "/product/paperguide-bangladesh",
+      "route": "/paperguide-bangladesh-bn",
+      "utshoName": "Paperguide",
+      "what": "সাহিত্য পর্যালোচনা, সিস্টেমেটিক রিভিউ ও গবেষণাপত্র থেকে প্রমাণ সংগ্রহের AI গবেষণা টুল।",
+      "uses": [
+        "থিসিসের সাহিত্য পর্যালোচনার জন্য গবেষণাপত্র খোঁজা",
+        "উদ্ধৃতিসহ গবেষণাপত্রের তথ্য টেবিলে সাজানো",
+        "Zotero বা Mendeley থেকে আনা রেফারেন্স গুছিয়ে রাখা"
+      ],
+      "limits": [
+        "কোন গবেষণা রাখা হবে, সেই চূড়ান্ত সিদ্ধান্ত মানুষকেই নিতে হয়।",
+        "কিছু নিরাপত্তা সনদ \"শিগগিরই আসছে\" হিসেবে তালিকাভুক্ত।"
+      ]
+    },
+    {
+      "rank": 96,
+      "key": "paperpal",
+      "tool": "Paperpal",
+      "productSlug": "paperpal-bangladesh",
+      "enRoute": "/product/paperpal-bangladesh",
+      "route": "/paperpal-bangladesh-bn",
+      "utshoName": "Paperpal",
+      "what": "ব্যাকরণ যাচাই, পুনর্লিখন, উদ্ধৃতি, প্লেজিয়ারিজম ও পাণ্ডুলিপি পরীক্ষার সুবিধাসহ AI একাডেমিক লেখার টুল।",
+      "uses": [
+        "থিসিস বা জার্নাল প্রবন্ধের ইংরেজি পরিমার্জন করা",
+        "প্রয়োজনীয় শৈলীতে উদ্ধৃতি তৈরি করা",
+        "জার্নালে জমা দেওয়ার আগে পাণ্ডুলিপি যাচাই করা"
+      ],
+      "limits": [
+        "ব্যবহার করতে সাইন-আপ করতে হয়।",
+        "AI ব্যবহারে প্রতিষ্ঠানের নিয়ম মানুন; বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 98,
+      "key": "pika-labs",
+      "tool": "Pika",
+      "productSlug": "pika-labs-bangladesh",
+      "enRoute": "/pika-labs-bangladesh",
+      "route": "/pika-labs-bangladesh-bn",
+      "utshoName": "Pika",
+      "what": "লেখা বা ছবি থেকে ছোট AI ভিডিও ও ইফেক্ট তৈরির টুল।",
+      "uses": [
+        "সোশ্যাল মিডিয়ার জন্য ইফেক্টযুক্ত ক্লিপ বানানো",
+        "স্থির ছবিকে অ্যানিমেট করা",
+        "নতুন পণ্যের ছোট টিজার তৈরি করা"
+      ],
+      "limits": [
+        "মাসিক ফ্রি ক্রেডিট নেই, আর প্ল্যানের অব্যবহৃত ক্রেডিট পরের মাসে যায় না।",
+        "ফ্রি প্ল্যানে বাণিজ্যিক ব্যবহারের লাইসেন্স নেই।"
+      ]
+    },
+    {
+      "rank": 99,
+      "key": "poe",
+      "tool": "Poe",
+      "productSlug": "poe-bangladesh",
+      "enRoute": "/product/poe-bangladesh",
+      "route": "/poe-bangladesh-bn",
+      "utshoName": "Poe",
+      "what": "একটি অ্যাপ, যার মাধ্যমে অনেক ধরনের AI মডেল ও বট ব্যবহার করা যায়।",
+      "uses": [
+        "কয়েকটি AI মডেলের উত্তর তুলনা করা",
+        "ছবি ও ভিডিও তৈরির বট পরখ করা",
+        "কয়েকটি টুলের বদলে একটি সাবস্ক্রিপশন ব্যবহার করা"
+      ],
+      "limits": [
+        "প্রতিটি বটের ব্যবহার আলাদা করে হিসাব হয়।",
+        "দেখা দামগুলো iOS App Store-এর, তাই ওয়েবের দাম ভিন্ন হতে পারে।"
+      ]
+    },
+    {
+      "rank": 100,
+      "key": "predis",
+      "tool": "Predis.ai",
+      "productSlug": "predis-bangladesh",
+      "enRoute": "/product/predis-bangladesh",
+      "route": "/predis-bangladesh-bn",
+      "utshoName": "Predis.ai",
+      "what": "নির্দেশনা থেকে সোশ্যাল মিডিয়া পোস্ট, বিজ্ঞাপন ও ছোট ভিডিও তৈরি করে সময়মতো প্রকাশের টুল।",
+      "uses": [
+        "এক সপ্তাহের সোশ্যাল মিডিয়া পোস্ট তৈরি করা",
+        "পণ্যের ভিডিও বিজ্ঞাপন বানানো",
+        "ব্যবসার পেজের পোস্ট আগে থেকে শিডিউল করা"
+      ],
+      "limits": [
+        "ট্রায়াল শেষে স্বয়ংক্রিয়ভাবে টাকা কাটা হয়।",
+        "বার্ষিক ছাড়টি সীমিত সময়ের অফার।"
+      ]
+    },
+    {
+      "rank": 101,
+      "key": "qwen-api-setup",
+      "tool": "Qwen API সেটআপ",
+      "productSlug": "qwen-api-setup-bangladesh",
+      "enRoute": "/product/qwen-api-setup-bangladesh",
+      "route": "/qwen-api-setup-bangladesh-bn",
+      "utshoName": "Qwen",
+      "what": "Alibaba-র Qwen মডেল আপনার নিজের অ্যাপ বা চ্যাটবটে ব্যবহারের জন্য Alibaba Model Studio-তে API সেটআপ সার্ভিস।",
+      "uses": [
+        "চ্যাট করা ও এক ভাষা থেকে অন্য ভাষায় অনুবাদ করা",
+        "প্রোগ্রামিংয়ের সমস্যায় সাহায্য নেওয়া",
+        "ছবি তৈরি করা ও ছবি নিয়ে প্রশ্ন করা"
+      ],
+      "limits": [
+        "ডেটা পরিচালনা করে চীনভিত্তিক কোম্পানি, তাই গোপনীয় তথ্য দেবেন না।",
+        "ফ্রি ব্যবহার ও বাংলার মান নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 102,
+      "key": "relevance-ai",
+      "tool": "Relevance AI",
+      "productSlug": "relevance-ai-bangladesh",
+      "enRoute": "/product/relevance-ai-bangladesh",
+      "route": "/relevance-ai-bangladesh-bn",
+      "utshoName": "Relevance AI",
+      "what": "সেলস ও পরিচালনার কাজের জন্য AI এজেন্টের দল তৈরির প্ল্যাটফর্ম।",
+      "uses": [
+        "সম্ভাব্য ক্রেতাদের সম্পর্কে অনুসন্ধান করা",
+        "সম্ভাব্য ক্লায়েন্টদের সঙ্গে যোগাযোগ স্বয়ংক্রিয় করা",
+        "গ্রাহক সহায়তার অনুরোধ বাছাই ও অগ্রাধিকার দেওয়া"
+      ],
+      "limits": [
+        "দামের মূল পেজে শুধু Enterprise প্ল্যান দেখানো হয়।",
+        "এর ডকুমেন্টেশনে ক্রেডিটের পরিমাণ নিয়ে অসংগতি আছে।"
+      ]
+    },
+    {
+      "rank": 103,
+      "key": "scispace",
+      "tool": "SciSpace",
+      "productSlug": "scispace-bangladesh",
+      "enRoute": "/product/scispace-bangladesh",
+      "route": "/scispace-bangladesh-bn",
+      "utshoName": "SciSpace (Typeset)",
+      "what": "গবেষণাপত্র পড়তে ও সেগুলো নিয়ে প্রশ্ন করতে সহায়তাকারী টুল।",
+      "uses": [
+        "কঠিন গবেষণাপত্রের ব্যাখ্যা নেওয়া",
+        "গবেষণাপত্রের ফলাফল সংক্ষেপ করা",
+        "থিসিস তৈরির সময় গবেষণাপত্র নিয়ে প্রশ্ন করা"
+      ],
+      "limits": [
+        "বর্তমান দাম নিশ্চিত করা যায়নি।",
+        "AI-এর ব্যাখ্যায় খুঁটিনাটি বাদ পড়তে পারে, তাই মূল গবেষণাপত্রের সঙ্গে মিলিয়ে নিন।"
+      ]
+    },
+    {
+      "rank": 104,
+      "key": "se-ranking",
+      "tool": "SE Ranking",
+      "productSlug": "se-ranking-bangladesh",
+      "enRoute": "/product/se-ranking-bangladesh",
+      "route": "/se-ranking-bangladesh-bn",
+      "utshoName": "SE Ranking",
+      "what": "র‍্যাঙ্ক ট্র্যাকিং, কিওয়ার্ড অনুসন্ধান, ব্যাকলিংক যাচাই, ওয়েবসাইট অডিট ও ক্লায়েন্ট রিপোর্টের SEO প্ল্যাটফর্ম।",
+      "uses": [
+        "ওয়েবসাইটের সার্চ র‍্যাঙ্কিং নজরে রাখা",
+        "ক্লায়েন্টের ওয়েবসাইটের SEO সমস্যা নিরীক্ষা করা",
+        "এজেন্সির নিজস্ব ব্র্যান্ডে ক্লায়েন্টকে রিপোর্ট পাঠানো"
+      ],
+      "limits": [
+        "ট্রায়ালের পর চালিয়ে যেতে পেইড প্ল্যান লাগে, আর কিছু ফিচার আলাদা অ্যাড-অন।",
+        "সার্চের তথ্য অনুমানভিত্তিক, তাই নিজের অ্যানালিটিকসের সঙ্গে মিলিয়ে দেখুন।"
+      ]
+    },
+    {
+      "rank": 105,
+      "key": "skillshare",
+      "tool": "Skillshare",
+      "productSlug": "skillshare-bangladesh",
+      "enRoute": "/product/skillshare-bangladesh",
+      "route": "/skillshare-bangladesh-bn",
+      "utshoName": "Skillshare",
+      "what": "ক্লাস দেওয়ার একটি অনলাইন শেখার সেবা।",
+      "uses": [
+        "ডিজাইনের মতো সৃজনশীল দক্ষতা শেখা",
+        "ফ্রিল্যান্সিংয়ের জন্য দক্ষতা গড়ে তোলা",
+        "পাঠ শেষে ছোট প্রজেক্ট করে চর্চা করা"
+      ],
+      "limits": [
+        "এর ওয়েবসাইট খোলা যায়নি, তাই টাকা দেওয়ার আগে সেখানে কোর্স ও দাম নিশ্চিত করুন।",
+        "কোর্সের মান ও ভাষা ভিন্ন হতে পারে; বাংলা কনটেন্ট আছে কি না নিশ্চিত নয়।"
+      ]
+    },
+    {
+      "rank": 106,
+      "key": "soundraw",
+      "tool": "Soundraw",
+      "productSlug": "soundraw-bangladesh",
+      "enRoute": "/product/soundraw-bangladesh",
+      "route": "/soundraw-bangladesh-bn",
+      "utshoName": "Soundraw",
+      "what": "রয়্যালটি-ফ্রি ব্যাকগ্রাউন্ড মিউজিক তৈরির টুল, যেখানে দৈর্ঘ্য ও আবহ বদলানো যায়।",
+      "uses": [
+        "YouTube ভিডিওতে ব্যাকগ্রাউন্ড মিউজিক যোগ করা",
+        "গানের জন্য বিট তৈরি করা",
+        "বিজ্ঞাপনের জন্য মিউজিক বানানো"
+      ],
+      "limits": [
+        "১০ বা তার বেশি কর্মীর প্রতিষ্ঠানের জন্য Enterprise প্ল্যান লাগে।",
+        "মিউজিক বিতরণের আগে লাইসেন্সের শর্ত দেখুন; দেখানো দাম বার্ষিক বা অফারের হিসাবেও হতে পারে।"
+      ]
+    },
+    {
+      "rank": 107,
+      "key": "speechify-premium",
+      "tool": "Speechify",
+      "productSlug": "speechify-premium-bangladesh",
+      "enRoute": "/product/speechify-premium-bangladesh",
+      "route": "/speechify-premium-bangladesh-bn",
+      "utshoName": "Speechify",
+      "what": "লেখা পড়ে শোনানোর টুল, সঙ্গে ভয়েসওভার ও ডাবিংয়ের স্টুডিও।",
+      "uses": [
+        "যাতায়াতের সময় পড়ার বিষয় শুনে নেওয়া",
+        "ভিডিওর জন্য ভয়েসওভার তৈরি করা",
+        "ছোট ভিডিও ডাবিং করা"
+      ],
+      "limits": [
+        "ফ্রি অবস্থায় তৈরি অডিও বাণিজ্যিকভাবে ব্যবহার করা যায় না, আর বাংলা সাপোর্ট নিশ্চিত করা যায়নি।",
+        "Studio-র দাম পড়ে শোনানোর অ্যাপের সাবস্ক্রিপশন থেকে আলাদা।"
+      ]
+    },
+    {
+      "rank": 108,
+      "key": "stable-audio",
+      "tool": "Stable Audio",
+      "productSlug": "stable-audio-bangladesh",
+      "enRoute": "/product/stable-audio-bangladesh",
+      "route": "/stable-audio-bangladesh-bn",
+      "utshoName": "Stable Audio",
+      "what": "লেখা থেকে যন্ত্রসংগীত ও সাউন্ড ইফেক্ট তৈরির টুল।",
+      "uses": [
+        "বিজ্ঞাপনের ব্যাকগ্রাউন্ড মিউজিক তৈরি করা",
+        "ভিডিও বা গেমের সাউন্ড ইফেক্ট বানানো",
+        "মিউজিক সম্পাদনার প্রজেক্টের জন্য লুপ তৈরি করা"
+      ],
+      "limits": [
+        "এটি মূলত যন্ত্রসংগীত ও সাউন্ড ইফেক্ট তৈরি করে।",
+        "ক্রেডিট প্রতি মাসে রিসেট হয়, আর আপনার ব্যবহারের ধরন অনুযায়ী লাইসেন্সের শর্ত পড়ে নেওয়া উচিত।"
+      ]
+    },
+    {
+      "rank": 109,
+      "key": "storyblocks",
+      "tool": "Storyblocks",
+      "productSlug": "storyblocks-bangladesh",
+      "enRoute": "/product/storyblocks-bangladesh",
+      "route": "/storyblocks-bangladesh-bn",
+      "utshoName": "Storyblocks",
+      "what": "স্টক ফুটেজ, টেমপ্লেট, মিউজিক, সাউন্ড ইফেক্ট ও ছবির সাবস্ক্রিপশন, সঙ্গে কিছু AI টুল।",
+      "uses": [
+        "প্রচারমূলক ভিডিওর জন্য স্টক ফুটেজ ডাউনলোড করা",
+        "YouTube ভিডিওতে মিউজিক ও সাউন্ড ইফেক্ট যোগ করা",
+        "Premiere Pro বা After Effects-এ তৈরি টেমপ্লেট ব্যবহার করা"
+      ],
+      "limits": [
+        "আলাদা করে একটি ফাইল কেনা যায় না।",
+        "ব্যক্তিগত ও ছোট ব্যবসার লাইসেন্সে সাবস্ক্রিপশন শেষ হলে ডাউনলোড করা ফাইল নতুন কাজে ব্যবহার করা যায় না।"
+      ]
+    },
+    {
+      "rank": 114,
+      "key": "udio",
+      "tool": "Udio",
+      "productSlug": "udio-bangladesh",
+      "enRoute": "/udio-bangladesh",
+      "route": "/udio-bangladesh-bn",
+      "utshoName": "Udio",
+      "what": "লিখিত নির্দেশ থেকে গান তৈরির টুল, তবে আপাতত গানগুলো Udio-র ভেতরেই থাকে।",
+      "uses": [
+        "গানের নতুন ধারণা নিয়ে পরীক্ষা করা",
+        "Udio-র ভেতরেই তৈরি গান রিমিক্স ও বড় করা",
+        "গান লেখার চর্চা করা"
+      ],
+      "limits": [
+        "সব প্ল্যানেই অডিও, ভিডিও ও স্টেম ডাউনলোড বন্ধ।",
+        "ক্লায়েন্টকে দেওয়ার কাজ বা আয়মুখী ভিডিওতে এটি ব্যবহার করা যায় না।"
+      ]
+    },
+    {
+      "rank": 115,
+      "key": "voiceflow",
+      "tool": "Voiceflow",
+      "productSlug": "voiceflow-bangladesh",
+      "enRoute": "/product/voiceflow-bangladesh",
+      "route": "/voiceflow-bangladesh-bn",
+      "utshoName": "Voiceflow",
+      "what": "ভয়েস ও চ্যাট AI এজেন্ট ডিজাইন ও পরিচালনার টুল।",
+      "uses": [
+        "ফোনে কথা বলার ভয়েস এজেন্ট তৈরি করা",
+        "ব্যবসার চ্যাট সহায়তার ধাপ সাজানো",
+        "এজেন্সি হিসেবে ক্লায়েন্টদের বট পরিচালনা করা"
+      ],
+      "limits": [
+        "প্রকাশ্য কোনো মূল্যতালিকা নেই।",
+        "ব্যবসায়িক ব্যবহারের জন্য সেলস টিমের সঙ্গে কথা বলতে হয়।"
+      ]
+    },
+    {
+      "rank": 117,
+      "key": "yoodli",
+      "tool": "Yoodli",
+      "productSlug": "yoodli-bangladesh",
+      "enRoute": "/product/yoodli-bangladesh",
+      "route": "/yoodli-bangladesh-bn",
+      "utshoName": "Yoodli",
+      "what": "সেলস, কোচিংসহ কর্মক্ষেত্রের কথোপকথন অনুশীলনের AI রোল-প্লে টুল, যা নম্বরসহ মতামত দেয়।",
+      "uses": [
+        "ক্লায়েন্টের সঙ্গে দেখা করার আগে সেলস পিচ অনুশীলন করা",
+        "অনুশীলনের পরিস্থিতি দিয়ে নতুন সেলস কর্মীদের প্রশিক্ষণ দেওয়া",
+        "ম্যানেজার হিসেবে কঠিন কোনো আলোচনার মহড়া দেওয়া"
+      ],
+      "limits": [
+        "এটি মূলত প্রশিক্ষণ দল ও প্রতিষ্ঠানের জন্য বলে মনে হয়।",
+        "বাংলা সাপোর্ট নিশ্চিত করা যায়নি।"
+      ]
+    },
+    {
+      "rank": 118,
+      "key": "you",
+      "tool": "You.com",
+      "productSlug": "you-bangladesh",
+      "enRoute": "/product/you-bangladesh",
+      "route": "/you-bangladesh-bn",
+      "utshoName": "You.com",
+      "what": "সার্চ ও গবেষণার একটি সেবা, যা ডেভেলপাররা নিজেদের অ্যাপে যুক্ত করেন।",
+      "uses": [
+        "চ্যাটবটে ওয়েব সার্চ যোগ করা",
+        "স্বয়ংক্রিয় অনুসন্ধানের কাজ চালানো",
+        "ওয়েব পেজ থেকে লেখা সংগ্রহ করা"
+      ],
+      "limits": [
+        "দামের পেজে এখন শুধু API প্ল্যান দেখানো হয়।",
+        "সাধারণ ব্যবহারকারীর জন্য এটি সস্তা চ্যাট সাবস্ক্রিপশন নয়।"
       ]
     }
   ]
