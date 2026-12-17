@@ -567,3 +567,23 @@ test('Banglish is answered in Banglish, English in English', async () => {
   assert.match(await say('Payment korsi, confirm bolen.'), /dekhte pari na/);
   assert.match(await say('I have paid'), /can't see payments/);
 });
+
+test('our fixed-price training service can be priced, and a discount request is not a budget', async () => {
+  const SERVICE = { name: 'AI Workspace Setup + Training', path: '/services/ai-workspace-setup-training', category: 'ai-training', brand: null, blurb: null, caps: [], tiers: [{ tier: 'One-time service', priceBDT: 2990, accessType: 'service', deliverySLA: null, badge: null }] };
+  CATALOG.push(SERVICE);
+  try {
+    const answer = 'AI Workspace Setup + Training (/services/ai-workspace-setup-training) is BDT 2,990.';
+    const h = loadHandler({ fetchImpl: () => claudeSse(answer) });
+    const env = { ANTHROPIC_API_KEY: 'k', CONCIERGE_AI_ENABLED: 'true', CONCIERGE_DAILY_TURN_CAP: '50' };
+    const { events } = await post(h, env, [{ role: 'user', content: 'AI শিখতে চাই, ট্রেনিং এর দাম কত?' }]);
+    assert.equal(events.filter((e) => e.type === 'delta').map((e) => e.v).join(''), answer);
+    assert.equal(events.at(-1).products[0].fromPrice, 2990);
+
+    await post(h, env, [{ role: 'user', content: '১০০ টাকা কম রাখেন' }]);
+    const system = JSON.parse(h.calls.fetch.at(-1).init.body).system.map((b) => b.text).join('\n');
+    assert.match(system, /asking for a lower price/);
+    assert.doesNotMatch(system, /costs BDT 100 or less/);
+  } finally {
+    CATALOG.pop();
+  }
+});

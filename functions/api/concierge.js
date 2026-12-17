@@ -133,6 +133,8 @@ const TERMS = {
   শিক্ষক: "writing assistant", teacher: "writing assistant",
   ইউটিউব: "video image voice", youtube: "video image voice", টিকটক: "video", tiktok: "video",
   কন্টেন্ট: "writing image video", content: "writing image video",
+  শিখ: "training", shikh: "training", learn: "training", ট্রেনিং: "training", কোর্স: "training",
+  সেটআপ: "setup training",
 };
 
 const STOP = new Set([
@@ -167,12 +169,15 @@ function intentOf(q) {
   const privacy = /(personal|private|প্রাইভেসি|প্রাইভেট|নিজের|একার|shared|শেয়ার)/i.test(n);
   const payment = /(bkash|বিকাশ|nagad|নগদ|rocket|রকেট|pay|পেমেন্ট|টাকা দ|bank|ব্যাংক)/i.test(n);
   const policyQuestion = /(refund|রিফান্ড|warranty|ওয়ারেন্টি|replacement|রিপ্লেস|ফেরত|delivery|ডেলিভারি|কত সময়|how long|availability|নিরাপদ|safe|legit|আসল|authorized|legal)/i.test(n);
-  const budgetCap = n.match(/(\d{3,5})/);
+  // "Take 100 taka off" is a discount request, not a budget of 100.
+  const discount = /(discount|ডিসকাউন্ট|ছাড়|ছাড়|কম\s*রাখ|কমান|কমিয়ে|কমিয়ে|kom\s*rakh|koman|komiye)/i.test(n);
+  const budgetCap = discount ? null : n.match(/(\d{3,5})/);
   return {
     cheap,
     privacy,
     payment,
     policy: policyQuestion,
+    discount,
     maxPrice: budgetCap && (cheap || /(টাকা|৳|tk|taka|bdt|budget|under|মধ্যে)/i.test(n)) ? Number(budgetCap[1]) : null,
   };
 }
@@ -293,6 +298,7 @@ GOVERNED POLICY — this is the only business-policy authority available to you 
 - Personal, Team, Bundle and Service are catalog labels only. Do not infer seat count, family-plan mechanics, privacy/visibility, dedicated/exclusive access, full feature access or vendor authorization from a label.
 - Never offer, suggest, describe or name shared, family or split plans or accounts, not even to say they are unavailable. If the customer asks for one, recommend the matching personal option from the catalog instead, or say the team can answer on WhatsApp.
 - Team-quoted items have no price you may state: any catalog item whose price reads "price must be confirmed", and custom work (custom AI agents, chatbots, automations or workflows built for the customer, websites, workshops, managed plans). For these, say the price is a quote from the team and point to WhatsApp. Never state, estimate or give a "from" price for them.
+- AI Workspace Setup + Training, when it is in the catalog, is our own one-time service with a fixed price you may state: a 60-minute live call that sets up the customer's AI tool around their work, a prompt pack and 7 days of follow-up questions. It is not a subscription, and the AI plan itself costs extra. Recommend it first when someone wants to learn AI, asks for training or setup, or has a plan but does not know how to use it.
 - Do not state or imply that AI Premium Shop or an offer is legal, compliant, official, vendor-authorized, genuine or an official reseller unless exact current evidence in this prompt proves that specific claim. No such blanket evidence is supplied here.
 - Provider-controlled models, quotas, credits, storage, export formats, integrations and feature limits require exact-plan evidence. The runtime catalog intentionally does not expose unverified capability copy, so do not invent it.
 - Ordering happens on WhatsApp with a human. This chat cannot take or confirm payment and does not collect names, phone numbers or other identity details; never ask for them.
@@ -356,6 +362,7 @@ function turnBlock(relevant, intent, playbook, page, lang, heading, { asked = 0,
     !howTo && !fits && `Nothing relevant in the catalog costs ${taka(budget)} or less, which is the budget the customer gave. Say so kindly and plainly. Suggest starting with a tool's free version if their use is light, and mention at most one closest option with its catalog price, without pushing.`,
     !howTo && asked >= 1 && "You have already asked the customer a clarifying question. Do not ask another one. Recommend now: one catalog product, or two if they are truly different, each with its exact catalog price and page path, and say in one line why each fits.",
     intent.cheap && "The customer is price-sensitive. Use only current AIPS catalog prices; do not infer a provider MSRP or discount.",
+    intent.discount && "The customer is asking for a lower price. You cannot give or promise a discount. Say so kindly, do not treat the amount as their budget, and say the team on WhatsApp can talk about price.",
     intent.privacy && "The customer is asking about an access label or privacy. Explain only the displayed catalog label and say the exact access arrangement must be confirmed before payment; do not infer privacy, seat count or exclusivity. Never offer a shared account.",
     intent.payment && `The customer is asking about payment. The only approved public payment references in this policy are ${PAYMENT_METHODS}; exact payment instructions are order-specific and confirmed on WhatsApp.`,
     intent.policy && "The customer is asking about delivery, availability, refund, warranty, replacement, legitimacy or authorization. Do not quote a fixed SLA/period or make a legal/vendor-authorization conclusion; exact order terms must be confirmed before payment.",

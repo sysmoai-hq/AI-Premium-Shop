@@ -32,6 +32,25 @@ for (const f of ["_policy.json", "_catalog.json"]) {
   console.log(`[cloudflare-prep] copied ${f} -> functions/api/${f}`);
 }
 
+// Our own fixed-price service, so the assistant can name and price it. Other
+// services stay out: the assistant sends those to the team for a quote.
+const FIXED_PRICE_SERVICE = "ai-workspace-setup-training";
+const { services } = JSON.parse(readFileSync(join(APP, "data/services.json"), "utf8"));
+const service = services.find((s) => s.slug === FIXED_PRICE_SERVICE);
+if (!service || !Number.isFinite(service.priceBdt)) fail(`missing a price for service ${FIXED_PRICE_SERVICE}`);
+const runtimeCatalog = JSON.parse(readFileSync(join(FUNC_API, "_catalog.json"), "utf8"));
+runtimeCatalog.push({
+  name: service.name,
+  path: `/services/${service.slug}`,
+  category: "ai-training",
+  brand: null,
+  blurb: null,
+  caps: [],
+  tiers: [{ tier: "One-time service", priceBDT: service.priceBdt, accessType: "service", deliverySLA: null, badge: null }],
+});
+writeFileSync(join(FUNC_API, "_catalog.json"), JSON.stringify(runtimeCatalog), "utf8");
+console.log(`[cloudflare-prep] added ${service.name} (BDT ${service.priceBdt}) to the concierge catalog`);
+
 // Dated facts (what it does, honest limits, free version) about the tools in the
 // catalog, taken from the site's own public AI directory. No prices.
 const catalogPaths = new Set(JSON.parse(readFileSync(join(APP, "api/_catalog.json"), "utf8")).map((p) => p.path));

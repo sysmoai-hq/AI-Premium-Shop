@@ -27,6 +27,11 @@ function collectPageErrors(page: Page) {
   return errors;
 }
 
+// `vite preview` has no /api/*: the assistant's readiness check would log a 404.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/concierge", (r) => r.fulfill({ json: { ok: true, ready: false } }));
+});
+
 test("hub lists every category and need, and search finds a tool with its shop price", async ({ page }) => {
   const errors = collectPageErrors(page);
   await page.goto("/ai-tools", { waitUntil: "networkidle" });

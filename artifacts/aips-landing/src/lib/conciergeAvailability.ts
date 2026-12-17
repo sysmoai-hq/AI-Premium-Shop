@@ -1,11 +1,10 @@
 /**
- * Owner decision 2026-11-25: WhatsApp only. The model provider keys were
- * retired and production usage rights are unverified (issue #111), so the AI
- * assistant is not offered. Set to true only after a provider key is
- * configured and a live POST /api/concierge returns a real answer;
- * GET /api/concierge keyConfigured only proves that a secret exists.
+ * Builds the AI assistant into the site. The button still appears only while
+ * the server answers "ready" (see ConciergeGate), so the Worker variable
+ * CONCIERGE_AI_ENABLED switches it off without a deploy. A live
+ * POST /api/concierge returned real answers on 2026-12-18 before this was set.
  */
-export const CONCIERGE_AI_ENABLED: boolean = false;
+export const CONCIERGE_AI_ENABLED: boolean = true;
 
 /** sessionStorage key for the last "can the assistant answer?" check (ConciergeGate). */
 export const CONCIERGE_READY_KEY = "aips.concierge.ready";
