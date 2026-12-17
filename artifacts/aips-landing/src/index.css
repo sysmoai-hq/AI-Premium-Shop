@@ -806,3 +806,13 @@ html[lang^="bn"] kbd {
 .aips-reserve { min-height: var(--reserve-s, 0); }
 @media (min-width: 640px) { .aips-reserve { min-height: var(--reserve-l, 0); } }
 @media (min-width: 1024px) { .aips-reserve { min-height: var(--reserve-xl, 0); } }
+
+/* Long pages on phones: sections far below the screen are not laid out until the visitor scrolls near them.
+   The first section stays normal. "auto" remembers each section's real height once it has been shown, so the
+   scrollbar does not jump on the way back. Text stays in the page for search, find-in-page and anchors. */
+@media (max-width: 767px) {
+  #root main section:not(.fixed):not(:first-of-type) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1000px;
+  }
+}
