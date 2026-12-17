@@ -35,6 +35,9 @@ function collectPageErrors(page: Page) {
 for (const route of ROUTES) {
   test(`${route} renders into #root with no console errors`, async ({ page }) => {
     const errors = collectPageErrors(page);
+    // `vite preview` has no /api/*: answer the assistant's readiness check the
+    // way the server does while it is off, instead of logging a 404.
+    await page.route("**/api/concierge", (r) => r.fulfill({ json: { ok: true, ready: false } }));
 
     await page.goto(route, { waitUntil: "networkidle" });
 

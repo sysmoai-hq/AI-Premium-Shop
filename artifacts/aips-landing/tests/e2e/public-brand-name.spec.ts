@@ -39,12 +39,14 @@ for (const route of ROUTES) {
 
 test("AI assistant cannot leak the internal acronym after client rendering", async ({ page }) => {
   test.skip(!CONCIERGE_AI_ENABLED, "AI assistant is switched off (WhatsApp only)");
+  // The button appears only when the server says it can answer.
+  await page.route("**/api/concierge", (route) => route.fulfill({ json: { ok: true, ready: true } }));
   await page.goto("/");
   await page.getByRole("button", { name: /Open AI assistant/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAttribute("aria-label", "AI Premium Shop AI Assistant chat");
-  await expect(dialog).toContainText("AI Premium Shop AI Assistant");
+  await expect(dialog).toContainText("AI Premium Shop-এর AI সহকারী");
   await expectNoPublicAcronym(page);
 });
 

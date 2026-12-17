@@ -8,7 +8,7 @@ const WHATSAPP = "https://wa.me/8801865385348?text=Hi%2C%20I%20have%20a%20privac
 const SECTIONS = [
   ["1. Information you choose to send", "AIPS may receive the information you voluntarily send through WhatsApp or other contact channels, such as your name, contact details, product/plan question, order context and a payment reference when relevant. Do not send passwords, banking PINs, OTPs, full card details or unrelated sensitive information."],
   ["2. On-site contact form", "The current contact form prepares a WhatsApp message in your browser. It does not silently submit the typed message to AIPS before you choose to open and send it in WhatsApp."],
-  ["3. AI concierge", "If you use the on-site AI concierge, the text you submit is processed to generate a response and may be logged for service quality and debugging according to the current application configuration. Do not submit secrets, credentials or information you would not want included in a support log."],
+  ["3. AI assistant", "The AI assistant in the site chat is software, not a person. What you type is sent to an outside AI provider (Anthropic, or NVIDIA as a backup) to write the answer. A copy with detected secrets and contact details removed may be kept for about 90 days to improve the service. If you allow it, your browser remembers the kind of work you asked about for up to 90 days; that stays on your device. The chat has a delete button. Do not type passwords, PINs, OTPs, card details or anything you would not want sent to an AI provider."],
   ["4. Analytics and advertising tags", "The site includes Google Analytics and Facebook Pixel integrations that are configured to activate only after cookie consent. Those third-party services process data under their own policies. You can decline consent or clear the site's stored consent state in your browser."],
   ["5. WhatsApp and external services", "When you choose a WhatsApp, social-media or provider link, the destination service receives information according to its own privacy policy and technical operation. AIPS cannot control the data practices of those third-party services."],
   ["6. Order records and retention", "AIPS may retain order and support records for operational, accounting, security, dispute-resolution and legal needs. Retention can vary by record type and business requirement; this page does not promise a universal deletion date."],
@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
         <header className="max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#f4b942]/[0.08] px-3 py-1.5 text-xs font-semibold text-[#f4b942]"><ShieldCheck className="h-3.5 w-3.5" /> Data-minimization guidance</div>
           <h1 className="text-3xl font-bold text-white md:text-5xl">Privacy Policy</h1>
-          <p className="mt-3 text-sm text-slate-400">Last updated: 14 August 2026</p>
+          <p className="mt-3 text-sm text-slate-400">Last updated: 18 December 2026</p>
           <p className="mt-4 text-base leading-7 text-slate-300">This notice describes the current site and contact flows at a practical level. It avoids promising a retention, deletion or security outcome that is not mechanically guaranteed by the application.</p>
         </header>
 
