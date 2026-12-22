@@ -36,4 +36,4 @@ if (violations.length) {
   process.exit(1);
 }
 const priced = projectedProducts ? projectedProducts.filter((item) => typeof item?.price === "number" && item.requestPrice !== true).length : 0;
-console.log(`[profit-floor] PASS: every public price is at or above cost + max(500, USD x 25), rounded up to ...90 (bank ${pricing.bank_charge_rate}, fixed BDT ${pricing.bank_charge_fixed_bdt}); ${projectedProducts ? `${priced} public prices checked` : "projection not present, SSOT and raw catalog checked"}; ${(pricing.profit_floor?.request_price_products ?? []).length} listings on request`);
+console.log(`[profit-floor] PASS: every public price is at or above cost + max(500, USD x 25) (BDT ${pricing.profit_floor?.low_price_exception?.min_profit_bdt ?? 500} for plans of USD ${pricing.profit_floor?.low_price_exception?.max_official_usd ?? 0} or less), rounded up to ...90 (bank ${pricing.bank_charge_rate}, fixed BDT ${pricing.bank_charge_fixed_bdt}); ${projectedProducts ? `${priced} public prices checked` : "projection not present, SSOT and raw catalog checked"}; ${(pricing.profit_floor?.request_price_products ?? []).length} listings on request`);

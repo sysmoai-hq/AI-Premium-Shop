@@ -18,6 +18,9 @@ export const BANK_CHARGE_RATE = 0.02;
 export const BANK_CHARGE_FIXED_BDT = 0;
 export const MINIMUM_PROFIT_BDT = 500;
 export const PROFIT_PER_OFFICIAL_USD_BDT = 25;
+/** Owner exception 2026-12-22: plans at or under this USD price need only LOW_PRICE_MIN_PROFIT_BDT. */
+export const LOW_PRICE_MAX_USD = 10;
+export const LOW_PRICE_MIN_PROFIT_BDT = 100;
 
 /** Estimated Bangladesh landed subscription cost before AIPS profit: USD x FX x (1 + VAT) x (1 + bank) + fixed fee. */
 export function landedCostBDT(officialUSD: number): number {
@@ -31,6 +34,7 @@ export function landedCostBDT(officialUSD: number): number {
  * threshold rather than merely touching it.
  */
 export function requiredNetProfitBDT(officialUSD: number): number {
+  if (officialUSD > 0 && officialUSD <= LOW_PRICE_MAX_USD) return LOW_PRICE_MIN_PROFIT_BDT;
   return Math.max(MINIMUM_PROFIT_BDT, officialUSD * PROFIT_PER_OFFICIAL_USD_BDT);
 }
 
