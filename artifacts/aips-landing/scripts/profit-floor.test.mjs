@@ -31,6 +31,8 @@ test("src/lib/pricing.ts constants match the SSOT", () => {
   assert.equal(constant("BANK_CHARGE_FIXED_BDT"), pricing.bank_charge_fixed_bdt);
   assert.equal(constant("MINIMUM_PROFIT_BDT"), pricing.profit_floor.min_profit_bdt);
   assert.equal(constant("PROFIT_PER_OFFICIAL_USD_BDT"), pricing.profit_floor.profit_per_official_usd_bdt);
+  assert.equal(constant("LOW_PRICE_MAX_USD"), pricing.profit_floor.low_price_exception.max_official_usd);
+  assert.equal(constant("LOW_PRICE_MIN_PROFIT_BDT"), pricing.profit_floor.low_price_exception.min_profit_bdt);
 });
 
 test("rounds up to the next number ending in 90", () => {
@@ -44,11 +46,13 @@ test("rounds up to the next number ending in 90", () => {
 test("cost and floor follow D8/D9", () => {
   assert.equal(Math.round(costBDT(usd(20), params) * 100) / 100, 2909.04); // 20 x 124 x 1.15 x 1.02
   assert.equal(floorBDT(usd(20), params), 3490); // ChatGPT Plus: 2909 + 500 -> 3490
-  assert.equal(floorBDT(usd(5), params), 1290);
+  assert.equal(floorBDT(usd(5), params), 890); // USD 5 is under the low-price exception: 727 + 100 -> 890
   assert.equal(floorBDT(usd(200), params), 34190); // profit = 200 x 25 = 5000
-  // Provider billed in BDT (Google AI Plus BDT 600, USD 9.99): 600 x 1.15 x 1.02 + 500 -> 1290
-  assert.equal(floorBDT({ kind: "bdt", bdt: 600, usd: 9.99 }, params), 1290);
-  assert.equal(floorBDT({ kind: "bdt", bdt: 600, usd: null }, params), 1290);
+  // Provider billed in BDT (Google AI Plus BDT 600, USD 9.99): 600 x 1.15 x 1.02 + 100 (low-price exception) -> 890
+  assert.equal(floorBDT({ kind: "bdt", bdt: 600, usd: 9.99 }, params), 890);
+  assert.equal(floorBDT({ kind: "bdt", bdt: 600, usd: null }, params), 890);
+  // Above the low-price ceiling the BDT 500 rule stands: BDT 2,500 provider price (about USD 20)
+  assert.equal(floorBDT({ kind: "bdt", bdt: 2500, usd: null }, params), 3490);
 });
 
 test("cost basis prefers a provider BDT price, then officialUSD, then a USD priceBasis", () => {
@@ -60,7 +64,7 @@ test("cost basis prefers a provider BDT price, then officialUSD, then a USD pric
 
 test("repricing only raises, and sends >2x jumps to price on request", () => {
   assert.deepEqual(repriceListing(3390, usd(20), params), { action: "raise", floor: 3490, price: 3490 });
-  assert.deepEqual(repriceListing(4990, usd(10), params), { action: "unchanged", floor: 1990, price: 4990 });
+  assert.deepEqual(repriceListing(4990, usd(10), params), { action: "unchanged", floor: 1590, price: 4990 });
   assert.deepEqual(repriceListing(10990, usd(200), params), { action: "request", floor: 34190, price: null });
 });
 
@@ -96,4 +100,20 @@ test("the gate fails a public price below its floor and passes the real catalog"
 
   const raw = JSON.parse(readFileSync(join(APP, "data/products.json"), "utf8")).products;
   assert.deepEqual(findViolations({ pricing, rawProducts: raw }), []);
+});
+
+test("low-price exception: USD 10 and under need BDT 100 profit, above USD 10 the BDT 500 rule stands, no loss is ever allowed", () => {
+  // Suno Pro USD 10: cost 1,454.52 + 100 -> 1,590, so BDT 1,690 passes and BDT 1,490 (a loss) fails.
+  assert.equal(floorBDT(usd(10), params), 1590);
+  assert.equal(floorBDT(usd(10.01), params), 1990); // just above the ceiling: 1,456 + 500 -> 1,990
+  assert.equal(floorBDT(usd(12), params), 2290);
+  const raw = (price) => [{ id: "s", accessType: "personal", officialUSD: 10, price, whatsappMsg: `Hi (৳${price}/mo)` }];
+  const pub = (price) => [{ id: "s", accessType: "personal", price, requestPrice: false }];
+  const only = (lines) => lines.filter((line) => !line.startsWith("profit_floor.request_price_products"));
+  assert.deepEqual(only(findViolations({ pricing, rawProducts: raw(1690), projectedProducts: pub(1690) })), []);
+  assert.ok(only(findViolations({ pricing, rawProducts: raw(1490), projectedProducts: pub(1490) })).some((line) => line.includes("below the floor 1590")));
+  const over = [{ id: "t", accessType: "personal", officialUSD: 20, price: 3190, whatsappMsg: "Hi (৳3190/mo)" }];
+  assert.ok(only(findViolations({ pricing, rawProducts: over, projectedProducts: [{ id: "t", accessType: "personal", price: 3190, requestPrice: false }] })).some((line) => line.includes("below the floor 3490")));
+  const noException = { ...pricing, profit_floor: { ...pricing.profit_floor, low_price_exception: undefined } };
+  assert.equal(floorBDT(usd(10), floorParams(noException)), 1990);
 });

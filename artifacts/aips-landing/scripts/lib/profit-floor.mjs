@@ -31,6 +31,15 @@ export function floorParams(pricing) {
   for (const [key, value] of Object.entries(params)) {
     if (!num(value) || value < 0) throw new Error(`[profit-floor] pricing-v2.json is missing a valid ${key}`);
   }
+  // Owner exception 2026-12-22: plans of about USD 10 or less may earn under the BDT 500 minimum.
+  const low = pricing?.profit_floor?.low_price_exception;
+  if (low != null) {
+    if (!num(low.max_official_usd) || !num(low.min_profit_bdt) || low.min_profit_bdt <= 0 || low.min_profit_bdt > params.minProfit) {
+      throw new Error("[profit-floor] pricing-v2.json low_price_exception needs max_official_usd and a min_profit_bdt between 0 and min_profit_bdt");
+    }
+    params.lowPriceMaxUsd = low.max_official_usd;
+    params.lowPriceMinProfit = low.min_profit_bdt;
+  }
   return params;
 }
 
@@ -72,7 +81,20 @@ export function costBDT(basis, params) {
 export function requiredProfitBDT(basis, params) {
   if (!basis) return null;
   const usd = num(basis.usd) ? basis.usd : 0;
+  if (isLowPricePlan(basis, params)) return params.lowPriceMinProfit;
   return Math.max(params.minProfit, usd * params.profitPerUsd);
+}
+
+/**
+ * Low-price exception (owner, 2026-12-22): a plan whose provider price is at or under
+ * low_price_exception.max_official_usd (USD, or a BDT provider price converted at working FX)
+ * needs only low_price_exception.min_profit_bdt. It still may never sell at a loss.
+ */
+export function isLowPricePlan(basis, params) {
+  if (!basis || !num(params?.lowPriceMaxUsd)) return false;
+  const usd = num(basis.usd) && basis.usd > 0 ? basis.usd
+    : (basis.kind === "bdt" && num(basis.bdt) ? basis.bdt / params.fx : null);
+  return usd != null && usd <= params.lowPriceMaxUsd + 1e-9;
 }
 
 /** Lowest allowed public price, already rounded up to ...90. */

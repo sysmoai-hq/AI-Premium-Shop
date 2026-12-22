@@ -758,6 +758,29 @@
       ],
       "rationale": "Conflicting figures came from ATLAS research sources that disagree with production. No evidence establishes any of them as more current than the live catalog, and the ChatGPT Plus precedent showed production correct with the sources stale. Confirming leaves the site unchanged; adopting a source figure would alter a live price on unverified grounds.",
       "ceo_review_note": "This confirms an existing price rather than setting a new one. If any figure below is actually wrong, correcting it is a CEO decision — this script will never change it."
+    },
+    {
+      "approval_id": "APR-2026-12-22-001",
+      "canonical_name": "Suno",
+      "repo_slug": "suno-ai-bangladesh",
+      "tiers_confirmed": [
+        {
+          "tier": "Pro",
+          "price_bdt": 1690,
+          "access_model": "personal"
+        }
+      ],
+      "currency": "BDT",
+      "billing_cycle": "monthly",
+      "status": "pending_owner_merge",
+      "approved_by": null,
+      "approved_at": null,
+      "approval_source": "Owner rule of 2026-12-22 (ops/ssot/pricing-v2.json profit_floor.low_price_exception): plans of about USD 10 may earn under BDT 500. The BDT 1,690 price itself waits for Emon Hossain's yes on the pull request that carries this entry.",
+      "decision": "set_market_price_under_low_price_exception",
+      "price_changed": true,
+      "previous_price_bdt": 4990,
+      "rationale": "BDT 4,990 was never costed. BDT 1,690 sits in the Bangladesh market range (BDT 1,499-1,850, read 2026-12-22) and matches what AIPS has sold and renewed Suno at (BDT 1,590-1,690).",
+      "supersedes": "APR-2026-08-02-019 (Pro tier only)"
     }
   ],
   "pending_ceo": {
