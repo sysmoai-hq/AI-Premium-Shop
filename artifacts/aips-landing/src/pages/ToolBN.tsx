@@ -29,7 +29,7 @@ export default function ToolBN({ route }: { route: string }) {
         canonical={`${SITE}${page.route}`}
         lang="bn-BD"
         jsonLd={[faqSchema(page.faq), breadcrumbSchema([{ name: "হোম", href: `${SITE}/bn` }, { name: page.tool, href: `${SITE}${page.route}` }])]}
-        hreflang={{ "bn-BD": page.route, "en-BD": page.enRoute }}
+        hreflang={page.enRoute ? { "bn-BD": page.route, "en-BD": page.enRoute } : undefined}
       />
       <Navbar />
       <Breadcrumb items={crumbs} />
@@ -42,9 +42,11 @@ export default function ToolBN({ route }: { route: string }) {
             <WhatsAppLink href={waHref} productName={page.tool} buttonLocation="bn-tool-hero" className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold text-black" style={{ backgroundColor: "#25d366" }}>
               WhatsApp-এ দাম আর প্ল্যান জানুন
             </WhatsAppLink>
-            <Link href={page.enRoute} className="inline-flex items-center px-6 py-3 rounded-xl border border-white/20">
-              English page
-            </Link>
+            {page.enRoute && (
+              <Link href={page.enRoute} className="inline-flex items-center px-6 py-3 rounded-xl border border-white/20">
+                English page
+              </Link>
+            )}
           </div>
         </section>
 

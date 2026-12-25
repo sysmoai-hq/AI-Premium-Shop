@@ -539,7 +539,7 @@
       "key": "replit",
       "tool": "Replit",
       "productSlug": "replit-bangladesh",
-      "enRoute": "/replit-bangladesh",
+      "enRoute": null,
       "route": "/replit-bangladesh-bn",
       "utshoName": "Replit",
       "what": "ব্রাউজারভিত্তিক কোডিং ওয়ার্কস্পেস, যেখানে AI এজেন্ট আপনার অ্যাপ বানায়, চালায় ও হোস্ট করে।",
