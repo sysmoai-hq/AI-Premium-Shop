@@ -17,7 +17,11 @@ const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = path.join(APP, "data/bn-tool-pages.json");
 const PROJECTION = path.join(APP, "data/public-products.json");
 const SITEMAP = path.join(APP, "public/sitemap.xml");
+const REDIRECTS = path.join(APP, "vercel.json");
+const PAIRS = path.join(APP, "src/lib/hreflang-pairs.json");
 const OUT = path.join(APP, "src/generated/bnToolPages.json");
+
+const routeKey = (route) => route.replace(/\/$/, "") || "/";
 
 const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 export const bnDigits = (v) => String(v).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
@@ -25,11 +29,21 @@ export const bnTaka = (n) => `৳${bnDigits(Number(n).toLocaleString("en-US"))}`
 
 const PAYMENT = "bKash, Nagad, Rocket বা ব্যাংক ট্রান্সফার";
 
-export function buildPages(source, products, sitemapXml) {
+// `redirects` is the redirect list of vercel.json (the same list that becomes the
+// live _redirects file). public/sitemap.xml still lists a retired English page
+// until the build prunes it, so the sitemap alone cannot tell that the page is gone.
+export function buildPages(source, products, sitemapXml, redirects = []) {
   const errors = [];
+  const redirectTo = new Map(redirects.map((r) => [routeKey(r.source), r.destination]));
   const pages = source.pages.map((entry) => {
     if (!entry.route.endsWith("-bn")) errors.push(`${entry.key}: route must end with -bn (hreflang convention)`);
-    if (!sitemapXml.includes(`<loc>https://aipremiumshop.com${entry.enRoute}</loc>`)) {
+    // enRoute null: the Bangla page is published without an English pair, so it
+    // gets no hreflang tags and no "English page" link.
+    const paired = entry.enRoute !== null;
+    const enKey = paired ? routeKey(String(entry.enRoute)) : null;
+    if (paired && redirectTo.has(enKey)) {
+      errors.push(`${entry.key}: English page ${entry.enRoute} redirects to ${redirectTo.get(enKey)}; set enRoute to null to keep the Bangla page without a language pair, or remove the entry`);
+    } else if (paired && !sitemapXml.includes(`<loc>https://aipremiumshop.com${entry.enRoute}</loc>`)) {
       errors.push(`${entry.key}: English page ${entry.enRoute} is not in public/sitemap.xml`);
     }
     const rows = products.filter((p) => p.slug === entry.productSlug);
@@ -95,11 +109,37 @@ export function buildPages(source, products, sitemapXml) {
   return { pages, errors };
 }
 
+// src/lib/hreflang-pairs.json is the table the app (after hydration) and the
+// product prerender read. It has to agree with the Bangla pages, or hydration
+// puts back a pair that the static HTML left out.
+export function pairTableErrors(pages, pairs, redirects = []) {
+  const errors = [];
+  const listed = new Set([...Object.keys(pairs), ...Object.values(pairs)]);
+  for (const page of pages) {
+    if (page.enRoute) {
+      if (pairs[page.route] !== page.enRoute || pairs[page.enRoute] !== page.route) {
+        errors.push(`${page.key}: src/lib/hreflang-pairs.json must pair ${page.enRoute} and ${page.route} in both directions`);
+      }
+    } else if (listed.has(page.route)) {
+      errors.push(`${page.key}: ${page.route} has no English pair, so src/lib/hreflang-pairs.json must not list it`);
+    }
+  }
+  for (const r of redirects) {
+    if (listed.has(routeKey(r.source))) {
+      errors.push(`src/lib/hreflang-pairs.json lists ${routeKey(r.source)}, which redirects to ${r.destination}`);
+    }
+  }
+  return errors;
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const source = JSON.parse(fs.readFileSync(SOURCE, "utf8"));
   const projection = JSON.parse(fs.readFileSync(PROJECTION, "utf8"));
-  const { pages, errors } = buildPages(source, projection.products, fs.readFileSync(SITEMAP, "utf8"));
+  const redirects = JSON.parse(fs.readFileSync(REDIRECTS, "utf8")).redirects ?? [];
+  const built = buildPages(source, projection.products, fs.readFileSync(SITEMAP, "utf8"), redirects);
+  const { pages } = built;
+  const errors = [...built.errors, ...pairTableErrors(pages, JSON.parse(fs.readFileSync(PAIRS, "utf8")), redirects)];
   if (errors.length) {
     console.error(`[bn-tool-pages] FAIL\n- ${errors.join("\n- ")}`);
     process.exit(1);

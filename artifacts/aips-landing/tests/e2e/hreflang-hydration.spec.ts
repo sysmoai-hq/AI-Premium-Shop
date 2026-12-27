@@ -58,3 +58,12 @@ test("a product page with a Bangla buyer page gets the pair after hydration", as
     "x-default": `${SITE}/chatgpt-plus-bangladesh`,
   });
 });
+
+test("a Bangla buyer page whose English page was retired has no hreflang and no English link", async ({ page }) => {
+  // /replit-bangladesh redirects to /products, so /replit-bangladesh-bn is
+  // published without a language pair (enRoute null in data/bn-tool-pages.json).
+  await page.goto("/replit-bangladesh-bn", { waitUntil: "networkidle" });
+  await expect(page.locator("h1").first()).toContainText("Replit");
+  expect(await alternates(page)).toEqual({});
+  await expect(page.locator('a[href="/replit-bangladesh"]')).toHaveCount(0);
+});
