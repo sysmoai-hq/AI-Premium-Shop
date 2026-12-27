@@ -18,9 +18,12 @@ function postingFrom(html: string): Posting {
   return blocks.find((data) => data["@type"] === "BlogPosting") ?? {};
 }
 
+// The crawler's script stays in <head> after hydration; the page's own copy is the one
+// SEOHead adds with data-seo, so only that one is read here.
 async function hydratedPosting(page: Page): Promise<Posting> {
+  await page.waitForSelector('script[type="application/ld+json"][data-seo]', { state: "attached" });
   return page.evaluate(() =>
-    [...document.querySelectorAll('script[type="application/ld+json"]')]
+    [...document.querySelectorAll('script[type="application/ld+json"][data-seo]')]
       .map((el) => JSON.parse(el.textContent || "{}"))
       .find((data) => data["@type"] === "BlogPosting") ?? {},
   );

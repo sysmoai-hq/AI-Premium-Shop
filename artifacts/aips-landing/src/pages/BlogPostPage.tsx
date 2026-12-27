@@ -168,7 +168,7 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
     image: OG_IMAGE,
     datePublished: definition.publishedOn,
     // Same rule as scripts/sanitize-blog-prerender.mjs: never earlier than the publish date.
-    dateModified: [definition.updatedOn ?? blogGuides.updatedOn, definition.publishedOn].sort().at(-1),
+    dateModified: [definition.updatedOn ?? blogGuides.updatedOn, definition.publishedOn].sort().pop(),
     mainEntityOfPage: canonical,
     inLanguage: definition.lang ?? "en",
     author: { "@type": "Organization", name: "AI Premium Shop", url: SITE },

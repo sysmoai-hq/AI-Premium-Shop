@@ -113,7 +113,7 @@ function blogSchema(definition, canonical) {
     datePublished: definition.publishedOn,
     // A post written before it went live keeps its written date on the page;
     // the schema never reports a modified date earlier than the publish date.
-    dateModified: [definition.updatedOn ?? definitions.updatedOn, definition.publishedOn].sort().at(-1),
+    dateModified: [definition.updatedOn ?? definitions.updatedOn, definition.publishedOn].sort().pop(),
     mainEntityOfPage: canonical,
     inLanguage: definition.lang ?? "en",
     author: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
@@ -127,7 +127,9 @@ let sanitized = 0;
 for (const definition of definitions.posts) {
   const route = `/blog/${definition.slug}`;
   // datePublished is the day the post first went live; a new post must state it.
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(definition.publishedOn ?? "") || Number.isNaN(Date.parse(definition.publishedOn))) {
+  const published = /^\d{4}-\d{2}-\d{2}$/.test(definition.publishedOn ?? "") ? new Date(`${definition.publishedOn}T00:00:00Z`) : null;
+  // The round trip rejects days that do not exist, such as 2026-02-30.
+  if (!published || Number.isNaN(published.getTime()) || published.toISOString().slice(0, 10) !== definition.publishedOn) {
     throw new Error(`[blog-truth] ${route} needs "publishedOn" as YYYY-MM-DD in data/blog-guides.json`);
   }
   const file = path.join(DIST, "blog", definition.slug, "index.html");
