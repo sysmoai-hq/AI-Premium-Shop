@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildPages, bnTaka } from "./generate-bn-tool-pages.mjs";
+import { buildPages, bnTaka, DESCRIPTION_MAX } from "./generate-bn-tool-pages.mjs";
 
 const sitemap = "<loc>https://aipremiumshop.com/x-bangladesh</loc>";
 const source = { pages: [{ key: "x", rank: 1, tool: "X", productSlug: "x-bangladesh", enRoute: "/x-bangladesh", route: "/x-bangladesh-bn", what: "w", uses: ["u"], limits: ["l"] }] };
@@ -36,4 +36,17 @@ test("titles fit the 68-character site limit", () => {
   const long = { pages: [{ ...source.pages[0], tool: "Google Gemini (Google AI Pro)" }] };
   const { pages } = buildPages(long, [{ slug: "x-bangladesh", tier: "Pro", price: 1 }], sitemap);
   assert.ok(pages[0].title.length <= 68, pages[0].title);
+});
+
+test("descriptions fit the build limit, so none is cut off with an ellipsis", () => {
+  const products = [{ slug: "x-bangladesh", tier: "Pro", price: 123490, requestPrice: false }];
+  for (const tool of ["X", "ChatGPT", "Google Gemini (Google AI Pro)", "Semrush AI Writing Assistant and Content Toolkit"]) {
+    const { pages } = buildPages({ pages: [{ ...source.pages[0], tool }] }, products, sitemap);
+    const { description } = pages[0];
+    assert.ok(description.length <= DESCRIPTION_MAX, `${description.length}: ${description}`);
+    assert.ok(description.startsWith(`${tool} বাংলাদেশে টাকায় কিনুন, ${bnTaka(123490)} থেকে।`), description);
+    assert.doesNotMatch(description, /…|\.\.\./);
+  }
+  const unpriced = buildPages(source, [{ slug: "x-bangladesh", tier: "Pro", price: 5, requestPrice: true }], sitemap).pages[0].description;
+  assert.ok(unpriced.length <= DESCRIPTION_MAX && unpriced.includes("দাম WhatsApp-এ জানুন"), unpriced);
 });

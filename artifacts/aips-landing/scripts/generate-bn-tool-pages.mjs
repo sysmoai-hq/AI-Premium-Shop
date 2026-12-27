@@ -24,6 +24,8 @@ export const bnDigits = (v) => String(v).replace(/[0-9]/g, (d) => BN_DIGITS[Numb
 export const bnTaka = (n) => `৳${bnDigits(Number(n).toLocaleString("en-US"))}`;
 
 const PAYMENT = "bKash, Nagad, Rocket বা ব্যাংক ট্রান্সফার";
+// Same limit the build enforces on every page (normalize-public-brand-name.mjs).
+export const DESCRIPTION_MAX = 158;
 
 export function buildPages(source, products, sitemapXml) {
   const errors = [];
@@ -46,6 +48,7 @@ export function buildPages(source, products, sitemapXml) {
       ? `AI Premium Shop-এ এখন ${priced.map((p) => `${p.tier} ${bnTaka(p.price)}/মাস`).join(", ")}।`
       : "এই প্ল্যানের দাম WhatsApp-এ জানানো হয়, কারণ প্রোভাইডারের দাম আর প্রাপ্যতা সময়ের সাথে বদলায়।";
     const fromText = priced.length ? `${bnTaka(priced[0].price)} থেকে` : "দাম WhatsApp-এ জানুন";
+    const base = `${tool} বাংলাদেশে টাকায় কিনুন, ${fromText}।`;
 
     const faq = [
       {
@@ -82,7 +85,13 @@ export function buildPages(source, products, sitemapXml) {
       title: [`${tool} বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট`, `${tool}: দাম টাকায়, bKash-এ পেমেন্ট`, `${tool} দাম, bKash পেমেন্ট`]
         .map((t) => `${t} | AI Premium Shop`)
         .find((t) => t.length <= 68) ?? `${tool} | AI Premium Shop`,
-      description: `${tool} বাংলাদেশে টাকায় কিনুন, ${fromText}। ${PAYMENT}ে পেমেন্ট, অর্ডার WhatsApp-এ। কেনার আগে প্ল্যান আর অ্যাক্সেস নিশ্চিত করুন।`,
+      // The build cuts descriptions over 158 characters mid-word and adds "…"
+      // (normalize-public-brand-name.mjs), so the longest form that fits is used.
+      description: [
+        `${base} ${PAYMENT}ে পেমেন্ট, অর্ডার WhatsApp-এ। কেনার আগে প্ল্যান আর অ্যাক্সেস নিশ্চিত করুন।`,
+        `${base} ${PAYMENT}ে পেমেন্ট, অর্ডার WhatsApp-এ।`,
+        `${base} bKash বা Nagad-এ পেমেন্ট, অর্ডার WhatsApp-এ।`,
+      ].find((d) => d.length <= DESCRIPTION_MAX) ?? base,
       h1: `${tool} বাংলাদেশে: দাম টাকায়, bKash-এ পেমেন্ট`,
       what: entry.what,
       uses: entry.uses,
