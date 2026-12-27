@@ -27,3 +27,16 @@ custom_domain = true
 [[routes]]
 pattern = "www.aipremiumshop.com"
 custom_domain = true
+
+# Keep the Worker's own log lines (console.log / console.error) and uncaught
+# errors for 7 days in Cloudflare Workers Logs, so a failed chat turn can be
+# traced afterwards: which model failed and when. Until now these lines were
+# written but kept nowhere. Only what the code writes is stored, and those
+# lines carry no chat text (scripts/validate-concierge-log-privacy.mjs).
+# Per-request invocation logs stay off: they would add the request details of
+# every page view.
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = false
