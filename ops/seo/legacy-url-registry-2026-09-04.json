@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T23:00:00+06:00",
+  "updated_at": "2026-12-28T01:30:00+06:00",
   "scope": "Evidence-backed historical URL handling for aipremiumshop.com. This registry is intentionally fail-closed: a historical URL receives a permanent redirect only when the destination is a one-to-one current equivalent. Unrelated category or homepage redirects are not treated as equivalence.",
   "classification_definitions": {
     "REDIRECT_EXACT": "Historical URL and current destination represent the same page/product/intent; a permanent redirect is required.",
@@ -47,6 +47,22 @@
       "id": "live-http-recheck-2026-12-04",
       "type": "live-http",
       "finding": "Rate-limited curl status check of every GSC 404 URL on 2026-12-04. Destinations come from the live sitemap.xml at origin/main 838be6f and were checked not to be redirect sources themselves (e.g. /replit-bangladesh already redirects, so /buy/replit-* stays GONE_404)."
+    },
+    {
+      "id": "retired-pages-host-search-listing-2026-12-25",
+      "type": "web-search-evidence",
+      "finding": "A web search for Claude Pro pricing in Bangladesh on 2026-12-25 still listed the retired copy of this site on aips-landing.pages.dev at /buy/claude-pro-bangladesh ('claude pro bangladesh') and /blog/claude-pro-bangladesh-guide ('claude pro bangladesh guide'). Since 2026-12-27 that host answers every path with a 301 to the same path on aipremiumshop.com, so requests for both paths now arrive here."
+    },
+    {
+      "id": "sitemap-history-sweep-2026-12-27",
+      "type": "git-history",
+      "ref": "artifacts/aips-landing/public/sitemap.xml, all 49 versions up to f366a33",
+      "finding": "Every path ever published in the tracked sitemap (532 distinct paths) was requested on aipremiumshop.com on 2026-12-27 (UTC): 471 returned 200, 48 returned 301 and 13 returned 404 with no registry record. All 13 are recorded with this reference: 8 have the same page at a new address (REDIRECT_EXACT) and 5 were sitemap-only entries with no one-to-one current page (GONE_404)."
+    },
+    {
+      "id": "live-http-recheck-2026-12-27",
+      "type": "live-http",
+      "finding": "curl status check against production on 2026-12-27 (UTC), build f366a33: every source recorded with this reference returned 404, and every REDIRECT_EXACT destination returned 200 and is not itself a redirect source."
     }
   ],
   "records": [
@@ -221,6 +237,21 @@
     {"source_path":"/sitemap","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["gsc-404-report-2026-12-04","live-http-recheck-2026-12-04"]},
     {"source_path":"/tools","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["gsc-404-report-2026-12-04","live-http-recheck-2026-12-04"]},
     {"source_path":"/tools/chatgpt-plus-premium-shared-bangladesh","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["gsc-404-report-2026-12-04","live-http-recheck-2026-12-04"]},
-    {"source_path":"/trademark-disclaimer","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["gsc-404-report-2026-12-04","live-http-recheck-2026-12-04"]}
+    {"source_path":"/trademark-disclaimer","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["gsc-404-report-2026-12-04","live-http-recheck-2026-12-04"]},
+    {"source_path":"/blog/claude-pro-bangladesh-guide","destination":"/blog/buy-claude-pro-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["retired-pages-host-search-listing-2026-12-25","live-http-recheck-2026-12-27"],"reason":"The destination is the current English Claude Pro guide for Bangladesh: same product and same guide intent as the listed title."},
+    {"source_path":"/blog/how-to-buy-chatgpt-plus-bangladesh","destination":"/blog/how-to-get-chatgpt-plus-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"The sitemap listed this address for the article from 2026-04-10 to 2026-04-11; commit 1f2eedc corrected it to the article's real slug, the destination."},
+    {"source_path":"/blog/midjourney-guide-bangladesh","destination":"/blog/midjourney-bangladesh-guide","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"The sitemap listed this address for the article from 2026-04-10 to 2026-04-11; commit 1f2eedc corrected it to the article's real slug, the destination."},
+    {"source_path":"/buy/claude-pro-bangladesh","destination":"/claude-pro-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["retired-pages-host-search-listing-2026-12-25","live-http-recheck-2026-12-27"],"reason":"Same product page; matches the existing /buy/{slug} and /product/claude-pro-bangladesh decisions."},
+    {"source_path":"/product/chatgpt-pro-bangladesh","destination":"/chatgpt-pro-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","current-product-route-policy-2026-09-04","live-http-recheck-2026-12-27"],"reason":"Published in the generated sitemap from e37e992 (2026-07-14) until 8d25093 (2026-07-30) moved brand products to top-level canonical routes; same product."},
+    {"source_path":"/product/jasper-ai-bangladesh","destination":"/jasper-ai-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","current-product-route-policy-2026-09-04","live-http-recheck-2026-12-27"],"reason":"Published in the generated sitemap from e37e992 (2026-07-14) until 8d25093 (2026-07-30) moved brand products to top-level canonical routes; same product."},
+    {"source_path":"/product/microsoft-copilot-pro-bangladesh","destination":"/microsoft-copilot-pro-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","current-product-route-policy-2026-09-04","live-http-recheck-2026-12-27"],"reason":"Published in the generated sitemap from e37e992 (2026-07-14) until 8d25093 (2026-07-30) moved brand products to top-level canonical routes; same product."},
+    {"source_path":"/product/pika-labs-bangladesh","destination":"/pika-labs-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","current-product-route-policy-2026-09-04","live-http-recheck-2026-12-27"],"reason":"Published in the generated sitemap from e37e992 (2026-07-14) until 8d25093 (2026-07-30) moved brand products to top-level canonical routes; same product."},
+    {"source_path":"/product/timeos-bangladesh","destination":"/product/timeless-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"Duplicate record of the same tool (the Bangla page data records timeOS as now named Timeless): published in the sitemap by 6593f5e on 2026-12-17 and merged into the destination by 44a835f the same day."},
+    {"source_path":"/product/udio-bangladesh","destination":"/udio-bangladesh","classification":"REDIRECT_EXACT","redirect_required":true,"evidence_refs":["sitemap-history-sweep-2026-12-27","current-product-route-policy-2026-09-04","live-http-recheck-2026-12-27"],"reason":"Published in the generated sitemap from e37e992 (2026-07-14) until 8d25093 (2026-07-30) moved brand products to top-level canonical routes; same product."},
+    {"source_path":"/chatgpt-bangladesh","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"Listed in the sitemap for about three hours on 2026-04-10 (59e1703 to 5287f7b) with no matching route in the app; it was never a page and no single current page is its one-to-one equivalent."},
+    {"source_path":"/claude-bangladesh","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"Listed in the sitemap for about three hours on 2026-04-10 (59e1703 to 5287f7b) with no matching route in the app; it was never a page and no single current page is its one-to-one equivalent."},
+    {"source_path":"/comparison","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"Listed in the sitemap for about three hours on 2026-04-10 (59e1703 to 5287f7b) with no matching route in the app; there is no comparison index page today."},
+    {"source_path":"/copilot-bangladesh","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"Listed in the sitemap for about three hours on 2026-04-10 (59e1703 to 5287f7b) with no matching route in the app; two current products carry the Copilot name, so there is no one-to-one equivalent."},
+    {"source_path":"/gemini-bangladesh","destination":null,"classification":"GONE_404","redirect_required":false,"evidence_refs":["sitemap-history-sweep-2026-12-27","live-http-recheck-2026-12-27"],"reason":"Listed in the sitemap for about three hours on 2026-04-10 (59e1703 to 5287f7b) with no matching route in the app; it was never a page and no single current page is its one-to-one equivalent."}
   ]
 }
