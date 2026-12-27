@@ -7,6 +7,8 @@ import { articleHtml, loadServices, servicePriceLabel, validateArticle } from ".
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
 const SITE = "https://aipremiumshop.com";
+// The card every post shows when shared (the default og:image in index.html).
+const OG_IMAGE = `${SITE}/images/og/default-og.png`;
 const definitions = JSON.parse(fs.readFileSync(path.join(APP, "data/blog-guides.json"), "utf8"));
 const projection = JSON.parse(fs.readFileSync(path.join(APP, "data/public-products.json"), "utf8"));
 const products = (Array.isArray(projection) ? projection : projection.products ?? []).filter((record) => record.publicStatus !== "retired" && record.slug !== "replit-bangladesh");
@@ -107,7 +109,11 @@ function blogSchema(definition, canonical) {
     "@type": "BlogPosting",
     headline: definition.title,
     description: definition.description,
-    dateModified: definition.updatedOn ?? definitions.updatedOn,
+    image: OG_IMAGE,
+    datePublished: definition.publishedOn,
+    // A post written before it went live keeps its written date on the page;
+    // the schema never reports a modified date earlier than the publish date.
+    dateModified: [definition.updatedOn ?? definitions.updatedOn, definition.publishedOn].sort().at(-1),
     mainEntityOfPage: canonical,
     inLanguage: definition.lang ?? "en",
     author: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
@@ -115,9 +121,15 @@ function blogSchema(definition, canonical) {
   }).replace(/</g, "\\u003c")}</script>`;
 }
 
+if (!fs.existsSync(path.join(DIST, "images/og/default-og.png"))) throw new Error("[blog-truth] BlogPosting image is missing from the build: /images/og/default-og.png");
+
 let sanitized = 0;
 for (const definition of definitions.posts) {
   const route = `/blog/${definition.slug}`;
+  // datePublished is the day the post first went live; a new post must state it.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(definition.publishedOn ?? "") || Number.isNaN(Date.parse(definition.publishedOn))) {
+    throw new Error(`[blog-truth] ${route} needs "publishedOn" as YYYY-MM-DD in data/blog-guides.json`);
+  }
   const file = path.join(DIST, "blog", definition.slug, "index.html");
   if (!fs.existsSync(file)) throw new Error(`[blog-truth] missing ${route}`);
   const canonical = `${SITE}${route}`;
