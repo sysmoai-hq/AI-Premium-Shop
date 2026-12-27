@@ -142,6 +142,11 @@ for (const definition of definitions.posts) {
   const updated = definition.updatedOn ?? definitions.updatedOn;
   const body = `<article><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › ${esc(definition.categoryLabel)}</nav><h1>${esc(definition.h1)}</h1><p><strong>Updated ${esc(updated)}.</strong> Verification-first editorial.</p><p>${esc(definition.intro)}</p><h2>What to verify first</h2><ol>${checks}</ol>${article}${serviceList}${productLink}${catalogList}<h2>Separate provider facts from AIPS commercial facts</h2><p>AIPS catalog fields can establish the public product identity, published BDT price and stated access model. Provider-controlled models, credits, quotas, storage, exports, integrations, licensing and other entitlements can change and must be verified for the exact plan. Availability and delivery ETA are order-specific; confirm them with applicable terms before payment.</p><h2>Before using the tool</h2><p>Choose an access model appropriate for the data and workflow. Verify important generated facts and outputs before relying on them. For privacy-sensitive or client work, review the provider's current data controls and your own contractual or organizational requirements.</p><p><a href="/products">Current catalog</a> · <a href="/pricing">Current pricing</a> · <a href="/blog">All decision guides</a></p></article>`;
 
+  // normalize-public-brand-name.mjs writes "AIPS" out as "AI Premium Shop" and then cuts any
+  // description over 158 characters mid-word with "…"; fail here so the source gets shortened instead.
+  const publicDescription = definition.description.replace(/\bAIPS\b/g, "AI Premium Shop");
+  if (publicDescription.length > 158) throw new Error(`[blog-truth] ${route} description is ${publicDescription.length} characters once "AIPS" is written out; the limit is 158`);
+
   let html = fs.readFileSync(file, "utf8");
   html = cleanJsonLd(setMeta(html, definition.title, definition.description, canonical));
   // Posts written in Bangla declare it on the document, like the /bn pages do; the shell defaults to English.
