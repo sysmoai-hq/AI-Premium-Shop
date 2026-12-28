@@ -66,6 +66,13 @@ for (const route of ["/suno-ai-bangladesh", "/elevenlabs-bangladesh", "/opus-cli
   });
 }
 
+test("Suno search title and description state the subscription price for Bangladesh", async ({ page }) => {
+  await page.goto("/suno-ai-bangladesh");
+  await expect(page).toHaveTitle("Suno AI Subscription Price in Bangladesh (BD) | AI Premium Shop");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Pro is BDT 1,690 and Premier BDT 5,190 a month/);
+  await expect(page.getByTestId("product-guide")).toContainText("1,690");
+});
+
 test("Midjourney keeps only governed commerce while blocked shared tiers stay absent", async ({ page }) => {
   await page.goto("/midjourney-bangladesh");
   await expect(page.locator("[data-tier-a-internal-links]")).toBeVisible();
