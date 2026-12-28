@@ -12,6 +12,8 @@ const sitemapPath = path.join(DIST, "sitemap.xml");
 
 const informationalDoc = JSON.parse(fs.readFileSync(path.join(APP, "data/informational-products.json"), "utf8"));
 const products = informationalDoc?.products ?? [];
+const alternatives = JSON.parse(fs.readFileSync(path.join(APP, "data/informational-alternatives.json"), "utf8")).pages ?? {};
+const sellingSlugs = new Set(JSON.parse(fs.readFileSync(path.join(APP, "data/public-products.json"), "utf8")).products.map((product) => product.slug));
 const providerSources = JSON.parse(fs.readFileSync(path.join(REPO, "ops/ssot/provider-sources.json"), "utf8"));
 const routesSrc = fs.readFileSync(path.join(APP, "src/lib/productRoutes.ts"), "utf8");
 const brandSlugs = new Set([...routesSrc.matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]));
@@ -34,6 +36,15 @@ const fitDescription = (value) => value.length <= 158 ? value : `${value.slice(0
 const shell = (body) => `<div id="prerender-shell">${body}</div>`;
 const evidenceDate = String(providerSources?.updated_at ?? new Date().toISOString()).slice(0, 10);
 
+// A closed product may only send visitors to pages that still sell a plan.
+const informationalSlugs = new Set(products.map((product) => product.slug));
+for (const [slug, entry] of Object.entries(alternatives)) {
+  if (!informationalSlugs.has(slug)) throw new Error(`informational prerender refused: data/informational-alternatives.json lists ${slug}, which is not an informational-only page`);
+  for (const link of entry.links ?? []) {
+    if (!sellingSlugs.has(link.slug)) throw new Error(`informational prerender refused: ${slug} points visitors to ${link.slug}, which sells no published plan`);
+  }
+}
+
 const generated = [];
 for (const product of products) {
   if (!product?.slug || product?.informationalOnly !== true || product?.commerceEligible !== false) {
@@ -48,6 +59,15 @@ for (const product of products) {
   const title = fitTitle(`${product.name} in Bangladesh — Current Listing Status | AI Premium Shop`);
   const description = fitDescription(`AI Premium Shop does not currently publish a purchasable plan for ${product.name}. View the current listing status and browse active alternatives.`);
   const catPath = categoryPath(product.category);
+  const alternative = alternatives[product.slug];
+  const alternativeSection = alternative
+    ? `<section>
+<h2>Current alternatives</h2>
+<p>${esc(alternative.note)}</p>
+<ul>${alternative.links.map((link) => `<li><a href="${esc(routeFor(link.slug))}">${esc(link.label)}</a></li>`).join("")}</ul>
+</section>
+`
+    : "";
   const body = `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="${esc(catPath)}">${esc(product.category)}</a> › ${esc(product.name)}</nav>
 <h1>${esc(product.name)} in Bangladesh</h1>
@@ -56,7 +76,7 @@ for (const product of products) {
 <p><strong>No current purchasable AI Premium Shop plan is published for this product.</strong></p>
 <p>This page is retained so existing links and search references do not lead to a missing page. Provider access rules and plan structures can change. AI Premium Shop will only publish a purchasable option here again after the applicable access model is reviewed against current provider evidence.</p>
 </section>
-<section>
+${alternativeSection}<section>
 <h2>What this status means</h2>
 <ul><li>No price or access plan is offered on this page.</li><li>No provider authorization is implied.</li><li>Historical catalog records remain internal audit evidence, not current sale authority.</li></ul>
 </section>

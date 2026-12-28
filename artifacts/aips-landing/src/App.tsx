@@ -288,7 +288,6 @@ function Router() {
       <Route path="/clickup-ai-bangladesh-bn">{() => <ToolBN route="/clickup-ai-bangladesh-bn" />}</Route>
       <Route path="/cartesia-bangladesh-bn">{() => <ToolBN route="/cartesia-bangladesh-bn" />}</Route>
       <Route path="/wondershare-filmora-bangladesh-bn">{() => <ToolBN route="/wondershare-filmora-bangladesh-bn" />}</Route>
-      <Route path="/cursor-bangladesh-bn">{() => <ToolBN route="/cursor-bangladesh-bn" />}</Route>
       <Route path="/github-copilot-bangladesh-bn">{() => <ToolBN route="/github-copilot-bangladesh-bn" />}</Route>
       <Route path="/hailuo-ai-minimax-bangladesh-bn">{() => <ToolBN route="/hailuo-ai-minimax-bangladesh-bn" />}</Route>
       <Route path="/lovable-bangladesh-bn">{() => <ToolBN route="/lovable-bangladesh-bn" />}</Route>

@@ -22,7 +22,6 @@ export function BrandShowcaseSection() {
     { name: "Midjourney", slug: "midjourney", category: "ai-image", color: "#8b5cf6", products: [], officialWebsite: "https://midjourney.com", icon: "🎨" },
     { name: "Google", slug: "google", category: "ai-assistant", color: "#4285f4", products: [], officialWebsite: "https://gemini.google.com", icon: "🔍" },
     { name: "GitHub", slug: "github", category: "ai-code", color: "#ffffff", products: [], officialWebsite: "https://github.com/copilot", icon: "💻" },
-    { name: "Cursor", slug: "cursor", category: "ai-code", color: "#000000", products: [], officialWebsite: "https://cursor.sh", icon: "⚡" },
     { name: "Runway", slug: "runway", category: "ai-video", color: "#ffffff", products: [], officialWebsite: "https://runwayml.com", icon: "🎬" },
     { name: "Grok", slug: "grok", category: "ai-assistant", color: "#6b7280", products: [], officialWebsite: "https://grok.com", icon: "🎯" },
     { name: "Perplexity", slug: "perplexity", category: "ai-assistant", color: "#ffffff", products: [], officialWebsite: "https://perplexity.ai", icon: "🔮" },

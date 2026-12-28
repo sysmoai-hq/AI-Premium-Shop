@@ -810,6 +810,26 @@
       "Lovable.dev",
       "Make (Make.com)"
     ],
+    "proposed_changes": {
+      "_note": "Proposed 2026-12-29, NOT approved. Move each line to approvals with the owner's own words before the pull request that carries it is merged; drop it if the owner says no.",
+      "new_prices": [
+        { "repo_slug": "frase-bangladesh", "tier": "Starter", "previous_price_bdt": 8390, "proposed_price_bdt": 11790 },
+        { "repo_slug": "frase-bangladesh", "tier": "Professional", "previous_price_bdt": 21990, "proposed_price_bdt": 27190 },
+        { "repo_slug": "frase-bangladesh", "tier": "Scale", "previous_price_bdt": 50990, "proposed_price_bdt": 76590 },
+        { "repo_slug": "lindy-ai-bangladesh", "tier": "Team", "previous_price_bdt": 5190, "proposed_price_bdt": 8590 },
+        { "repo_slug": "sudowrite-bangladesh", "tier": "Max", "previous_price_bdt": 10090, "proposed_price_bdt": 17090 },
+        { "repo_slug": "captions-bangladesh", "tier": "Max", "previous_price_bdt": 4290, "proposed_price_bdt": 5190 },
+        { "repo_slug": "fotor-bangladesh", "tier": "Pro", "previous_price_bdt": 1890, "proposed_price_bdt": 2190 }
+      ],
+      "retired_plans": [
+        "Cursor Pro",
+        "Cursor Pro+",
+        "Flowise AI Starter",
+        "Flowise AI Pro",
+        "Amazon Q Developer Pro",
+        "Rytr Lite"
+      ]
+    },
     "standing_rule": "A price may publish only with an approved entry in this ledger. Confirming a live price is delegated; CHANGING a live price requires an explicit CEO decision."
   }
 }

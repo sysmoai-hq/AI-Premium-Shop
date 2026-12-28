@@ -11,7 +11,7 @@ export default function DevelopersBN() {
     <div className="min-h-screen" style={{ backgroundColor: "#0a0e27", color: "#fff" }}>
       <SEOHead
         title="ডেভেলপারদের জন্য AI টুলস — কোড, ডিবাগিং ও ডকুমেন্টেশন"
-        description="GitHub Copilot, Claude ও Cursorসহ ডেভেলপার AI টুল বাছাই করুন। বর্তমান AIPS দাম, অ্যাক্সেস মডেল, availability ও অর্ডার-নির্দিষ্ট terms আগে নিশ্চিত করুন।"
+        description="GitHub Copilot, Claude ও ChatGPT-সহ ডেভেলপার AI টুল বাছাই করুন। বর্তমান AIPS দাম, অ্যাক্সেস মডেল, availability ও অর্ডার-নির্দিষ্ট terms আগে নিশ্চিত করুন।"
         canonical="https://aipremiumshop.com/developers-bn"
         lang="bn-BD"
         jsonLd={[ORG_SCHEMA, WEBSITE_SCHEMA]}
@@ -33,7 +33,7 @@ export default function DevelopersBN() {
               ডেভেলপারদের জন্য AI — কোডিং workflow-এ সহায়তা নিন
             </h1>
             <p className="text-xl text-gray-300 mb-8">
-              GitHub Copilot, Claude ও Cursor দিয়ে কোডের খসড়া, ডিবাগিং, রিফ্যাক্টরিং ও ডকুমেন্টেশনে সহায়তা নিন। উৎপাদনে ব্যবহারের আগে AI output test ও review করুন।
+              GitHub Copilot, Claude ও ChatGPT দিয়ে কোডের খসড়া, ডিবাগিং, রিফ্যাক্টরিং ও ডকুমেন্টেশনে সহায়তা নিন। উৎপাদনে ব্যবহারের আগে AI output test ও review করুন।
             </p>
             <a
               href="https://wa.me/8801865385348?text=আমি ডেভেলপার। GitHub Copilot বা Claude Pro-এর বর্তমান দাম, access model ও availability জানতে চাই।"
@@ -79,7 +79,7 @@ export default function DevelopersBN() {
             {[
               { name: "GitHub Copilot Pro", slug: "github-copilot-bangladesh", desc: "কোড completion ও developer workflow", fit: "IDE-কেন্দ্রিক coding সহায়তা" },
               { name: "Claude Pro", slug: "claude-pro-bangladesh", desc: "দীর্ঘ code context ও analysis", fit: "ব্যাখ্যা, review ও refactoring" },
-              { name: "Cursor Pro", slug: "cursor-bangladesh", desc: "AI-কেন্দ্রিক code editor workflow", fit: "Editor-এর ভেতরে AI workflow" },
+              { name: "ChatGPT Plus", slug: "chatgpt-plus-bangladesh", desc: "কোডের খসড়া, ব্যাখ্যা ও debugging", fit: "প্রশ্নোত্তর, পরিকল্পনা ও ছোট script" },
             ].map((t) => ({ ...t, price: bnFrom(t.slug) })).map((tool, i) => (
               <motion.div
                 key={i}

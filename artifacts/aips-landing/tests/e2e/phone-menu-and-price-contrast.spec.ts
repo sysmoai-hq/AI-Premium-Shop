@@ -23,7 +23,7 @@ test("first visit: the menu's 'Confirm current details' button clears the cookie
   expect(geometry.tappable).toBe(true);
 });
 
-for (const slug of ["midjourney-bangladesh", "elevenlabs-bangladesh", "supergrok-bangladesh", "cursor-bangladesh", "runway-bangladesh"]) {
+for (const slug of ["midjourney-bangladesh", "elevenlabs-bangladesh", "supergrok-bangladesh", "notion-business-bangladesh", "runway-bangladesh"]) {
   test(`/${slug}: the hero price line is readable (contrast at least 4.5:1)`, async ({ page }) => {
     await page.goto(`/${slug}`, { waitUntil: "load" });
     const price = page.getByText(/^(Published plans from|Current price on request)/).first();

@@ -7,7 +7,7 @@ const priced = [
   "/claude-pro-bangladesh",
   "/gemini-advanced-bangladesh",
   "/midjourney-bangladesh",
-  "/cursor-bangladesh",
+  "/elevenlabs-bangladesh",
 ];
 
 // A phone browser's own bars take part of the 844 px viewport.

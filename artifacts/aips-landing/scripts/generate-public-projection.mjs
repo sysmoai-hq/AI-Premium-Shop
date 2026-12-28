@@ -76,7 +76,8 @@ const stripCommercialFields = (product) => {
 
 const baseName = (value) => String(value ?? "AI tool").split(/—\s*/)[0].split(/\s+-\s+/)[0].trim() || "AI tool";
 const informationalIdentity = (source) => {
-  const name = baseName(source?.name);
+  // The tool, not the first plan of it: "Flowise AI", never "Flowise AI Starter".
+  const name = baseName(source?.familyName ?? source?.name);
   const safe = stripCommercialFields(source ?? {});
   return {
     ...safe,

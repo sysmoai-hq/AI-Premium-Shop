@@ -211,20 +211,20 @@ const COMPARISONS: Record<string, CompConfig> = {
   "copilot-vs-cursor": {
     title: "GitHub Copilot vs Cursor in Bangladesh | AI Premium Shop",
     h1: "GitHub Copilot vs Cursor — Compare Current AIPS Options",
-    aioSnippet: "Compare current AI Premium Shop catalog records for GitHub Copilot and Cursor by published BDT price and access model. Verify current provider models, quotas and feature limits before purchase.",
-    metaDescription: "Compare current AIPS GitHub Copilot and Cursor options by published BDT price and access model. Verify provider limits and terms before purchase.",
+    aioSnippet: "GitHub Copilot has current AI Premium Shop plans in BDT. Cursor no longer opens its earlier Pro plans to new customers, so no Cursor plan is sold here. Verify current provider models, quotas and feature limits before purchase.",
+    metaDescription: "GitHub Copilot vs Cursor in Bangladesh: see current GitHub Copilot plans in BDT, and why no Cursor plan is currently sold at AI Premium Shop.",
     canonical: "https://aipremiumshop.com/copilot-vs-cursor",
     productA: { name: "GitHub Copilot", color: "#6e40c9", orderText: "View GitHub Copilot", slug: "github-copilot-bangladesh" },
-    productB: { name: "Cursor", color: "#60a5fa", orderText: "View Cursor", slug: "cursor-bangladesh" },
+    productB: { name: "Cursor", color: "#60a5fa", orderText: "View Cursor status", slug: "cursor-bangladesh" },
     rows: [
-      { feature: "AIPS public pricing", a: "See current product page", b: "See current product page" },
-      { feature: "Access model", a: "Compare current published plans", b: "Compare current published plans" },
+      { feature: "AIPS public pricing", a: "See current product page", b: "No current plan" },
+      { feature: "Access model", a: "Compare current published plans", b: "Not currently offered" },
       { feature: "Provider models and quotas", a: "Verify current provider terms", b: "Verify current provider terms" },
-      { feature: "Availability and delivery", a: "Confirm before payment", b: "Confirm before payment" }
+      { feature: "Availability and delivery", a: "Confirm before payment", b: "Closed to new customers" }
     ],
     verdict: "Developer-tool capabilities and quotas move quickly. Use AIPS for current published price/access, then verify provider-controlled features for the exact plan.",
     verdictA: "Choose GitHub Copilot only after checking the current plan and provider terms.",
-    verdictB: "Choose Cursor only after checking the current plan and provider terms.",
+    verdictB: "Cursor's earlier Pro plans are closed to new customers; see its page for alternatives.",
     whoTable: [
       { persona: "Price is your main constraint", pick: "Compare current BDT plans", reason: "Use live AIPS catalog values." },
       { persona: "Model quotas matter", pick: "Check provider terms", reason: "Quota and model availability can change quickly." },
@@ -270,14 +270,14 @@ function ProductColumn({ config, items }: { config: CompConfig["productA"]; item
         </div>
         <div>
           <h2 className="text-xl font-bold text-white">{config.name}</h2>
-          <p className="mt-1 text-xs text-slate-400">{items.length} current public plan record{items.length === 1 ? "" : "s"}</p>
+          <p className="mt-1 text-xs text-slate-400">{items.length ? `${items.length} current public plan record${items.length === 1 ? "" : "s"}` : "Not currently sold by AI Premium Shop"}</p>
         </div>
       </div>
 
       <dl className="space-y-4 text-sm">
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-slate-400">Lowest published price</dt><dd className="font-semibold text-right text-[#f4b942]">{lowest ? `${formatBDT(lowest)}/mo` : "On request"}</dd></div>
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-slate-400">Lowest published price</dt><dd className="font-semibold text-right text-[#f4b942]">{lowest ? `${formatBDT(lowest)}/mo` : items.length ? "On request" : "No current plan"}</dd></div>
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-slate-400">Personal access</dt><dd className="font-medium text-right text-white">{personal ? `From ${formatBDT(personal)}/mo` : "Not currently published"}</dd></div>
-        <div className="flex items-start justify-between gap-4"><dt className="text-slate-400">Published access modes</dt><dd className="font-medium text-right text-white">{modes.length ? modes.join(", ") : "Confirm before payment"}</dd></div>
+        <div className="flex items-start justify-between gap-4"><dt className="text-slate-400">Published access modes</dt><dd className="font-medium text-right text-white">{modes.length ? modes.join(", ") : items.length ? "Confirm before payment" : "Not currently offered"}</dd></div>
       </dl>
 
       {tags.length > 0 && (
@@ -289,7 +289,7 @@ function ProductColumn({ config, items }: { config: CompConfig["productA"]; item
       )}
 
       <Link href={productPath(config.slug)} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: config.color }}>
-        View current product details <ArrowRight className="h-4 w-4" />
+        {items.length ? "View current product details" : "View listing status and alternatives"} <ArrowRight className="h-4 w-4" />
       </Link>
     </article>
   );
@@ -301,7 +301,8 @@ export default function ComparisonPage({ compKey }: { compKey: string }) {
   const aItems = useMemo(() => records.filter((item) => item.slug === comp?.productA.slug), [comp?.productA.slug]);
   const bItems = useMemo(() => records.filter((item) => item.slug === comp?.productB.slug), [comp?.productB.slug]);
 
-  if (!comp || !aItems.length || !bItems.length) {
+  // A comparison stays useful when one of the two tools has closed to new customers, but not when neither is sold.
+  if (!comp || (!aItems.length && !bItems.length)) {
     return (
       <PageLayout>
         <SEOHead title="Comparison Not Available | AI Premium Shop" description="This comparison is not available in the current public catalog." noindex />

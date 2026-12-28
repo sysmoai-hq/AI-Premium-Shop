@@ -11,6 +11,7 @@ const ownership = JSON.parse(fs.readFileSync(path.join(REPO, "ops/seo/support-cl
 const projectionRaw = JSON.parse(fs.readFileSync(path.join(APP, "data/public-products.json"), "utf8"));
 const products = (Array.isArray(projectionRaw) ? projectionRaw : projectionRaw.products ?? [])
   .filter((product) => product.publicStatus !== "retired" && product.slug !== "replit-bangladesh");
+const informationalSlugs = new Set((JSON.parse(fs.readFileSync(path.join(APP, "data/informational-products.json"), "utf8")).products ?? []).map((product) => product.slug));
 const routesSource = fs.readFileSync(path.join(APP, "src/lib/productRoutes.ts"), "utf8");
 const brandSlugs = new Set([...routesSource.matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]));
 const vercel = JSON.parse(fs.readFileSync(path.join(APP, "vercel.json"), "utf8"));
@@ -23,7 +24,7 @@ const money = (value) => `BDT ${Number(value).toLocaleString("en-BD")}`;
 function fileFor(route) { return path.join(DIST, route.replace(/^\//, ""), "index.html"); }
 function family(slug) {
   const rows = products.filter((product) => product.slug === slug);
-  if (!rows.length) throw new Error(`[support-cluster-audit] governed product family missing: ${slug}`);
+  if (!rows.length && !informationalSlugs.has(slug)) throw new Error(`[support-cluster-audit] governed product family missing: ${slug}`);
   const fixed = rows.filter((row) => !row.requestPrice && typeof row.price === "number" && row.price > 0).map((row) => Number(row.price));
   return {
     rows,
@@ -33,6 +34,7 @@ function family(slug) {
   };
 }
 function expectedPrice(familyData) {
+  if (!familyData.rows.length) return "No current plan";
   if (familyData.min == null) return "Current price on request";
   if (familyData.min === familyData.max) return money(familyData.min);
   return `${money(familyData.min)}–${money(familyData.max)}`;
@@ -104,7 +106,7 @@ for (const owner of owners) {
     if (!Array.isArray(owner.product_slugs) || owner.product_slugs.length !== 2) throw new Error(`[support-cluster-audit] ${route} comparison mapping must have two products`);
     for (const slug of owner.product_slugs) {
       const current = family(slug);
-      const expectedAccess = current.modes.length ? current.modes.map(accessLabel).join(", ") : "Confirm before payment";
+      const expectedAccess = !current.rows.length ? "Not currently offered" : current.modes.length ? current.modes.map(accessLabel).join(", ") : "Confirm before payment";
       const expectedPriceText = expectedPrice(current);
       if (!lower.includes(`data-go6-product="${slug.toLowerCase()}"`)) throw new Error(`[support-cluster-audit] ${route} missing governed row for ${slug}`);
       if (!html.includes(expectedPriceText)) throw new Error(`[support-cluster-audit] ${route} missing current price evidence for ${slug}: ${expectedPriceText}`);

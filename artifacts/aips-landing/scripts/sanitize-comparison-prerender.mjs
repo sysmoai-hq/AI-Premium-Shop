@@ -12,6 +12,8 @@ const ownership = JSON.parse(fs.readFileSync(path.join(REPO, "ops/seo/support-cl
 const projectionRaw = JSON.parse(fs.readFileSync(path.join(APP, "data/public-products.json"), "utf8"));
 const products = (Array.isArray(projectionRaw) ? projectionRaw : projectionRaw.products ?? [])
   .filter((product) => product.publicStatus !== "retired" && product.slug !== "replit-bangladesh");
+// Tools kept as a reference page only: closed to new customers, so no plan is published.
+const informationalSlugs = new Set((JSON.parse(fs.readFileSync(path.join(APP, "data/informational-products.json"), "utf8")).products ?? []).map((product) => product.slug));
 const productRoutes = fs.readFileSync(path.join(APP, "src/lib/productRoutes.ts"), "utf8");
 const brandSlugs = new Set([...productRoutes.matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]));
 
@@ -56,13 +58,14 @@ const supportLabel = (route) => {
 // Keep these in step with productA/productB.name in src/pages/ComparisonPage.tsx.
 const PRODUCT_NAMES = {
   "gemini-advanced-bangladesh": "Gemini (Google AI Pro)",
-  "github-copilot-bangladesh": "GitHub Copilot"
+  "github-copilot-bangladesh": "GitHub Copilot",
+  "cursor-bangladesh": "Cursor"
 };
 const MAX_TITLE = 68;
 
 function currentFamily(slug) {
   const rows = products.filter((product) => product.slug === slug);
-  if (!rows.length) throw new Error(`[comparison-truth] governed public family missing: ${slug}`);
+  if (!rows.length && !informationalSlugs.has(slug)) throw new Error(`[comparison-truth] governed public family missing: ${slug}`);
   const fixed = rows.filter((row) => !row.requestPrice && typeof row.price === "number" && Number.isFinite(row.price) && row.price > 0).map((row) => Number(row.price));
   return {
     slug,
@@ -84,9 +87,14 @@ function accessLabel(mode) {
   return String(mode || "Confirm").replaceAll("-", " ");
 }
 function priceText(family) {
+  if (!family.planCount) return "No current plan";
   if (family.minPrice == null) return "Current price on request";
   if (family.minPrice === family.maxPrice) return money(family.minPrice);
   return `${money(family.minPrice)}–${money(family.maxPrice)}`;
+}
+function accessText(family) {
+  if (!family.planCount) return "Not currently offered";
+  return family.accessModes.length ? family.accessModes.map(accessLabel).join(", ") : "Confirm before payment";
 }
 function removeRouteJsonLd(html) {
   return html.replace(/\s*<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi, (block, json) => {
@@ -130,15 +138,19 @@ let sanitized = 0;
 for (const comparison of ownership.comparisons ?? []) {
   if (!Array.isArray(comparison.product_slugs) || comparison.product_slugs.length !== 2) throw new Error(`[comparison-truth] ${comparison.route} must map exactly two product owners`);
   const [a, b] = comparison.product_slugs.map(currentFamily);
+  if (!a.planCount && !b.planCount) throw new Error(`[comparison-truth] ${comparison.route} compares two tools that are no longer sold`);
+  const notSold = [a, b].filter((family) => !family.planCount);
   const route = comparison.route;
   const file = path.join(DIST, route.replace(/^\//, ""), "index.html");
   if (!fs.existsSync(file)) throw new Error(`[comparison-truth] generated route missing: ${route}`);
 
   const title = `${a.name} vs ${b.name} in Bangladesh | AI Premium Shop`;
   if (title.length > MAX_TITLE) throw new Error(`[comparison-truth] ${route} title is ${title.length} characters (max ${MAX_TITLE}): ${title}`);
-  const description = `Compare current AI Premium Shop catalog records for ${a.name} and ${b.name}: governed published BDT price range and access modes, with provider-controlled features verified separately.`;
+  const description = notSold.length
+    ? `${a.name} vs ${b.name} in Bangladesh: current ${notSold[0] === a ? b.name : a.name} plans in BDT, and why no ${notSold[0].name} plan is currently sold at AI Premium Shop.`
+    : `Compare current AI Premium Shop catalog records for ${a.name} and ${b.name}: governed published BDT price range and access modes, with provider-controlled features verified separately.`;
   const canonical = `${SITE}${route}`;
-  const row = (family) => `<tr data-go6-product="${esc(family.slug)}"><th scope="row"><a href="${esc(family.href)}">${esc(family.name)}</a></th><td>${family.planCount}</td><td>${esc(priceText(family))}</td><td>${esc(family.accessModes.length ? family.accessModes.map(accessLabel).join(", ") : "Confirm before payment")}</td></tr>`;
+  const row = (family) => `<tr data-go6-product="${esc(family.slug)}"><th scope="row"><a href="${esc(family.href)}">${esc(family.name)}</a></th><td>${family.planCount}</td><td>${esc(priceText(family))}</td><td>${esc(accessText(family))}</td></tr>`;
   const related = (comparison.support_routes ?? []).filter((href) => href !== route).map((href) => `<li><a href="${esc(href)}">${esc(supportLabel(href))}</a></li>`).join("");
   const body = `<main data-go6-comparison="${esc(route)}">
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/guides">Decision guides</a> › ${esc(a.name)} vs ${esc(b.name)}</nav>
@@ -146,7 +158,7 @@ for (const comparison of ownership.comparisons ?? []) {
 <p>Compare current AI Premium Shop catalog records for these two products below. This page is decision support, not a universal winner or a second product checkout page. Exact product price/buy intent remains with each linked product page.</p>
 <h2>Current AI Premium Shop catalog snapshot</h2>
 <table><thead><tr><th>Product</th><th>Current public plan records</th><th>Published AI Premium Shop price</th><th>Published access modes</th></tr></thead><tbody>${row(a)}${row(b)}</tbody></table>
-<p data-go6-access-rule>Only access modes currently published in the governed catalog are represented above. This comparison does not recommend or imply an unpublished access arrangement.</p>
+${notSold.map((family) => `<p data-go6-not-sold="${esc(family.slug)}">AI Premium Shop does not currently sell a ${esc(family.name)} plan. Its <a href="${esc(family.href)}">listing status page</a> names current alternatives.</p>\n`).join("")}<p data-go6-access-rule>Only access modes currently published in the governed catalog are represented above. This comparison does not recommend or imply an unpublished access arrangement.</p>
 <h2>What to check before choosing</h2>
 <ul><li>Open the current <a href="${esc(a.href)}">${esc(a.name)} product page</a> and <a href="${esc(b.href)}">${esc(b.name)} product page</a> for the exact AI Premium Shop listing.</li><li>Verify provider-controlled models, credits, quotas, storage, exports, integrations and other limits against current provider documentation for the exact plan.</li><li>Confirm current availability, delivery ETA and applicable order terms before payment.</li></ul>
 <h2>How this page avoids cannibalization</h2>
