@@ -1,11 +1,15 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 // The two posts with Google clicks (Search Console, 28 days to 2026-12-01),
-// plus one short guide with a long title.
+// plus one short guide with a long title, plus the mod APK guide: the page with
+// the most visits from Google in Cloudflare Web Analytics (30 days to 2026-12-25).
 const posts = [
   "/blog/pay-ai-tools-bkash-bangladesh",
   "/blog/cartesia-ai-bangladesh-guide",
   "/blog/buy-ai-tools-without-international-card-bangladesh",
+  "/blog/chatgpt-premium-mod-apk-bangladesh",
 ];
 
 // A phone browser's own bars take part of the 844 px viewport.
@@ -81,4 +85,26 @@ test("a post about one product also links to its price page from the intro", asy
   await page.goto("/blog/pay-ai-tools-bkash-bangladesh");
   await expect(page.getByTestId("blog_intro_whatsapp")).toBeVisible();
   await expect(page.getByTestId("blog_intro_prices")).toHaveCount(0);
+});
+
+test("the mod APK guide quotes the governed ChatGPT Go price and links to its price page", async ({ page, request }) => {
+  // The price comes from the pricing source of truth, so this test follows a price change
+  // instead of pinning a number; the article validator makes the article follow it too.
+  const pricing = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "../../ops/ssot/pricing-v2.json"), "utf8")) as { rules: { id: string; fixed_bdt?: number }[] };
+  const monthly = pricing.rules.find((rule) => rule.id === "chatgpt-go")!.fixed_bdt!;
+  const price = `BDT ${monthly.toLocaleString("en-US")} per month`;
+  const slug = "chatgpt-premium-mod-apk-bangladesh";
+
+  // What a crawler reads: the price in the article and in the FAQ structured data, and a link to the price page.
+  const html = await (await request.get(`/blog/${slug}/index.html`)).text();
+  expect(html.split(price).length - 1).toBeGreaterThanOrEqual(3);
+  expect(html).toContain('<a href="/chatgpt-go-bangladesh">View current plans and prices</a>');
+
+  // What a phone visitor sees.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/blog/${slug}`);
+  await expect(page.getByTestId("blog_intro_prices")).toHaveAttribute("href", "/chatgpt-go-bangladesh");
+  const article = page.getByTestId("blog-article");
+  await expect(article).toContainText(price);
+  await expect(article.getByRole("link", { name: "View plans and prices" })).toHaveAttribute("href", "/chatgpt-go-bangladesh");
 });
