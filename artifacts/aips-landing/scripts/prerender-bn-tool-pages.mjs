@@ -30,11 +30,20 @@ export function renderPage(template, page) {
     ],
   };
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(page.whatsappText)}`;
+  // A page without an English pair (enRoute null) links to no English page and,
+  // like every unpaired route (src/lib/hreflang.ts), carries no hreflang tags.
+  const englishLink = page.enRoute ? ` · <a href="${esc(page.enRoute)}" hreflang="en">English page</a>` : "";
+  const hreflangTags = page.enRoute
+    ? `<link rel="alternate" hreflang="bn-BD" href="${canonical}" />
+<link rel="alternate" hreflang="en-BD" href="${SITE}${page.enRoute}" />
+<link rel="alternate" hreflang="x-default" href="${SITE}${page.enRoute}" />
+`
+    : "";
   const body = `<main>
 <nav aria-label="breadcrumb"><a href="/bn">হোম</a> › ${esc(page.tool)}</nav>
 <h1>${esc(page.h1)}</h1>
 <p>${esc(page.what)}</p>
-<p><a href="${esc(wa)}" rel="noopener">WhatsApp-এ দাম আর প্ল্যান জানুন</a> · <a href="${esc(page.enRoute)}" hreflang="en">English page</a></p>
+<p><a href="${esc(wa)}" rel="noopener">WhatsApp-এ দাম আর প্ল্যান জানুন</a>${englishLink}</p>
 <section><h2>প্ল্যান আর দাম</h2><ul>${page.plans.map((p) => `<li>${esc(page.tool)} ${esc(p.tier)}: ${esc(p.priceText)}</li>`).join("")}</ul>
 <p>দাম প্রোভাইডারের দাম আর ডলার রেটের সাথে বদলাতে পারে। পেমেন্টের আগে WhatsApp-এ চূড়ান্ত দাম নিশ্চিত করা হয়।</p></section>
 <section><h2>কী কাজে লাগে</h2><ul>${page.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul></section>
@@ -52,10 +61,7 @@ export function renderPage(template, page) {
     .replace(/\s*<link rel="canonical"[^>]*>/g, "")
     .replace('<div id="root"></div>', `<div id="root"><div id="prerender-shell">${body}</div></div>`);
   html = html.replace("</head>", `<link rel="canonical" href="${canonical}" />
-<link rel="alternate" hreflang="bn-BD" href="${canonical}" />
-<link rel="alternate" hreflang="en-BD" href="${SITE}${page.enRoute}" />
-<link rel="alternate" hreflang="x-default" href="${SITE}${page.enRoute}" />
-<meta property="og:title" content="${esc(page.title)}" />
+${hreflangTags}<meta property="og:title" content="${esc(page.title)}" />
 <meta property="og:description" content="${esc(page.description)}" />
 <meta property="og:url" content="${canonical}" />
 <script type="application/ld+json">${ldJson(faqLd)}</script>

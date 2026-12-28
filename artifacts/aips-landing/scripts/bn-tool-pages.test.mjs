@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildPages, bnTaka, DESCRIPTION_MAX } from "./generate-bn-tool-pages.mjs";
+import { readFileSync } from "node:fs";
+import { buildPages, bnTaka, DESCRIPTION_MAX, pairTableErrors } from "./generate-bn-tool-pages.mjs";
+import { renderPage } from "./prerender-bn-tool-pages.mjs";
 
 const sitemap = "<loc>https://aipremiumshop.com/x-bangladesh</loc>";
 const source = { pages: [{ key: "x", rank: 1, tool: "X", productSlug: "x-bangladesh", enRoute: "/x-bangladesh", route: "/x-bangladesh-bn", what: "w", uses: ["u"], limits: ["l"] }] };
@@ -49,4 +51,63 @@ test("descriptions fit the build limit, so none is cut off with an ellipsis", ()
   }
   const unpriced = buildPages(source, [{ slug: "x-bangladesh", tier: "Pro", price: 5, requestPrice: true }], sitemap).pages[0].description;
   assert.ok(unpriced.length <= DESCRIPTION_MAX && unpriced.includes("দাম WhatsApp-এ জানুন"), unpriced);
+});
+
+const rows = [{ slug: "x-bangladesh", tier: "Pro", price: 1390, requestPrice: false, accessType: "personal" }];
+const retired = [{ source: "/x-bangladesh", destination: "/products", permanent: true }];
+const unpairedSource = { pages: [{ ...source.pages[0], enRoute: null }] };
+
+test("an English page that redirects fails, even while the sitemap still lists it", () => {
+  const { errors } = buildPages(source, rows, sitemap, retired);
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /English page \/x-bangladesh redirects to \/products/);
+});
+
+test("enRoute null publishes the Bangla page without an English pair", () => {
+  const { pages, errors } = buildPages(unpairedSource, rows, "", retired);
+  assert.deepEqual(errors, []);
+  assert.equal(pages[0].enRoute, null);
+});
+
+test("the hreflang table has to match the Bangla pages", () => {
+  const paired = { key: "x", route: "/x-bangladesh-bn", enRoute: "/x-bangladesh" };
+  const unpaired = { key: "y", route: "/y-bangladesh-bn", enRoute: null };
+  const table = { "/x-bangladesh": "/x-bangladesh-bn", "/x-bangladesh-bn": "/x-bangladesh" };
+  assert.deepEqual(pairTableErrors([paired, unpaired], table), []);
+  assert.equal(pairTableErrors([paired], { "/x-bangladesh-bn": "/x-bangladesh" }).length, 1, "one direction missing");
+  assert.equal(
+    pairTableErrors([unpaired], { "/y-bangladesh": "/y-bangladesh-bn", "/y-bangladesh-bn": "/y-bangladesh" }).length,
+    1,
+    "a page without a pair is still listed",
+  );
+  assert.equal(pairTableErrors([paired], table, [{ source: "/x-bangladesh/", destination: "/products" }]).length, 1, "a listed route redirects");
+});
+
+const template =
+  '<html lang="en"><head><title>t</title><meta name="description" content="d" /><meta property="og:locale" content="en_BD" />' +
+  '<link rel="canonical" href="https://aipremiumshop.com/" /><link rel="alternate" hreflang="en-BD" href="https://aipremiumshop.com/" />' +
+  '</head><body><div id="root"></div></body></html>';
+
+test("a paired page links its English page and declares the three hreflang tags", () => {
+  const html = renderPage(template, buildPages(source, rows, sitemap).pages[0]);
+  assert.equal(html.match(/<link rel="alternate" hreflang=/g).length, 3);
+  assert.ok(html.includes('<link rel="alternate" hreflang="bn-BD" href="https://aipremiumshop.com/x-bangladesh-bn" />'));
+  assert.ok(html.includes('<link rel="alternate" hreflang="en-BD" href="https://aipremiumshop.com/x-bangladesh" />'));
+  assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="https://aipremiumshop.com/x-bangladesh" />'));
+  assert.ok(html.includes('<a href="/x-bangladesh" hreflang="en">English page</a>'));
+});
+
+test("a page without an English pair has no hreflang tag and no English link", () => {
+  const html = renderPage(template, buildPages(unpairedSource, rows, sitemap).pages[0]);
+  assert.ok(!html.includes("hreflang"));
+  assert.ok(!html.includes("English page"));
+  assert.ok(!html.includes("null"));
+  assert.ok(html.includes('<link rel="canonical" href="https://aipremiumshop.com/x-bangladesh-bn" />'));
+  assert.ok(html.includes('<html lang="bn-BD"'));
+});
+
+test("a page named after one plan does not claim its price as the brand's lowest", () => {
+  const { pages } = JSON.parse(readFileSync(new URL("../data/bn-tool-pages.json", import.meta.url), "utf8"));
+  // ChatGPT Go costs less than Plus, so this page has to say which plan it sells.
+  assert.equal(pages.find((page) => page.productSlug === "chatgpt-plus-bangladesh").tool, "ChatGPT Plus");
 });
