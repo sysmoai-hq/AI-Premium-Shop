@@ -24,7 +24,7 @@ test("ChatGPT Go money page renders current evidence and governed buying guidanc
   const whatsapp = page.getByRole("link", { name: "Confirm Go on WhatsApp" });
   const href = await whatsapp.getAttribute("href");
   expect(href).toContain("https://wa.me/8801865385348?text=");
-  expect(decodeURIComponent(href ?? "")).toContain("confirm the current AI Premium Shop price");
+  expect(decodeURIComponent(href ?? "")).toContain("আমি ChatGPT Go নিতে চাই");
 
   const text = (await page.locator("body").innerText()).toLowerCase();
   expect(text).not.toContain("shared access");

@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, ExternalLink, Info, MessageCircle, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 import { formatBDT } from "@/lib/format";
+import { orderHref } from "@/lib/orderMessage";
 import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import evidence from "../../data/chatgpt-money-page-v2.json";
@@ -23,7 +24,6 @@ type Props = {
 
 type FactKey = "go" | "plus" | "pro" | "business";
 
-const WHATSAPP = "https://wa.me/8801865385348";
 const ROUTES = new Set(["chatgpt-go-bangladesh", "chatgpt-plus-bangladesh", "chatgpt-business-bangladesh", "chatgpt-plans-bangladesh"]);
 
 function accessLabel(value?: string | null) {
@@ -123,7 +123,7 @@ function GoPage({ products }: { products: Product[] }) {
   const go = evidence.provider_facts.go;
   const route = evidence.routes["chatgpt-go-bangladesh"];
   const priceText = listing?.price ? `${formatBDT(listing.price)}/month` : "confirmed on WhatsApp";
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want ChatGPT Go Personal. Please confirm the current AI Premium Shop price, personal access model, availability, delivery ETA and applicable order terms before payment.")}`;
+  const askUrl = orderHref({ name: "ChatGPT Go", price: listing?.price ? Number(listing.price) : null, personal: listing?.accessType === "personal" });
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
       <section className="grid gap-4 lg:grid-cols-3" aria-label="ChatGPT Go quick answer">
@@ -162,7 +162,7 @@ function PlusPage({ products }: { products: Product[] }) {
   const plus = evidence.provider_facts.plus;
   const route = evidence.routes["chatgpt-plus-bangladesh"];
   const priceText = listing?.price ? `${formatBDT(listing.price)}/month` : "confirmed on WhatsApp";
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want ChatGPT Plus Personal. Please confirm the current AI Premium Shop price, personal access model, availability, delivery ETA and applicable order terms before payment.")}`;
+  const askUrl = orderHref({ name: "ChatGPT Plus", price: listing?.price ? Number(listing.price) : null, personal: listing?.accessType === "personal" });
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
       <section className="grid gap-4 lg:grid-cols-3" aria-label="ChatGPT Plus quick answer">
@@ -201,7 +201,7 @@ function BusinessPage({ products }: { products: Product[] }) {
   const business = evidence.provider_facts.business;
   const route = evidence.routes["chatgpt-business-bangladesh"];
   const priceText = listing?.price ? `${formatBDT(listing.price)} per seat a month` : "confirmed on WhatsApp";
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I am considering the current AI Premium Shop ChatGPT Business listing. Number of people who will use it: ___. Please confirm exactly what AIPS is offering: current price, access model, seat/workspace arrangement, availability, delivery ETA and applicable terms before payment.")}`;
+  const askUrl = orderHref({ name: "ChatGPT Business", price: listing?.price ? Number(listing.price) : null, personal: listing?.accessType === "personal", perSeat: true });
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
       <section className="grid gap-4 lg:grid-cols-3" aria-label="ChatGPT Business quick answer">

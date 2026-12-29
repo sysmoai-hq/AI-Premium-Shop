@@ -169,18 +169,45 @@ function priceLine(choice) {
   return "to confirm";
 }
 
-/** Prefilled WhatsApp text: order id, product, tier and catalog price only. */
-export function orderWhatsAppText(orderId, choice, siteOrigin) {
-  const lines = [`Hi AI Premium Shop! I want to order.`, `Order ref: ${orderId}`];
-  if (choice.product) {
-    lines.push(`Product: ${choice.product.name}${choice.tier ? ` — ${choice.tier}` : ""}`);
-    lines.push(`Catalog price: ${priceLine(choice)}`);
-    if (siteOrigin) lines.push(`Page: ${siteOrigin}${choice.product.path}`);
-  } else {
-    lines.push("Product: I will tell you here");
-  }
-  lines.push("", "Please confirm the exact option, availability, delivery ETA and the payment instruction before I pay.");
-  return lines.join("\n");
+// Every WhatsApp message the chat prepares is short and in Bangla, in the same words as the site's own order
+// button (artifacts/aips-landing/src/lib/orderMessage.ts): the plan, the price seen, three questions before paying.
+const taka = (n) => `৳${Number(n).toLocaleString("en-US")}`;
+const HELLO = "হ্যালো AI Premium Shop,";
+
+/** @param {{ name: string, price: number|null, from?: boolean, monthly?: boolean, personal?: boolean, orderId?: string }} o */
+export function buyWhatsAppText({ name, price, from = false, monthly = true, personal = false, orderId = null }) {
+  const seen = price != null ? ` সাইটে দাম দেখেছি ${taka(price)}${from ? " থেকে" : monthly ? "/মাস" : ""}।` : "";
+  const access = personal ? "আমার নিজের account-এ চালু হবে কি না" : "কোন ধরনের access পাব";
+  return [
+    `${HELLO} আমি ${name} নিতে চাই।${seen}`,
+    orderId && `অর্ডার রেফারেন্স: ${orderId}`,
+    `টাকা দেওয়ার আগে জানাবেন: এখনকার দাম কত, ${access}, আর কখন চালু হবে।`,
+  ].filter(Boolean).join("\n");
+}
+
+/** Two or three products from one answer: the customer has not chosen yet. */
+export function compareWhatsAppText(cards) {
+  const list = cards.map((c) => `${c.name}${c.fromPrice != null ? ` (${taka(c.fromPrice)}${c.tierCount > 1 ? " থেকে" : ""})` : ""}`).join(", ");
+  return `${HELLO} আমি এগুলোর মধ্যে একটা নিতে চাই: ${list}।\nআমার কাজে কোনটা মানাবে, আর টাকা দেওয়ার আগে এখনকার দাম কত আর কখন চালু হবে, জানাবেন।`;
+}
+
+/** No product yet. `asked` is the customer's own question, already redacted by the caller. */
+export function helpWhatsAppText(asked = "") {
+  return `${HELLO} আমার AI subscription নিয়ে সাহায্য লাগবে।${asked ? `\nআমার প্রশ্ন: ${asked}` : ""}`;
+}
+
+/** Prefilled WhatsApp text for an order reference: plan, catalog price and the reference only. */
+export function orderWhatsAppText(orderId, choice, name = choice.product?.name) {
+  const { product } = choice;
+  if (!product) return `${HELLO} আমি অর্ডার করতে চাই। কোনটা নেব, এখানে বলছি।\nঅর্ডার রেফারেন্স: ${orderId}`;
+  return buyWhatsAppText({
+    name,
+    price: choice.priceBDT ?? choice.fromPriceBDT,
+    from: choice.priceBDT == null,
+    monthly: !product.tiers.some((t) => t.accessType === "service" || t.accessType === "bundle"),
+    personal: product.tiers.every((t) => t.accessType === "personal"),
+    orderId,
+  });
 }
 
 /** What the chat shows when an order intent is created. No model call. */

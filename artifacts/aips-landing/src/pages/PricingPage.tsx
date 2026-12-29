@@ -5,10 +5,10 @@ import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { formatBDT } from "@/lib/format";
+import { helpHref, rowOrderHref } from "@/lib/orderMessage";
 // The trimmed catalog has every field this table shows (name, tier, price, access model, category).
 import productsData from "../../data/catalog-pages.json";
 
-const WHATSAPP = "https://wa.me/8801865385348";
 const RETIRED_PRODUCT_SLUGS = new Set(["replit-bangladesh"]);
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -168,7 +168,7 @@ export default function PricingPage() {
               </thead>
               <tbody>
                 {products.map((product, index) => {
-                  const waLink = `${WHATSAPP}?text=${encodeURIComponent(`Hi, I want ${product.name}. Published AIPS price: ${formatBDT(Number(product.price))}. Please confirm the current access model, availability, provider limits, delivery ETA and applicable terms before payment.`)}`;
+                  const waLink = rowOrderHref(product);
                   return (
                     <tr key={product.id} className="border-b border-white/5 hover:bg-white/3 transition-colors" style={{ backgroundColor: index % 2 === 0 ? "transparent" : "rgba(255,255,255,0.02)" }}>
                       <td className="px-5 py-4"><div className="flex items-center gap-2"><div className="w-1.5 h-8 rounded-full flex-shrink-0" style={{ backgroundColor: product.brandColor || "#f4b942" }} /><div><div className="font-medium text-white text-xs leading-tight">{product.name}</div>{product.tier && <div className="text-[11px] mt-1" style={{ color: "#9ca3af" }}>{product.tier}</div>}</div></div></td>
@@ -190,7 +190,7 @@ export default function PricingPage() {
         <section className="p-8 rounded-2xl text-center border border-white/10" style={{ backgroundColor: "#151b3d" }}>
           <p className="font-semibold text-white text-lg mb-2">Need help choosing?</p>
           <p className="text-sm mb-6 max-w-2xl mx-auto" style={{ color: "#c9ceda" }}>Send the tool or workflow you need. Confirm the exact plan, access model, availability, delivery ETA and applicable terms before making payment.</p>
-          <a href={`${WHATSAPP}?text=${encodeURIComponent("Hi, I want help choosing a current AI plan. Please confirm price, access model, availability, provider limits, delivery ETA and applicable terms before payment.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold hover:opacity-90 transition-opacity" style={{ backgroundColor: "#008236", color: "#fff" }}><MessageCircle className="w-5 h-5" /> Ask on WhatsApp</a>
+          <a href={helpHref()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold hover:opacity-90 transition-opacity" style={{ backgroundColor: "#008236", color: "#fff" }}><MessageCircle className="w-5 h-5" /> Ask on WhatsApp</a>
         </section>
       </div>
     </PageLayout>

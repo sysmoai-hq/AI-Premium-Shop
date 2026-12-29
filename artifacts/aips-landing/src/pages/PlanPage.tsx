@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, ExternalLink, MessageCircle } from "lucide-react";
 import { categoryLabel } from "@/lib/categoryLabels";
+import { orderHref } from "@/lib/orderMessage";
 
 const SITE = "https://aipremiumshop.com";
-const WHATSAPP = "https://wa.me/8801865385348";
 
 type PlanRecord = {
   productSlug: string;
@@ -127,9 +127,12 @@ export default function PlanPage({ productSlug, planKey }: { productSlug: string
 
   const publicCommerce = catalog.publication?.publication_allowed !== false && catalog.publication?.quarantine !== true;
   const sellable = publicCommerce && !plan.requestPrice && typeof plan.priceBDT === "number";
-  const contactText = encodeURIComponent(
-    `Hi, I am asking about ${plan.productName} — ${plan.planName}. Page: ${SITE}${plan.canonicalPath}`,
-  );
+  const askUrl = orderHref({
+    name: `${plan.productName} (${plan.planName})`,
+    price: sellable ? plan.priceBDT : null,
+    personal: plan.accessType === "personal",
+    monthly: !/service|setup|bundle/.test(plan.accessType ?? ""),
+  });
   const featureList = [...new Set([...(plan.whatsIncluded ?? []), ...(plan.features ?? [])])].filter(Boolean).slice(0, 12);
 
   return (
@@ -232,7 +235,7 @@ export default function PlanPage({ productSlug, planKey }: { productSlug: string
             </div>
 
             <a
-              href={`${WHATSAPP}?text=${contactText}`}
+              href={askUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 w-full min-h-12 rounded-xl bg-[#008236] hover:bg-[#06752f] font-bold inline-flex items-center justify-center gap-2 px-4 transition-colors"

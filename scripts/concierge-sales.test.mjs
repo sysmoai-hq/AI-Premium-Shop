@@ -9,6 +9,7 @@ import vm from 'node:vm';
 import * as sales from '../functions/api/_sales.mjs';
 import * as guards from '../functions/api/_guards.mjs';
 import * as care from '../functions/api/_care.mjs';
+import * as fallback from '../functions/api/_fallback.mjs';
 import { redact, containsCredential } from '../functions/api/_redact.js';
 import { claudeSse } from './concierge-test-helpers.mjs';
 
@@ -40,6 +41,7 @@ function loadHandler({ fetchImpl, nvidia, forgetOk = true } = {}) {
     ...sales,
     ...guards,
     ...care,
+    ...fallback,
     governedCatalog: structuredClone(CATALOG),
     policy: POLICY,
     toolFacts: TOOL_FACTS,
@@ -206,10 +208,7 @@ test('order intent: order id, WhatsApp deep link, team alert without PII, no mod
   const wa = new URL(r.done.whatsapp);
   assert.equal(wa.origin + wa.pathname, `https://wa.me/${POLICY.channel.whatsapp_number_e164.replace(/\D/g, '')}`);
   const waText = wa.searchParams.get('text');
-  assert.match(waText, new RegExp(`Order ref: ${orderId}`));
-  assert.match(waText, /Product: ChatGPT Plus — Personal/);
-  assert.match(waText, /Catalog price: BDT 3,490/);
-  assert.match(waText, /https:\/\/aipremiumshop\.com\/chatgpt-plus-bangladesh/);
+  assert.equal(waText, `হ্যালো AI Premium Shop, আমি ChatGPT Plus নিতে চাই। সাইটে দাম দেখেছি ৳3,490/মাস।\nঅর্ডার রেফারেন্স: ${orderId}\nটাকা দেওয়ার আগে জানাবেন: এখনকার দাম কত, আমার নিজের account-এ চালু হবে কি না, আর কখন চালু হবে।`);
   assert.ok(!/01712345678|Rahim|rahim@/i.test(waText));
 
   const alerts = h.calls.fetch.filter((c) => c.url === env.TEAM_ALERT_WEBHOOK_URL);
@@ -259,14 +258,15 @@ test('order id format uses the Asia/Dhaka date', () => {
 
 /* ---------------- daily cap ---------------- */
 
-test('daily cap: over CONCIERGE_DAILY_TURN_CAP the chat falls back to WhatsApp without a model call', async () => {
+test('daily cap: over CONCIERGE_DAILY_TURN_CAP the chat answers from the catalog without a model call', async () => {
   const h = loadHandler();
   const env = { ...ON, ANTHROPIC_API_KEY: 'k-test', CONCIERGE_DAILY_TURN_CAP: '2' };
   assert.equal((await post(h, env, user('writing help'), { sessionId: 'a' })).status, 200);
   assert.equal((await post(h, env, user('writing help'), { sessionId: 'b' })).status, 200);
   const over = await post(h, env, user('writing help'), { sessionId: 'c' });
-  assert.equal(over.status, 503);
-  assert.match(JSON.parse(over.text).whatsapp, /^https:\/\/wa\.me\//);
+  assert.equal(over.status, 200);
+  assert.match(over.events[0].v, /ChatGPT|WhatsApp/);
+  assert.match(over.done.whatsapp, /^https:\/\/wa\.me\//);
   assert.equal(anthropicCalls(h).length, 2);
   assert.ok(h.logs.some((l) => l.event === 'concierge_daily_cap' && l.cap === 2));
 });
@@ -359,7 +359,7 @@ test('guard: a BDT figure that is not a catalog price of the named product is ha
   assert.match(text, /catalog price/);
   assert.equal(guardLog(h).guard, 'wrong_price');
   assert.deepEqual(r.done.products.map((p) => [p.path, p.fromPrice]), [['/chatgpt-plus-bangladesh', 3490]]);
-  assert.match(new URL(r.done.whatsapp).searchParams.get('text'), /ChatGPT Plus \(from BDT 3,490\)/);
+  assert.match(new URL(r.done.whatsapp).searchParams.get('text'), /আমি ChatGPT Plus নিতে চাই। সাইটে দাম দেখেছি ৳3,490\/মাস/);
 });
 
 test('guard: a figure with no product named, or a shared-tier price, is handed off', async () => {

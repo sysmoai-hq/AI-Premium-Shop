@@ -21,8 +21,8 @@ test("ChatGPT Business money page separates AIPS listing from OpenAI workspace r
   const href = await whatsapp.getAttribute("href");
   expect(href).toContain("https://wa.me/8801865385348?text=");
   const decoded = decodeURIComponent(href ?? "");
-  expect(decoded).toContain("seat/workspace arrangement");
-  expect(decoded).toContain("before payment");
+  expect(decoded).toContain("কয়জন ব্যবহার করব:");
+  expect(decoded).toContain("টাকা দেওয়ার আগে");
 
   const text = (await page.locator("body").innerText()).toLowerCase();
   expect(text).not.toContain("{price}");

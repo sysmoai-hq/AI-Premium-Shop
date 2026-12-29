@@ -6,10 +6,10 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { ServiceCrossSell } from "@/components/ServiceCrossSell";
+import { helpHref, rowOrderHref } from "@/lib/orderMessage";
 import { productPath } from "@/lib/productRoutes";
 import productsData from "../../data/catalog-pages.json";
 
-const WHATSAPP = "https://wa.me/8801865385348";
 const RETIRED_PRODUCT_SLUGS = new Set(["replit-bangladesh"]);
 const ALL = productsData.products.filter((product) => !RETIRED_PRODUCT_SLUGS.has(product.slug));
 const ACTIVE_FAMILY_COUNT = new Set(ALL.map((product) => product.slug)).size;
@@ -84,10 +84,6 @@ function displayPrice(product: Product) {
 }
 
 function ProductCard({ product }: { product: Product }) {
-  const whatsappMessage = product.requestPrice
-    ? `Hi, I want ${product.name}. Please share the current price and access details.`
-    : `Hi, I want ${product.name} (${displayPrice(product)}). Please confirm the current access and delivery details.`;
-
   return (
     <motion.article
       initial={{ opacity: 0, y: 12 }}
@@ -132,7 +128,7 @@ function ProductCard({ product }: { product: Product }) {
               Details <ChevronRight className="h-3.5 w-3.5" />
             </Link>
             <a
-              href={`${WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`}
+              href={rowOrderHref(product)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#008236] px-3 py-2 text-xs font-bold text-white"
@@ -364,7 +360,7 @@ export default function ProductsPage() {
           <div className="py-20 text-center text-slate-400">
             <p className="text-lg font-semibold text-white">No current catalog match</p>
             <p className="mt-2 text-sm">Try another category, capability or access type, or ask AIPS for help finding the right route.</p>
-            <a href={`${WHATSAPP}?text=${encodeURIComponent(`Hi, I am looking for ${query || "an AI tool"}. Can you help?`)}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#008236] px-5 py-3 text-sm font-bold text-white">
+            <a href={helpHref(query.trim())} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#008236] px-5 py-3 text-sm font-bold text-white">
               <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
             </a>
           </div>
