@@ -7,7 +7,7 @@ import { TierASeoLayer } from "@/components/TierASeoLayer";
 interface PageLayoutProps {
   children: React.ReactNode;
   /** Page-specific WhatsApp message for the header, floating and footer buttons. */
-  whatsapp?: { href: string; productName: string };
+  whatsapp?: { href: string; productName: string; label?: string };
 }
 
 export function PageLayout({ children, whatsapp }: PageLayoutProps) {
