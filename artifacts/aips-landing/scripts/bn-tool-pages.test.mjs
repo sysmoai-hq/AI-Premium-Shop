@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildPages, bnTaka, DESCRIPTION_MAX, pairTableErrors } from "./generate-bn-tool-pages.mjs";
-import { renderPage } from "./prerender-bn-tool-pages.mjs";
+import { buildPages, buildToolIndex, bnTaka, DESCRIPTION_MAX, pairTableErrors } from "./generate-bn-tool-pages.mjs";
+import { renderHubToolLinks, renderPage } from "./prerender-bn-tool-pages.mjs";
 
 const sitemap = "<loc>https://aipremiumshop.com/x-bangladesh</loc>";
 const source = { pages: [{ key: "x", rank: 1, tool: "X", productSlug: "x-bangladesh", enRoute: "/x-bangladesh", route: "/x-bangladesh-bn", what: "w", uses: ["u"], limits: ["l"] }] };
@@ -110,4 +110,31 @@ test("a page named after one plan does not claim its price as the brand's lowest
   const { pages } = JSON.parse(readFileSync(new URL("../data/bn-tool-pages.json", import.meta.url), "utf8"));
   // ChatGPT Go costs less than Plus, so this page has to say which plan it sells.
   assert.equal(pages.find((page) => page.productSlug === "chatgpt-plus-bangladesh").tool, "ChatGPT Plus");
+});
+
+test("the /bn list carries each Bangla page's route and name, in page order, and nothing else", () => {
+  const two = { pages: [source.pages[0], { ...source.pages[0], key: "y", tool: "Y", route: "/y-bangladesh-bn" }] };
+  const { pages, errors } = buildPages(two, [{ slug: "x-bangladesh", tier: "Pro", price: 1 }], sitemap);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(buildToolIndex(pages), [
+    { route: "/x-bangladesh-bn", tool: "X" },
+    { route: "/y-bangladesh-bn", tool: "Y" },
+  ]);
+});
+
+test("the static /bn list links every Bangla page and escapes its text", () => {
+  const html = renderHubToolLinks({ h2: "ক & খ", intro: "গ <ঘ>" }, [
+    { route: "/x-bangladesh-bn", tool: "X & Y" },
+    { route: "/y-bangladesh-bn", tool: "Y" },
+  ]);
+  assert.ok(html.includes("<h2>ক &amp; খ</h2>"));
+  assert.ok(html.includes("<p>গ &lt;ঘ&gt;</p>"));
+  assert.ok(html.includes('<li><a href="/x-bangladesh-bn">X &amp; Y</a></li>'));
+  assert.ok(html.includes('<li><a href="/y-bangladesh-bn">Y</a></li>'));
+  assert.equal(html.match(/<a /g).length, 2);
+});
+
+test("the /bn copy file has the heading, intro and fold label of the list", () => {
+  const home = JSON.parse(readFileSync(new URL("../data/bn-homepage.json", import.meta.url), "utf8"));
+  for (const key of ["h2", "intro", "more"]) assert.ok(home.toolPages[key].trim(), key);
 });

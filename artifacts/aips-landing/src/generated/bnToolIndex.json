@@ -1,0 +1,429 @@
+{
+  "generatedFrom": "data/bn-tool-pages.json",
+  "pages": [
+    {
+      "route": "/chatgpt-plus-bangladesh-bn",
+      "tool": "ChatGPT Plus"
+    },
+    {
+      "route": "/gemini-advanced-bangladesh-bn",
+      "tool": "Google Gemini (Google AI Pro)"
+    },
+    {
+      "route": "/claude-pro-bangladesh-bn",
+      "tool": "Claude"
+    },
+    {
+      "route": "/canva-pro-bangladesh-bn",
+      "tool": "Canva Pro"
+    },
+    {
+      "route": "/capcut-pro-bangladesh-bn",
+      "tool": "CapCut Pro"
+    },
+    {
+      "route": "/supergrok-bangladesh-bn",
+      "tool": "Grok (SuperGrok)"
+    },
+    {
+      "route": "/deepseek-api-setup-bangladesh-bn",
+      "tool": "DeepSeek API সেটআপ"
+    },
+    {
+      "route": "/meta-ai-bangladesh-bn",
+      "tool": "Meta AI"
+    },
+    {
+      "route": "/figma-bangladesh-bn",
+      "tool": "Figma"
+    },
+    {
+      "route": "/elevenlabs-bangladesh-bn",
+      "tool": "ElevenLabs"
+    },
+    {
+      "route": "/notebooklm-bangladesh-bn",
+      "tool": "NotebookLM"
+    },
+    {
+      "route": "/perplexity-pro-bangladesh-bn",
+      "tool": "Perplexity Pro"
+    },
+    {
+      "route": "/quillbot-premium-bangladesh-bn",
+      "tool": "QuillBot Premium"
+    },
+    {
+      "route": "/suno-ai-bangladesh-bn",
+      "tool": "Suno AI"
+    },
+    {
+      "route": "/notion-business-bangladesh-bn",
+      "tool": "Notion"
+    },
+    {
+      "route": "/leonardo-ai-bangladesh-bn",
+      "tool": "Leonardo AI"
+    },
+    {
+      "route": "/n8n-cloud-bangladesh-bn",
+      "tool": "n8n Cloud"
+    },
+    {
+      "route": "/grammarly-premium-bangladesh-bn",
+      "tool": "Grammarly Premium"
+    },
+    {
+      "route": "/framer-bangladesh-bn",
+      "tool": "Framer"
+    },
+    {
+      "route": "/heygen-bangladesh-bn",
+      "tool": "HeyGen"
+    },
+    {
+      "route": "/supabase-bangladesh-bn",
+      "tool": "Supabase Pro"
+    },
+    {
+      "route": "/calendly-bangladesh-bn",
+      "tool": "Calendly"
+    },
+    {
+      "route": "/membership-io-bangladesh-bn",
+      "tool": "Membership.io"
+    },
+    {
+      "route": "/timeos-bangladesh-bn",
+      "tool": "timeOS (এখন Timeless)"
+    },
+    {
+      "route": "/superhuman-bangladesh-bn",
+      "tool": "Superhuman"
+    },
+    {
+      "route": "/huru-ai-bangladesh-bn",
+      "tool": "Huru"
+    },
+    {
+      "route": "/jobcopilot-bangladesh-bn",
+      "tool": "JobCopilot"
+    },
+    {
+      "route": "/thoughtspot-bangladesh-bn",
+      "tool": "ThoughtSpot"
+    },
+    {
+      "route": "/replit-bangladesh-bn",
+      "tool": "Replit"
+    },
+    {
+      "route": "/adobe-firefly-bangladesh-bn",
+      "tool": "Adobe Firefly"
+    },
+    {
+      "route": "/midjourney-bangladesh-bn",
+      "tool": "Midjourney"
+    },
+    {
+      "route": "/manus-ai-bangladesh-bn",
+      "tool": "Manus"
+    },
+    {
+      "route": "/semrush-ai-writing-assist-bangladesh-bn",
+      "tool": "Semrush"
+    },
+    {
+      "route": "/microsoft-copilot-pro-bangladesh-bn",
+      "tool": "Microsoft Copilot"
+    },
+    {
+      "route": "/clickup-ai-bangladesh-bn",
+      "tool": "ClickUp Brain"
+    },
+    {
+      "route": "/cartesia-bangladesh-bn",
+      "tool": "Cartesia"
+    },
+    {
+      "route": "/wondershare-filmora-bangladesh-bn",
+      "tool": "Filmora"
+    },
+    {
+      "route": "/github-copilot-bangladesh-bn",
+      "tool": "GitHub Copilot"
+    },
+    {
+      "route": "/hailuo-ai-minimax-bangladesh-bn",
+      "tool": "Hailuo AI (MiniMax)"
+    },
+    {
+      "route": "/lovable-bangladesh-bn",
+      "tool": "Lovable"
+    },
+    {
+      "route": "/ahrefs-bangladesh-bn",
+      "tool": "Ahrefs"
+    },
+    {
+      "route": "/adobe-express-premium-bangladesh-bn",
+      "tool": "Adobe Express"
+    },
+    {
+      "route": "/adobe-creative-cloud-bangladesh-bn",
+      "tool": "Adobe Creative Cloud"
+    },
+    {
+      "route": "/envato-elements-bangladesh-bn",
+      "tool": "Envato Elements"
+    },
+    {
+      "route": "/zapier-ai-automation-bangladesh-bn",
+      "tool": "Zapier"
+    },
+    {
+      "route": "/consensus-bangladesh-bn",
+      "tool": "Consensus"
+    },
+    {
+      "route": "/veed-pro-bangladesh-bn",
+      "tool": "VEED"
+    },
+    {
+      "route": "/deepl-pro-bangladesh-bn",
+      "tool": "DeepL"
+    },
+    {
+      "route": "/runway-bangladesh-bn",
+      "tool": "Runway"
+    },
+    {
+      "route": "/linkedin-premium-career-bangladesh-bn",
+      "tool": "LinkedIn Premium"
+    },
+    {
+      "route": "/opus-clip-bangladesh-bn",
+      "tool": "OpusClip"
+    },
+    {
+      "route": "/descript-pro-bangladesh-bn",
+      "tool": "Descript"
+    },
+    {
+      "route": "/fliki-bangladesh-bn",
+      "tool": "Fliki"
+    },
+    {
+      "route": "/synthesia-bangladesh-bn",
+      "tool": "Synthesia"
+    },
+    {
+      "route": "/dify-ai-bangladesh-bn",
+      "tool": "Dify"
+    },
+    {
+      "route": "/bolt-bangladesh-bn",
+      "tool": "Bolt"
+    },
+    {
+      "route": "/captions-bangladesh-bn",
+      "tool": "Captions"
+    },
+    {
+      "route": "/coursera-plus-bangladesh-bn",
+      "tool": "Coursera Plus"
+    },
+    {
+      "route": "/jasper-ai-bangladesh-bn",
+      "tool": "Jasper"
+    },
+    {
+      "route": "/make-pro-bangladesh-bn",
+      "tool": "Make"
+    },
+    {
+      "route": "/monica-bangladesh-bn",
+      "tool": "Monica"
+    },
+    {
+      "route": "/murf-ai-bangladesh-bn",
+      "tool": "Murf AI"
+    },
+    {
+      "route": "/fireflies-bangladesh-bn",
+      "tool": "Fireflies.ai"
+    },
+    {
+      "route": "/otter-ai-bangladesh-bn",
+      "tool": "Otter.ai"
+    },
+    {
+      "route": "/surfer-seo-ai-bangladesh-bn",
+      "tool": "Surfer SEO"
+    },
+    {
+      "route": "/writesonic-bangladesh-bn",
+      "tool": "Writesonic"
+    },
+    {
+      "route": "/adcreative-bangladesh-bn",
+      "tool": "AdCreative.ai"
+    },
+    {
+      "route": "/d-id-bangladesh-bn",
+      "tool": "D-ID"
+    },
+    {
+      "route": "/deepgram-bangladesh-bn",
+      "tool": "Deepgram"
+    },
+    {
+      "route": "/elicit-pro-bangladesh-bn",
+      "tool": "Elicit"
+    },
+    {
+      "route": "/fathom-bangladesh-bn",
+      "tool": "Fathom"
+    },
+    {
+      "route": "/aiva-bangladesh-bn",
+      "tool": "AIVA"
+    },
+    {
+      "route": "/assemblyai-bangladesh-bn",
+      "tool": "AssemblyAI"
+    },
+    {
+      "route": "/copy-ai-pro-bangladesh-bn",
+      "tool": "Copy.ai"
+    },
+    {
+      "route": "/magnific-ai-bangladesh-bn",
+      "tool": "Magnific (Freepik)"
+    },
+    {
+      "route": "/genspark-bangladesh-bn",
+      "tool": "Genspark"
+    },
+    {
+      "route": "/granola-bangladesh-bn",
+      "tool": "Granola"
+    },
+    {
+      "route": "/higgsfield-ai-bangladesh-bn",
+      "tool": "Higgsfield"
+    },
+    {
+      "route": "/ideogram-bangladesh-bn",
+      "tool": "Ideogram"
+    },
+    {
+      "route": "/julius-ai-bangladesh-bn",
+      "tool": "Julius AI"
+    },
+    {
+      "route": "/krea-ai-bangladesh-bn",
+      "tool": "Krea"
+    },
+    {
+      "route": "/krisp-bangladesh-bn",
+      "tool": "Krisp"
+    },
+    {
+      "route": "/lindy-ai-bangladesh-bn",
+      "tool": "Lindy"
+    },
+    {
+      "route": "/linkedin-learning-bangladesh-bn",
+      "tool": "LinkedIn Learning"
+    },
+    {
+      "route": "/luma-dream-machine-bangladesh-bn",
+      "tool": "Luma Dream Machine"
+    },
+    {
+      "route": "/meetgeek-bangladesh-bn",
+      "tool": "MeetGeek"
+    },
+    {
+      "route": "/motion-array-bangladesh-bn",
+      "tool": "Motion Array"
+    },
+    {
+      "route": "/musicgpt-bangladesh-bn",
+      "tool": "MusicGPT"
+    },
+    {
+      "route": "/paperguide-bangladesh-bn",
+      "tool": "Paperguide"
+    },
+    {
+      "route": "/paperpal-bangladesh-bn",
+      "tool": "Paperpal"
+    },
+    {
+      "route": "/pika-labs-bangladesh-bn",
+      "tool": "Pika"
+    },
+    {
+      "route": "/poe-bangladesh-bn",
+      "tool": "Poe"
+    },
+    {
+      "route": "/predis-bangladesh-bn",
+      "tool": "Predis.ai"
+    },
+    {
+      "route": "/qwen-api-setup-bangladesh-bn",
+      "tool": "Qwen API সেটআপ"
+    },
+    {
+      "route": "/relevance-ai-bangladesh-bn",
+      "tool": "Relevance AI"
+    },
+    {
+      "route": "/scispace-bangladesh-bn",
+      "tool": "SciSpace"
+    },
+    {
+      "route": "/se-ranking-bangladesh-bn",
+      "tool": "SE Ranking"
+    },
+    {
+      "route": "/skillshare-bangladesh-bn",
+      "tool": "Skillshare"
+    },
+    {
+      "route": "/soundraw-bangladesh-bn",
+      "tool": "Soundraw"
+    },
+    {
+      "route": "/speechify-premium-bangladesh-bn",
+      "tool": "Speechify"
+    },
+    {
+      "route": "/stable-audio-bangladesh-bn",
+      "tool": "Stable Audio"
+    },
+    {
+      "route": "/storyblocks-bangladesh-bn",
+      "tool": "Storyblocks"
+    },
+    {
+      "route": "/udio-bangladesh-bn",
+      "tool": "Udio"
+    },
+    {
+      "route": "/voiceflow-bangladesh-bn",
+      "tool": "Voiceflow"
+    },
+    {
+      "route": "/yoodli-bangladesh-bn",
+      "tool": "Yoodli"
+    },
+    {
+      "route": "/you-bangladesh-bn",
+      "tool": "You.com"
+    }
+  ]
+}

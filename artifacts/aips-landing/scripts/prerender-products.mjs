@@ -18,6 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderHubToolLinks } from "./prerender-bn-tool-pages.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.join(here, "..");
@@ -1050,6 +1051,9 @@ console.log(`prerender: blog — wrote ${blogCount} static post pages (${BLOG_UN
 // someone can finish against one file, not seven .tsx files), and BOTH this
 // static body and BanglaBN.tsx read it — so they cannot diverge.
 const bnHome = JSON.parse(fs.readFileSync(path.join(APP, "data/bn-homepage.json"), "utf8"));
+// Route and name of every Bangla tool page, written by generate-bn-tool-pages.mjs
+// earlier in the build.
+const bnToolIndex = JSON.parse(fs.readFileSync(path.join(APP, "src/generated/bnToolIndex.json"), "utf8"));
 function bnHomepageBody() {
   const d = bnHome;
   const sub = (t) => String(t)
@@ -1083,6 +1087,8 @@ ${d.audiences.cards.map((c) => `<h3>${E(c.title)}</h3>
 <section><h2>${E(d.howItWorks.h2)}</h2>
 <ol>${d.howItWorks.steps.map((st) => `<li><strong>${E(st.title)}</strong> — ${E(st.body)}</li>`).join("")}</ol>
 </section>
+
+${renderHubToolLinks(d.toolPages, bnToolIndex.pages)}
 
 <section><h2>${E(d.faq.h2)}</h2>
 ${d.faq.items.map((f) => `<h3>${E(f.q)}</h3><p>${E(f.a)}</p>`).join("")}

@@ -70,6 +70,18 @@ ${hreflangTags}<meta property="og:title" content="${esc(page.title)}" />
   return html;
 }
 
+// The list of Bangla tool pages on /bn. Without it these pages had no link from
+// inside the site, only a sitemap entry: /bn linked the audience pages, and a
+// tool page links back to /bn and to its English page. prerender-products.mjs
+// puts this into the static /bn body; src/pages/BanglaBN.tsx renders the same
+// list from the same two files (data/bn-homepage.json, bnToolIndex.json).
+export function renderHubToolLinks(copy, index) {
+  return `<section><h2>${esc(copy.h2)}</h2>
+<p>${esc(copy.intro)}</p>
+<ul>${index.map((t) => `<li><a href="${esc(t.route)}">${esc(t.tool)}</a></li>`).join("")}</ul>
+</section>`;
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const template = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
