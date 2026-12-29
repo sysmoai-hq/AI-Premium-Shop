@@ -12,6 +12,13 @@ const BLOCKED = [
   "official distributor", "exclusive promotional rate", "no international card", "no intl card",
   "lifetime support", "guaranteed activation", "guaranteed delivery", "gpt-5.4",
 ];
+// The search title and description must show the same current public price as the page.
+const publicCatalog = JSON.parse(fs.readFileSync(path.join(APP, "data/public-products.json"), "utf8"));
+const publicProducts = Array.isArray(publicCatalog) ? publicCatalog : publicCatalog.products ?? [];
+function withPrice(text, slug) {
+  const prices = publicProducts.filter((product) => product.slug === slug && !product.requestPrice && product.price > 0).map((product) => product.price);
+  return prices.length ? text.replaceAll("{price}", `BDT ${Math.min(...prices).toLocaleString("en-BD")}`) : text;
+}
 const escAttr = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function fail(message) {
@@ -29,7 +36,11 @@ function read(slug) {
 }
 
 function auditCommon(slug, html) {
-  const route = evidence.routes[slug];
+  const editorial = evidence.routes[slug];
+  const route = { ...editorial, title: withPrice(editorial.title, slug), description: withPrice(editorial.description, slug) };
+  if (/\{price\}/.test(`${route.title}${route.description}`) || html.includes("{price}")) fail(`${slug} still shows an unfilled {price}`);
+  if (route.title.length > 68) fail(`${slug} title exceeds 68 characters once the price is filled in`);
+  if (route.description.length > 158) fail(`${slug} description exceeds 158 characters once the price is filled in`);
   const lower = html.toLowerCase();
   if (!html.includes(`<title>${route.title}</title>`)) fail(`${slug} final title does not match V2 evidence`);
   const descriptionMatches = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/gi)];
