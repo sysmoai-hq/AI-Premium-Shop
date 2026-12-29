@@ -9,5 +9,9 @@
  */
 export const CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT = 44990;
 
-/** OpenAI's pricing page says Business starts at two users. */
-export const CHATGPT_BUSINESS_MIN_SEATS = 2;
+/**
+ * Seats in the worked example. OpenAI's help center says a new Business workspace
+ * can start with one paid seat (read 2026-12-29), so this is an example for a small
+ * office, not a minimum.
+ */
+export const CHATGPT_BUSINESS_EXAMPLE_SEATS = 5;

@@ -1299,6 +1299,12 @@
             "Max suits people who use Claude or Claude Code for hours every day and keep hitting Pro's limits. It also includes $100 of API credit a month.",
             "Ultra suits developers who run Claude Code all day. It includes $200 of API credit a month.",
             "Team suits offices that want central billing and admin controls for several people."
+          ],
+          "links": [
+            {
+              "href": "/blog/claude-code-price-bangladesh",
+              "label": "Using Claude Code? See which plan you need"
+            }
           ]
         },
         {
@@ -1397,6 +1403,154 @@
       ]
     },
     {
+      "slug": "claude-code-price-bangladesh",
+      "publishedOn": "2026-12-29",
+      "title": "Claude Code Price in Bangladesh: Pro, Max and Ultra (2026)",
+      "description": "Claude Code price in Bangladesh in Taka: which Claude plan includes it, when Pro is enough, when you need Max, and bKash payment on your own account.",
+      "h1": "Claude Code price in Bangladesh: Pro, Max or Ultra?",
+      "categoryKey": "coding",
+      "categoryLabel": "AI for Developers",
+      "intro": "Claude Code has no separate price: it comes with every paid Claude plan. At AI Premium Shop that is BDT 3,490 a month for Pro, BDT 17,090 for Max or BDT 34,190 for Ultra, on your own Claude account.",
+      "checks": [
+        "Start with Pro. Move to Max only after you have hit the Pro limit on several working days.",
+        "Buy it on your own Claude account. Claude Code signs in with that account, so a shared login does not suit it.",
+        "Check that your computer meets Anthropic's requirements before you pay."
+      ],
+      "categories": [
+        "ai-code",
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "claude-pro-bangladesh",
+        "chatgpt-plus-bangladesh",
+        "chatgpt-pro-bangladesh",
+        "github-copilot-bangladesh"
+      ],
+      "productSlug": "claude-pro-bangladesh",
+      "updatedOn": "2026-12-29",
+      "sections": [
+        {
+          "heading": "Which Claude plan includes Claude Code",
+          "bullets": [
+            "Free: Claude Code is not included.",
+            "Claude Pro, BDT 3,490 a month: includes Claude Code. Enough for learning, client websites and a few hours of coding a week.",
+            "Claude Max, BDT 17,090 a month: 5x the Pro usage every five hours and every week, plus $100 of Claude API credit a month.",
+            "Claude Ultra, BDT 34,190 a month: 10x the Pro usage every week, no five-hour limit on verified accounts, and $200 of API credit a month. Ultra is the new name of Max 20x.",
+            "Claude Team, for 2 to 150 people: BDT 4,290 for a Standard seat and BDT 21,540 for a Premium seat a month. Both include Claude Code, with one bill for the office."
+          ],
+          "paragraphs": [
+            "Anthropic's own prices are $20 a month for Pro, $100 for Max and $200 for Ultra, before tax. We read the plan facts on this page on Anthropic's own pages on 29 December 2026. Anthropic can change them, so we confirm the price on WhatsApp before you pay."
+          ]
+        },
+        {
+          "heading": "Is Claude Pro enough, or do you need Max?",
+          "paragraphs": [
+            "Claude and Claude Code draw from the same allowance. A long chat in the morning leaves less for coding in the afternoon. That is why two developers on the same plan can have very different days."
+          ],
+          "bullets": [
+            "Stay on Pro if you code a few hours a week, or if waiting for the limit to reset does not cost you work.",
+            "Choose Max if you use Claude Code most of the working day and the limit keeps stopping you. It costs about five times as much as Pro and gives five times the usage, so it only makes sense if you will use it.",
+            "Choose Ultra only if Claude Code runs all day, for example on several projects at once.",
+            "Not sure? Buy one month of Pro, run /status inside Claude Code to see what is left, and decide from your own numbers."
+          ]
+        },
+        {
+          "heading": "Why a shared Claude account does not work for coding",
+          "paragraphs": [
+            "Very low prices for Claude in Bangladesh are usually for a login that several people share. For Claude Code that causes real problems, and Anthropic's Consumer Terms do not allow sharing an account."
+          ],
+          "bullets": [
+            "The usage limit belongs to the account, so other people's work uses up your coding time.",
+            "Anyone with the same login can open the chats and projects saved in it, including client work.",
+            "If the account is closed, your history goes with it.",
+            "Ask any seller one question first: will the plan be on my own Claude account? At AI Premium Shop the answer is yes."
+          ]
+        },
+        {
+          "heading": "What you need on your computer",
+          "bullets": [
+            "Windows 10 (version 1809 or later), macOS 13 or later, or Linux such as Ubuntu 20.04 or later.",
+            "At least 4 GB of RAM and an internet connection.",
+            "You can use the terminal, or Anthropic's desktop app if you do not like the terminal.",
+            "Sign in with the same Claude account that has the paid plan. If an ANTHROPIC_API_KEY is set on your computer, Claude Code can use that key instead and Anthropic bills it as API usage, outside your plan."
+          ],
+          "links": [
+            {
+              "href": "/services/developer-full-setup",
+              "label": "Get the full setup done for you"
+            }
+          ]
+        },
+        {
+          "heading": "Claude Code or Codex?",
+          "paragraphs": [
+            "OpenAI's Codex does a similar job and comes with ChatGPT plans. OpenAI says Codex is included even on Free and Go, while its cloud tasks need Plus or a higher plan. So you can try Codex at no cost before you decide."
+          ],
+          "bullets": [
+            "Give both tools the same small task in your own project and compare the result, not the marketing.",
+            "If you already pay for ChatGPT Plus, test Codex first. You may not need a second subscription.",
+            "If Claude Code gives you better code for your kind of work, Claude Pro is the lowest plan that includes it."
+          ],
+          "links": [
+            {
+              "href": "/blog/openai-codex-vs-claude-code-bangladesh-2026",
+              "label": "Codex vs Claude Code: what to check"
+            }
+          ]
+        },
+        {
+          "heading": "How to buy Claude Code with bKash",
+          "bullets": [
+            "Message AI Premium Shop on WhatsApp and say which plan you want: Pro, Max, Ultra or Team.",
+            "We confirm the price, access and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "The plan is set up on your own Claude account, and we check with you that Claude Code opens.",
+            "Never send your password, PIN or one-time code to us or to any other seller."
+          ],
+          "links": [
+            {
+              "href": "/blog/buy-claude-pro-bangladesh",
+              "label": "All Claude plan and API prices in Taka"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the Claude Code price in Bangladesh?",
+          "a": "Claude Code comes with a paid Claude plan. At AI Premium Shop, Claude Pro is BDT 3,490, Claude Max BDT 17,090 and Claude Ultra BDT 34,190 a month, on your own account. We confirm the price on WhatsApp before you pay."
+        },
+        {
+          "q": "Is Claude Code free?",
+          "a": "No. Anthropic says the Free plan does not include Claude Code. You need Pro, Max, Ultra, Team or Enterprise, or a Claude Console account that pays for API usage."
+        },
+        {
+          "q": "What is the Claude Max price in Bangladesh?",
+          "a": "Claude Max is BDT 17,090 a month at AI Premium Shop. Anthropic charges $100 a month for it. It gives 5x the Pro usage and $100 of Claude API credit a month."
+        },
+        {
+          "q": "Does Claude Pro include Claude Code?",
+          "a": "Yes. Claude Code is included in every paid Claude plan, and Pro is the lowest one. Claude and Claude Code share the same usage limit."
+        },
+        {
+          "q": "What happens when I reach the limit?",
+          "a": "Claude Code stops until your allowance resets. You can wait, turn on paid usage credits with Anthropic, or move to a higher plan."
+        },
+        {
+          "q": "Does Claude Code work on Windows?",
+          "a": "Yes. Anthropic lists Windows 10 version 1809 or later, macOS 13 or later and several Linux versions, with at least 4 GB of RAM."
+        },
+        {
+          "q": "Can I use Claude Code from Bangladesh?",
+          "a": "Yes. Claude Code works where Claude is available, and Anthropic lists Bangladesh among those locations."
+        },
+        {
+          "q": "Can I pay for Claude Code with bKash?",
+          "a": "Yes. You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. These are our payment methods; Anthropic does not accept them directly."
+        }
+      ]
+    },
+    {
       "slug": "earn-money-with-ai-bangladesh",
       "title": "Using AI for Income in Bangladesh: Practical Guide",
       "description": "A practical framework for using AI in freelance, content, tutoring and automation workflows in Bangladesh without promising earnings or guaranteed results.",
@@ -1447,15 +1601,15 @@
     {
       "slug": "pay-ai-tools-bkash-bangladesh",
       "title": "Pay for AI Tools with bKash: Bangladesh Guide",
-      "description": "How to evaluate a bKash payment path for an AI subscription in Bangladesh. Confirm the exact price, access model, availability and terms before paying.",
-      "h1": "Paying for AI Tools with bKash",
+      "description": "How to buy ChatGPT, Claude and other AI tools with bKash in Bangladesh: two ways to pay, six checks before you send money, and why shared logins cost less.",
+      "h1": "How to buy ChatGPT, Claude and other AI with bKash",
       "categoryKey": "payments",
       "categoryLabel": "Payments & Access",
-      "intro": "A local payment option does not by itself prove the subscription's access model or delivery terms. Confirm the exact product record and order details before sending payment.",
+      "intro": "AI companies bill in US dollars. With bKash you pay a shop in Bangladesh, and the shop sets up the plan for you. Here is what to check before you send money, and how an order works with us.",
       "checks": [
-        "Confirm the exact product, plan, duration and BDT amount.",
-        "Confirm the access model and who controls the account.",
-        "Keep payment evidence and confirm availability, delivery ETA and applicable terms before payment."
+        "Ask whether the plan will be on your own account or on a login that other people also use.",
+        "Get the plan name, number of months and full price in writing before you send money.",
+        "Never share your bKash PIN, your account password or a one-time code."
       ],
       "categories": [
         "ai-assistant",
@@ -1466,7 +1620,116 @@
       "focusSlugs": [
         "chatgpt-plus-bangladesh",
         "claude-pro-bangladesh",
-        "midjourney-bangladesh"
+        "chatgpt-business-bangladesh",
+        "supergrok-bangladesh",
+        "elevenlabs-bangladesh",
+        "suno-ai-bangladesh",
+        "midjourney-bangladesh",
+        "github-copilot-bangladesh"
+      ],
+      "productSlug": "chatgpt-plus-bangladesh",
+      "updatedOn": "2026-12-29",
+      "sections": [
+        {
+          "heading": "Two ways to pay for AI tools from Bangladesh",
+          "bullets": [
+            "Pay the AI company yourself, with a card your bank has enabled for international payments. If you already have such a card, this usually costs less than any shop. The bank's dollar rate, fees and any tax are added to the listed price.",
+            "Pay a shop in Bangladesh in Taka, by bKash or another local method. The shop sets up the plan for you and helps if something does not work. You pay more than the dollar price for that service."
+          ],
+          "paragraphs": [
+            "Neither way is right for everyone. The second one suits you if you have no such card, or if you want one Taka price and someone to talk to in Bangla."
+          ]
+        },
+        {
+          "heading": "Six checks before you send bKash to any shop",
+          "bullets": [
+            "Own account or shared: ask if the plan goes on your own email. This matters more than the price.",
+            "Exact plan: ChatGPT Go, Plus, Pro and Business are different products, and so are Claude Pro, Max and Ultra.",
+            "Length: one month, six months or a year, and what happens when it ends.",
+            "Full price in writing, with nothing left to add later.",
+            "What the shop will do if the plan stops working before it ends. Get the answer in writing too.",
+            "Payment number: use only the number given for your confirmed order, and keep the transaction ID."
+          ]
+        },
+        {
+          "heading": "Why some offers cost only a few hundred Taka",
+          "paragraphs": [
+            "A personal ChatGPT Plus plan costs $20 a month at OpenAI. When an offer is far below that, it is usually one login shared by several people."
+          ],
+          "bullets": [
+            "OpenAI says an account is meant for the person who created it, and that another person should create their own.",
+            "Everyone on a shared login uses the same limit, so it can run out while you are working.",
+            "Other people on the login may see your chats and files.",
+            "A shared login can stop working without notice, and your work goes with it."
+          ]
+        },
+        {
+          "heading": "How a bKash order works at AI Premium Shop",
+          "bullets": [
+            "Message us on WhatsApp with the tool, the plan and what you want to use it for.",
+            "We reply with the price, whether it is on your own account, and the delivery time. You decide after you have it in writing.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. We share the payment details only after the order is confirmed.",
+            "We set up the plan and check with you that the paid features open.",
+            "Nothing is taken from your bKash automatically. If you want another month, you order again."
+          ]
+        },
+        {
+          "heading": "Which plan should you ask for?",
+          "bullets": [
+            "Writing, study and office work: ChatGPT Plus, BDT 3,490 a month on your own account.",
+            "Coding every day: a Claude plan with Claude Code. Start with Pro and move up only if you hit its limit.",
+            "An office team: ChatGPT Business, with a separate seat for each person and one bill.",
+            "Voice, music or video: tell us what you want to make, and we will name the smallest plan that covers it."
+          ],
+          "links": [
+            {
+              "href": "/blog/claude-code-price-bangladesh",
+              "label": "Claude Code price in Bangladesh"
+            },
+            {
+              "href": "/blog/buy-claude-pro-bangladesh",
+              "label": "Claude prices in Taka"
+            },
+            {
+              "href": "/blog/cartesia-ai-bangladesh-guide",
+              "label": "Cartesia voice AI prices"
+            },
+            {
+              "href": "/blog/avoid-ai-subscription-scams-bangladesh",
+              "label": "How to avoid subscription scams"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I buy ChatGPT Plus with bKash in Bangladesh?",
+          "a": "Yes, through a shop. At AI Premium Shop, ChatGPT Plus is BDT 3,490 a month on your own account, paid by bKash, Nagad, Rocket, Upay or bank transfer. We confirm the price on WhatsApp before you pay."
+        },
+        {
+          "q": "Can I pay OpenAI or Anthropic directly with bKash?",
+          "a": "Do not count on it. Both bill in US dollars and expect a card that works for international payments. When you pay by bKash, you are paying a shop in Bangladesh, not the AI company."
+        },
+        {
+          "q": "Why is the shop price higher than $20?",
+          "a": "The Taka price includes local payment and help with setup and use. If you have a card enabled for international payments, paying the company yourself usually costs less."
+        },
+        {
+          "q": "Is it safe to buy an AI subscription with bKash?",
+          "a": "It depends on the seller. Check that the plan is on your own account, get the plan and price in writing, use only the payment number for your confirmed order, and never share a PIN, password or one-time code."
+        },
+        {
+          "q": "What is the difference between a personal and a shared account?",
+          "a": "A personal plan is on your own email, and only you use its limit. A shared login is used by several people, who share the limit and may see each other's chats. OpenAI and Anthropic do not allow account sharing."
+        },
+        {
+          "q": "Will bKash charge me again next month?",
+          "a": "No. An order at AI Premium Shop is a one-time payment for the months you chose. For more time, you place a new order."
+        },
+        {
+          "q": "How long does it take to get the plan?",
+          "a": "It depends on the tool and the plan. We tell you the delivery time for your order on WhatsApp before you pay."
+        }
       ]
     },
     {

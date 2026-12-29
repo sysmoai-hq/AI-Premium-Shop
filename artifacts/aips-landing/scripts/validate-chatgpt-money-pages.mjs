@@ -119,7 +119,9 @@ for (const [key, fact] of Object.entries(data.provider_facts ?? {})) {
 const business = data.provider_facts?.business;
 if (!business?.official_reference?.includes("Standard: $25/user monthly")) fail(`Business provider reference must include current Standard monthly pricing`);
 if (!business?.official_reference?.includes("Premium: $125/user monthly")) fail(`Business provider reference must include current Premium monthly pricing`);
-if (!/at least two paid seats/i.test(String(business?.positioning ?? ""))) fail(`Business provider fact must preserve the current two-seat minimum`);
+// OpenAI Help Center, read 2026-12-29: "You can start a new ChatGPT Business workspace with 1 paid Standard or Premium seat."
+if (!/start with one paid seat/i.test(String(business?.positioning ?? ""))) fail(`Business provider fact must state the current one-seat start`);
+if (/at least two paid|2 to 200/i.test(JSON.stringify(business))) fail(`Business provider fact still states the old two-seat minimum`);
 if (!(business?.caveats ?? []).some((item) => /API usage is separate/i.test(item))) fail(`Business provider fact must preserve separate API billing`);
 
 const openaiProvider = providers.providers?.openai;
