@@ -13,6 +13,8 @@ import blogGuides from "../../data/blog-guides.json";
 import productsData from "../../data/catalog-pages.json";
 
 const SITE = "https://aipremiumshop.com";
+// The card every post shows when shared (SEOHead's default og:image).
+const OG_IMAGE = `${SITE}/images/og/default-og.png`;
 const WHATSAPP = "https://wa.me/8801865385348";
 const RETIRED = new Set(["replit-bangladesh"]);
 
@@ -41,6 +43,8 @@ interface BlogDefinition {
   // Long-form articles only (validated by scripts/validate-blog-articles.mjs).
   /** BCP-47 tag of the article text, e.g. "bn-BD" for posts written in Bangla. Omitted = English. */
   lang?: string;
+  /** The day the post first went live (YYYY-MM-DD); required, checked by scripts/sanitize-blog-prerender.mjs. */
+  publishedOn: string;
   updatedOn?: string;
   productSlug?: string;
   /** Service packages (data/services.json slugs) this article leads to. The first one is the page's main call to action. */
@@ -161,7 +165,10 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
     "@type": "BlogPosting",
     headline: definition.title,
     description: definition.description,
-    dateModified: definition.updatedOn ?? blogGuides.updatedOn,
+    image: OG_IMAGE,
+    datePublished: definition.publishedOn,
+    // Same rule as scripts/sanitize-blog-prerender.mjs: never earlier than the publish date.
+    dateModified: [definition.updatedOn ?? blogGuides.updatedOn, definition.publishedOn].sort().pop(),
     mainEntityOfPage: canonical,
     inLanguage: definition.lang ?? "en",
     author: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
