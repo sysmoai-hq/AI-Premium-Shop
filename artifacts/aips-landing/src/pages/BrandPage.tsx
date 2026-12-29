@@ -49,6 +49,12 @@ function accessLabel(value: string | null | undefined) {
 function categoryPath(value: string) { return value === "bundles" ? "/bundles" : `/${value}`; }
 function safeTag(value: string) { return value.replaceAll("-", " "); }
 function fitTitle(value: string) { return value.length <= 68 ? value : `${value.slice(0, 47).trimEnd()}… | AI Premium Shop`; }
+// "{price}" in an editorial search title or description is the current catalog price.
+// Mirrors fillPrice() in scripts/enhance-chatgpt-money-prerender.mjs.
+function fillPrice(value: string | undefined, price: number | null) {
+  if (!value?.includes("{price}")) return value;
+  return price ? value.replaceAll("{price}", `BDT ${price.toLocaleString("en-US")}`) : undefined;
+}
 function fitDescription(value: string) { return value.length <= 158 ? value : `${value.slice(0, 157).trimEnd()}…`; }
 
 export default function BrandPage({ brandSlug }: { brandSlug: string }) {
@@ -94,8 +100,8 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
   // Money-page editorial routes keep their own copy. Mirrors scripts/sanitize-brand-prerender.mjs.
   const guidePrices = new Map(priced.map((product) => [product.tier ?? baseName(product.name), Number(product.price)] as [string, number]));
   const guide = routeEditorial ? null : productGuideFor(brandSlug, guidePrices);
-  const title = routeEditorial?.title ?? guide?.seoTitle ?? fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
-  const description = metaDescriptionFor(`/${brandSlug}`) ?? routeEditorial?.description ?? guide?.seoDescription ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
+  const title = fillPrice(routeEditorial?.title, fromPrice) ?? guide?.seoTitle ?? fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
+  const description = metaDescriptionFor(`/${brandSlug}`) ?? fillPrice(routeEditorial?.description, fromPrice) ?? guide?.seoDescription ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const h1 = routeEditorial?.h1 ?? guide?.h1 ?? `${name} in Bangladesh`;
   const heroPriceLabel = tierARouteEditorial?.hero_price_label ?? (fromPrice ? `Published plans from ${formatBDT(fromPrice)}/month` : "Current price on request");
   const heroIntro = tierARouteEditorial?.hero_intro ?? `Compare the current AI Premium Shop listings for ${name}. This page publishes AI Premium Shop catalog price and access information; provider-controlled models, quotas, credits, storage and feature limits can change independently.`;

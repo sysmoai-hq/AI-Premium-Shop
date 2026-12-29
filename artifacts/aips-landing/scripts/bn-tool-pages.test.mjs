@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildPages, bnTaka, pairTableErrors } from "./generate-bn-tool-pages.mjs";
+import { readFileSync } from "node:fs";
+import { buildPages, bnTaka, DESCRIPTION_MAX, pairTableErrors } from "./generate-bn-tool-pages.mjs";
 import { renderPage } from "./prerender-bn-tool-pages.mjs";
 
 const sitemap = "<loc>https://aipremiumshop.com/x-bangladesh</loc>";
@@ -37,6 +38,19 @@ test("titles fit the 68-character site limit", () => {
   const long = { pages: [{ ...source.pages[0], tool: "Google Gemini (Google AI Pro)" }] };
   const { pages } = buildPages(long, [{ slug: "x-bangladesh", tier: "Pro", price: 1 }], sitemap);
   assert.ok(pages[0].title.length <= 68, pages[0].title);
+});
+
+test("descriptions fit the build limit, so none is cut off with an ellipsis", () => {
+  const products = [{ slug: "x-bangladesh", tier: "Pro", price: 123490, requestPrice: false }];
+  for (const tool of ["X", "ChatGPT", "Google Gemini (Google AI Pro)", "Semrush AI Writing Assistant and Content Toolkit"]) {
+    const { pages } = buildPages({ pages: [{ ...source.pages[0], tool }] }, products, sitemap);
+    const { description } = pages[0];
+    assert.ok(description.length <= DESCRIPTION_MAX, `${description.length}: ${description}`);
+    assert.ok(description.startsWith(`${tool} বাংলাদেশে টাকায় কিনুন, ${bnTaka(123490)} থেকে।`), description);
+    assert.doesNotMatch(description, /…|\.\.\./);
+  }
+  const unpriced = buildPages(source, [{ slug: "x-bangladesh", tier: "Pro", price: 5, requestPrice: true }], sitemap).pages[0].description;
+  assert.ok(unpriced.length <= DESCRIPTION_MAX && unpriced.includes("দাম WhatsApp-এ জানুন"), unpriced);
 });
 
 const rows = [{ slug: "x-bangladesh", tier: "Pro", price: 1390, requestPrice: false, accessType: "personal" }];
@@ -90,4 +104,10 @@ test("a page without an English pair has no hreflang tag and no English link", (
   assert.ok(!html.includes("null"));
   assert.ok(html.includes('<link rel="canonical" href="https://aipremiumshop.com/x-bangladesh-bn" />'));
   assert.ok(html.includes('<html lang="bn-BD"'));
+});
+
+test("a page named after one plan does not claim its price as the brand's lowest", () => {
+  const { pages } = JSON.parse(readFileSync(new URL("../data/bn-tool-pages.json", import.meta.url), "utf8"));
+  // ChatGPT Go costs less than Plus, so this page has to say which plan it sells.
+  assert.equal(pages.find((page) => page.productSlug === "chatgpt-plus-bangladesh").tool, "ChatGPT Plus");
 });

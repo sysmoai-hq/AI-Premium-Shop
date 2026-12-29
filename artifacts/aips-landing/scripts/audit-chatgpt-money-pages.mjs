@@ -12,6 +12,13 @@ const BLOCKED = [
   "official distributor", "exclusive promotional rate", "no international card", "no intl card",
   "lifetime support", "guaranteed activation", "guaranteed delivery", "gpt-5.4",
 ];
+// The search title and description must show the same current public price as the page.
+const publicCatalog = JSON.parse(fs.readFileSync(path.join(APP, "data/public-products.json"), "utf8"));
+const publicProducts = Array.isArray(publicCatalog) ? publicCatalog : publicCatalog.products ?? [];
+function withPrice(text, slug) {
+  const prices = publicProducts.filter((product) => product.slug === slug && !product.requestPrice && product.price > 0).map((product) => product.price);
+  return prices.length ? text.replaceAll("{price}", `BDT ${Math.min(...prices).toLocaleString("en-BD")}`) : text;
+}
 const escAttr = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function fail(message) {
@@ -29,7 +36,11 @@ function read(slug) {
 }
 
 function auditCommon(slug, html) {
-  const route = evidence.routes[slug];
+  const editorial = evidence.routes[slug];
+  const route = { ...editorial, title: withPrice(editorial.title, slug), description: withPrice(editorial.description, slug) };
+  if (/\{price\}/.test(`${route.title}${route.description}`) || html.includes("{price}")) fail(`${slug} still shows an unfilled {price}`);
+  if (route.title.length > 68) fail(`${slug} title exceeds 68 characters once the price is filled in`);
+  if (route.description.length > 158) fail(`${slug} description exceeds 158 characters once the price is filled in`);
   const lower = html.toLowerCase();
   if (!html.includes(`<title>${route.title}</title>`)) fail(`${slug} final title does not match V2 evidence`);
   const descriptionMatches = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/gi)];
@@ -68,7 +79,8 @@ if (!business.includes("bKash") || !business.includes("Nagad")) fail(`Business p
 if (!/BDT\s+[0-9,]+\/user\/month/.test(business)) fail(`Business page missing governed per-user local BDT listing`);
 if (!business.includes("Team / Workspace access")) fail(`Business page missing provider-aligned Team / Workspace access label`);
 if (!business.includes("Standard: $25/user monthly") || !business.includes("Premium: $125/user monthly")) fail(`Business page missing current OpenAI Standard/Premium monthly references`);
-if (!business.toLowerCase().includes("at least two paid seats")) fail(`Business page missing current two-seat minimum`);
+if (!business.toLowerCase().includes("start with one paid seat")) fail(`Business page missing the current one-seat start`);
+if (/at least two paid|starts at two users/i.test(business)) fail(`Business page still states the old two-seat minimum`);
 if (!business.toLowerCase().includes("api usage is separate")) fail(`Business page missing separate API billing caveat`);
 if (!business.toLowerCase().includes("not proof of an openai workspace or seat configuration")) fail(`Business page must distinguish the local access label from provider workspace structure`);
 if (!business.includes("https://help.openai.com/en/articles/8542115") || !business.includes("https://help.openai.com/en/articles/8792828")) fail(`Business page missing current first-party OpenAI Business evidence links`);
@@ -80,7 +92,8 @@ for (const label of ["Go", "Plus", "Pro", "Business"]) {
   if (!plans.includes(`>${label}<`) && !plans.includes(`>${label}</a>`)) fail(`plan-family page missing ${label}`);
 }
 if (!plans.includes("$100 and $200 Pro tiers")) fail(`plan-family page missing current OpenAI Pro tier reference`);
-if (!plans.toLowerCase().includes("at least two paid seats")) fail(`plan-family page missing current OpenAI Business minimum-seat reference`);
+if (!plans.toLowerCase().includes("start with one paid seat")) fail(`plan-family page missing the current OpenAI Business one-seat start`);
+if (/at least two paid/i.test(plans)) fail(`plan-family page still states the old two-seat minimum`);
 for (const route of ["/chatgpt-plus-bangladesh", "/chatgpt-go-bangladesh", "/chatgpt-business-bangladesh"]) if (!plans.includes(route)) fail(`plan-family page does not link to exact owner ${route}`);
 if (!plans.includes("OpenAI reference") || !plans.includes("Current AI Premium Shop listing")) fail(`plan-family page does not separate provider and local seller references`);
 

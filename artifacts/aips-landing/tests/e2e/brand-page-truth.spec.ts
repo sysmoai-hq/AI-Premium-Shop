@@ -37,7 +37,7 @@ test("ChatGPT plan-family V2 owns broad Go vs Plus vs Pro vs Business comparison
   const text = await main.innerText();
   for (const plan of ["Go", "Plus", "Pro", "Business"]) expect(text).toContain(plan);
   expect(text).toContain("$100 and $200 tiers");
-  expect(text.toLowerCase()).toContain("at least two paid seats");
+  expect(text.toLowerCase()).toContain("start with one paid seat");
   expect(text).toContain("OpenAI reference");
   expect(text).toContain("Current AI Premium Shop listing");
   expect(text.toLowerCase()).not.toContain("shared access");
@@ -71,7 +71,7 @@ test("ChatGPT plan-family crawler artifact remains distinct from exact Plus inte
   expect(html).toContain('<title>ChatGPT Plans and Pricing in Bangladesh, Paid via bKash</title>');
   expect(html).toContain('rel="canonical" href="https://aipremiumshop.com/chatgpt-plans-bangladesh"');
   expect(html).toContain("$100 and $200 Pro tiers");
-  expect(lower).toContain("at least two paid seats");
+  expect(lower).toContain("start with one paid seat");
   expect(html).toContain("/chatgpt-plus-bangladesh");
   expect(lower).not.toContain("shared access");
   assertBlockedAbsent(html);
