@@ -30,7 +30,9 @@ for (const path of priced) {
     const href = new URL((await button.getAttribute("href")) as string);
     expect(href.hostname).toBe("wa.me");
     expect(href.pathname).toBe("/8801865385348");
-    expect(href.searchParams.get("text")).toContain("before payment");
+    const message = href.searchParams.get("text") ?? "";
+    expect(message).toContain("টাকা দেওয়ার আগে");
+    expect(message).toMatch(/৳[\d,]+/);
   });
 }
 

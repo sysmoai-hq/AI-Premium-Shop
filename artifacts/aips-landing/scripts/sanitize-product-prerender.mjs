@@ -52,6 +52,7 @@ const BLOCKED = [
   "authentic subscription",
   "no international card",
   "nobody can see anyone else's",
+  "not a bot",
 ];
 const unsafeUnlimited = /\bunlimited\b/i;
 const unlimitedScope = /\b(fair[ -]?use|provider\s+limit|subject\s+to|credit|usage\s+limit|rate\s+limit|limits?\s+apply)\b/i;

@@ -9,6 +9,7 @@
 import { onRequest as concierge } from "../functions/api/concierge.js";
 import { onRequest as feedback } from "../functions/api/feedback.js";
 import { onRequest as insights } from "../functions/api/insights.js";
+import { onRequest as waClick } from "../functions/api/wa-click.js";
 import { wwwRedirect, trailingSlashRedirect, noStoreOnNotFound } from "./edge.mjs";
 
 const API_HEADERS = {
@@ -23,6 +24,7 @@ const ROUTES = [
   ["/api/concierge", concierge],
   ["/api/feedback", feedback],
   ["/api/insights", insights],
+  ["/api/wa-click", waClick],
 ];
 
 export default {

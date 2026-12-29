@@ -326,6 +326,7 @@
       "priceSuffix": "one-time",
       "duration": "Initial optimization project",
       "summary": "Improve local search readiness through profile, website and local SEO foundations.",
+      "audience": "Shops, clinics, coaching centres, restaurants and other local businesses whose customers search by area on Google.",
       "features": [
         "Google Business Profile optimization guidance",
         "Business information consistency check",
@@ -333,6 +334,12 @@
         "Local SEO website foundation",
         "Search Console connection where applicable",
         "Review/local trust recommendations"
+      ],
+      "steps": [
+        "Tell us on WhatsApp your business name, area and Google profile or website link, if you have one.",
+        "We confirm the exact work list, the time and the fee before you pay.",
+        "You stay the owner of your Google profile. You sign in yourself and we never ask for your password or OTP.",
+        "We give you the checked business details, area keywords and page recommendations, and go through them with you on WhatsApp."
       ],
       "limitations": [
         "Google controls profile verification and ranking.",
