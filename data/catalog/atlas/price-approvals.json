@@ -936,6 +936,27 @@
         "Amazon Q Developer Pro",
         "Rytr Lite"
       ]
+    },
+    {
+      "approval_id": "APR-2026-12-29-007",
+      "canonical_name": "Cartesia",
+      "repo_slug": "cartesia-bangladesh",
+      "tiers_confirmed": [
+        {
+          "tier": "Pro",
+          "price_bdt": 990,
+          "access_model": "personal",
+          "previous_price_bdt": 1290
+        }
+      ],
+      "currency": "BDT",
+      "billing_cycle": "monthly",
+      "status": "price_approved_live_pending",
+      "approved_by": "Emon Hossain",
+      "approved_at": "2026-12-29",
+      "approval_source": "Emon Hossain in Claude Duet on 2026-12-29 set BDT 990 as the right price for Cartesia Pro. Changing the live site waits for Emon Hossain's own yes on this pull request.",
+      "decision": "owner_standing_price_restored",
+      "price_changed": true
     }
   ],
   "pending_ceo": {
