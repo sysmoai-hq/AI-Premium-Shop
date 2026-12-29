@@ -26,6 +26,7 @@ import { PaymentBadges } from "@/components/PaymentBadges";
 import { HeroScene, HomeSegments, HomeWhoBehind } from "@/components/homepage/HomepageStory";
 import { ORG_SCHEMA, WEBSITE_SCHEMA, breadcrumbSchema } from "@/utils/schemas";
 import bn from "../../data/bn-homepage.json";
+import bnToolIndex from "@/generated/bnToolIndex.json";
 
 const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 const bnNum = (n: number | string) => String(n).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
@@ -37,6 +38,25 @@ const sub = (t: string) =>
 
 const MUTED = { color: "#c9ceda" };
 const DIM = { color: "#8b93a8" };
+
+// How many Bangla tool pages the list on /bn shows before its fold. The list is
+// in demand order, so these are the most asked-for tools; 12 fills whole rows at
+// two, three and four columns.
+const TOOL_LINKS_SHOWN = 12;
+
+function ToolLinks({ pages }: { pages: { route: string; tool: string }[] }) {
+  return (
+    <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 list-none p-0 m-0">
+      {pages.map((t) => (
+        <li key={t.route}>
+          <Link href={t.route} className="flex items-center min-h-[44px] text-sm hover:text-white transition-colors" style={MUTED}>
+            {t.tool}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** Numbered editorial section head: index numeral, rule, title, optional lede. */
 function SectionHead({ n, title, lede }: { n: number; title: string; lede?: string }) {
@@ -243,9 +263,30 @@ export default function BanglaBN() {
           {/* ══ WHO IS BEHIND THIS — only wording the site already uses ════ */}
           <HomeWhoBehind locale="bn" embedded />
 
+          {/* ══ ০৪ — EVERY TOOL'S BANGLA PAGE ═════════════════════════════
+              The same list scripts/prerender-products.mjs writes into the static
+              /bn body. Without it the Bangla tool pages had no link from inside
+              the site, only a sitemap entry. All but the first few sit in a
+              closed <details>, which keeps the page short on a phone; a closed
+              <details> only hides its links, they stay in the page. */}
+          <section className="scroll-reveal mb-20 md:mb-24">
+            <SectionHead n={4} title={sub(bn.toolPages.h2)} lede={sub(bn.toolPages.intro)} />
+            <div data-testid="bn-tool-links">
+              <ToolLinks pages={bnToolIndex.pages.slice(0, TOOL_LINKS_SHOWN)} />
+              {bnToolIndex.pages.length > TOOL_LINKS_SHOWN && (
+                <details className="mt-2">
+                  <summary className="cursor-pointer py-3 text-sm font-semibold" style={{ color: "#f4b942" }}>
+                    {sub(bn.toolPages.more)}
+                  </summary>
+                  <ToolLinks pages={bnToolIndex.pages.slice(TOOL_LINKS_SHOWN)} />
+                </details>
+              )}
+            </div>
+          </section>
+
           {/* ══ ০৫ — FAQ ══════════════════════════════════════════════════ */}
           <section className="scroll-reveal mb-20 md:mb-24">
-            <SectionHead n={4} title={sub(bn.faq.h2)} />
+            <SectionHead n={5} title={sub(bn.faq.h2)} />
             {/* Rendered open, not in an accordion: these are the objections that
                 decide a purchase — including the one stating that no written
                 vendor authorization exists — and an accordion hides them from

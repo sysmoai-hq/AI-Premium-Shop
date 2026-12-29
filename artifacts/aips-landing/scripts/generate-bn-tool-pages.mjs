@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Builds src/generated/bnToolPages.json: Bangla buyer pages for the top-demand
-// tools listed in data/bn-tool-pages.json.
+// tools listed in data/bn-tool-pages.json. Also builds
+// src/generated/bnToolIndex.json: each page's route and tool name only, for the
+// list of Bangla tool pages on /bn.
 //
 // Prices are never written by hand. Every plan and price comes from the governed
 // public projection (data/public-products.json, made by generate-public-projection.mjs),
@@ -20,6 +22,7 @@ const SITEMAP = path.join(APP, "public/sitemap.xml");
 const REDIRECTS = path.join(APP, "vercel.json");
 const PAIRS = path.join(APP, "src/lib/hreflang-pairs.json");
 const OUT = path.join(APP, "src/generated/bnToolPages.json");
+const INDEX_OUT = path.join(APP, "src/generated/bnToolIndex.json");
 
 const routeKey = (route) => route.replace(/\/$/, "") || "/";
 
@@ -118,6 +121,11 @@ export function buildPages(source, products, sitemapXml, redirects = []) {
   return { pages, errors };
 }
 
+// /bn lists every Bangla tool page (src/pages/BanglaBN.tsx and the static /bn
+// body in prerender-products.mjs). Both read this short list instead of the full
+// page data, so /bn does not download the text of every page.
+export const buildToolIndex = (pages) => pages.map(({ route, tool }) => ({ route, tool }));
+
 // src/lib/hreflang-pairs.json is the table the app (after hydration) and the
 // product prerender read. It has to agree with the Bangla pages, or hydration
 // puts back a pair that the static HTML left out.
@@ -154,14 +162,17 @@ if (isMain) {
     process.exit(1);
   }
   const json = `${JSON.stringify({ generatedFrom: "data/bn-tool-pages.json + data/public-products.json", pages }, null, 2)}\n`;
+  const indexJson = `${JSON.stringify({ generatedFrom: "data/bn-tool-pages.json", pages: buildToolIndex(pages) }, null, 2)}\n`;
+  const outputs = [[OUT, json], [INDEX_OUT, indexJson]];
   if (process.argv.includes("--check")) {
-    const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
-    if (current !== json) {
-      console.error("[bn-tool-pages] src/generated/bnToolPages.json is stale; run node scripts/generate-bn-tool-pages.mjs");
+    const stale = outputs.filter(([file, fresh]) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "") !== fresh);
+    if (stale.length) {
+      const names = stale.map(([file]) => path.relative(APP, file).replace(/\\/g, "/")).join(" and ");
+      console.error(`[bn-tool-pages] ${names} ${stale.length > 1 ? "are" : "is"} stale; run node scripts/generate-bn-tool-pages.mjs`);
       process.exit(1);
     }
   } else {
-    fs.writeFileSync(OUT, json, "utf8");
+    for (const [file, fresh] of outputs) fs.writeFileSync(file, fresh, "utf8");
   }
   console.log(`[bn-tool-pages] PASS — ${pages.length} Bangla tool pages`);
 }
