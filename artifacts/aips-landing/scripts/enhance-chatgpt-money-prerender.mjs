@@ -21,7 +21,8 @@ const money = (value) => `BDT ${Number(value).toLocaleString("en-BD")}`;
 const pricingSsot = JSON.parse(fs.readFileSync(path.join(APP, "../../ops/ssot/pricing-v2.json"), "utf8"));
 const BUSINESS_ANNUAL = Number(pricingSsot.rules.find((rule) => rule.id === "chatgpt-business")?.annual_fixed_bdt);
 if (!Number.isFinite(BUSINESS_ANNUAL)) throw new Error("[chatgpt-prerender] chatgpt-business annual_fixed_bdt missing from pricing-v2.json");
-const BUSINESS_MIN_SEATS = 2;
+// Worked example for a small office, not a minimum. Mirrors CHATGPT_BUSINESS_EXAMPLE_SEATS in src/lib/termPricing.ts.
+const BUSINESS_EXAMPLE_SEATS = 5;
 
 function personalTerms(plan, listing) {
   if (!listing) return "";
@@ -34,9 +35,9 @@ function personalTerms(plan, listing) {
 
 function businessTerms(listing) {
   if (!listing) return "";
-  const seats = BUSINESS_MIN_SEATS;
+  const seats = BUSINESS_EXAMPLE_SEATS;
   return `<section><h2>Price per seat for 1, 6 or 12 months</h2>
-<p>Prices below are for one seat. OpenAI's pricing page says Business starts at two users, so a new team pays for ${seats} seats.</p><ul>
+<p>Prices below are for one seat. OpenAI says a new Business workspace can start with one paid seat, so you can begin alone and add people later. The second figure is an example for an office of ${seats}.</p><ul>
 <li><strong>1 month:</strong> ${money(listing.price)} per seat. ${money(listing.price * seats)} for ${seats} seats.</li>
 <li><strong>6 months:</strong> ${money(listing.price * 6)} per seat. ${money(listing.price * 6 * seats)} for ${seats} seats. One payment at the same monthly rate.</li>
 <li><strong>12 months:</strong> ${money(BUSINESS_ANNUAL)} per seat. ${money(BUSINESS_ANNUAL * seats)} for ${seats} seats. That is ${money(listing.price * 12 - BUSINESS_ANNUAL)} per seat less than twelve monthly payments, because OpenAI charges less for seats billed annually.</li>
@@ -126,6 +127,7 @@ function businessBody(records) {
   const route = evidence.routes["chatgpt-business-bangladesh"];
   const business = evidence.provider_facts.business;
   const listing = currentRecord(records, "chatgpt-business-bangladesh");
+  const priceText = listing ? `${money(listing.price)} per seat a month` : "confirmed on WhatsApp";
   return `<main>
 <nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/ai-assistant">AI Chat & Assistants</a> › ChatGPT Business</nav>
 <h1>${esc(route.h1)}</h1>
@@ -137,10 +139,11 @@ function businessBody(records) {
 <li><strong>AI Premium Shop payment references:</strong> ${evidence.local_payment.methods.map(esc).join(" and ")}. These do not describe payment methods accepted directly by OpenAI.</li>
 </ul></section>
 <section><h2>How ChatGPT Business seats work</h2><p>${esc(business.positioning)}</p><ul>${business.features.map((feature) => `<li>${esc(feature)}</li>`).join("")}</ul><h3>Important provider limits</h3><ul>${business.caveats.map((caveat) => `<li>${esc(caveat)}</li>`).join("")}</ul></section>
-<section><h2>Do not infer the workspace from the local listing</h2><p>OpenAI Business requires at least two paid seats. A local AI Premium Shop catalog row or access label does not itself prove that a direct OpenAI workspace, seat count, owner role or specific seat type is included. Confirm the exact arrangement before payment.</p></section>
+<section><h2>Do not infer the workspace from the local listing</h2><p>OpenAI sells Business by the seat, and a workspace can start with one paid seat. A local AI Premium Shop catalog row or access label does not itself prove that a direct OpenAI workspace, seat count, owner role or specific seat type is included. Confirm the exact arrangement before payment.</p></section>
 ${businessTerms(listing)}
 <section><h2>Before ordering ChatGPT Business</h2><ul><li>Confirm exactly what AI Premium Shop is selling and who owns or administers the workspace.</li><li>Confirm the exact number and type of seats, if any, included in the order.</li><li>Reconfirm the current local price, availability and delivery ETA.</li><li>Check OpenAI's current Business billing, usage and workspace rules.</li><li>Confirm applicable order and support terms before payment.</li></ul></section>
 <section><h2>Need an individual ChatGPT plan instead?</h2><p>Business is a workspace product. If you are buying only for yourself, compare Go, Plus and Pro separately.</p><p><a href="/chatgpt-plans-bangladesh">Compare all ChatGPT plans</a></p></section>
+<section><h2>ChatGPT Business in Bangladesh: questions and answers</h2>${route.faq.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a.replace("{price}", priceText))}</p>`).join("")}</section>
 ${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
@@ -151,7 +154,7 @@ const PLAN_SPECS = [
   { slug: "chatgpt-go-bangladesh", label: "Go", fact: "go", fit: "Lower-cost individual access when you need more core ChatGPT use than Free.", check: "Check OpenAI's current country/currency price and current Go limits before comparing it with Plus." },
   { slug: "chatgpt-plus-bangladesh", label: "Plus", fact: "plus", fit: "Individual use when broader tools, higher limits and advanced reasoning access matter.", check: "Model availability and usage limits can change; verify the current account before purchase." },
   { slug: "chatgpt-pro-bangladesh", label: "Pro", fact: "pro", fit: "Higher-usage individual work where additional Pro allowance is valuable.", check: "OpenAI currently documents $100 and $200 Pro tiers. Confirm which exact provider tier the local listing corresponds to before payment." },
-  { slug: "chatgpt-business-bangladesh", label: "Business", fact: "business", fit: "A team workspace when centralized billing and admin controls are required.", check: "OpenAI Business requires at least two paid seats. Confirm the exact seat and workspace arrangement instead of inferring it from a local listing name or access label." }
+  { slug: "chatgpt-business-bangladesh", label: "Business", fact: "business", fit: "A team workspace when centralized billing and admin controls are required.", check: "OpenAI Business can start with one paid seat. Confirm the exact seat and workspace arrangement instead of inferring it from a local listing name or access label." }
 ];
 
 function plansBody(records) {
@@ -174,6 +177,14 @@ ${trustBoxHtml()}
 ${sourceList(route.source_ids)}
 <p><a href="/products">Browse all AI tools</a> · <a href="/pricing">Compare current pricing</a> · <a href="/how-to-order">How to order</a></p>
 </main>`;
+}
+
+// "{price}" in a search title or description is the current public catalog price, so the
+// evidence file never holds a BDT figure. Mirrors fillPrice() in src/pages/BrandPage.tsx.
+function fillPrice(text, listing, slug) {
+  if (!text.includes("{price}")) return text;
+  if (!listing) throw new Error(`[chatgpt-money-prerender] ${slug} search text needs a price but the public catalog has none`);
+  return text.replaceAll("{price}", money(listing.price));
 }
 
 function setMeta(html, route, canonical) {
@@ -204,7 +215,8 @@ for (const slug of ROUTES) {
   const canonical = `${SITE}${route.path}`;
   const body = slug === "chatgpt-go-bangladesh" ? goBody(records) : slug === "chatgpt-plus-bangladesh" ? plusBody(records) : slug === "chatgpt-business-bangladesh" ? businessBody(records) : plansBody(records);
   let html = fs.readFileSync(file, "utf8");
-  html = setMeta(html, route, canonical);
+  const listing = currentRecord(records, slug);
+  html = setMeta(html, { ...route, title: fillPrice(route.title, listing, slug), description: fillPrice(route.description, listing, slug) }, canonical);
   html = replaceRoot(html, body);
   fs.writeFileSync(file, html, "utf8");
   count += 1;

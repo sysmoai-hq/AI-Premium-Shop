@@ -3,6 +3,11 @@ import { expect, test } from "@playwright/test";
 test("ChatGPT Go money page renders current evidence and governed buying guidance", async ({ page }) => {
   await page.goto("/chatgpt-go-bangladesh");
 
+  // The search title and description lead with the price the page itself publishes.
+  await expect(page).toHaveTitle("ChatGPT Go Price in Bangladesh: BDT 1,290 | AI Premium Shop");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^ChatGPT Go is BDT 1,290 a month in Bangladesh/);
+  await expect(page.locator("#main-content")).toContainText("1,290");
+
   await expect(page.getByRole("heading", { level: 1, name: "ChatGPT Go Price in Bangladesh" })).toBeVisible();
   await expect(page.getByText("Current AI Premium Shop listing", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("OpenAI provider reference", { exact: true }).first()).toBeVisible();

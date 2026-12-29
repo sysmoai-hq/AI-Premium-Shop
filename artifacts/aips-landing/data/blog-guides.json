@@ -3,6 +3,7 @@
   "posts": [
     {
       "slug": "how-to-use-chatgpt-effectively-bangla",
+      "publishedOn": "2026-12-08",
       "lang": "bn-BD",
       "title": "How to Use ChatGPT Effectively: বাংলায় গাইড ও 12টি প্রম্পট",
       "description": "ChatGPT কীভাবে ব্যবহার করবেন? ভালো prompt লেখার নিয়ম, Custom instructions, Memory, Projects, তথ্য যাচাই ও privacy, সাথে কপি করার মতো 12টি বাংলা prompt।",
@@ -190,6 +191,7 @@
     },
     {
       "slug": "gemini-bangla-guide",
+      "publishedOn": "2026-12-08",
       "lang": "bn-BD",
       "title": "Gemini বাংলা গাইড: Gemini in Bengali কীভাবে ব্যবহার করবেন",
       "description": "Gemini বাংলায় কীভাবে চালাবেন: ভাষা বদলানো, বাংলায় টাইপ ও voice, ফোনে Gemini app, ছবি বানানো, কোথায় ভুল হয়, আর Google AI Pro নিলে কী বাড়ে।",
@@ -355,6 +357,7 @@
     },
     {
       "slug": "canva-background-remover-guide",
+      "publishedOn": "2026-12-08",
       "lang": "bn-BD",
       "title": "How to Remove Background in Canva: ফোন ও কম্পিউটারে ধাপে ধাপে",
       "description": "Canva-তে ছবি ও ভিডিওর background remove করার ধাপ, ফোন ও কম্পিউটারে। কোন plan-এ BG Remover আছে, ফ্রি উপায়, পরিষ্কার edge ও সাধারণ সমস্যার সমাধান।",
@@ -526,6 +529,7 @@
     },
     {
       "slug": "google-ai-plus-free-for-students-bangladesh",
+      "publishedOn": "2026-12-02",
       "lang": "bn-BD",
       "title": "ছাত্রদের জন্য ফ্রি Google AI Plus: কীভাবে নেবেন (2026)",
       "description": "বাংলাদেশের 18+ ছাত্ররা 1 বছর ফ্রি Google AI Plus পেতে পারেন। 31 December 2026-এর আগে নিতে হয়। শর্ত, ধাপ ও সতর্কতা।",
@@ -638,6 +642,7 @@
     },
     {
       "slug": "cartesia-ai-bangladesh-guide",
+      "publishedOn": "2026-11-27",
       "title": "Cartesia in Bangladesh: Price in BDT, Plans and How to Buy",
       "description": "Cartesia (কার্টেসিয়া) Pro, Startup and Scale for Bangladesh: BDT prices, what credits buy, and paying in Taka by bKash, Nagad, Rocket, Upay or bank.",
       "h1": "Cartesia in Bangladesh: Plans, Price and How to Buy",
@@ -742,6 +747,7 @@
     },
     {
       "slug": "cartesia-vs-elevenlabs-bangladesh",
+      "publishedOn": "2026-11-27",
       "title": "Cartesia vs ElevenLabs in Bangladesh: Which Voice AI to Choose",
       "description": "Cartesia or ElevenLabs? A practical comparison for Bangladesh: what each is built for, how to test them fairly, BDT pricing and how to decide.",
       "h1": "Cartesia vs ElevenLabs: How to Choose in Bangladesh",
@@ -826,6 +832,7 @@
     },
     {
       "slug": "cartesia-voiceover-freelancing-bangladesh",
+      "publishedOn": "2026-11-27",
       "title": "Using Cartesia for Voiceover Work: A Guide for BD Freelancers",
       "description": "How freelancers and creators in Bangladesh can use Cartesia for voiceover: a worked credit example, a client workflow, licensing checks and BDT pricing.",
       "h1": "Using Cartesia for Voiceover Work in Bangladesh",
@@ -922,6 +929,7 @@
     },
     {
       "slug": "cartesia-bangla-text-to-speech-guide",
+      "publishedOn": "2026-11-27",
       "title": "Bangla Text to Speech with Cartesia: What Works and What to Test",
       "description": "A practical guide to Bangla text to speech with Cartesia: language support, how to write scripts that read well, what to test first and BDT pricing.",
       "h1": "Bangla Text to Speech with Cartesia",
@@ -1007,6 +1015,7 @@
     },
     {
       "slug": "cartesia-voice-agent-business-bangladesh",
+      "publishedOn": "2026-11-27",
       "title": "Cartesia Voice Agents for Business in Bangladesh: A Practical Guide",
       "description": "What a Cartesia voice agent can do for a Bangladeshi business, what it costs, the limits to know about, and how to start small with a prototype.",
       "h1": "Cartesia Voice Agents for Business in Bangladesh",
@@ -1096,8 +1105,9 @@
     },
     {
       "slug": "ai-voice-music-tools-bangladesh",
+      "publishedOn": "2026-08-02",
       "title": "AI Voice & Music Tools in Bangladesh: 2026 Guide",
-      "description": "Compare current AI voice and music catalog options in Bangladesh by AIPS price and access model. Verify provider credits, rights and limits before use.",
+      "description": "Compare AI voice and music tools in Bangladesh by AI Premium Shop price and access model. Verify provider credits, rights and limits before use.",
       "h1": "AI Voice & Music Tools in Bangladesh",
       "categoryKey": "voice-music",
       "categoryLabel": "Voice & Music AI",
@@ -1119,8 +1129,9 @@
     },
     {
       "slug": "buy-higgsfield-ai-bangladesh",
+      "publishedOn": "2026-07-30",
       "title": "Higgsfield AI in Bangladesh: Price & Access Guide",
-      "description": "Review the current AIPS Higgsfield inquiry path and related AI video options. Confirm exact plan, credits, ownership, availability and terms before payment.",
+      "description": "See the current AI Premium Shop Higgsfield inquiry path and related AI video options. Confirm plan, credits, availability and terms before payment.",
       "h1": "Higgsfield AI in Bangladesh",
       "categoryKey": "image-video",
       "categoryLabel": "Image & Video AI",
@@ -1141,8 +1152,9 @@
     },
     {
       "slug": "why-3-ai-tools-beat-1-bangladesh",
+      "publishedOn": "2026-07-30",
       "title": "When an AI Tool Stack Makes Sense in Bangladesh",
-      "description": "Use a workflow-first method to decide whether one AI subscription or a small tool stack fits your work. Compare current AIPS prices without assumed ROI.",
+      "description": "A workflow-first way to decide if one AI subscription or a small tool stack fits your work. Compare current AI Premium Shop prices, no assumed ROI.",
       "h1": "When an AI Tool Stack Makes Sense",
       "categoryKey": "strategy",
       "categoryLabel": "Strategy & Comparisons",
@@ -1163,6 +1175,7 @@
     },
     {
       "slug": "avoid-ai-subscription-scams-bangladesh",
+      "publishedOn": "2026-07-30",
       "title": "Avoid AI Subscription Scams in Bangladesh: Checklist",
       "description": "A practical checklist for evaluating AI subscription sellers in Bangladesh: ownership, payment evidence, access model, provider terms and account security.",
       "h1": "How to Check an AI Subscription Offer Before You Pay",
@@ -1179,6 +1192,7 @@
     },
     {
       "slug": "buy-ai-tools-without-international-card-bangladesh",
+      "publishedOn": "2026-07-30",
       "title": "Paying for AI Tools in Bangladesh: Options & Risks",
       "description": "Compare practical ways to pay for AI tools from Bangladesh and the tradeoffs of direct provider payment, local fulfillment and other payment arrangements.",
       "h1": "Paying for AI Tools from Bangladesh",
@@ -1199,8 +1213,9 @@
     },
     {
       "slug": "buy-google-ai-pro-bangladesh",
+      "publishedOn": "2026-07-30",
       "title": "Google AI Pro in Bangladesh: Current AIPS Guide",
-      "description": "Check current AIPS pricing and access for Google AI Pro in Bangladesh. Verify Google-controlled features, limits, availability and account requirements before payment.",
+      "description": "Check AI Premium Shop pricing and access for Google AI Pro in Bangladesh. Verify Google-controlled features, limits and availability before payment.",
       "h1": "Google AI Pro in Bangladesh",
       "categoryKey": "assistant",
       "categoryLabel": "AI Assistants",
@@ -1222,8 +1237,9 @@
     },
     {
       "slug": "manus-ai-price-bangladesh",
+      "publishedOn": "2026-07-30",
       "title": "Manus AI in Bangladesh: Current Price & Access Guide",
-      "description": "Compare current AIPS Manus catalog entries by published BDT price and access model. Verify provider credits, plan limits and availability before payment.",
+      "description": "Compare AI Premium Shop Manus catalog entries by published BDT price and access model. Verify provider credits, plan limits and availability first.",
       "h1": "Manus AI Price and Access in Bangladesh",
       "categoryKey": "agents",
       "categoryLabel": "AI Agents",
@@ -1245,6 +1261,7 @@
     },
     {
       "slug": "buy-claude-pro-bangladesh",
+      "publishedOn": "2026-07-30",
       "title": "Claude Pro, Max, Ultra and API Price in Bangladesh (2026)",
       "description": "Claude Pro, Max, Ultra and Team prices in Bangladesh in Taka, Anthropic's USD prices, Claude API token prices, monthly API credits and bKash payment.",
       "h1": "Claude price in Bangladesh: Pro, Max, Ultra, Team and the API",
@@ -1299,6 +1316,12 @@
             "Max suits people who use Claude or Claude Code for hours every day and keep hitting Pro's limits. It also includes $100 of API credit a month.",
             "Ultra suits developers who run Claude Code all day. It includes $200 of API credit a month.",
             "Team suits offices that want central billing and admin controls for several people."
+          ],
+          "links": [
+            {
+              "href": "/blog/claude-code-price-bangladesh",
+              "label": "Using Claude Code? See which plan you need"
+            }
           ]
         },
         {
@@ -1397,7 +1420,156 @@
       ]
     },
     {
+      "slug": "claude-code-price-bangladesh",
+      "publishedOn": "2026-12-29",
+      "title": "Claude Code Price in Bangladesh: Pro, Max and Ultra (2026)",
+      "description": "Claude Code price in Bangladesh in Taka: which Claude plan includes it, when Pro is enough, when you need Max, and bKash payment on your own account.",
+      "h1": "Claude Code price in Bangladesh: Pro, Max or Ultra?",
+      "categoryKey": "coding",
+      "categoryLabel": "AI for Developers",
+      "intro": "Claude Code has no separate price: it comes with every paid Claude plan. At AI Premium Shop that is BDT 3,490 a month for Pro, BDT 17,090 for Max or BDT 34,190 for Ultra, on your own Claude account.",
+      "checks": [
+        "Start with Pro. Move to Max only after you have hit the Pro limit on several working days.",
+        "Buy it on your own Claude account. Claude Code signs in with that account, so a shared login does not suit it.",
+        "Check that your computer meets Anthropic's requirements before you pay."
+      ],
+      "categories": [
+        "ai-code",
+        "ai-assistant"
+      ],
+      "focusSlugs": [
+        "claude-pro-bangladesh",
+        "chatgpt-plus-bangladesh",
+        "chatgpt-pro-bangladesh",
+        "github-copilot-bangladesh"
+      ],
+      "productSlug": "claude-pro-bangladesh",
+      "updatedOn": "2026-12-29",
+      "sections": [
+        {
+          "heading": "Which Claude plan includes Claude Code",
+          "bullets": [
+            "Free: Claude Code is not included.",
+            "Claude Pro, BDT 3,490 a month: includes Claude Code. Enough for learning, client websites and a few hours of coding a week.",
+            "Claude Max, BDT 17,090 a month: 5x the Pro usage every five hours and every week, plus $100 of Claude API credit a month.",
+            "Claude Ultra, BDT 34,190 a month: 10x the Pro usage every week, no five-hour limit on verified accounts, and $200 of API credit a month. Ultra is the new name of Max 20x.",
+            "Claude Team, for 2 to 150 people: BDT 4,290 for a Standard seat and BDT 21,540 for a Premium seat a month. Both include Claude Code, with one bill for the office."
+          ],
+          "paragraphs": [
+            "Anthropic's own prices are $20 a month for Pro, $100 for Max and $200 for Ultra, before tax. We read the plan facts on this page on Anthropic's own pages on 29 December 2026. Anthropic can change them, so we confirm the price on WhatsApp before you pay."
+          ]
+        },
+        {
+          "heading": "Is Claude Pro enough, or do you need Max?",
+          "paragraphs": [
+            "Claude and Claude Code draw from the same allowance. A long chat in the morning leaves less for coding in the afternoon. That is why two developers on the same plan can have very different days."
+          ],
+          "bullets": [
+            "Stay on Pro if you code a few hours a week, or if waiting for the limit to reset does not cost you work.",
+            "Choose Max if you use Claude Code most of the working day and the limit keeps stopping you. It costs about five times as much as Pro and gives five times the usage, so it only makes sense if you will use it.",
+            "Choose Ultra only if Claude Code runs all day, for example on several projects at once.",
+            "Not sure? Buy one month of Pro, run /status inside Claude Code to see what is left, and decide from your own numbers."
+          ]
+        },
+        {
+          "heading": "Why a shared Claude account does not work for coding",
+          "paragraphs": [
+            "Very low prices for Claude in Bangladesh are usually for a login that several people share. For Claude Code that causes real problems, and Anthropic's Consumer Terms do not allow sharing an account."
+          ],
+          "bullets": [
+            "The usage limit belongs to the account, so other people's work uses up your coding time.",
+            "Anyone with the same login can open the chats and projects saved in it, including client work.",
+            "If the account is closed, your history goes with it.",
+            "Ask any seller one question first: will the plan be on my own Claude account? At AI Premium Shop the answer is yes."
+          ]
+        },
+        {
+          "heading": "What you need on your computer",
+          "bullets": [
+            "Windows 10 (version 1809 or later), macOS 13 or later, or Linux such as Ubuntu 20.04 or later.",
+            "At least 4 GB of RAM and an internet connection.",
+            "You can use the terminal, or Anthropic's desktop app if you do not like the terminal.",
+            "Sign in with the same Claude account that has the paid plan. If an ANTHROPIC_API_KEY is set on your computer, Claude Code can use that key instead and Anthropic bills it as API usage, outside your plan."
+          ],
+          "links": [
+            {
+              "href": "/services/developer-full-setup",
+              "label": "Get the full setup done for you"
+            }
+          ]
+        },
+        {
+          "heading": "Claude Code or Codex?",
+          "paragraphs": [
+            "OpenAI's Codex does a similar job and comes with ChatGPT plans. OpenAI says Codex is included even on Free and Go, while its cloud tasks need Plus or a higher plan. So you can try Codex at no cost before you decide."
+          ],
+          "bullets": [
+            "Give both tools the same small task in your own project and compare the result, not the marketing.",
+            "If you already pay for ChatGPT Plus, test Codex first. You may not need a second subscription.",
+            "If Claude Code gives you better code for your kind of work, Claude Pro is the lowest plan that includes it."
+          ],
+          "links": [
+            {
+              "href": "/blog/openai-codex-vs-claude-code-bangladesh-2026",
+              "label": "Codex vs Claude Code: what to check"
+            }
+          ]
+        },
+        {
+          "heading": "How to buy Claude Code with bKash",
+          "bullets": [
+            "Message AI Premium Shop on WhatsApp and say which plan you want: Pro, Max, Ultra or Team.",
+            "We confirm the price, access and delivery time in writing before you pay.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. Payment details are shared only after the order is confirmed.",
+            "The plan is set up on your own Claude account, and we check with you that Claude Code opens.",
+            "Never send your password, PIN or one-time code to us or to any other seller."
+          ],
+          "links": [
+            {
+              "href": "/blog/buy-claude-pro-bangladesh",
+              "label": "All Claude plan and API prices in Taka"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the Claude Code price in Bangladesh?",
+          "a": "Claude Code comes with a paid Claude plan. At AI Premium Shop, Claude Pro is BDT 3,490, Claude Max BDT 17,090 and Claude Ultra BDT 34,190 a month, on your own account. We confirm the price on WhatsApp before you pay."
+        },
+        {
+          "q": "Is Claude Code free?",
+          "a": "No. Anthropic says the Free plan does not include Claude Code. You need Pro, Max, Ultra, Team or Enterprise, or a Claude Console account that pays for API usage."
+        },
+        {
+          "q": "What is the Claude Max price in Bangladesh?",
+          "a": "Claude Max is BDT 17,090 a month at AI Premium Shop. Anthropic charges $100 a month for it. It gives 5x the Pro usage and $100 of Claude API credit a month."
+        },
+        {
+          "q": "Does Claude Pro include Claude Code?",
+          "a": "Yes. Claude Code is included in every paid Claude plan, and Pro is the lowest one. Claude and Claude Code share the same usage limit."
+        },
+        {
+          "q": "What happens when I reach the limit?",
+          "a": "Claude Code stops until your allowance resets. You can wait, turn on paid usage credits with Anthropic, or move to a higher plan."
+        },
+        {
+          "q": "Does Claude Code work on Windows?",
+          "a": "Yes. Anthropic lists Windows 10 version 1809 or later, macOS 13 or later and several Linux versions, with at least 4 GB of RAM."
+        },
+        {
+          "q": "Can I use Claude Code from Bangladesh?",
+          "a": "Yes. Claude Code works where Claude is available, and Anthropic lists Bangladesh among those locations."
+        },
+        {
+          "q": "Can I pay for Claude Code with bKash?",
+          "a": "Yes. You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. These are our payment methods; Anthropic does not accept them directly."
+        }
+      ]
+    },
+    {
       "slug": "earn-money-with-ai-bangladesh",
+      "publishedOn": "2026-04-11",
       "title": "Using AI for Income in Bangladesh: Practical Guide",
       "description": "A practical framework for using AI in freelance, content, tutoring and automation workflows in Bangladesh without promising earnings or guaranteed results.",
       "h1": "Using AI for Income-Producing Work in Bangladesh",
@@ -1420,8 +1592,9 @@
     },
     {
       "slug": "ai-tools-university-students-bangladesh",
+      "publishedOn": "2026-04-11",
       "title": "AI Tools for University Students in Bangladesh",
-      "description": "Compare current AI tools for university students by AIPS price and access. Check academic policy, privacy, citations and provider limits before use.",
+      "description": "Compare AI tools for university students by AI Premium Shop price and access. Check academic policy, privacy, citations and provider limits first.",
       "h1": "AI Tools for University Students in Bangladesh",
       "categoryKey": "students",
       "categoryLabel": "For Students",
@@ -1446,16 +1619,17 @@
     },
     {
       "slug": "pay-ai-tools-bkash-bangladesh",
+      "publishedOn": "2026-04-11",
       "title": "Pay for AI Tools with bKash: Bangladesh Guide",
-      "description": "How to evaluate a bKash payment path for an AI subscription in Bangladesh. Confirm the exact price, access model, availability and terms before paying.",
-      "h1": "Paying for AI Tools with bKash",
+      "description": "How to buy ChatGPT, Claude and other AI tools with bKash in Bangladesh: two ways to pay, six checks before you send money, and why shared logins cost less.",
+      "h1": "How to buy ChatGPT, Claude and other AI with bKash",
       "categoryKey": "payments",
       "categoryLabel": "Payments & Access",
-      "intro": "A local payment option does not by itself prove the subscription's access model or delivery terms. Confirm the exact product record and order details before sending payment.",
+      "intro": "AI companies bill in US dollars. With bKash you pay a shop in Bangladesh, and the shop sets up the plan for you. Here is what to check before you send money, and how an order works with us.",
       "checks": [
-        "Confirm the exact product, plan, duration and BDT amount.",
-        "Confirm the access model and who controls the account.",
-        "Keep payment evidence and confirm availability, delivery ETA and applicable terms before payment."
+        "Ask whether the plan will be on your own account or on a login that other people also use.",
+        "Get the plan name, number of months and full price in writing before you send money.",
+        "Never share your bKash PIN, your account password or a one-time code."
       ],
       "categories": [
         "ai-assistant",
@@ -1466,11 +1640,121 @@
       "focusSlugs": [
         "chatgpt-plus-bangladesh",
         "claude-pro-bangladesh",
-        "midjourney-bangladesh"
+        "chatgpt-business-bangladesh",
+        "supergrok-bangladesh",
+        "elevenlabs-bangladesh",
+        "suno-ai-bangladesh",
+        "midjourney-bangladesh",
+        "github-copilot-bangladesh"
+      ],
+      "productSlug": "chatgpt-plus-bangladesh",
+      "updatedOn": "2026-12-29",
+      "sections": [
+        {
+          "heading": "Two ways to pay for AI tools from Bangladesh",
+          "bullets": [
+            "Pay the AI company yourself, with a card your bank has enabled for international payments. If you already have such a card, this usually costs less than any shop. The bank's dollar rate, fees and any tax are added to the listed price.",
+            "Pay a shop in Bangladesh in Taka, by bKash or another local method. The shop sets up the plan for you and helps if something does not work. You pay more than the dollar price for that service."
+          ],
+          "paragraphs": [
+            "Neither way is right for everyone. The second one suits you if you have no such card, or if you want one Taka price and someone to talk to in Bangla."
+          ]
+        },
+        {
+          "heading": "Six checks before you send bKash to any shop",
+          "bullets": [
+            "Own account or shared: ask if the plan goes on your own email. This matters more than the price.",
+            "Exact plan: ChatGPT Go, Plus, Pro and Business are different products, and so are Claude Pro, Max and Ultra.",
+            "Length: one month, six months or a year, and what happens when it ends.",
+            "Full price in writing, with nothing left to add later.",
+            "What the shop will do if the plan stops working before it ends. Get the answer in writing too.",
+            "Payment number: use only the number given for your confirmed order, and keep the transaction ID."
+          ]
+        },
+        {
+          "heading": "Why some offers cost only a few hundred Taka",
+          "paragraphs": [
+            "A personal ChatGPT Plus plan costs $20 a month at OpenAI. When an offer is far below that, it is usually one login shared by several people."
+          ],
+          "bullets": [
+            "OpenAI says an account is meant for the person who created it, and that another person should create their own.",
+            "Everyone on a shared login uses the same limit, so it can run out while you are working.",
+            "Other people on the login may see your chats and files.",
+            "A shared login can stop working without notice, and your work goes with it."
+          ]
+        },
+        {
+          "heading": "How a bKash order works at AI Premium Shop",
+          "bullets": [
+            "Message us on WhatsApp with the tool, the plan and what you want to use it for.",
+            "We reply with the price, whether it is on your own account, and the delivery time. You decide after you have it in writing.",
+            "Pay in Taka by bKash, Nagad, Rocket, Upay or bank transfer. We share the payment details only after the order is confirmed.",
+            "We set up the plan and check with you that the paid features open.",
+            "Nothing is taken from your bKash automatically. If you want another month, you order again."
+          ]
+        },
+        {
+          "heading": "Which plan should you ask for?",
+          "bullets": [
+            "Writing, study and office work: ChatGPT Plus, BDT 3,490 a month on your own account.",
+            "Coding every day: a Claude plan with Claude Code. Start with Pro and move up only if you hit its limit.",
+            "An office team: ChatGPT Business, with a separate seat for each person and one bill.",
+            "Voice, music or video: tell us what you want to make, and we will name the smallest plan that covers it."
+          ],
+          "links": [
+            {
+              "href": "/blog/claude-code-price-bangladesh",
+              "label": "Claude Code price in Bangladesh"
+            },
+            {
+              "href": "/blog/buy-claude-pro-bangladesh",
+              "label": "Claude prices in Taka"
+            },
+            {
+              "href": "/blog/cartesia-ai-bangladesh-guide",
+              "label": "Cartesia voice AI prices"
+            },
+            {
+              "href": "/blog/avoid-ai-subscription-scams-bangladesh",
+              "label": "How to avoid subscription scams"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I buy ChatGPT Plus with bKash in Bangladesh?",
+          "a": "Yes, through a shop. At AI Premium Shop, ChatGPT Plus is BDT 3,490 a month on your own account, paid by bKash, Nagad, Rocket, Upay or bank transfer. We confirm the price on WhatsApp before you pay."
+        },
+        {
+          "q": "Can I pay OpenAI or Anthropic directly with bKash?",
+          "a": "Do not count on it. Both bill in US dollars and expect a card that works for international payments. When you pay by bKash, you are paying a shop in Bangladesh, not the AI company."
+        },
+        {
+          "q": "Why is the shop price higher than $20?",
+          "a": "The Taka price includes local payment and help with setup and use. If you have a card enabled for international payments, paying the company yourself usually costs less."
+        },
+        {
+          "q": "Is it safe to buy an AI subscription with bKash?",
+          "a": "It depends on the seller. Check that the plan is on your own account, get the plan and price in writing, use only the payment number for your confirmed order, and never share a PIN, password or one-time code."
+        },
+        {
+          "q": "What is the difference between a personal and a shared account?",
+          "a": "A personal plan is on your own email, and only you use its limit. A shared login is used by several people, who share the limit and may see each other's chats. OpenAI and Anthropic do not allow account sharing."
+        },
+        {
+          "q": "Will bKash charge me again next month?",
+          "a": "No. An order at AI Premium Shop is a one-time payment for the months you chose. For more time, you place a new order."
+        },
+        {
+          "q": "How long does it take to get the plan?",
+          "a": "It depends on the tool and the plan. We tell you the delivery time for your order on WhatsApp before you pay."
+        }
       ]
     },
     {
       "slug": "chatgpt-plus-vs-free-bangladesh",
+      "publishedOn": "2026-04-11",
       "title": "ChatGPT Plus vs Free in Bangladesh: How to Decide",
       "description": "A verification-first framework for deciding whether a paid ChatGPT plan fits your workflow in Bangladesh. Check current OpenAI entitlements before upgrading.",
       "h1": "ChatGPT Plus vs Free: How to Decide",
@@ -1493,8 +1777,9 @@
     },
     {
       "slug": "ai-freelancing-guide-bangladesh",
+      "publishedOn": "2026-04-11",
       "title": "AI Freelancing in Bangladesh: Workflow Guide",
-      "description": "Build an AI-assisted freelance workflow around a real service, human review and measurable client value. Compare current AIPS tools without earnings promises.",
+      "description": "Build an AI-assisted freelance workflow around a real service and human review. Compare current AI Premium Shop tools, with no earnings promises.",
       "h1": "AI Freelancing in Bangladesh",
       "categoryKey": "freelancers",
       "categoryLabel": "For Freelancers",
@@ -1515,8 +1800,9 @@
     },
     {
       "slug": "best-ai-tools-bangladesh-2026",
+      "publishedOn": "2026-04-10",
       "title": "AI Tools in Bangladesh 2026: How to Choose",
-      "description": "Use a workflow-first framework to compare current AI tool categories, AIPS prices and access models in Bangladesh without relying on stale rankings.",
+      "description": "A workflow-first framework to compare AI tool categories, AI Premium Shop prices and access models in Bangladesh, without stale rankings.",
       "h1": "How to Choose an AI Tool in Bangladesh in 2026",
       "categoryKey": "strategy",
       "categoryLabel": "Strategy & Comparisons",
@@ -1541,8 +1827,9 @@
     },
     {
       "slug": "chatgpt-vs-claude-bangladesh",
+      "publishedOn": "2026-04-10",
       "title": "ChatGPT vs Claude in Bangladesh: Decision Guide",
-      "description": "Compare current AIPS ChatGPT and Claude price/access options, then verify provider-controlled models and limits for the exact plans you are considering.",
+      "description": "Compare AI Premium Shop ChatGPT and Claude price and access options, then verify provider-controlled models and limits for the exact plans.",
       "h1": "ChatGPT vs Claude in Bangladesh",
       "categoryKey": "strategy",
       "categoryLabel": "Strategy & Comparisons",
@@ -1562,8 +1849,9 @@
     },
     {
       "slug": "how-to-get-chatgpt-plus-bangladesh",
+      "publishedOn": "2026-04-10",
       "title": "ChatGPT Plus in Bangladesh: Current AIPS Guide",
-      "description": "Check current AIPS ChatGPT Plus price and access in Bangladesh. Confirm OpenAI-controlled entitlements, availability, delivery ETA and terms before payment.",
+      "description": "Check AI Premium Shop ChatGPT Plus price and access in Bangladesh. Confirm OpenAI-controlled features, availability, delivery ETA and terms first.",
       "h1": "ChatGPT Plus in Bangladesh",
       "categoryKey": "payments",
       "categoryLabel": "Payments & Access",
@@ -1582,8 +1870,9 @@
     },
     {
       "slug": "ai-tools-for-freelancers-bangladesh",
+      "publishedOn": "2026-04-10",
       "title": "AI Tools for Freelancers in Bangladesh: 2026 Guide",
-      "description": "Compare current AI tools for freelance workflows by AIPS price and access model. Choose around client work, privacy and QA rather than earnings claims.",
+      "description": "Compare AI tools for freelance work by AI Premium Shop price and access model. Choose around client work, privacy and QA, not earnings claims.",
       "h1": "AI Tools for Freelancers in Bangladesh",
       "categoryKey": "freelancers",
       "categoryLabel": "For Freelancers",
@@ -1604,6 +1893,7 @@
     },
     {
       "slug": "midjourney-bangladesh-guide",
+      "publishedOn": "2026-04-10",
       "title": "Midjourney in Bangladesh: Current Price & Access Guide",
       "description": "Check current AIPS Midjourney price and access options in Bangladesh. Verify provider generation limits, rights and plan terms before payment.",
       "h1": "Midjourney in Bangladesh",
@@ -1627,8 +1917,9 @@
     },
     {
       "slug": "openai-codex-vs-claude-code-bangladesh-2026",
+      "publishedOn": "2026-04-17",
       "title": "Codex vs Claude Code in Bangladesh: Verification Guide",
-      "description": "Compare coding-AI options in Bangladesh without stale feature tables. Verify current provider packaging, models, limits and repository/privacy terms before choosing.",
+      "description": "Compare coding-AI options in Bangladesh without stale feature tables. Verify provider packaging, models, limits and repository privacy terms first.",
       "h1": "Codex vs Claude Code: What to Verify Before Choosing",
       "categoryKey": "coding",
       "categoryLabel": "AI for Developers",
@@ -1650,6 +1941,7 @@
     },
     {
       "slug": "chatgpt-premium-mod-apk-bangladesh",
+      "publishedOn": "2026-12-08",
       "title": "ChatGPT Premium APK and Mod APK: Risks and Safe Options",
       "description": "Is a ChatGPT Premium or ChatGPT Plus mod APK safe? What these files are, the real risks, and legitimate low-cost ways to use ChatGPT in Bangladesh.",
       "h1": "ChatGPT Premium APK and Mod APK: Are They Safe?",
@@ -1668,7 +1960,8 @@
         "chatgpt-go-bangladesh",
         "chatgpt-plus-bangladesh"
       ],
-      "updatedOn": "2026-12-04",
+      "productSlug": "chatgpt-go-bangladesh",
+      "updatedOn": "2026-12-27",
       "sections": [
         {
           "heading": "What a \"ChatGPT Premium APK\" really is",
@@ -1691,7 +1984,7 @@
           "heading": "Legitimate ways to use ChatGPT for less",
           "bullets": [
             "Start with free ChatGPT. Everyone can use it from the app or chatgpt.com, with lower limits than the paid plans.",
-            "ChatGPT Go is OpenAI's lower-cost paid plan, with higher limits than free. AI Premium Shop lists it with personal access and a published price in Taka.",
+            "ChatGPT Go is OpenAI's lower-cost paid plan, with higher limits than free. AI Premium Shop lists it with personal access at BDT 1,290 per month.",
             "ChatGPT Plus suits people who use ChatGPT every day for work or study and need the higher limits and newer features.",
             "If you are a student, check whether your university or a provider offers free or discounted AI access before paying for anything."
           ]
@@ -1727,7 +2020,7 @@
         },
         {
           "q": "Which legitimate paid ChatGPT plan costs the least?",
-          "a": "OpenAI's lower-cost paid plan is ChatGPT Go. AI Premium Shop lists it with personal access; see the ChatGPT Go page for the current Taka price."
+          "a": "OpenAI's lower-cost paid plan is ChatGPT Go. AI Premium Shop lists it with personal access at BDT 1,290 per month; the ChatGPT Go page shows the current price and plan details."
         },
         {
           "q": "I installed a ChatGPT mod APK. What should I do now?",
@@ -1737,6 +2030,7 @@
     },
     {
       "slug": "bangla-text-to-speech-ai-tools",
+      "publishedOn": "2026-12-08",
       "title": "Bangla Text to Speech: AI Tools That Support Bengali (2026)",
       "description": "Which AI text to speech tools support Bangla? ElevenLabs and Cartesia models compared, free plans to test first, commercial use and how to buy in Taka.",
       "h1": "Bangla Text to Speech: AI Tools That Support Bengali",
@@ -1823,6 +2117,7 @@
     },
     {
       "slug": "facebook-whatsapp-auto-reply-ai-chatbot-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "Facebook ও WhatsApp auto reply: ব্যবসার AI chatbot",
       "description": "Facebook page, WhatsApp ও website-এ AI chatbot দিয়ে auto reply কীভাবে কাজ করে, কোনটা ফ্রি, কোথায় Meta-র নিয়ম লাগে আর setup খরচ কত, সহজ বাংলায়।",
@@ -1938,6 +2233,7 @@
     },
     {
       "slug": "business-automation-ai-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "ছোট ব্যবসার AI automation: lead ও order follow-up",
       "description": "ছোট ব্যবসার lead, order follow-up আর Google Sheet-এ হিসাব automation দিয়ে কীভাবে গোছাবেন, কী লাগে, খরচ কত আর কখন এটা আপনার দরকার নেই, জানুন।",
@@ -2049,6 +2345,7 @@
     },
     {
       "slug": "chatgpt-ai-training-office-team-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "অফিস টিমের ChatGPT ও AI training: কী শিখবেন",
       "description": "অফিস টিম বা নিজের জন্য ChatGPT, Claude, Gemini training: কী শেখানো হয়, কত সময় লাগে, খরচ কত, আর কোন অবস্থায় এই training আপনার দরকার নেই।",
@@ -2160,6 +2457,7 @@
     },
     {
       "slug": "ai-agent-cost-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "Custom AI agent: কী, কত খরচ, কখন লাগে",
       "description": "AI agent আসলে কী, ব্যবসায় কোন কাজে custom AI agent লাগে, বাংলাদেশে বানাতে খরচ কত আর কোন খরচ আলাদা, chatbot থেকে পার্থক্য কী, সহজ বাংলায়।",
@@ -2269,6 +2567,7 @@
     },
     {
       "slug": "website-cost-in-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "Business website বানাতে খরচ কত? বাংলাদেশ 2026",
       "description": "বাংলাদেশে business website, landing page বা AI দিয়ে website বানাতে খরচ কত, দাম কী দেখে ঠিক হয়, domain-hosting-এর আলাদা খরচ আর কোন package কার জন্য।",
@@ -2382,6 +2681,7 @@
     },
     {
       "slug": "ai-content-video-facebook-youtube-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "Facebook ও YouTube-এর জন্য AI content ও AI video",
       "description": "Facebook page ও YouTube-এর জন্য AI content creation আর AI video দিয়ে নিয়মিত post ও short video কীভাবে বানাবেন, কোথায় মানুষ লাগে আর মাসিক খরচ কত।",
@@ -2498,6 +2798,7 @@
     },
     {
       "slug": "google-business-profile-local-seo-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "Google Business Profile ও local SEO বাংলাদেশ",
       "description": "Google Business Profile (Google My Business) ঠিকভাবে সাজানো আর local SEO দিয়ে কাছের customer-এর search-এ আসার বাস্তব ধাপ, খরচ আর কী আমাদের হাতে নেই।",
@@ -2609,6 +2910,7 @@
     },
     {
       "slug": "monthly-ai-support-plan-business-bangladesh",
+      "publishedOn": "2026-12-11",
       "lang": "bn-BD",
       "title": "ব্যবসার জন্য মাসিক AI support plan: কী পাবেন",
       "description": "ব্যবসার AI tools, workflow, training আর website-এর মাসিক দেখাশোনা: AI 360 Managed Plan ও Website Care Plan-এ কী থাকে, খরচ কত, কার দরকার নেই।",
@@ -2728,6 +3030,7 @@
     },
     {
       "slug": "claude-pro-max-ultra-api-price-bangladesh",
+      "publishedOn": "2026-12-17",
       "lang": "bn-BD",
       "title": "Claude Pro, Max, Ultra ও API-এর দাম বাংলাদেশে (২০২৬)",
       "description": "বাংলাদেশে Claude Pro, Max, Ultra আর Team-এর দাম টাকায়, Anthropic-এর ডলার দাম, Claude API-এর টোকেন খরচ, Max ও Ultra-তে মাসিক API ক্রেডিট আর bKash-এ পেমেন্ট।",

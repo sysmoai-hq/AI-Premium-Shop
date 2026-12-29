@@ -5,6 +5,8 @@ import { Link } from "wouter";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { BrandIcon } from "@/components/BrandIcon";
+import { OrderSteps } from "@/components/OrderSteps";
+import { orderHref } from "@/lib/orderMessage";
 import { ChatGPTMoneyPageV2 } from "@/components/ChatGPTMoneyPageV2";
 import ProductGuide, { productGuideFor } from "@/components/ProductGuide";
 import { TierAMoneyPageV2 } from "@/components/TierAMoneyPageV2";
@@ -24,7 +26,6 @@ import { NOT_AFFILIATED } from "@/lib/notAffiliated";
 const TIER_A_SEO_PATHS = new Set(((tierASeoLinks as { routes?: Array<{ path: string }> }).routes ?? []).map((route) => route.path));
 
 const SITE = "https://aipremiumshop.com";
-const WHATSAPP = "https://wa.me/8801865385348";
 const RETIRED = new Set(["replit-bangladesh"]);
 
 type Product = (typeof productsData.products)[number];
@@ -48,6 +49,12 @@ function accessLabel(value: string | null | undefined) {
 function categoryPath(value: string) { return value === "bundles" ? "/bundles" : `/${value}`; }
 function safeTag(value: string) { return value.replaceAll("-", " "); }
 function fitTitle(value: string) { return value.length <= 68 ? value : `${value.slice(0, 47).trimEnd()}… | AI Premium Shop`; }
+// "{price}" in an editorial search title or description is the current catalog price.
+// Mirrors fillPrice() in scripts/enhance-chatgpt-money-prerender.mjs.
+function fillPrice(value: string | undefined, price: number | null) {
+  if (!value?.includes("{price}")) return value;
+  return price ? value.replaceAll("{price}", `BDT ${price.toLocaleString("en-US")}`) : undefined;
+}
 function fitDescription(value: string) { return value.length <= 158 ? value : `${value.slice(0, 157).trimEnd()}…`; }
 
 export default function BrandPage({ brandSlug }: { brandSlug: string }) {
@@ -93,8 +100,8 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
   // Money-page editorial routes keep their own copy. Mirrors scripts/sanitize-brand-prerender.mjs.
   const guidePrices = new Map(priced.map((product) => [product.tier ?? baseName(product.name), Number(product.price)] as [string, number]));
   const guide = routeEditorial ? null : productGuideFor(brandSlug, guidePrices);
-  const title = routeEditorial?.title ?? guide?.seoTitle ?? fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
-  const description = metaDescriptionFor(`/${brandSlug}`) ?? routeEditorial?.description ?? guide?.seoDescription ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
+  const title = fillPrice(routeEditorial?.title, fromPrice) ?? guide?.seoTitle ?? fitTitle(`${name} Price in Bangladesh | AI Premium Shop`);
+  const description = metaDescriptionFor(`/${brandSlug}`) ?? fillPrice(routeEditorial?.description, fromPrice) ?? guide?.seoDescription ?? fitDescription(`${fromPrice ? `${name} AIPS plans currently start from ${formatBDT(fromPrice)}.` : `Check the current AIPS price for ${name}.`} Compare published access options and confirm availability, provider limits, delivery ETA and terms before payment.`);
   const h1 = routeEditorial?.h1 ?? guide?.h1 ?? `${name} in Bangladesh`;
   const heroPriceLabel = tierARouteEditorial?.hero_price_label ?? (fromPrice ? `Published plans from ${formatBDT(fromPrice)}/month` : "Current price on request");
   const heroIntro = tierARouteEditorial?.hero_intro ?? `Compare the current AI Premium Shop listings for ${name}. This page publishes AI Premium Shop catalog price and access information; provider-controlled models, quotas, credits, storage and feature limits can change independently.`;
@@ -105,10 +112,11 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
     "@context": "https://schema.org", "@type": "CollectionPage", name: routeEditorial?.h1 ?? `${name} plans in Bangladesh`, url: canonical,
     description, mainEntity: { "@type": "ItemList", numberOfItems: products.length, itemListElement: products.map((product, index) => ({ "@type": "ListItem", position: index + 1, name: product.name, url: `${SITE}${productPath(product.slug)}` })) },
   };
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent(`Hi, I want to compare current ${name} options. Please confirm the exact AI Premium Shop price, access model, availability, provider limits, delivery ETA and applicable terms before payment.`)}`;
+  const personalOnly = priced.length > 0 && priced.every((product) => product.accessType === "personal");
+  const askUrl = orderHref({ name, price: fromPrice, from: priced.length > 1, personal: personalOnly });
 
   return (
-    <PageLayout>
+    <PageLayout whatsapp={{ href: askUrl, productName: brandSlug, label: `Ask about ${name}` }}>
       <SEOHead title={title} description={description} canonical={canonical} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div id="main-content">
@@ -124,6 +132,7 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
                 <p className="mt-4 text-xl font-semibold" style={{ color: readableAccent(accent) }}>{heroPriceLabel}</p>
                 {/* Phones stack the order aside below the first screen, so priced pages repeat the action here. */}
                 {fromPrice !== null && <WhatsAppLink href={askUrl} productName={brandSlug} buttonLocation="brand_mobile_top" data-testid="brand-mobile-order" className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white sm:max-w-xs lg:hidden"><MessageCircle className="h-4 w-4" /> Ask on WhatsApp</WhatsAppLink>}
+                {fromPrice !== null && <OrderSteps personal={personalOnly} className="mt-4 max-w-2xl" />}
                 <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300">{heroIntro}</p>
               </motion.div>
               <aside className="rounded-2xl border border-white/10 bg-[#151b3d] p-5"><h2 className="font-bold text-white">Before you pay</h2><div className="mt-4 space-y-3 text-sm text-slate-300">{["Confirm the exact access model.", "Confirm current availability and delivery ETA.", "Check provider-controlled limits for the exact plan.", "Confirm applicable order and support terms."].map((item) => <div key={item} className="flex gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>{item}</span></div>)}</div><a href={askUrl} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" /> Confirm current details</a></aside>
@@ -136,7 +145,11 @@ export default function BrandPage({ brandSlug }: { brandSlug: string }) {
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {products.map((product, index) => {
               const price = product.requestPrice || product.price == null ? "Price on request" : `${formatBDT(product.price)}/month`;
-              const wa = `${WHATSAPP}?text=${encodeURIComponent(`Hi, I want ${baseName(product.name)} (${product.tier ?? "current plan"}). ${product.requestPrice || product.price == null ? "Please confirm the current price" : `Published AI Premium Shop price ${formatBDT(product.price)}`}. Please confirm access, availability, provider limits, delivery ETA and applicable terms before payment.`)}`;
+              const wa = orderHref({
+                name: `${baseName(product.name)}${product.tier ? ` (${product.tier})` : ""}`,
+                price: product.requestPrice || product.price == null ? null : Number(product.price),
+                personal: product.accessType === "personal",
+              });
               return <motion.article key={product.id} initial={reducedMotion ? false : { opacity: 0, y: 12 }} whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.15) }} className="rounded-2xl border border-white/10 bg-[#151b3d] p-5"><h3 className="font-bold text-white">{product.tier ?? baseName(product.name)}</h3><p className="mt-2 text-xl font-bold text-[#f4b942]">{price}</p><p className="mt-2 text-sm text-slate-300">{accessLabel(product.accessType)}</p><p className="mt-4 text-xs leading-5 text-slate-400">Availability, provider limits and delivery ETA: confirm before payment.</p><div className="mt-5 flex gap-2"><Link href={productPath(product.slug)} className="flex flex-1 min-h-[44px] items-center justify-center rounded-xl border border-white/10 px-3 py-2 text-center text-xs font-bold text-white">Details</Link><a href={wa} target="_blank" rel="noopener noreferrer" className="flex flex-1 min-h-[44px] items-center justify-center rounded-xl bg-[#008236] px-3 py-2 text-center text-xs font-bold text-white">Confirm</a></div></motion.article>;
             })}
           </div>

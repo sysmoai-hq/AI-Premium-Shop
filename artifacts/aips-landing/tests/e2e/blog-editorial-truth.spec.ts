@@ -42,9 +42,10 @@ test("all governed blog definitions are unique, concise and free of legacy claim
   // + the ChatGPT mod APK safety guide and the Bangla text to speech guide (2026-12-04)
   // + three Bangla tutorials: ChatGPT, Gemini, Canva background remover (2026-12-04)
   // + eight Bangla AI-service guides that lead to /services packages (2026-12-11)
-  // + the Bangla Claude Pro/Max/Ultra/API price guide (2026-12-16).
-  expect(definitions.posts).toHaveLength(39);
-  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(39);
+  // + the Bangla Claude Pro/Max/Ultra/API price guide (2026-12-16)
+  // + the Claude Code price guide (2026-12-29).
+  expect(definitions.posts).toHaveLength(40);
+  expect(new Set(definitions.posts.map((post: { slug: string }) => post.slug)).size).toBe(40);
   for (const post of definitions.posts) {
     expect(post.title.length, `${post.slug} title length`).toBeLessThanOrEqual(70);
     expect(post.description.length, `${post.slug} description length`).toBeLessThanOrEqual(170);

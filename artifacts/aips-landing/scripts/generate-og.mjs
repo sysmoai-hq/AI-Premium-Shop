@@ -85,7 +85,8 @@ const element = {
             marginBottom: "28px",
             lineHeight: 1.3,
           },
-          children: "56 Premium AI Tools · Bangladesh",
+          // No tool count and no lowest price here: a picture cannot follow the catalog.
+          children: "AI tools and subscriptions · Bangladesh",
         },
       },
       {
@@ -98,7 +99,7 @@ const element = {
             textAlign: "center",
             marginBottom: "40px",
           },
-          children: "From BDT 350/mo",
+          children: "Prices in Taka",
         },
       },
       {

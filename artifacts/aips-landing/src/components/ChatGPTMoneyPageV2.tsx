@@ -4,7 +4,7 @@ import { formatBDT } from "@/lib/format";
 import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import evidence from "../../data/chatgpt-money-page-v2.json";
-import { CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT, CHATGPT_BUSINESS_MIN_SEATS } from "@/lib/termPricing";
+import { CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT, CHATGPT_BUSINESS_EXAMPLE_SEATS } from "@/lib/termPricing";
 
 type Product = {
   id: string;
@@ -101,13 +101,13 @@ function PersonalTerms({ plan, monthly }: { plan: string; monthly: number }) {
 }
 
 function BusinessTerms({ monthly }: { monthly: number }) {
-  const seats = CHATGPT_BUSINESS_MIN_SEATS;
+  const seats = CHATGPT_BUSINESS_EXAMPLE_SEATS;
   const annual = CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT;
   const lessThanMonthly = monthly * 12 - annual;
   return (
     <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-business-terms" data-testid="chatgpt-terms">
       <h2 id="chatgpt-business-terms" className="text-xl font-bold text-white">Price per seat for 1, 6 or 12 months</h2>
-      <p className="mt-3 text-sm leading-6 text-slate-300">Prices below are for one seat. OpenAI&apos;s pricing page says Business starts at two users, so a new team pays for {seats} seats.</p>
+      <p className="mt-3 text-sm leading-6 text-slate-300">Prices below are for one seat. OpenAI says a new Business workspace can start with one paid seat, so you can begin alone and add people later. The second figure is an example for an office of {seats}.</p>
       <div className="mt-4 space-y-3">
         <TermRow term="1 month" price={`${formatBDT(monthly)} per seat`} note={`${formatBDT(monthly * seats)} for ${seats} seats.`} />
         <TermRow term="6 months" price={`${formatBDT(monthly * 6)} per seat`} note={`${formatBDT(monthly * 6 * seats)} for ${seats} seats. One payment at the same monthly rate.`} />
@@ -200,7 +200,8 @@ function BusinessPage({ products }: { products: Product[] }) {
   const listing = currentPrice(products.filter((product) => product.slug === "chatgpt-business-bangladesh"));
   const business = evidence.provider_facts.business;
   const route = evidence.routes["chatgpt-business-bangladesh"];
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I am considering the current AI Premium Shop ChatGPT Business listing. OpenAI Business requires a multi-seat workspace, so please confirm exactly what AIPS is offering: current price, access model, seat/workspace arrangement, availability, delivery ETA and applicable terms before payment.")}`;
+  const priceText = listing?.price ? `${formatBDT(listing.price)} per seat a month` : "confirmed on WhatsApp";
+  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I am considering the current AI Premium Shop ChatGPT Business listing. Number of people who will use it: ___. Please confirm exactly what AIPS is offering: current price, access model, seat/workspace arrangement, availability, delivery ETA and applicable terms before payment.")}`;
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
       <section className="grid gap-4 lg:grid-cols-3" aria-label="ChatGPT Business quick answer">
@@ -209,7 +210,7 @@ function BusinessPage({ products }: { products: Product[] }) {
         <article className="rounded-2xl border border-white/10 bg-[#151b3d] p-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Local payment at AI Premium Shop</p><p className="mt-3 text-2xl font-bold text-white">{evidence.local_payment.methods.join(" · ")}</p><p className="mt-2 text-sm text-slate-300">These are AI Premium Shop payment references, not payment methods accepted directly by OpenAI.</p></article>
       </section>
       <section className="grid gap-5 lg:grid-cols-[1fr_360px]">
-        <div className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f4b942]">Current OpenAI structure</p><h2 className="mt-2 text-2xl font-bold text-white">How ChatGPT Business seats work</h2><p className="mt-3 text-sm leading-7 text-slate-300">{business.positioning}</p><ul className="mt-5 grid gap-3 sm:grid-cols-2">{business.features.map((feature) => <li key={feature} className="flex gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-200"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>{feature}</span></li>)}</ul><div className="mt-5 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-4"><h3 className="text-sm font-bold text-white">Do not infer the workspace from the local listing</h3><p className="mt-2 text-xs leading-5 text-slate-300">OpenAI Business requires at least two paid seats. A local AIPS catalog row or access label does not itself prove that a direct OpenAI workspace, seat count, owner role or specific seat type is included. Confirm the exact arrangement before payment.</p></div></div>
+        <div className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f4b942]">Current OpenAI structure</p><h2 className="mt-2 text-2xl font-bold text-white">How ChatGPT Business seats work</h2><p className="mt-3 text-sm leading-7 text-slate-300">{business.positioning}</p><ul className="mt-5 grid gap-3 sm:grid-cols-2">{business.features.map((feature) => <li key={feature} className="flex gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-200"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>{feature}</span></li>)}</ul><div className="mt-5 rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-4"><h3 className="text-sm font-bold text-white">Do not infer the workspace from the local listing</h3><p className="mt-2 text-xs leading-5 text-slate-300">OpenAI sells Business by the seat, and a workspace can start with one paid seat. A local AIPS catalog row or access label does not itself prove that a direct OpenAI workspace, seat count, owner role or specific seat type is included. Confirm the exact arrangement before payment.</p></div></div>
         <div className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><h2 className="text-lg font-bold text-white">Before ordering Business</h2><div className="mt-4 space-y-3 text-sm text-slate-300">{["Confirm exactly what AIPS is selling and who owns/administers the workspace.", "Confirm the exact number and type of seats, if any, included in the order.", "Reconfirm the current AIPS price, availability and delivery ETA.", "Check OpenAI's current Business billing, usage and workspace rules.", "Confirm applicable order and support terms before payment."].map((item) => <div key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>{item}</span></div>)}</div><a href={askUrl} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" /> Confirm Business details</a></div>
       </section>
       {listing?.price ? <BusinessTerms monthly={listing.price} /> : null}
@@ -217,6 +218,12 @@ function BusinessPage({ products }: { products: Product[] }) {
       <WhyShopTrustBox />
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><h2 className="text-xl font-bold text-white">Important provider limits</h2><ul className="mt-4 space-y-3 text-sm text-slate-300">{business.caveats.map((caveat) => <li key={caveat} className="flex gap-2"><Info className="mt-0.5 h-4 w-4 shrink-0 text-[#f4b942]" /><span>{caveat}</span></li>)}</ul></section>
       <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6"><h2 className="text-xl font-bold text-white">Need an individual ChatGPT plan instead?</h2><p className="mt-2 text-sm leading-6 text-slate-300">Business is a workspace product. If you are buying only for yourself, compare Go, Plus and Pro separately rather than assuming Business is the correct individual plan.</p><Link href="/chatgpt-plans-bangladesh" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#f4b942]">Compare all ChatGPT plans <ArrowRight className="h-4 w-4" /></Link></section>
+      <section className="rounded-2xl border border-white/10 bg-[#151b3d] p-6" aria-labelledby="chatgpt-business-faq">
+        <h2 id="chatgpt-business-faq" className="text-xl font-bold text-white">ChatGPT Business in Bangladesh: questions and answers</h2>
+        <div className="mt-4 space-y-5">
+          {route.faq.map((item) => <div key={item.q}><h3 className="text-sm font-bold text-white">{item.q}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{item.a.replace("{price}", priceText)}</p></div>)}
+        </div>
+      </section>
       <SourceLinks ids={[...route.source_ids]} />
     </div>
   );
@@ -226,7 +233,7 @@ const PLAN_SPECS: Array<{ slug: string; label: string; fact: FactKey; fit: strin
   { slug: "chatgpt-go-bangladesh", label: "Go", fact: "go", fit: "Lower-cost individual access when you need more core ChatGPT use than Free.", check: "Check OpenAI's current country/currency price and current Go limits before comparing it with Plus." },
   { slug: "chatgpt-plus-bangladesh", label: "Plus", fact: "plus", fit: "Individual use when broader tools, higher limits and advanced reasoning access matter.", check: "Model availability and usage limits can change; verify the current account before purchase." },
   { slug: "chatgpt-pro-bangladesh", label: "Pro", fact: "pro", fit: "Higher-usage individual work where the Pro tier's additional allowance is valuable.", check: "OpenAI currently documents $100 and $200 Pro tiers. Confirm which exact provider tier the local listing corresponds to before payment." },
-  { slug: "chatgpt-business-bangladesh", label: "Business", fact: "business", fit: "A team workspace when centralized billing and admin controls are required.", check: "OpenAI Business requires at least two paid seats. Do not infer a direct-provider workspace configuration from a local listing name or access label; confirm the exact seat/workspace arrangement." },
+  { slug: "chatgpt-business-bangladesh", label: "Business", fact: "business", fit: "A team workspace when centralized billing and admin controls are required.", check: "OpenAI Business can start with one paid seat. Do not infer a direct-provider workspace configuration from a local listing name or access label; confirm the exact seat/workspace arrangement." },
 ];
 
 function PlansPage({ products }: { products: Product[] }) {

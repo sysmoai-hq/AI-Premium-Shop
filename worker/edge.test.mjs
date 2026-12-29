@@ -110,3 +110,13 @@ test("a trailing-slash redirect never leaves the site", () => {
   // previews and localhost keep their own origin
   assert.equal(trailingSlashRedirect(req("http://localhost:8787/about/")).headers.get("location"), "http://localhost:8787/about");
 });
+
+test("a WhatsApp press is answered with an empty 204 and the press count keeps nothing", async () => {
+  const { onRequest } = await import("../functions/api/wa-click.js");
+  const url = "https://aipremiumshop.com/api/wa-click/chatgpt-go-bangladesh";
+  const res = onRequest({ request: req(url, "POST") });
+  assert.equal(res.status, 204);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal(await res.text(), "");
+  assert.equal(onRequest({ request: req(url) }).status, 405);
+});

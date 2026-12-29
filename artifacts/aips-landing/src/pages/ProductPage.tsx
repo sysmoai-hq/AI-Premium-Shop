@@ -17,6 +17,8 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { categoryLabel } from "@/lib/categoryLabels";
 import { SEOHead } from "@/components/SEOHead";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { OrderSteps } from "@/components/OrderSteps";
+import { orderHref } from "@/lib/orderMessage";
 import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import { isTeamProduct } from "@/lib/services";
@@ -42,7 +44,6 @@ import { loadProductFamily } from "@/lib/productFamilies";
 // The light catalog (already in the main bundle) is enough for the "related products" cards.
 import catalogLiteData from "../../data/catalog-lite.json";
 
-const WHATSAPP = "https://wa.me/8801865385348";
 const SITE = "https://aipremiumshop.com";
 const RETIRED_PRODUCT_SLUGS = new Set(["replit-bangladesh"]);
 
@@ -115,6 +116,8 @@ const BLOCKED_CLAIMS = [
   /\bno\s+international\s+card\b/i,
   /\bnobody\s+can\s+see\b/i,
   /\bprivacy[- ]safe\b/i,
+  // How a reply is written is not an approved fact in ops/ssot, so this line is not shown.
+  /\bnot\s+a\s+bot\b/i,
   /\bbest\s+for\b/i,
   // A "Save ৳789" / "Save BDT 650" line is a savings claim; the listings it sits on publish no fixed price,
   // so there is nothing to save against. Dropped like any other unapproved claim sentence.
@@ -314,13 +317,21 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
   const steps = sourceSteps.length ? sourceSteps.slice(0, 4) : SAFE_STEPS;
   const related = relatedProductsFor(product);
 
-  const whatsappText = product.requestPrice
-    ? `Hi, I want ${product.name}. Please confirm the current AIPS price, access model, availability, provider limits, delivery ETA and applicable terms before payment.`
-    : `Hi, I want ${displayName}${selectedPlan ? ` (${selectedPlan.planName})` : ""}. Published AIPS price: ${formatBDT(selectedPrice)}. Please confirm the current access model, availability, provider limits, delivery ETA and applicable terms before payment.`;
-  const whatsappLink = `${WHATSAPP}?text=${encodeURIComponent(whatsappText)}`;
+  const hasPrice = !product.requestPrice && fromPrice > 0;
+  const personalOnly = hasPrice && plans.every((plan) => plan.deliveryType === "personal");
+  // The published price of the plan the buyer has selected; the duration is named when it is not one month.
+  const planLabel = [
+    selectedPlan && plans.length > 1 ? selectedPlan.planName : "",
+    selectedDuration > 1 ? `${selectedDuration} মাস` : "",
+  ].filter(Boolean).join(", ");
+  const whatsappLink = orderHref({
+    name: planLabel ? `${displayName} (${planLabel})` : displayName,
+    price: hasPrice ? (selectedDuration > 1 ? null : selectedPrice) : null,
+    personal: personalOnly,
+  });
 
   return (
-    <PageLayout>
+    <PageLayout whatsapp={{ href: whatsappLink, productName: product.slug, label: `Ask about ${displayName}` }}>
       <SEOHead title={seoTitle} description={seoDescription} canonical={canonical} ogImage={product.logo} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson(breadcrumbSchema(breadcrumbs)) }} />
 
@@ -359,6 +370,7 @@ export default function ProductPage({ productSlug }: { productSlug: string }) {
                 <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
               </WhatsAppLink>
             </div>
+            {hasPrice && <OrderSteps personal={personalOnly} className="mb-5 max-w-2xl" />}
             <p className="max-w-3xl leading-7 text-slate-300">{description}</p>
             {descriptionBN && <p className="mt-4 max-w-3xl leading-7 text-white/85">{descriptionBN}</p>}
 

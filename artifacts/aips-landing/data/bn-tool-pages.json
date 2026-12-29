@@ -5,7 +5,7 @@
     {
       "rank": 1,
       "key": "chatgpt",
-      "tool": "ChatGPT",
+      "tool": "ChatGPT Plus",
       "productSlug": "chatgpt-plus-bangladesh",
       "enRoute": "/chatgpt-plus-bangladesh",
       "route": "/chatgpt-plus-bangladesh-bn",

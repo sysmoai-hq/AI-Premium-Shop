@@ -4,6 +4,7 @@ import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HeroScene, HomeWhoBehind, StoryNote } from "@/components/homepage/HomepageStory";
+import { BusinessStartPicks } from "@/components/BusinessStartPicks";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { AI_SERVICES, BUSINESS_SERVICES, servicePriceLabel as priceLabel, serviceWhatsApp as whatsapp, SERVICES_WHATSAPP, type Service } from "@/lib/services";
@@ -71,6 +72,8 @@ export default function ServicesPage() {
           </div>
           <div className="max-w-md lg:max-w-none"><HeroScene flush /><StoryNote className="mt-2" /></div>
         </header>
+
+        <BusinessStartPicks className="mb-12" />
 
         <section aria-labelledby="ai-services-title">
           <h2 id="ai-services-title" className="text-2xl font-bold text-white">AI setup, training and managed plans</h2>

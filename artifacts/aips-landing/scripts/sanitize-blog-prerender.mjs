@@ -7,6 +7,8 @@ import { articleHtml, loadServices, servicePriceLabel, validateArticle } from ".
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(APP, "dist/public");
 const SITE = "https://aipremiumshop.com";
+// The card every post shows when shared (the default og:image in index.html).
+const OG_IMAGE = `${SITE}/images/og/default-og.png`;
 const definitions = JSON.parse(fs.readFileSync(path.join(APP, "data/blog-guides.json"), "utf8"));
 const projection = JSON.parse(fs.readFileSync(path.join(APP, "data/public-products.json"), "utf8"));
 const products = (Array.isArray(projection) ? projection : projection.products ?? []).filter((record) => record.publicStatus !== "retired" && record.slug !== "replit-bangladesh");
@@ -107,7 +109,11 @@ function blogSchema(definition, canonical) {
     "@type": "BlogPosting",
     headline: definition.title,
     description: definition.description,
-    dateModified: definition.updatedOn ?? definitions.updatedOn,
+    image: OG_IMAGE,
+    datePublished: definition.publishedOn,
+    // A post written before it went live keeps its written date on the page;
+    // the schema never reports a modified date earlier than the publish date.
+    dateModified: [definition.updatedOn ?? definitions.updatedOn, definition.publishedOn].sort().pop(),
     mainEntityOfPage: canonical,
     inLanguage: definition.lang ?? "en",
     author: { "@type": "Organization", name: "AI Premium Shop", url: SITE },
@@ -115,9 +121,17 @@ function blogSchema(definition, canonical) {
   }).replace(/</g, "\\u003c")}</script>`;
 }
 
+if (!fs.existsSync(path.join(DIST, "images/og/default-og.png"))) throw new Error("[blog-truth] BlogPosting image is missing from the build: /images/og/default-og.png");
+
 let sanitized = 0;
 for (const definition of definitions.posts) {
   const route = `/blog/${definition.slug}`;
+  // datePublished is the day the post first went live; a new post must state it.
+  const published = /^\d{4}-\d{2}-\d{2}$/.test(definition.publishedOn ?? "") ? new Date(`${definition.publishedOn}T00:00:00Z`) : null;
+  // The round trip rejects days that do not exist, such as 2026-02-30.
+  if (!published || Number.isNaN(published.getTime()) || published.toISOString().slice(0, 10) !== definition.publishedOn) {
+    throw new Error(`[blog-truth] ${route} needs "publishedOn" as YYYY-MM-DD in data/blog-guides.json`);
+  }
   const file = path.join(DIST, "blog", definition.slug, "index.html");
   if (!fs.existsSync(file)) throw new Error(`[blog-truth] missing ${route}`);
   const canonical = `${SITE}${route}`;
@@ -141,6 +155,11 @@ for (const definition of definitions.posts) {
   const productLink = isArticle && !services.length && definition.productSlug ? `<p><a href="${esc(hrefFor(definition.productSlug))}">View current plans and prices</a></p>` : "";
   const updated = definition.updatedOn ?? definitions.updatedOn;
   const body = `<article><nav aria-label="breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › ${esc(definition.categoryLabel)}</nav><h1>${esc(definition.h1)}</h1><p><strong>Updated ${esc(updated)}.</strong> Verification-first editorial.</p><p>${esc(definition.intro)}</p><h2>What to verify first</h2><ol>${checks}</ol>${article}${serviceList}${productLink}${catalogList}<h2>Separate provider facts from AIPS commercial facts</h2><p>AIPS catalog fields can establish the public product identity, published BDT price and stated access model. Provider-controlled models, credits, quotas, storage, exports, integrations, licensing and other entitlements can change and must be verified for the exact plan. Availability and delivery ETA are order-specific; confirm them with applicable terms before payment.</p><h2>Before using the tool</h2><p>Choose an access model appropriate for the data and workflow. Verify important generated facts and outputs before relying on them. For privacy-sensitive or client work, review the provider's current data controls and your own contractual or organizational requirements.</p><p><a href="/products">Current catalog</a> · <a href="/pricing">Current pricing</a> · <a href="/blog">All decision guides</a></p></article>`;
+
+  // normalize-public-brand-name.mjs writes "AIPS" out as "AI Premium Shop" and then cuts any
+  // description over 158 characters mid-word with "…"; fail here so the source gets shortened instead.
+  const publicDescription = definition.description.replace(/\bAIPS\b/g, "AI Premium Shop");
+  if (publicDescription.length > 158) throw new Error(`[blog-truth] ${route} description is ${publicDescription.length} characters once "AIPS" is written out; the limit is 158`);
 
   let html = fs.readFileSync(file, "utf8");
   html = cleanJsonLd(setMeta(html, definition.title, definition.description, canonical));

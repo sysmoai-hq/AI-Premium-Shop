@@ -7,6 +7,7 @@ const APP = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = resolve(APP, "../..");
 const REGISTRY_PATH = join(REPO, "ops/seo/legacy-url-registry-2026-09-04.json");
 const VERCEL_PATH = join(APP, "vercel.json");
+const SITEMAP_PATH = join(APP, "public/sitemap.xml");
 
 function fail(message) {
   console.error(`[legacy-url-registry] FAIL: ${message}`);
@@ -21,6 +22,11 @@ function normalizePath(value) {
 
 const registry = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
 const vercel = JSON.parse(readFileSync(VERCEL_PATH, "utf8"));
+// Every page an exact redirect may point at: a published address, never another dead one.
+const publishedPaths = new Set(
+  [...readFileSync(SITEMAP_PATH, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => normalizePath(new URL(match[1]).pathname)),
+);
+if (!publishedPaths.size) fail("public/sitemap.xml lists no addresses");
 const records = Array.isArray(registry.records) ? registry.records : [];
 const redirects = Array.isArray(vercel.redirects) ? vercel.redirects : [];
 
@@ -73,6 +79,9 @@ for (const record of records) {
     }
     if (redirect.permanent !== true) {
       fail(`${source} is REDIRECT_EXACT but Vercel permanent is not true`);
+    }
+    if (!publishedPaths.has(destination)) {
+      fail(`${source} redirects to ${destination}, which is not a published address in public/sitemap.xml`);
     }
     if (redirectBySource.has(destination)) {
       fail(`${source} redirects to ${destination}, which is itself a redirect source; redirect chains are not allowed for REDIRECT_EXACT`);

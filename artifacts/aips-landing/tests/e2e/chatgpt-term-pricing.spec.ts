@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT, CHATGPT_BUSINESS_MIN_SEATS } from "../../src/lib/termPricing";
+import { CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT, CHATGPT_BUSINESS_EXAMPLE_SEATS } from "../../src/lib/termPricing";
 
 type Rule = { id: string; fixed_bdt?: number; annual_fixed_bdt?: number };
 
@@ -33,13 +33,14 @@ test("ChatGPT Plus shows six months as six monthly payments", async ({ page }) =
   await expect(terms).toContainText("has no annual plan");
 });
 
-test("ChatGPT Business prices one seat and says two seats are needed", async ({ page }) => {
+test("ChatGPT Business prices one seat, says one seat is enough to start and shows an office example", async ({ page }) => {
   const monthly = rule("chatgpt-business").fixed_bdt!;
-  const seats = CHATGPT_BUSINESS_MIN_SEATS;
+  const seats = CHATGPT_BUSINESS_EXAMPLE_SEATS;
   await page.goto("/chatgpt-business-bangladesh");
   const terms = page.getByTestId("chatgpt-terms");
   await expect(terms.getByRole("heading", { name: "Price per seat for 1, 6 or 12 months" })).toBeVisible();
-  await expect(terms).toContainText(`a new team pays for ${seats} seats`);
+  await expect(terms).toContainText("can start with one paid seat");
+  await expect(terms).toContainText(`an example for an office of ${seats}`);
   await expect(terms).toContainText(`${bdt(monthly * seats)} for ${seats} seats`);
   await expect(terms).toContainText(`${bdt(CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT)} per seat`);
   await expect(terms).toContainText(`${bdt(CHATGPT_BUSINESS_ANNUAL_PER_SEAT_BDT * seats)} for ${seats} seats`);
