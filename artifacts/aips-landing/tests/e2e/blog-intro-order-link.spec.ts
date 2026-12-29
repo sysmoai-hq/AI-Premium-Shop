@@ -7,6 +7,7 @@ import { expect, test } from "@playwright/test";
 // the most visits from Google in Cloudflare Web Analytics (30 days to 2026-12-25).
 const posts = [
   "/blog/pay-ai-tools-bkash-bangladesh",
+  "/blog/claude-code-price-bangladesh",
   "/blog/cartesia-ai-bangladesh-guide",
   "/blog/buy-ai-tools-without-international-card-bangladesh",
   "/blog/chatgpt-premium-mod-apk-bangladesh",
@@ -82,7 +83,14 @@ test("a post about one product also links to its price page from the intro", asy
   await page.goto("/blog/cartesia-ai-bangladesh-guide");
   await expect(page.getByTestId("blog_intro_prices")).toHaveAttribute("href", "/product/cartesia-bangladesh");
 
+  // The bKash guide leads to ChatGPT Plus and the Claude Code guide to the Claude plans (2026-12-29).
   await page.goto("/blog/pay-ai-tools-bkash-bangladesh");
+  await expect(page.getByTestId("blog_intro_prices")).toHaveAttribute("href", "/chatgpt-plus-bangladesh");
+  await page.goto("/blog/claude-code-price-bangladesh");
+  await expect(page.getByTestId("blog_intro_prices")).toHaveAttribute("href", "/claude-pro-bangladesh");
+
+  // A guide without one product keeps only the WhatsApp link.
+  await page.goto("/blog/buy-ai-tools-without-international-card-bangladesh");
   await expect(page.getByTestId("blog_intro_whatsapp")).toBeVisible();
   await expect(page.getByTestId("blog_intro_prices")).toHaveCount(0);
 });

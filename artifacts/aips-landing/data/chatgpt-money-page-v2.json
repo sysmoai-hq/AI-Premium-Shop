@@ -54,16 +54,16 @@
     "business": {
       "official_reference": "Standard: $25/user monthly or $20/user/month billed annually; Premium: $125/user monthly or $100/user/month billed annually",
       "billing": "Monthly or annual billing at the workspace level",
-      "positioning": "ChatGPT Business is a self-serve team workspace. OpenAI currently requires at least two paid seats, allows Standard and Premium seats to be mixed, and supports up to 200 paid seats for current workspaces.",
+      "positioning": "ChatGPT Business is a self-serve team workspace. OpenAI says a new workspace can start with one paid seat, allows Standard and Premium seats to be mixed, and supports up to 200 paid seats in one subscription.",
       "features": [
         "Standard and Premium paid seat types can be mixed in one workspace",
         "Centralized workspace billing and administration",
-        "Standard seats include ChatGPT, ChatGPT Work and Codex subject to current included limits",
+        "Standard and Premium seats both include ChatGPT and Codex, subject to current included limits",
         "Premium seats provide a higher usage allotment than Standard",
-        "Current workspaces support 2 to 200 paid Standard and Premium seats combined"
+        "One subscription supports 1 to 200 paid Standard and Premium seats combined"
       ],
       "caveats": [
-        "At least two paid Standard or Premium seats are required for a new Business workspace",
+        "Each person needs their own paid Standard or Premium seat",
         "Prices listed by OpenAI are in USD and may vary by country and currency",
         "API usage is separate from the Business workspace subscription and billed independently",
         "OpenAI plan structure, included usage and workspace limits can change over time"
@@ -114,13 +114,13 @@
       "id": "openai-business",
       "title": "OpenAI Help Center — ChatGPT Business: General FAQ",
       "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
-      "checked_at": "2026-09-07"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "openai-business-overview",
       "title": "OpenAI Help Center — ChatGPT Business Overview",
       "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
-      "checked_at": "2026-09-07"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "openai-pricing",
@@ -262,13 +262,55 @@
       "path": "/chatgpt-business-bangladesh",
       "page_type": "transactional",
       "title": "ChatGPT Business Price in Bangladesh | AI Premium Shop",
-      "description": "ChatGPT Business in Bangladesh: compare the current AI Premium Shop listing with OpenAI Standard/Premium seat rules and checks before payment.",
+      "description": "ChatGPT Business price in Bangladesh per seat, paid by bKash. One seat is enough to start. See seat types, data privacy and what to check before you pay.",
       "h1": "ChatGPT Business Price in Bangladesh",
       "kicker": "Team workspace buying guide",
       "source_ids": [
         "openai-business",
         "openai-business-overview",
         "openai-pricing"
+      ],
+      "faq": [
+        {
+          "q": "What is the ChatGPT Business price in Bangladesh?",
+          "a": "The current AI Premium Shop listing is {price}. We reconfirm the price on WhatsApp before you pay. OpenAI's own price for a Standard seat is $25 a month, or $20 a month when billed for a year."
+        },
+        {
+          "q": "Can I buy ChatGPT Business for one person?",
+          "a": "Yes. OpenAI now says a new Business workspace can start with one paid seat. If you work alone and do not need team billing or admin controls, compare ChatGPT Plus first, because it costs less."
+        },
+        {
+          "q": "How much does it cost for an office of five or ten people?",
+          "a": "Each person needs their own seat, so multiply the price per seat by the number of people. The price table on this page shows a five-seat example for one, six and twelve months."
+        },
+        {
+          "q": "ChatGPT Business or ChatGPT Plus for my office?",
+          "a": "Plus is a personal plan for one person. Business puts everyone in one workspace with one bill, lets an admin add and remove people, and keeps office work apart from personal accounts."
+        },
+        {
+          "q": "Is ChatGPT Business the same as ChatGPT Team?",
+          "a": "Yes. OpenAI renamed ChatGPT Team to ChatGPT Business on 29 August 2025."
+        },
+        {
+          "q": "Does OpenAI train its models on our office data?",
+          "a": "OpenAI says it does not train on ChatGPT Business workspace data."
+        },
+        {
+          "q": "Can the owner or admin read employees' chats?",
+          "a": "OpenAI says admins and owners cannot see all private member chats by default. Each member decides what to share."
+        },
+        {
+          "q": "Is Codex included? What about the API?",
+          "a": "Codex is included with both Standard and Premium seats. The OpenAI API is a separate product with its own billing."
+        },
+        {
+          "q": "Who should own the workspace?",
+          "a": "For office work, your company should. Whichever shop you buy from, ask who will be the owner of the workspace before you pay. We confirm this in writing for your order."
+        },
+        {
+          "q": "Can we pay for ChatGPT Business with bKash?",
+          "a": "Yes. You pay AI Premium Shop in Taka by bKash, Nagad, Rocket, Upay or bank transfer. These are our payment methods. They do not describe payment methods accepted directly by OpenAI."
+        }
       ]
     },
     "chatgpt-plans-bangladesh": {

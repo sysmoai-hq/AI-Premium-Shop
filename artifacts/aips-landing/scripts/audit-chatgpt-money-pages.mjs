@@ -79,7 +79,8 @@ if (!business.includes("bKash") || !business.includes("Nagad")) fail(`Business p
 if (!/BDT\s+[0-9,]+\/user\/month/.test(business)) fail(`Business page missing governed per-user local BDT listing`);
 if (!business.includes("Team / Workspace access")) fail(`Business page missing provider-aligned Team / Workspace access label`);
 if (!business.includes("Standard: $25/user monthly") || !business.includes("Premium: $125/user monthly")) fail(`Business page missing current OpenAI Standard/Premium monthly references`);
-if (!business.toLowerCase().includes("at least two paid seats")) fail(`Business page missing current two-seat minimum`);
+if (!business.toLowerCase().includes("start with one paid seat")) fail(`Business page missing the current one-seat start`);
+if (/at least two paid|starts at two users/i.test(business)) fail(`Business page still states the old two-seat minimum`);
 if (!business.toLowerCase().includes("api usage is separate")) fail(`Business page missing separate API billing caveat`);
 if (!business.toLowerCase().includes("not proof of an openai workspace or seat configuration")) fail(`Business page must distinguish the local access label from provider workspace structure`);
 if (!business.includes("https://help.openai.com/en/articles/8542115") || !business.includes("https://help.openai.com/en/articles/8792828")) fail(`Business page missing current first-party OpenAI Business evidence links`);
@@ -91,7 +92,8 @@ for (const label of ["Go", "Plus", "Pro", "Business"]) {
   if (!plans.includes(`>${label}<`) && !plans.includes(`>${label}</a>`)) fail(`plan-family page missing ${label}`);
 }
 if (!plans.includes("$100 and $200 Pro tiers")) fail(`plan-family page missing current OpenAI Pro tier reference`);
-if (!plans.toLowerCase().includes("at least two paid seats")) fail(`plan-family page missing current OpenAI Business minimum-seat reference`);
+if (!plans.toLowerCase().includes("start with one paid seat")) fail(`plan-family page missing the current OpenAI Business one-seat start`);
+if (/at least two paid/i.test(plans)) fail(`plan-family page still states the old two-seat minimum`);
 for (const route of ["/chatgpt-plus-bangladesh", "/chatgpt-go-bangladesh", "/chatgpt-business-bangladesh"]) if (!plans.includes(route)) fail(`plan-family page does not link to exact owner ${route}`);
 if (!plans.includes("OpenAI reference") || !plans.includes("Current AI Premium Shop listing")) fail(`plan-family page does not separate provider and local seller references`);
 

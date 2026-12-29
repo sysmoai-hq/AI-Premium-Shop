@@ -7,7 +7,9 @@ test("ChatGPT Business money page separates AIPS listing from OpenAI workspace r
   await expect(page.getByText("Current AI Premium Shop listing", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("OpenAI provider reference", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "How ChatGPT Business seats work" })).toBeVisible();
-  await expect(page.getByText(/at least two paid seats/i).first()).toBeVisible();
+  await expect(page.getByText(/start with one paid seat/i).first()).toBeVisible();
+  await expect(page.getByText(/at least two paid|starts at two users/i)).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 3, name: "Can I buy ChatGPT Business for one person?" })).toBeVisible();
   await expect(page.getByText(/API usage is separate from the Business workspace subscription/i)).toBeVisible();
   await expect(page.getByText(/not proof of an OpenAI Business workspace or seat configuration/i)).toBeVisible();
 
@@ -23,6 +25,7 @@ test("ChatGPT Business money page separates AIPS listing from OpenAI workspace r
   expect(decoded).toContain("before payment");
 
   const text = (await page.locator("body").innerText()).toLowerCase();
+  expect(text).not.toContain("{price}");
   expect(text).not.toContain("authorized reseller");
   expect(text).not.toContain("instant delivery");
   expect(text).not.toContain("guaranteed activation");
