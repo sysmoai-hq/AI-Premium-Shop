@@ -179,6 +179,14 @@ ${sourceList(route.source_ids)}
 </main>`;
 }
 
+// "{price}" in a search title or description is the current public catalog price, so the
+// evidence file never holds a BDT figure. Mirrors fillPrice() in src/pages/BrandPage.tsx.
+function fillPrice(text, listing, slug) {
+  if (!text.includes("{price}")) return text;
+  if (!listing) throw new Error(`[chatgpt-money-prerender] ${slug} search text needs a price but the public catalog has none`);
+  return text.replaceAll("{price}", money(listing.price));
+}
+
 function setMeta(html, route, canonical) {
   const escapedDescription = esc(route.description);
   return html
@@ -207,7 +215,8 @@ for (const slug of ROUTES) {
   const canonical = `${SITE}${route.path}`;
   const body = slug === "chatgpt-go-bangladesh" ? goBody(records) : slug === "chatgpt-plus-bangladesh" ? plusBody(records) : slug === "chatgpt-business-bangladesh" ? businessBody(records) : plansBody(records);
   let html = fs.readFileSync(file, "utf8");
-  html = setMeta(html, route, canonical);
+  const listing = currentRecord(records, slug);
+  html = setMeta(html, { ...route, title: fillPrice(route.title, listing, slug), description: fillPrice(route.description, listing, slug) }, canonical);
   html = replaceRoot(html, body);
   fs.writeFileSync(file, html, "utf8");
   count += 1;

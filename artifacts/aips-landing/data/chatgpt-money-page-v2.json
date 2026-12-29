@@ -133,8 +133,8 @@
     "chatgpt-go-bangladesh": {
       "path": "/chatgpt-go-bangladesh",
       "page_type": "transactional",
-      "title": "ChatGPT Go Price in Bangladesh | AI Premium Shop",
-      "description": "ChatGPT Go in Bangladesh: compare the current AI Premium Shop personal price with OpenAI's Go plan details, bKash/Nagad and checks before payment.",
+      "title": "ChatGPT Go Price in Bangladesh: {price} | AI Premium Shop",
+      "description": "ChatGPT Go is {price} a month in Bangladesh for Personal access, paid by bKash or Nagad. See what Go includes, Go vs Plus and checks before you pay.",
       "h1": "ChatGPT Go Price in Bangladesh",
       "kicker": "Lower-cost ChatGPT buying guide",
       "source_ids": [
