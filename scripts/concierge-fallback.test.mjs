@@ -21,6 +21,7 @@ const item = (name, brand, path, category, ...rows) => ({ name, brand, path, cat
 const CATALOG = [
   item('ChatGPT Plus', 'ChatGPT', '/chatgpt-plus-bangladesh', 'ai-assistant', ['Personal', 3401]),
   item('ChatGPT Go', 'ChatGPT', '/chatgpt-go-bangladesh', 'ai-assistant', ['Go', 1201]),
+  item('ChatGPT Business', 'ChatGPT', '/chatgpt-business-bangladesh', 'ai-assistant', ['Personal', 5111]),
   item('Claude Pro', 'Claude', '/claude-pro-bangladesh', 'ai-assistant', ['Personal', 3402], ['Max', 17002]),
   item('Google AI Pro (Gemini Advanced)', 'Google', '/gemini-advanced-bangladesh', 'ai-assistant', ['Personal', 3403]),
   item('Google AI Plus', 'Google', '/product/google-ai-plus-bangladesh', 'ai-assistant', ['Plus', 1203]),
@@ -104,7 +105,8 @@ test('daily limit used up: same answer, and an order still gets its message', as
 
 test('which product: full names, Bangla spelling, families, plans and slips', () => {
   assert.deepEqual(names('চ্যাটজিপিটি প্লাসের দাম কত?'), ['ChatGPT Plus']);
-  assert.deepEqual(names('chat gpt koto'), ['ChatGPT Go', 'ChatGPT Plus']);
+  assert.deepEqual(names('chat gpt koto'), ['ChatGPT Go', 'ChatGPT Plus', 'ChatGPT Business']);
+  assert.match(ask('chatgpt business koto').text, /^ChatGPT Business: প্রতি জন মাসে ৳5,111।/);
   assert.deepEqual(names('gemini pro price'), ['Google AI Pro (Gemini Advanced)']);
   assert.deepEqual(names('Claude naki ChatGPT, konta nibo?'), ['Claude Pro', 'ChatGPT Go']);
   assert.deepEqual(names('make.com price'), ['Make Core']);

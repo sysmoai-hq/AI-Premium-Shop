@@ -201,7 +201,7 @@ function BusinessPage({ products }: { products: Product[] }) {
   const business = evidence.provider_facts.business;
   const route = evidence.routes["chatgpt-business-bangladesh"];
   const priceText = listing?.price ? `${formatBDT(listing.price)} per seat a month` : "confirmed on WhatsApp";
-  const askUrl = orderHref({ name: "ChatGPT Business", price: listing?.price ? Number(listing.price) : null, personal: listing?.accessType === "personal" });
+  const askUrl = orderHref({ name: "ChatGPT Business", price: listing?.price ? Number(listing.price) : null, personal: listing?.accessType === "personal", perSeat: true });
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
       <section className="grid gap-4 lg:grid-cols-3" aria-label="ChatGPT Business quick answer">

@@ -12,16 +12,19 @@ type OrderMessage = {
   personal?: boolean;
   /** False for a one-time service or bundle. */
   monthly?: boolean;
+  /** True when the price is for one seat: the message says so and leaves a line for the number of people. */
+  perSeat?: boolean;
 };
 
 /**
  * The message a buyer sends from a product page. It is short, in Bangla, names the plan and the
  * published price, and asks the three things a buyer wants to know before paying.
  */
-export function orderMessage({ name, price, from = false, personal = false, monthly = true }: OrderMessage): string {
-  const seen = price ? ` সাইটে দাম দেখেছি ${formatBDT(price)}${from ? " থেকে" : monthly ? "/মাস" : ""}।` : "";
+export function orderMessage({ name, price, from = false, personal = false, monthly = true, perSeat = false }: OrderMessage): string {
+  const seen = price ? ` সাইটে দাম দেখেছি ${formatBDT(price)}${from ? " থেকে" : monthly ? "/মাস" : ""}${perSeat ? ", প্রতি জন" : ""}।` : "";
+  const seats = perSeat ? "\nকয়জন ব্যবহার করব: " : "";
   const access = personal ? "আমার নিজের account-এ চালু হবে কি না" : "কোন ধরনের access পাব";
-  return `হ্যালো AI Premium Shop, আমি ${name} নিতে চাই।${seen}\nটাকা দেওয়ার আগে জানাবেন: এখনকার দাম কত, ${access}, আর কখন চালু হবে।`;
+  return `হ্যালো AI Premium Shop, আমি ${name} নিতে চাই।${seen}\nটাকা দেওয়ার আগে জানাবেন: এখনকার দাম কত, ${access}, আর কখন চালু হবে।${seats}`;
 }
 
 const href = (text: string) => `https://wa.me/${AIPS_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;

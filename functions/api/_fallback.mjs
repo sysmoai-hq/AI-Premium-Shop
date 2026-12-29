@@ -123,6 +123,9 @@ function fromPrice(p) {
   return pricedTiers(p)[0]?.priceBDT ?? null;
 }
 
+// Catalog price is for one seat.
+const PER_SEAT = new Set(["/chatgpt-business-bangladesh"]);
+
 const PLAN_WORD = /^(?:pro|plus|premium|standard|creator|business|starter|basic|core)$/i;
 // "Claude Pro" lists its Pro plan as "Personal"; customers know it as "Pro".
 function planLabel(p, tier) {
@@ -194,7 +197,8 @@ const pick = (lang, bn, banglish, en) => (lang === "English" ? en : lang === "Ba
 function priceLine(p, lang, question) {
   const tiers = pricedTiers(p);
   const monthly = isMonthly(p);
-  const line = (name, prices) => pick(lang, `${name}: ${monthly ? "মাসে " : ""}${prices}।`, `${name}: ${monthly ? "mashe " : ""}${prices}.`, `${name}: ${prices}${monthly ? " a month" : ""}.`);
+  const seat = PER_SEAT.has(p.path) ? pick(lang, "প্রতি জন ", "proti jon ", " per person") : "";
+  const line = (name, prices) => pick(lang, `${name}: ${seat}${monthly ? "মাসে " : ""}${prices}।`, `${name}: ${seat}${monthly ? "mashe " : ""}${prices}.`, `${name}: ${prices}${seat}${monthly ? " a month" : ""}.`);
   const byTeam = (name) => pick(lang, `${name}: দাম টিম WhatsApp-এ জানিয়ে দেবে।`, `${name}: dam team WhatsApp-e janiye debe.`, `${name}: our team gives the price on WhatsApp.`);
   if (!tiers.length) return byTeam(p.name);
   const asked = tierNamedIn(question, p);
