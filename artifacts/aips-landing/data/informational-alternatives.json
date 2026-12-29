@@ -1,0 +1,26 @@
+{
+  "_comment": "Where a reference page of a closed product sends its visitors. Each slug must be informational-only in the public projection and each link must be a page that still sells a plan; scripts/prerender-informational-products.mjs refuses the build otherwise. No prices here.",
+  "pages": {
+    "cursor-bangladesh": {
+      "note": "Cursor no longer opens its earlier Pro and Pro+ plans to new customers. New subscriptions now start on Grok plans.",
+      "links": [
+        { "label": "Grok plans", "slug": "supergrok-bangladesh" },
+        { "label": "GitHub Copilot", "slug": "github-copilot-bangladesh" }
+      ]
+    },
+    "amazon-q-developer-bangladesh": {
+      "note": "Amazon no longer accepts new Amazon Q Developer sign-ups.",
+      "links": [
+        { "label": "GitHub Copilot", "slug": "github-copilot-bangladesh" },
+        { "label": "Claude", "slug": "claude-pro-bangladesh" }
+      ]
+    },
+    "flowise-ai-bangladesh": {
+      "note": "The Flowise team has ended the product and archived its code.",
+      "links": [
+        { "label": "Dify AI", "slug": "dify-ai-bangladesh" },
+        { "label": "Make", "slug": "make-pro-bangladesh" }
+      ]
+    }
+  }
+}

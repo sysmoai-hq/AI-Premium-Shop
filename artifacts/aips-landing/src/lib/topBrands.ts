@@ -19,7 +19,6 @@ export const TOP_BRAND_DEFS: TopBrandDef[] = [
   { name: "Midjourney",      brand: "Midjourney", showPlans: true,  href: "/midjourney-bangladesh" },
   { name: "Google AI Pro",   brand: "Google",     showPlans: false, officialPrice: 2990, href: "/gemini-advanced-bangladesh" },
   { name: "GitHub Copilot",  brand: "GitHub",     showPlans: false, href: "/github-copilot-bangladesh" },
-  { name: "Cursor",          brand: "Cursor",     showPlans: false, href: "/cursor-bangladesh" },
   { name: "Notion Business", brand: "Notion",     showPlans: false, officialPrice: 2990, href: "/notion-business-bangladesh" },
   { name: "Perplexity",      brand: "Perplexity", showPlans: false, href: "/perplexity-pro-bangladesh" },
   { name: "ElevenLabs",      brand: "ElevenLabs", showPlans: false, href: "/elevenlabs-bangladesh" },

@@ -802,6 +802,140 @@
       "decision": "lower_to_low_price_floor",
       "price_changed": true,
       "previous_price_bdt": 1690
+    },
+    {
+      "approval_id": "APR-2026-12-29-001",
+      "canonical_name": "Frase",
+      "repo_slug": "frase-bangladesh",
+      "tiers_confirmed": [
+        {
+          "tier": "Starter",
+          "price_bdt": 11790,
+          "access_model": "personal",
+          "previous_price_bdt": 8390
+        },
+        {
+          "tier": "Professional",
+          "price_bdt": 27190,
+          "access_model": "personal",
+          "previous_price_bdt": 21990
+        },
+        {
+          "tier": "Scale",
+          "price_bdt": 76590,
+          "access_model": "personal",
+          "previous_price_bdt": 50990
+        }
+      ],
+      "currency": "BDT",
+      "billing_cycle": "monthly",
+      "status": "approved",
+      "approved_by": "Emon Hossain",
+      "approved_at": "2026-12-29",
+      "approval_source": "Emon Hossain in Claude Duet on 2026-12-29, answering whether to put all seven drafts live, this one (seven plan prices raised, six plans removed) included: 'সবগুলো লাইভ করো'. Carried by pull request #315.",
+      "decision": "follow_provider_price",
+      "price_changed": true
+    },
+    {
+      "approval_id": "APR-2026-12-29-002",
+      "canonical_name": "Lindy AI",
+      "repo_slug": "lindy-ai-bangladesh",
+      "tiers_confirmed": [
+        {
+          "tier": "Team",
+          "price_bdt": 8590,
+          "access_model": "personal",
+          "previous_price_bdt": 5190
+        }
+      ],
+      "currency": "BDT",
+      "billing_cycle": "monthly",
+      "status": "approved",
+      "approved_by": "Emon Hossain",
+      "approved_at": "2026-12-29",
+      "approval_source": "Emon Hossain in Claude Duet on 2026-12-29, answering whether to put all seven drafts live, this one (seven plan prices raised, six plans removed) included: 'সবগুলো লাইভ করো'. Carried by pull request #315.",
+      "decision": "follow_provider_price",
+      "price_changed": true
+    },
+    {
+      "approval_id": "APR-2026-12-29-003",
+      "canonical_name": "Sudowrite",
+      "repo_slug": "sudowrite-bangladesh",
+      "tiers_confirmed": [
+        {
+          "tier": "Max",
+          "price_bdt": 17090,
+          "access_model": "personal",
+          "previous_price_bdt": 10090
+        }
+      ],
+      "currency": "BDT",
+      "billing_cycle": "monthly",
+      "status": "approved",
+      "approved_by": "Emon Hossain",
+      "approved_at": "2026-12-29",
+      "approval_source": "Emon Hossain in Claude Duet on 2026-12-29, answering whether to put all seven drafts live, this one (seven plan prices raised, six plans removed) included: 'সবগুলো লাইভ করো'. Carried by pull request #315.",
+      "decision": "follow_provider_price",
+      "price_changed": true
+    },
+    {
+      "approval_id": "APR-2026-12-29-004",
+      "canonical_name": "Captions",
+      "repo_slug": "captions-bangladesh",
+      "tiers_confirmed": [
+        {
+          "tier": "Max",
+          "price_bdt": 5190,
+          "access_model": "personal",
+          "previous_price_bdt": 4290
+        }
+      ],
+      "currency": "BDT",
+      "billing_cycle": "monthly",
+      "status": "approved",
+      "approved_by": "Emon Hossain",
+      "approved_at": "2026-12-29",
+      "approval_source": "Emon Hossain in Claude Duet on 2026-12-29, answering whether to put all seven drafts live, this one (seven plan prices raised, six plans removed) included: 'সবগুলো লাইভ করো'. Carried by pull request #315.",
+      "decision": "follow_provider_price",
+      "price_changed": true
+    },
+    {
+      "approval_id": "APR-2026-12-29-005",
+      "canonical_name": "Fotor",
+      "repo_slug": "fotor-bangladesh",
+      "tiers_confirmed": [
+        {
+          "tier": "Pro",
+          "price_bdt": 2190,
+          "access_model": "personal",
+          "previous_price_bdt": 1890
+        }
+      ],
+      "currency": "BDT",
+      "billing_cycle": "monthly",
+      "status": "approved",
+      "approved_by": "Emon Hossain",
+      "approved_at": "2026-12-29",
+      "approval_source": "Emon Hossain in Claude Duet on 2026-12-29, answering whether to put all seven drafts live, this one (seven plan prices raised, six plans removed) included: 'সবগুলো লাইভ করো'. Carried by pull request #315.",
+      "decision": "follow_provider_price",
+      "price_changed": true
+    },
+    {
+      "approval_id": "APR-2026-12-29-006",
+      "canonical_name": "Plans closed to new customers",
+      "status": "approved",
+      "approved_by": "Emon Hossain",
+      "approved_at": "2026-12-29",
+      "approval_source": "Emon Hossain in Claude Duet on 2026-12-29, answering whether to put all seven drafts live, this one (seven plan prices raised, six plans removed) included: 'সবগুলো লাইভ করো'. Carried by pull request #315.",
+      "decision": "retire_plans",
+      "retired_plans": [
+        "Cursor Pro",
+        "Cursor Pro+",
+        "Flowise AI Starter",
+        "Flowise AI Pro",
+        "Amazon Q Developer Pro",
+        "Rytr Lite"
+      ]
     }
   ],
   "pending_ceo": {

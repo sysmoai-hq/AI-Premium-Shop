@@ -4,6 +4,7 @@ import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { productPath } from "@/lib/productRoutes";
 import { breadcrumbSchema, schemaJson } from "@/utils/schemas";
+import informationalAlternatives from "../../data/informational-alternatives.json";
 import informationalProductsData from "../../data/informational-products.json";
 
 const SITE = "https://aipremiumshop.com";
@@ -22,6 +23,10 @@ type InformationalProduct = {
 
 const INFORMATIONAL_PRODUCTS = ((informationalProductsData as { products?: InformationalProduct[] }).products ?? []) as InformationalProduct[];
 const BY_SLUG = new Map(INFORMATIONAL_PRODUCTS.map((product) => [product.slug, product]));
+
+// Mirrors scripts/prerender-informational-products.mjs, which checks every link against the published catalog.
+type Alternative = { note: string; links: Array<{ label: string; slug: string }> };
+const ALTERNATIVES = informationalAlternatives.pages as Record<string, Alternative | undefined>;
 
 const CATEGORY_LABELS: Record<string, string> = {
   "ai-assistant": "AI Chat & Assistants",
@@ -60,6 +65,7 @@ export default function ProviderRestrictedPage({ productSlug }: { productSlug: s
     );
   }
 
+  const alternative = ALTERNATIVES[product.slug];
   const canonicalPath = productPath(product.slug);
   const canonical = `${SITE}${canonicalPath}`;
   const categoryPath = product.category === "bundles" ? "/bundles" : `/${product.category}`;
@@ -109,6 +115,18 @@ export default function ProviderRestrictedPage({ productSlug }: { productSlug: s
             <Link href={categoryPath} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 px-5 py-3 font-bold text-white hover:border-white/20">Browse {categoryLabel} <ExternalLink className="h-4 w-4" /></Link>
           </div>
         </section>
+
+        {alternative && (
+          <section className="mt-8 rounded-2xl border border-white/10 bg-[#151b3d] p-6" data-testid="informational-alternatives">
+            <h2 className="text-lg font-bold text-white">Current alternatives</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-300">{alternative.note}</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {alternative.links.map((link) => (
+                <Link key={link.slug} href={productPath(link.slug)} className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold text-white hover:border-white/20">{link.label}</Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="mt-8 grid gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-white/10 bg-[#151b3d] p-6">

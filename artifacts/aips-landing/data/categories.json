@@ -35,9 +35,9 @@
     "id": "ai-code",
     "slug": "ai-code",
     "displayName": "AI Code & Dev Tools",
-    "industrySubtitle": "GitHub Copilot, Cursor, v0.dev, Replit",
+    "industrySubtitle": "GitHub Copilot, Lovable, Bolt.new",
     "icon": "Code2",
-    "description": "Code faster with AI pair programming. GitHub Copilot integrates into your IDE. Cursor and Windsurf are AI-native editors used by top teams. v0.dev builds UIs from prompts."
+    "description": "Code faster with AI pair programming. GitHub Copilot integrates into your IDE. Lovable and Bolt.new build web apps from prompts."
   },
   {
     "id": "ai-workspace",

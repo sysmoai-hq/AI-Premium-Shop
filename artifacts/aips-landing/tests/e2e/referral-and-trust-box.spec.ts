@@ -107,7 +107,7 @@ const TRUST_PAGES = [
   "/chatgpt-plans-bangladesh",
   "/claude-pro-bangladesh",
   "/gemini-advanced-bangladesh",
-  "/cursor-bangladesh",
+  "/elevenlabs-bangladesh",
 ];
 
 test.describe("কেন AI Premium Shop box", () => {
