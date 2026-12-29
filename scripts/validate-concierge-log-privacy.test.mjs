@@ -6,12 +6,13 @@ import { files, validateSource } from './validate-concierge-log-privacy.mjs';
 import * as sales from '../functions/api/_sales.mjs';
 import * as guards from '../functions/api/_guards.mjs';
 import * as care from '../functions/api/_care.mjs';
+import * as fallback from '../functions/api/_fallback.mjs';
 import { claudeSse } from './concierge-test-helpers.mjs';
 
 // The Cloudflare handler imports the pure sales helpers and names the governed
 // catalog `governedCatalog`; the vm harness strips imports, so provide them.
 const testCatalog = [{ name: 'Test Writing', path: '/product/test-writing', category: 'writing', tiers: [{ tier: 'Personal', priceBDT: 990, accessType: 'personal' }] }];
-const handlerGlobals = { ...sales, ...guards, ...care, governedCatalog: testCatalog, toolFacts: {} };
+const handlerGlobals = { ...sales, ...guards, ...care, ...fallback, governedCatalog: testCatalog, toolFacts: {} };
 
 const sentinel = 'PRIVATE_TEST_QUESTION_SESSION_TOKEN';
 const unsafe = [
@@ -27,6 +28,8 @@ const unsafe = [
   'console.log(JSON.stringify({ event: "concierge_reply", session: sessionId }));',
   'console.error(JSON.stringify({ event: "concierge_model_fail", model, errorCode: e.code }));',
   'console.error(JSON.stringify({ event: "concierge_model_fail", ...e }));',
+  'console.error(JSON.stringify({ event: "concierge_model_fail", model, errorCategory: "provider", errorCode: "MODEL_FAILURE", status: e.status, reason: e.message }));',
+  'console.log(JSON.stringify({ event: "concierge_catalog_answer", reason, kind: answer.kind, text: answer.text }));',
 ];
 for (const path of files) {
   const source = readFileSync(path, 'utf8');
@@ -88,12 +91,18 @@ for (const path of files) {
         };
         await context.handler({ method: 'POST', headers: {}, body }, res);
       }
-      assert.equal(status, mode === 'all-failed' ? 502 : 200);
+      // Cloudflare: when every model fails the customer gets the catalog answer, not an error page.
+      assert.equal(status, mode === 'all-failed' && !path.startsWith('functions/') ? 502 : 200);
       assert.ok(!JSON.stringify(logs).includes(sentinel));
       const cloudflare = path.startsWith('functions/');
       if (mode === 'all-failed') {
         assert.equal(attempts, vm.runInContext('MODELS.length', context));
-        assert.match(output, /Concierge is busy/);
+        if (cloudflare) {
+          assert.match(output, /Test Writing|WhatsApp/);
+          assert.ok(!output.includes('Concierge is busy'));
+          assert.ok(logs.some((l) => l.event === 'concierge_catalog_answer' && l.reason === 'models_failed'));
+          assert.ok(logs.filter((l) => l.errorCode === 'MODEL_FAILURE').every((l) => l.status === 0 && l.reason === 'no_answer'));
+        } else assert.match(output, /Concierge is busy/);
         // Cloudflare: Claude (primary) fails first, then every NVIDIA model.
         assert.equal(logs.filter((l) => l.errorCode === 'MODEL_FAILURE').length, attempts + (cloudflare ? 1 : 0));
         if (!cloudflare) assert.ok(logs.some((l) => l.errorCode === 'FALLBACK_FAILURE'));

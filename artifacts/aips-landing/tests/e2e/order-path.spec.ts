@@ -47,6 +47,33 @@ for (const { path: route, button, name } of [
   });
 }
 
+const messagesOn = (page: Page) => page.locator('a[href*="wa.me/8801865385348?text="]').evaluateAll((links) =>
+  links.map((link) => new URL((link as HTMLAnchorElement).href).searchParams.get("text") ?? ""));
+// The long English order message every one of these pages used to send.
+const OLD_MESSAGE = /^Hi, (?:I want|I am (?:considering|looking|asking)|I'm asking)|Published AIPS price|applicable (?:order )?terms before payment/;
+
+for (const { route, name } of [
+  { route: "/pricing", name: "ChatGPT Plus" },
+  { route: "/products?q=chatgpt", name: "ChatGPT Plus" },
+  { route: "/chatgpt-go-bangladesh", name: "ChatGPT Go" },
+  { route: "/chatgpt-plus-bangladesh", name: "ChatGPT Plus" },
+  { route: "/chatgpt-business-bangladesh", name: "ChatGPT Business" },
+  { route: "/claude-pro-bangladesh", name: "Claude Pro" },
+  { route: "/gemini-advanced-bangladesh", name: "Google AI Pro" },
+]) {
+  test(`${route}: every order button, lower ones too, sends the short Bangla message`, async ({ page }) => {
+    await page.goto(route);
+    await expect.poll(async () => (await messagesOn(page)).filter((text) => text.includes(`আমি ${name}`) && /৳[\d,]+/.test(text)).length).toBeGreaterThan(0);
+    expect((await messagesOn(page)).filter((text) => OLD_MESSAGE.test(text))).toEqual([]);
+  });
+}
+
+test("/pricing: a buyer who has not chosen gets a short Bangla help message", async ({ page }) => {
+  await page.goto("/pricing");
+  const help = page.locator("section", { hasText: "Need help choosing?" }).last().locator('a[href*="wa.me/"]');
+  expect(message(await help.getAttribute("href"))).toContain("বেছে নিতে সাহায্য লাগবে");
+});
+
 test("a page without a published price shows no order steps and quotes no price", async ({ page }) => {
   await page.setViewportSize(phone);
   await page.goto("/product/tabnine-bangladesh");

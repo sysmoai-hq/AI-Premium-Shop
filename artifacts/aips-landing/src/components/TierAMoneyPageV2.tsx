@@ -1,5 +1,6 @@
 import { CheckCircle2, ExternalLink, Info, MessageCircle, ShieldCheck } from "lucide-react";
 import { formatBDT } from "@/lib/format";
+import { orderHref } from "@/lib/orderMessage";
 import { SetupHelpStrip } from "@/components/SetupHelpStrip";
 import { WhyShopTrustBox } from "@/components/WhyShopTrustBox";
 import evidence from "../../data/tier-a-money-page-v2.json";
@@ -20,7 +21,6 @@ type Props = {
   products: Product[];
 };
 
-const WHATSAPP = "https://wa.me/8801865385348";
 const ROUTES = new Set(["claude-pro-bangladesh", "gemini-advanced-bangladesh"]);
 
 function accessLabel(value?: string | null) {
@@ -130,7 +130,7 @@ function ClaudePage({ products }: { products: Product[] }) {
   const facts = evidence.provider_facts.claude;
   const personal = tierListing(products, "Personal");
   const priceText = personal?.price ? `${formatBDT(Number(personal.price))}/month` : "confirmed on WhatsApp";
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want Claude Pro. Please confirm the current AI Premium Shop Personal price, exact access model, availability, delivery ETA and applicable order terms before payment. I do not want a shared Claude account.")}`;
+  const askUrl = orderHref({ name: "Claude Pro", price: personal?.price ? Number(personal.price) : null, personal: personal?.accessType === "personal" });
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">
@@ -182,7 +182,7 @@ function GooglePage({ products }: { products: Product[] }) {
   const personal = tierListing(products, "Personal");
   const priceText = personal?.price ? `${formatBDT(Number(personal.price))}/month` : "confirmed on WhatsApp";
   const shared = products.find((product) => product.accessType === "shared");
-  const askUrl = `${WHATSAPP}?text=${encodeURIComponent("Hi, I want Google AI Pro. Please confirm the current AI Premium Shop price, the exact access mechanism, availability, delivery ETA and applicable order terms before payment.")}`;
+  const askUrl = orderHref({ name: "Google AI Pro", price: personal?.price ? Number(personal.price) : null, personal: personal?.accessType === "personal" });
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 pb-12 md:px-8">

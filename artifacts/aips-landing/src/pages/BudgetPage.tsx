@@ -7,11 +7,11 @@ import { SEOHead } from "@/components/SEOHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { BrandIcon } from "@/components/BrandIcon";
 import { formatBDT } from "@/lib/format";
+import { rowOrderHref } from "@/lib/orderMessage";
 import { productPath } from "@/lib/productRoutes";
 import productsData from "../../data/catalog-pages.json";
 
 const SITE = "https://aipremiumshop.com";
-const WHATSAPP = "https://wa.me/8801865385348";
 const RETIRED_PRODUCT_SLUGS = new Set(["replit-bangladesh"]);
 
 type ProductRecord = (typeof productsData.products)[number];
@@ -103,7 +103,7 @@ export default function BudgetPage({ budgetKey }: { budgetKey: string }) {
 
           <div className="grid gap-4 md:grid-cols-2">
             {products.map((product, index) => {
-              const wa = `${WHATSAPP}?text=${encodeURIComponent(`Hi, I want ${product.name}. Published AIPS price: ${formatBDT(Number(product.price))}. Please confirm the current access model, availability, provider limits, delivery ETA and applicable terms before payment.`)}`;
+              const wa = rowOrderHref(product);
               return (
                 <motion.article key={product.id} initial={reducedMotion ? false : { opacity: 0, y: 12 }} whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.14) }} whileHover={reducedMotion ? undefined : { y: -3 }} className="rounded-2xl border border-white/10 bg-[#151b3d] p-5">
                   <div className="mb-4 flex items-start gap-3">

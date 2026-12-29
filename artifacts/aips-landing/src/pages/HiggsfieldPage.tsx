@@ -27,11 +27,11 @@ import { SEOHead } from "@/components/SEOHead";
 import { PaymentBadges } from "@/components/PaymentBadges";
 import { productPath } from "@/lib/productRoutes";
 import { formatBDT } from "@/lib/format";
+import { orderHref } from "@/lib/orderMessage";
 import offer from "../../data/higgsfield-offer.json";
 // The light catalog has the three fields the alternatives list needs (slug, name, price).
 import productsData from "../../data/catalog-lite.json";
 
-const WHATSAPP = "https://wa.me/8801865385348";
 const CARD = { backgroundColor: "#151b3d" };
 const MUTED = { color: "#c9ceda" };
 
@@ -56,14 +56,8 @@ function Section({ id, title, lede, children }: {
 export default function HiggsfieldPage() {
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
 
-  // The WhatsApp prefill carries product, plan intent, the indicative price and
-  // the page URL — no personal data, per spec section 18.
-  const waText =
-    `Hi, I'm asking about ${platform.vendor} AI via AI Premium Shop.\n` +
-    `Plan: 1 month · ${o.priceBDT != null ? `Indicative: ${formatBDT(o.priceBDT)}` : "Please confirm the current price"}\n` +
-    `Page: ${offer.canonical}\n` +
-    `What I want to make: `;
-  const waLink = `${WHATSAPP}?text=${encodeURIComponent(waText)}`;
+  // The prefill carries the product and the published price only, no personal data (spec section 18).
+  const waLink = orderHref({ name: `${platform.vendor} AI`, price: o.priceBDT ?? null, from: true });
 
   // Alternatives are resolved against the live catalog so a renamed or removed
   // product cannot leave a dead link here.

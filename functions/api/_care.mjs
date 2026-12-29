@@ -84,11 +84,11 @@ export function fixedReplyText(situation, lang) {
 }
 
 const FIXED_WHATSAPP = {
-  minor_order: "Hi AI Premium Shop! I'm a parent or guardian and would like to ask about a plan.",
-  payment_claimed: "Hi AI Premium Shop! I have made a payment. Please check it.\nOrder ref:\nTrxID:",
-  asks_if_human: "Hi AI Premium Shop! I'd like to talk to someone from the team.",
-  wants_human: "Hi AI Premium Shop! I'd like to talk to someone from the team.",
-  asks_shared: "Hi AI Premium Shop! I have a question about my plan.",
+  minor_order: "হ্যালো AI Premium Shop, আমি একজন অভিভাবক। একটা প্ল্যান নিয়ে জানতে চাই।",
+  payment_claimed: "হ্যালো AI Premium Shop, আমি পেমেন্ট করেছি, মিলিয়ে দেখবেন।\nঅর্ডার রেফারেন্স:\nTrxID:",
+  asks_if_human: "হ্যালো AI Premium Shop, আমি টিমের কারও সাথে কথা বলতে চাই।",
+  wants_human: "হ্যালো AI Premium Shop, আমি টিমের কারও সাথে কথা বলতে চাই।",
+  asks_shared: "হ্যালো AI Premium Shop, আমার প্ল্যান নিয়ে একটা প্রশ্ন আছে।",
 };
 
 /** Prefilled WhatsApp text for a fixed answer. Never contains the customer's words. */

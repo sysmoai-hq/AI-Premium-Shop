@@ -4,7 +4,7 @@ import { Link, useLocation } from "wouter";
 import { CONCIERGE_READY_KEY } from "@/lib/conciergeAvailability";
 import { clearMemory, EMPTY_FACTS, hasFacts, mergeFacts, readMemory, TASK_LABEL_BN, writeMemory, type Facts } from "@/lib/conciergeMemory";
 
-const WHATSAPP_FALLBACK = "https://wa.me/8801865385348?text=Hi%2C%20I%20need%20help%20choosing%20an%20AI%20subscription";
+const WHATSAPP_FALLBACK = `https://wa.me/8801865385348?text=${encodeURIComponent("হ্যালো AI Premium Shop, আমার AI subscription নিয়ে সাহায্য লাগবে।")}`;
 const STORE_KEY = "aips.concierge.v2";
 const SESSION_KEY = "aips.concierge.sid";
 // Small secondary text: 4.5:1 or better on the panel colours.
