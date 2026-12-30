@@ -37,6 +37,9 @@ test("homepage WhatsApp analytics joins the site-wide funnel only after consent"
     window.dispatchEvent(new CustomEvent("aips:homepage-analytics", {
       detail: { name: "homepage_whatsapp_click", placement: "final_cta" },
     }));
+    window.dispatchEvent(new CustomEvent("aips:homepage-analytics", {
+      detail: { name: "homepage_whatsapp_click", placement: "hero" },
+    }));
   });
 
   calls = await page.evaluate(() => (
@@ -59,6 +62,15 @@ test("homepage WhatsApp analytics joins the site-wide funnel only after consent"
       product_name: "general_assistance",
       page_path: PREVIEW,
       button_location: "homepage_final_cta",
+    },
+  ]);
+  expect(calls).toContainEqual([
+    "event",
+    "whatsapp_click",
+    {
+      product_name: "general_assistance",
+      page_path: PREVIEW,
+      button_location: "homepage_hero",
     },
   ]);
 

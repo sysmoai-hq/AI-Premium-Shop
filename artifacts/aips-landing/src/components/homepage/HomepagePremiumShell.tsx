@@ -33,11 +33,12 @@ import { BLOG_CATEGORIES } from "@/lib/blogTaxonomy";
 import { taka } from "@/lib/catalogStats";
 import { DIRECTORY_TOOL_COUNT } from "@/lib/directoryCount";
 import { computeTopBrands } from "@/lib/topBrands";
+import { AIPS_QUALIFIED_HELP_HREF } from "@/lib/whatsapp";
 import { productPath } from "@/lib/productRoutes";
 import { serviceBySlug, servicePriceLabel, trackServiceCrossSell } from "@/lib/services";
 import productsData from "../../../data/catalog-lite.json";
 
-const WHATSAPP_LINK = "https://wa.me/8801865385348";
+const WHATSAPP_LINK = AIPS_QUALIFIED_HELP_HREF;
 const RETIRED_PRODUCT_SLUGS = new Set(["replit-bangladesh"]);
 const ACTIVE_PRODUCT_FAMILIES = new Set(
   productsData.products.filter((product) => !RETIRED_PRODUCT_SLUGS.has(product.slug)).map((product) => product.slug),

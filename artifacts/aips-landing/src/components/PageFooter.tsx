@@ -2,8 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { Link } from "wouter";
 import { PrimaryBrandLogo } from "@/components/PrimaryBrandLogo";
 import { BLOG_CATEGORIES } from "@/lib/blogTaxonomy";
-
-const WHATSAPP = "https://wa.me/8801865385348?text=Hi%2C%20please%20help%20me%20confirm%20the%20current%20details%20for%20an%20AI%20tool%20before%20payment.";
+import { AIPS_QUALIFIED_HELP_HREF } from "@/lib/whatsapp";
 
 const PRODUCT_LINKS = [
   ["All products", "/products"],
@@ -50,7 +49,7 @@ export function PageFooter({ whatsappHref }: { whatsappHref?: string }) {
           <div>
             <PrimaryBrandLogo decorative />
             <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">Compare current AI catalog families, published AIPS BDT prices and stated access models. Confirm availability, provider-controlled limits, delivery ETA, payment instructions and applicable terms for the exact order before payment.</p>
-            <a href={whatsappHref ?? WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" /> Confirm current details</a>
+            <a href={whatsappHref ?? AIPS_QUALIFIED_HELP_HREF} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#008236] px-4 py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" /> Confirm current details</a>
           </div>
           <LinkGroup title="Catalog" links={PRODUCT_LINKS} />
           <LinkGroup title="Buying help" links={BUYER_LINKS} />

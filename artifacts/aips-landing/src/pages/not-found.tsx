@@ -2,8 +2,8 @@ import { Link } from "wouter";
 import { TOTAL_PRODUCTS } from "@/lib/catalogStats";
 import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
+import { AIPS_QUALIFIED_HELP_HREF } from "@/lib/whatsapp";
 
-const WHATSAPP = "https://wa.me/8801865385348";
 
 export default function NotFound() {
   return (
@@ -31,7 +31,7 @@ export default function NotFound() {
               Browse All {TOTAL_PRODUCTS} AI Tools
             </Link>
             <a
-              href={WHATSAPP}
+              href={AIPS_QUALIFIED_HELP_HREF}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-500 transition-colors"

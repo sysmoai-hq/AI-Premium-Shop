@@ -45,7 +45,7 @@ interface HomepageDecisionSupportProps {
 export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }: HomepageDecisionSupportProps) {
   const paymentLabels = data.payments.map((payment) => payment.label);
   const paymentText = paymentLabels.length
-    ? `The current public projection lists ${paymentLabels.join(" and ")} as approved payment methods.`
+    ? `You can pay in Taka by ${paymentLabels.join(", ")}.`
     : "Payment methods are not being asserted on this page until an approved public fact is available.";
 
   const faq = [
@@ -56,7 +56,7 @@ export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }:
     {
       question: "How do I know the current price and availability?",
       answer: commerceEnabled
-        ? "Use the current product page and its public plan state. When a plan is marked to check the current price, confirm the exact price and access details before payment instead of relying on an older screenshot or message."
+        ? "Each product page shows the current price in Taka, or says that we quote it on WhatsApp. We confirm the price, the access and when the plan can start before you pay."
         : "Commercial details are currently withheld by the publication state. Use the informational catalog and support path until an approved commercial projection is available.",
     },
     {
@@ -65,11 +65,11 @@ export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }:
     },
     {
       question: "What happens if access or activation has a problem?",
-      answer: "Use the AIPS support path with the exact product and order details. Resolution should follow the product-specific terms and the currently published support, refund or replacement policy rather than a generic homepage promise.",
+      answer: "Message us on WhatsApp with the product and your order details. We review the order against the terms confirmed for it. The refund and resolution policy explains the possible outcomes; no single result is guaranteed for every case.",
     },
     {
       question: "Does seeing a provider or product on AIPS mean the provider officially authorizes AIPS?",
-      answer: "Do not infer provider authorization from a product listing, logo or mention alone. Where authorization, affiliation or a provider-side fact matters, rely on explicit documentation and the provider source rather than an implied homepage claim.",
+      answer: "No. AIPS is an independent shop in Bangladesh. We are not affiliated with or endorsed by the companies whose products we list.",
     },
   ];
 
@@ -104,30 +104,30 @@ export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }:
         <div className="mx-auto max-w-7xl px-4 py-20 md:px-8">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#f4b942]">Buying in Bangladesh</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">A buying flow that exposes the important facts before payment</h2>
-            <p className="mt-4 leading-7 text-slate-300">Delivery and activation can vary by product, so the homepage does not turn one product’s timing into a universal promise.</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">How buying works, step by step</h2>
+            <p className="mt-4 leading-7 text-slate-300">Start times differ by product, so we tell you the time for your plan on WhatsApp before you pay.</p>
           </div>
 
           <ol className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <li className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">01 · Need</span>
-              <h3 className="mt-3 font-semibold text-white">Start with the job</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Use the finder or a guide to narrow the catalog to tools that fit the work you actually need to do.</p>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">01 · Choose</span>
+              <h3 className="mt-3 font-semibold text-white">Pick a tool</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Open a product page to see its plans and prices. Not sure which one? Use the finder or ask us.</p>
             </li>
             <li className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">02 · Access</span>
-              <h3 className="mt-3 font-semibold text-white">Check the exact arrangement</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Review the product, plan, access model and any product-specific caution before treating two prices as equivalent.</p>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">02 · Ask</span>
+              <h3 className="mt-3 font-semibold text-white">Message us on WhatsApp</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">A person confirms the exact plan, today’s price and the kind of access you get.</p>
             </li>
             <li className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">03 · Confirm</span>
-              <h3 className="mt-3 font-semibold text-white">Confirm current commercial facts</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Use the current product state for price, availability and product-specific activation or delivery information. Request-price items require confirmation.</p>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">03 · Pay</span>
+              <h3 className="mt-3 font-semibold text-white">Pay in Taka</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">{paymentText} Payment details are given only after the order is confirmed.</p>
             </li>
             <li className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">04 · Pay & support</span>
-              <h3 className="mt-3 font-semibold text-white">Use an approved payment path</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">{paymentText} Keep product/order details for support and policy handling.</p>
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f4b942]">04 · Start</span>
+              <h3 className="mt-3 font-semibold text-white">Start using your plan</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">We arrange the plan or run the setup session with you. We never ask for a password, PIN or one-time code.</p>
             </li>
           </ol>
 
@@ -151,24 +151,24 @@ export function HomepageDecisionSupport({ data, commerceEnabled, whatsappHref }:
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f4b942]/10 text-[#f4b942]">
               <ShieldCheck className="h-5 w-5" />
             </div>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight">Why AIPS should help you decide, not just list products</h2>
-            <p className="mt-4 leading-7 text-slate-300">AIPS is being structured around AI-specific decision support for Bangladesh: use case first, commercial facts second, and explicit uncertainty when a fact is not approved.</p>
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight">Why buy from AIPS</h2>
+            <p className="mt-4 leading-7 text-slate-300">An independent shop in Bangladesh for AI tools. You see the price first and talk to a person before you pay.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
               <Sparkles className="h-5 w-5 text-[#f4b942]" />
-              <h3 className="mt-4 font-semibold text-white">AI-focused discovery</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Start from the workflow and move to a short list instead of treating every product as equally relevant.</p>
+              <h3 className="mt-4 font-semibold text-white">Prices in Taka</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Each listed plan shows its price, or says that we quote it on WhatsApp.</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
               <CreditCard className="h-5 w-5 text-[#f4b942]" />
-              <h3 className="mt-4 font-semibold text-white">Access before price</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Personal, Bundle and Service are surfaced as buying facts because the cheapest number can hide a different arrangement.</p>
+              <h3 className="mt-4 font-semibold text-white">You know what you get</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">The page says whether a plan is Personal, a Bundle or a Setup service, because they are not the same thing.</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
               <CircleHelp className="h-5 w-5 text-[#f4b942]" />
-              <h3 className="mt-4 font-semibold text-white">Unknown stays unknown</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">When a protected commercial or trust fact is not approved, the public projection is designed to omit or degrade it rather than fill the gap with marketing copy.</p>
+              <h3 className="mt-4 font-semibold text-white">No password, PIN or code</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">We never ask for them. Payment details come only after your order is confirmed.</p>
             </div>
           </div>
         </div>

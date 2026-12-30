@@ -9,6 +9,7 @@ import { BRAND_PAGE_SLUGS, productPath } from "@/lib/productRoutes";
 import { ConciergeGate } from "@/components/ConciergeGate";
 import LoadFailureBoundary from "@/components/LoadFailureBoundary";
 import { CONCIERGE_AI_ENABLED } from "@/lib/conciergeAvailability";
+import { AIPS_QUALIFIED_HELP_HREF } from "@/lib/whatsapp";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { FacebookPixel } from "@/components/FacebookPixel";
@@ -65,7 +66,6 @@ const INFORMATIONAL_PRODUCT_SLUGS = new Set(
 );
 const INFORMATIONAL_PRODUCT_PATHS = new Set([...INFORMATIONAL_PRODUCT_SLUGS].map((slug) => productPath(slug)));
 
-const WHATSAPP = "https://wa.me/8801865385348?text=Hi%2C%20I%20need%20help%20confirming%20a%20current%20AI%20plan%20before%20payment.";
 const MOBILE_BAR_EXCLUDED_ROUTES = new Set([
   "/contact",
   "/support",
@@ -103,7 +103,7 @@ function MobileOrderBar() {
           <div className="mt-0.5 truncate text-[11px]" style={{ color: "#c9ceda" }}>Confirm the exact plan before payment</div>
         </div>
         <a
-          href={WHATSAPP}
+          href={AIPS_QUALIFIED_HELP_HREF}
           target="_blank"
           rel="noopener noreferrer"
           className="flex min-h-11 flex-shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-opacity hover:opacity-90"

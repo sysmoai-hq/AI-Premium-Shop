@@ -26,11 +26,10 @@ test("primary site-wide WhatsApp entry points prefill qualification context", as
   const message = readMessage(navbarHref);
 
   expect(floatingHref).toBe(navbarHref);
-  expect(message).toContain("I need help choosing the right AI subscription");
-  expect(message).toContain("Main goal:");
-  expect(message).toContain("Budget: [BDT]");
-  expect(message).toContain("Preferred access (if available):");
-  expect(message).toContain("confirm the exact details before payment");
+  expect(message).toContain("বেছে নিতে সাহায্য লাগবে");
+  expect(message).toContain("কী কাজে লাগবে:");
+  expect(message).toContain("বাজেট:");
+  expect(message.length).toBeLessThan(160);
 });
 
 test("floating WhatsApp CTA emits the controlled conversion event", async ({ page }) => {

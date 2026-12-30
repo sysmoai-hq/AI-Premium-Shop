@@ -284,7 +284,7 @@ export function HomepageDiscovery({ data, commerceEnabled }: HomepageDiscoveryPr
                   </div>
                   <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/10 pt-4">
                     <div>
-                      <p className="text-xs text-slate-400">Current public state</p>
+                      <p className="text-xs text-slate-400">Price per month</p>
                       <p className="mt-1 text-lg font-bold text-[#f4b942]">
                         {variant.requestPrice ? "Check current price" : formatBDT(variant.price)}
                       </p>

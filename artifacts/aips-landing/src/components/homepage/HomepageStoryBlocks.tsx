@@ -15,10 +15,11 @@
 import { useRef } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useRevealWithin } from "@/hooks/useScrollReveal";
+import { AIPS_QUALIFIED_HELP_HREF } from "@/lib/whatsapp";
 
 import { StoryNote, type StoryLocale } from "./HomepageStory";
 
-const WHATSAPP_LINK = "https://wa.me/8801865385348";
+const WHATSAPP_LINK = AIPS_QUALIFIED_HELP_HREF;
 
 const COPY = {
   en: {

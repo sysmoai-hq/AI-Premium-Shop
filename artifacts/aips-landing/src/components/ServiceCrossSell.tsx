@@ -20,7 +20,7 @@ export function ServiceCrossSell({ location, className = "" }: { location: strin
     return service ? [{ ...pick, service }] : [];
   });
   if (!items.length) return null;
-  const href = `${WHATSAPP}?text=${encodeURIComponent("Hi AI Premium Shop, I want to know about AI services for my business.")}`;
+  const href = `${WHATSAPP}?text=${encodeURIComponent("হ্যালো AI Premium Shop, আমার ব্যবসার জন্য AI সেবা নিয়ে জানতে চাই।\nআমার ব্যবসা:\nকী দরকার:")}`;
 
   return (
     <section aria-labelledby={`service-crosssell-${location}`} data-testid="service-crosssell" className={`rounded-2xl border border-[#f4b942]/20 bg-[#f4b942]/[0.06] p-5 md:p-6 ${className}`}>

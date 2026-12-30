@@ -19,7 +19,9 @@ test("phone-sized homepage offers direct tool links on the first screen", async 
   expect(box!.y + box!.height).toBeLessThan(839);
 
   for (const [label, href] of LINKS) {
-    await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+    const link = nav.locator(`a[href="${href}"]`);
+    await expect(link).toContainText(label);
+    await expect(link).toContainText(/৳[\d,]+/);
     expect((await request.get(href)).status()).toBe(200);
   }
 
