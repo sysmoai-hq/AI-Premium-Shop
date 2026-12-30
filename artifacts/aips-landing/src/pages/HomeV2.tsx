@@ -245,11 +245,9 @@ export default function HomeV2() {
                 <nav aria-label="Go straight to a tool" data-testid="hero-quick-links" className="-mx-4 mt-5 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                   {HERO_QUICK_LINKS.map(([label, href]) => {
                     const price = commerceEnabled ? ownAccountPriceLabel(href) : null;
-                    // ChatGPT Business is priced for each person.
-                    const unit = href === "/chatgpt-business-bangladesh" ? "/seat" : "";
                     return (
                       <a key={href} href={href} className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-semibold text-white transition hover:border-[#f4b942]/40 hover:text-[#ffd26f]">
-                        {label}{price && <span className="ml-1.5 font-bold text-[#ffd26f]">{price}{unit}</span>}
+                        {label}{price && <span className="ml-1.5 font-bold text-[#ffd26f]">{price}</span>}
                       </a>
                     );
                   })}

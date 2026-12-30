@@ -54,7 +54,8 @@ test("mobile plan help is confirm-first and viewport safe", async ({ page }) => 
   await expect(bar).toBeVisible();
   await expect(bar).toContainText("Need help choosing?");
   await expect(bar).toContainText("Confirm the exact plan before payment");
-  await expect(bar.getByRole("link", { name: "Ask AI Premium Shop" })).toHaveAttribute("href", /confirming%20a%20current%20AI%20plan/i);
+  const href = await bar.getByRole("link", { name: "Ask AI Premium Shop" }).getAttribute("href");
+  expect(new URL(href as string).searchParams.get("text")).toContain("বেছে নিতে সাহায্য লাগবে");
 
   const barText = (await bar.innerText()).toLowerCase();
   expect(barText).not.toContain("bdt 299");

@@ -4,11 +4,14 @@ import { formatBDT } from "@/lib/format";
 type Row = { slug: string; name: string; price: number | null; requestPrice?: boolean };
 const rows = (catalog as { products: Row[] }).products;
 
-/** Lowest published monthly price of a plan on the buyer's own account, for example "৳3,490"; null when none is published. */
+/** Plans on the buyer's own account. The public build names ChatGPT Business by its seat: "… Access (per user)". */
+const OWN_ACCOUNT = /— (?:Personal|.*\(per user\))$/;
+
+/** Lowest published monthly price of such a plan, for example "৳3,490" or "৳5,190/user"; null when none is published. */
 export function ownAccountPriceLabel(path: string): string | null {
   const slug = path.replace(/^\/+/, "");
-  const prices = rows
-    .filter((row) => row.slug === slug && /—\s*Personal$/.test(row.name) && !row.requestPrice && row.price != null)
-    .map((row) => Number(row.price));
-  return prices.length ? formatBDT(Math.min(...prices)) : null;
+  const plans = rows.filter((row) => row.slug === slug && OWN_ACCOUNT.test(row.name) && !row.requestPrice && row.price != null);
+  if (!plans.length) return null;
+  const cheapest = plans.reduce((low, plan) => (Number(plan.price) < Number(low.price) ? plan : low));
+  return `${formatBDT(Number(cheapest.price))}${cheapest.name.endsWith("(per user)") ? "/user" : ""}`;
 }
