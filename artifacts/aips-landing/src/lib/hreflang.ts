@@ -19,3 +19,13 @@ export function hreflangFor(route: string): Record<string, string> | null {
   const bn = isBangla(path) ? path : other;
   return { "en-BD": en, "bn-BD": bn, "x-default": en };
 }
+
+/**
+ * The Bangla version of an English page, or null when the route is itself
+ * Bangla or has no language pair. Feeds the visible "read in Bangla" link.
+ */
+export function banglaVersionOf(route: string): string | null {
+  const path = route !== "/" ? route.replace(/\/+$/, "") : route;
+  if (isBangla(path)) return null;
+  return hreflangPairs[path] ?? null;
+}

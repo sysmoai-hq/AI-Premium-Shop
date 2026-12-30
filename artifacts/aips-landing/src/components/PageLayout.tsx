@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/Navbar";
+import { BanglaVersionLink } from "@/components/BanglaVersionLink";
 import { PageFooter } from "@/components/PageFooter";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { BackToTop } from "@/components/BackToTop";
@@ -14,6 +15,7 @@ export function PageLayout({ children, whatsapp }: PageLayoutProps) {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#0a0e27", color: "#fff" }}>
       <Navbar whatsapp={whatsapp} />
+      <BanglaVersionLink />
       <main className="pb-16 lg:pb-0">
         {children}
       </main>
