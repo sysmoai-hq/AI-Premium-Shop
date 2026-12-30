@@ -19,9 +19,12 @@ test("phone-sized homepage offers direct tool links on the first screen", async 
   expect(box!.y + box!.height).toBeLessThan(839);
 
   for (const [label, href] of LINKS) {
-    await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+    const link = nav.locator(`a[href="${href}"]`);
+    await expect(link).toContainText(label);
+    await expect(link).toContainText(/৳[\d,]+/);
     expect((await request.get(href)).status()).toBe(200);
   }
+  await expect(nav.locator('a[href="/chatgpt-business-bangladesh"]')).toContainText("/user");
 
   // The row must not widen the hero column: the headline and the main button stay inside the screen.
   for (const target of [page.locator("h1").first(), page.getByRole("link", { name: /Find my AI tool/ }).first()]) {

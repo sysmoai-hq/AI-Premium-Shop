@@ -44,7 +44,7 @@ for (const path of posts) {
     const href = new URL((await link.getAttribute("href")) as string);
     expect(href.hostname).toBe("wa.me");
     expect(href.pathname).toBe("/8801865385348");
-    expect(href.searchParams.get("text")).toContain("before payment");
+    expect(href.searchParams.get("text")).toContain("টাকা দেওয়ার আগে");
     expect(href.searchParams.get("text")).toContain(path);
   });
 }

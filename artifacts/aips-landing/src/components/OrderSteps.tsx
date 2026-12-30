@@ -6,7 +6,7 @@ export function OrderSteps({ personal, className = "" }: { personal: boolean; cl
     "WhatsApp-এ মেসেজ দিন। এখনকার দাম আর কখন চালু হবে, টাকা দেওয়ার আগেই জানিয়ে দিই।",
     "টাকায় পরিশোধ করুন: bKash, Nagad, Rocket, Upay বা ব্যাংক।",
     personal
-      ? "Plan চালু হয় আপনার নিজের account-এ। আমরা password, PIN বা OTP চাই না।"
+      ? "টাকা দেওয়ার পর plan চালু হয় আপনার নিজের account-এ। আমরা password, PIN বা OTP চাই না।"
       : "কোন ধরনের access পাবেন, সেটাও আগে জানাই। আমরা password, PIN বা OTP চাই না।",
   ];
   return (
@@ -20,6 +20,11 @@ export function OrderSteps({ personal, className = "" }: { personal: boolean; cl
           </li>
         ))}
       </ol>
+      <p className="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-slate-300">
+        <span>টাকা দেওয়ার আগে পড়ে নিন:</span>
+        <a href="/refund-policy" className="inline-flex min-h-11 items-center font-semibold text-[#f4b942] underline underline-offset-4">সমস্যা হলে কী হয়</a>
+        <a href="/about" className="inline-flex min-h-11 items-center font-semibold text-[#f4b942] underline underline-offset-4">আমরা কারা</a>
+      </p>
     </div>
   );
 }

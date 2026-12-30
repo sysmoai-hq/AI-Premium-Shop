@@ -26,7 +26,7 @@ export function HomepageAnalyticsBridge({ enabled }: HomepageAnalyticsBridgeProp
         window.gtag("event", "whatsapp_click", {
           product_name: "general_assistance",
           page_path: window.location.pathname,
-          button_location: detail.placement === "header" ? "homepage_header" : "homepage_final_cta",
+          button_location: `homepage_${detail.placement}`,
         });
         return;
       }

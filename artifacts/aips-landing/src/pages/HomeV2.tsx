@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  BadgeCheck,
   Bot,
   Check,
   ChevronRight,
@@ -17,11 +16,11 @@ import {
   Users,
   WandSparkles,
   X,
-  Zap,
 } from "lucide-react";
 import { CookieBanner } from "@/components/CookieBanner";
 import { FacebookPixel } from "@/components/FacebookPixel";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { OrderSteps } from "@/components/OrderSteps";
 import { PrimaryBrandLogo } from "@/components/PrimaryBrandLogo";
 import { SEOHead } from "@/components/SEOHead";
 import { HomepageAccessAndEvidence } from "@/components/homepage/HomepageAccessAndEvidence";
@@ -35,8 +34,10 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { HOMEPAGE_V2 } from "@/generated/homepageV2";
 import { DIRECTORY_TOOL_COUNT } from "@/lib/directoryCount";
 import { trackHomepageEvent } from "@/lib/homepageAnalytics";
+import { ownAccountPriceLabel } from "@/lib/homePrices";
+import { AIPS_QUALIFIED_HELP_HREF } from "@/lib/whatsapp";
 
-const WHATSAPP_LINK = "https://wa.me/8801865385348";
+const WHATSAPP_LINK = AIPS_QUALIFIED_HELP_HREF;
 const HOMEPAGE_V2_PREVIEW_PATH = "/__preview/homepage-v2";
 
 const NAV_LINKS = [
@@ -225,39 +226,56 @@ export default function HomeV2() {
             transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
           />
 
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-16 md:px-8 lg:grid-cols-[1.03fr_0.97fr] lg:pb-24 lg:pt-24">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-8 sm:pt-16 md:px-8 lg:grid-cols-[1.03fr_0.97fr] lg:pb-24 lg:pt-24">
             <div className="relative z-10 min-w-0">
               <Reveal>
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f4b942]/25 bg-[#f4b942]/10 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ffd26f] shadow-[0_0_28px_rgba(244,185,66,.08)]">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#f4b942]/25 bg-[#f4b942]/10 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ffd26f] shadow-[0_0_28px_rgba(244,185,66,.08)]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Bangladesh&apos;s AI buying command center
+                  AI tools shop in Bangladesh
                 </div>
               </Reveal>
 
               <Reveal delay={0.08}>
-                <h1 className="max-w-4xl text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[4.5rem]">
+                <h1 className="max-w-4xl text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[4.5rem]">
                   Find the right AI tool. Pay locally. Know exactly what access you get.
                 </h1>
               </Reveal>
 
               <Reveal delay={0.11}>
                 <nav aria-label="Go straight to a tool" data-testid="hero-quick-links" className="-mx-4 mt-5 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-                  {HERO_QUICK_LINKS.map(([label, href]) => (
-                    <a key={href} href={href} className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-semibold text-white transition hover:border-[#f4b942]/40 hover:text-[#ffd26f]">
-                      {label}
-                    </a>
-                  ))}
+                  {HERO_QUICK_LINKS.map(([label, href]) => {
+                    const price = commerceEnabled ? ownAccountPriceLabel(href) : null;
+                    return (
+                      <a key={href} href={href} className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-semibold text-white transition hover:border-[#f4b942]/40 hover:text-[#ffd26f]">
+                        {label}{price && <span className="ml-1.5 font-bold text-[#ffd26f]">{price}</span>}
+                      </a>
+                    );
+                  })}
                 </nav>
               </Reveal>
 
               <Reveal delay={0.14}>
-                <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-                  Stop guessing between hundreds of AI subscriptions. Start with the work you want to do, compare the access model, see the current public options, and move to the right product with less friction.
+                <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                  See the monthly price in Taka, ask us on WhatsApp, and pay by bKash or Nagad. We confirm the plan and the price before you pay.
                 </p>
               </Reveal>
 
               <Reveal delay={0.2}>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  {commerceEnabled && (
+                    <a
+                      href={WHATSAPP_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="homepage-hero-whatsapp"
+                      data-wa-tracked=""
+                      onClick={() => trackHomepageEvent({ name: "homepage_whatsapp_click", placement: "hero" })}
+                      className="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-[#008236] px-6 py-3.5 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#00954a]"
+                    >
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                      Ask on WhatsApp
+                    </a>
+                  )}
                   <a
                     href="#finder"
                     onClick={() => trackHomepageEvent({ name: "homepage_finder_start" })}
@@ -277,21 +295,7 @@ export default function HomeV2() {
               </Reveal>
 
               <Reveal delay={0.26}>
-                <div className="mt-7 grid max-w-2xl grid-cols-1 gap-2 text-sm text-slate-300 sm:grid-cols-3">
-                  {[
-                    [ShieldCheck, "Access model shown"],
-                    [BadgeCheck, "Catalog-backed details"],
-                    [Zap, "Local buying path"],
-                  ].map(([Icon, label]) => {
-                    const IconComponent = Icon as typeof ShieldCheck;
-                    return (
-                      <div key={String(label)} className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.025] px-3 py-2.5">
-                        <IconComponent className="h-4 w-4 text-emerald-400" />
-                        <span>{String(label)}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+                {commerceEnabled && <OrderSteps personal={false} className="mt-7 max-w-2xl" />}
               </Reveal>
             </div>
 
@@ -444,7 +448,7 @@ export default function HomeV2() {
                   Buy with context
                 </div>
                 <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">A cheaper price is not useful if you misunderstand the access.</h2>
-                <p className="mt-4 max-w-xl text-base leading-7 text-slate-400">The homepage is designed to surface the buying model early—so Personal, Bundle and Setup or Service options are decisions, not surprises after payment.</p>
+                <p className="mt-4 max-w-xl text-base leading-7 text-slate-400">Personal, Bundle and Setup plans work differently. Each product page says which one you are buying, and we confirm it on WhatsApp before you pay.</p>
               </div>
             </Reveal>
             <Reveal delay={0.08}>

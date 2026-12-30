@@ -6,16 +6,18 @@ import { PageLayout } from "@/components/PageLayout";
 import { SEOHead } from "@/components/SEOHead";
 import { ServiceCrossSell } from "@/components/ServiceCrossSell";
 import { BrandIcon } from "@/components/BrandIcon";
+import { OrderSteps } from "@/components/OrderSteps";
 import { formatBDT } from "@/lib/format";
+import { orderMessage } from "@/lib/orderMessage";
 import { productPath } from "@/lib/productRoutes";
 import { SERVICES, servicePriceLabel, type Service } from "@/lib/services";
+import { AIPS_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import blogGuides from "../../data/blog-guides.json";
 import productsData from "../../data/catalog-pages.json";
 
 const SITE = "https://aipremiumshop.com";
 // The card every post shows when shared (SEOHead's default og:image).
 const OG_IMAGE = `${SITE}/images/og/default-og.png`;
-const WHATSAPP = "https://wa.me/8801865385348";
 const RETIRED = new Set(["replit-bangladesh"]);
 
 interface ProductRecord {
@@ -135,6 +137,21 @@ function familiesFor(definition: BlogDefinition): Family[] {
   }).filter((family) => Boolean(family.first));
 }
 
+/** The cheapest published plan on the buyer's own account for the product a guide is about, or null. */
+function planFor(productSlug?: string) {
+  const plans = catalog.filter((record) => record.slug === productSlug && record.accessType === "personal" && !record.requestPrice && Number(record.price) > 0);
+  if (!plans.length) return null;
+  const cheapest = plans.reduce((low, plan) => (Number(plan.price) < Number(low.price) ? plan : low));
+  return { name: baseName(cheapest.name), price: Number(cheapest.price), from: plans.length > 1 };
+}
+
+/** One short Bangla message; the last line tells us which guide the buyer came from. */
+function askMessage(plan: ReturnType<typeof planFor>, services: Service[]) {
+  if (plan) return orderMessage({ ...plan, personal: true });
+  if (services.length) return `হ্যালো AI Premium Shop, আমি ${services.map((service) => service.name).join(" / ")} নিয়ে কথা বলতে চাই।\nটাকা দেওয়ার আগে জানাবেন: কী কী থাকবে, কত দিন লাগবে, আর মোট খরচ কত।`;
+  return "হ্যালো AI Premium Shop, আপনাদের গাইড পড়ে একটা AI plan নিতে চাই।\nটাকা দেওয়ার আগে জানাবেন: আমার কাজে কোনটা ঠিক হবে, দাম কত, আর কখন চালু হবে।\nকী কাজে লাগবে:";
+}
+
 function relatedFor(definition: BlogDefinition) {
   const same = posts.filter((post) => post.slug !== definition.slug && post.categoryKey === definition.categoryKey);
   const others = posts.filter((post) => post.slug !== definition.slug && post.categoryKey !== definition.categoryKey);
@@ -182,9 +199,9 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
   const productHref = definition.productSlug ? productPath(definition.productSlug) : null;
   const services = (definition.serviceSlugs ?? []).map((slug) => SERVICES.find((service) => service.slug === slug)).filter((service): service is Service => Boolean(service));
   const serviceHref = services.length ? `/services/${services[0].slug}` : null;
-  const askUrl = services.length
-    ? `${WHATSAPP}?text=${encodeURIComponent(`Hi, I read the AIPS guide: ${definition.h1}. I want to discuss the ${services.map((service) => service.name).join(" / ")} package. Please confirm the scope, timeline and fee in writing before payment. Page: ${canonical}`)}`
-    : `${WHATSAPP}?text=${encodeURIComponent(`Hi, I read the AIPS guide: ${definition.h1}. Please help me compare current catalog price and access, then confirm availability, provider-controlled limits, delivery ETA and applicable terms before payment. Page: ${canonical}`)}`;
+  const plan = planFor(definition.productSlug);
+  const askUrl = `https://wa.me/${AIPS_WHATSAPP_NUMBER}?text=${encodeURIComponent(`${askMessage(plan, services)}\nপেজ: ${canonical}`)}`;
+  const priceLabel = plan ? `${plan.name} ${plan.from ? "from " : ""}${formatBDT(plan.price)}/month` : "Plans and prices";
 
   return (
     <PageLayout>
@@ -205,8 +222,9 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
           <div className="mt-5 flex flex-wrap gap-3">
             <a data-testid="blog_intro_whatsapp" href={askUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#008236] px-5 py-2.5 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask on WhatsApp</a>
             {serviceHref && <Link data-testid="blog_intro_service" href={serviceHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#f4b942]/40 px-5 py-2.5 text-sm font-bold text-[#f4b942]">Service package and price <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
-            {!serviceHref && productHref && <Link data-testid="blog_intro_prices" href={productHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#f4b942]/40 px-5 py-2.5 text-sm font-bold text-[#f4b942]">Plans and prices <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+            {productHref && (plan || !serviceHref) && <Link data-testid="blog_intro_prices" href={productHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#f4b942]/40 px-5 py-2.5 text-sm font-bold text-[#f4b942]">{priceLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
           </div>
+          {plan && <OrderSteps personal className="mt-5 max-w-2xl" />}
         </motion.header>
 
         <section className="mb-10 rounded-2xl border border-white/10 bg-[#151b3d] p-6 md:p-8">

@@ -27,7 +27,7 @@ export type HomepageAnalyticsEvent =
     }
   | {
       name: "homepage_whatsapp_click";
-      placement: "header" | "final_cta";
+      placement: "header" | "hero" | "final_cta";
     }
   | {
       name: "homepage_demo_play";
