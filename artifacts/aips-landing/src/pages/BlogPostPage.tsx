@@ -189,7 +189,8 @@ export default function BlogPostPage({ postSlug }: { postSlug: string }) {
   return (
     <PageLayout>
       <SEOHead title={definition.title} description={definition.description} canonical={canonical} lang={definition.lang} jsonLd={faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd]} />
-      <article id="main-content" className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-14">
+      {/* break-words: guide text holds web addresses with no space in them, which must wrap on a phone. */}
+      <article id="main-content" className="mx-auto max-w-6xl break-words px-4 py-10 md:px-8 md:py-14">
         <nav aria-label="breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-slate-400">
           <Link href="/">Home</Link><ChevronRight className="h-3.5 w-3.5" /><Link href="/blog">Blog</Link><ChevronRight className="h-3.5 w-3.5" /><span className="text-white">{definition.categoryLabel}</span>
         </nav>
