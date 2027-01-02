@@ -83,11 +83,26 @@ function SourceLinks({ ids }: { ids: readonly string[] }) {
   );
 }
 
+// A web address has no space in it, so by default it cannot wrap. This lets one
+// wrap after each slash ("gemini.google/bd/" then "subscriptions"). Every other
+// word is left alone, so a price such as "$200/year" stays in one piece.
+const WEB_ADDRESS = /^[("']?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\//i;
+function withAddressBreaks(text: string) {
+  return text.split(/(\s+)/).flatMap((word, wordIndex) =>
+    WEB_ADDRESS.test(word)
+      ? word.split("/").flatMap((part, index) => (index === 0 ? [part] : ["/", <wbr key={`${wordIndex}-${index}`} />, part]))
+      : [word],
+  );
+}
+
+// `value` and `body` are provider facts and can hold a web address with no space
+// in it. `min-w-0` stops such a word from stretching the one-column phone grid
+// wider than the screen, and `break-words` lets it wrap inside the card.
 function QuickCard({ label, value, body, accent = false }: { label: string; value: string; body: string; accent?: boolean }) {
   return (
-    <article className="rounded-2xl border border-white/10 bg-[#151b3d] p-5">
+    <article className="min-w-0 break-words rounded-2xl border border-white/10 bg-[#151b3d] p-5">
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">{label}</p>
-      <p className={`mt-3 text-2xl font-bold ${accent ? "text-[#f4b942]" : "text-white"}`}>{value}</p>
+      <p className={`mt-3 text-2xl font-bold ${accent ? "text-[#f4b942]" : "text-white"}`}>{withAddressBreaks(value)}</p>
       <p className="mt-2 text-sm leading-6 text-slate-300">{body}</p>
     </article>
   );
